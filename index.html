@@ -19829,6 +19829,34 @@ function predictorEligibleFilm(film, targetDate) {
     var owLow = quantile(function (p) { return p.ow; }, 0.2, true);
   var owMid = quantile(function (p) { return p.ow; }, 0.5, true);
   var owHigh = quantile(function (p) { return p.ow; }, 0.8, true);
+      var recentActorLabel = '';
+
+  if (actorPeers.length >= 2 && !predecessorLabel) {
+    var latestYear = Number(actorPeers[0].film.y);
+
+    // If there are several eligible actor films in the same
+    // latest year, use their average rather than guessing
+    // which one was released last.
+    var latestPeers = actorPeers.filter(function (peer) {
+      return Number(peer.film.y) === latestYear;
+    });
+
+    var latestMean = latestPeers.reduce(function (total, peer) {
+      return total + peer.ow;
+    }, 0) / latestPeers.length;
+
+    // Experimental blend: retain 75% of the current estimate
+    // and use 25% from the latest eligible actor year.
+    owMid = owMid * 0.75 + latestMean * 0.25;
+
+    // Keep the displayed range ordered around the middle.
+    owLow = Math.min(owLow, owMid);
+    owHigh = Math.max(owHigh, owMid);
+
+    recentActorLabel = latestPeers.map(function (peer) {
+      return peer.film.n + ' (' + peer.film.y + ')';
+    }).join(', ');
+  }
 
   var indiaLowLegs = quantile(function (p) { return p.indiaLegs; }, 0.2);
   var indiaMidLegs = quantile(function (p) { return p.indiaLegs; }, 0.5);
@@ -19863,6 +19891,7 @@ function predictorEligibleFilm(film, targetDate) {
           }
         : null,
         predecessorLabel: predecessorLabel,
+        recentActorLabel: recentActorLabel,
     autoComparableFilms: peers.slice(0, 5).map(function (p) {
       return p.film.n + ' (' + p.film.y + ')';
     })
@@ -20189,6 +20218,12 @@ function renderPreds() {
           groupKey.replace(/[^a-z0-9]/gi, '') + '-' + index;
                 var prediction = getUpcomingAutoPrediction(film);
         var context = upcomingForecastContext(film);
+                if (prediction && prediction.recentActorLabel) {
+          context.push(
+            'Experimental recent-actor signal: ' +
+            prediction.recentActorLabel
+          );
+        }
                 if (prediction && prediction.predecessorLabel) {
           context.push(
             'Experimental predecessor weighting: ' +
