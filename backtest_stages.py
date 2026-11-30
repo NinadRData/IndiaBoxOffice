@@ -1,8 +1,9 @@
-"""Retrospective live-forecast test for Friday releases."""
+"""Retrospective stage test aligned by calendar weekends."""
 
 import datetime as dt
 import json
 import math
+import os
 import statistics
 from pathlib import Path
 
@@ -16,9 +17,82 @@ def load(name):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def number(value):
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+    )
+
+
+def stage_day(release, stage):
+    # First complete Friday–Sunday following or including release.
+    days_to_friday = (4 - release.weekday()) % 7
+    first_sunday = days_to_friday + 3
+
+    if stage == "weekend1":
+        return first_sunday
+
+    if stage == "week1":
+        # Ensure the first full weekend is available.
+        return max(7, first_sunday)
+
+    return days_to_friday + 10
+
+
+def data_to(film, day_number):
+    if not all(
+        day in film["rows"]
+        for day in range(1, day_number + 1)
+    ):
+        return None
+
+    return [
+        film["rows"][day]
+        for day in range(1, day_number + 1)
+    ]
+
+
+def weekends(film, day_number):
+    first_friday = (
+        (4 - film["release"].weekday()) % 7
+    ) + 1
+
+    rows = film["rows"]
+
+    if not all(
+        day in rows
+        for day in range(first_friday, first_friday + 3)
+    ):
+        return None
+
+    first = sum(
+        rows[day]
+        for day in range(first_friday, first_friday + 3)
+    )
+
+    # The second full weekend has not finished yet.
+    if day_number < first_friday + 9:
+        return (first, None)
+
+    if not all(
+        day in rows
+        for day in range(first_friday + 7, first_friday + 10)
+    ):
+        return None
+
+    second = sum(
+        rows[day]
+        for day in range(first_friday + 7, first_friday + 10)
+    )
+
+    return (first, second)
+
+
 history = load("historical.json")
 older = load("historical_totals.json")
 snapshot = load("sacnilk.json")
+
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 
 totals = {}
@@ -26,18 +100,13 @@ labels = {}
 
 # Collect India-net reference totals.
 for film in older.get("films", []) + snapshot.get("films", []):
-    value = film.get("indiaNet")
-    key = (film.get("url"), film.get("year"))
+    amount = film.get("indiaNet")
 
-    if (
-        isinstance(value, (int, float))
-        and not isinstance(value, bool)
-        and math.isfinite(value)
-        and value > 0
-    ):
-        totals.setdefault(key, []).append(value)
+    if number(amount) and amount > 0:
+        identity = (film.get("url"), film.get("year"))
+        totals.setdefault(identity, []).append(amount)
 
-# Collect available industry labels.
+# Collect industry labels.
 for film in older.get("films", []) + older.get("industryFilms", []):
     if film.get("industry") in (
         "Hindi",
@@ -46,51 +115,49 @@ for film in older.get("films", []) + older.get("industryFilms", []):
         "Malayalam",
         "Kannada",
     ):
-        key = (film.get("url"), film.get("year"))
+        identity = (film.get("url"), film.get("year"))
 
-        labels.setdefault(key, set()).add(
+        labels.setdefault(identity, set()).add(
             film["industry"].lower()
         )
+
 
 films = []
 
 for film in history.get("films", []):
     try:
         year = film["year"]
-        key = (film["url"], year)
+        title = film["title"]
         release = dt.date.fromisoformat(film["release"])
+        identity = (film["url"], year)
 
-        languages = set(labels.get(key, set()))
+        languages = set(labels.get(identity, set()))
 
-        page_language = find_language(
-            film["title"],
-            year,
-            html,
-        )
+        page_language = find_language(title, year, html)
 
         if page_language:
             languages.add(page_language)
 
-        reported_language = str(
+        source_language = str(
             film.get("language") or ""
         ).lower()
 
-        if reported_language in (
+        if source_language in (
             "hindi",
             "tamil",
             "telugu",
             "malayalam",
             "kannada",
         ):
-            languages.add(reported_language)
+            languages.add(source_language)
 
         if (
             not isinstance(year, int)
+            or isinstance(year, bool)
             or year < 2021
             or release.year != year
-            or release.weekday() != 4
-            or len(totals.get(key, [])) != 1
             or len(languages) != 1
+            or len(totals.get(identity, [])) != 1
         ):
             continue
 
@@ -105,81 +172,81 @@ for film in history.get("films", []):
                 or isinstance(day, bool)
                 or day < 1
                 or day in rows
-                or not isinstance(amount, (int, float))
-                or isinstance(amount, bool)
-                or not math.isfinite(amount)
+                or not number(amount)
                 or amount < 0
+                or dt.date.fromisoformat(row["date"])
+                != release + dt.timedelta(days=day - 1)
             ):
                 raise ValueError("Invalid daily row")
 
-            expected = release + dt.timedelta(days=day - 1)
-
-            if dt.date.fromisoformat(row["date"]) != expected:
-                raise ValueError("Daily date mismatch")
-
             rows[day] = amount
 
-        # Use the same films at all three stages.
-        if not all(day in rows for day in range(1, 11)):
+        if not rows:
             continue
 
         last_report = release + dt.timedelta(
             days=max(rows) - 1
         )
 
-        # This is a rough completion safeguard, not proof
-        # that the saved total is final.
+        # This buffer is a safeguard, not proof the total was final.
+        available = last_report + dt.timedelta(days=30)
         today = dt.datetime.now(dt.timezone.utc).date()
 
-        if last_report + dt.timedelta(days=30) > today:
-            continue
-
-        total = totals[key][0]
-        first_ten = sum(rows[day] for day in range(1, 11))
-        opening = sum(rows[day] for day in range(1, 4))
-
-        if (
-            first_ten > total
-            or rows[1] <= 0
-            or opening <= 0
-        ):
+        if available > today:
             continue
 
         films.append({
-            "title": film["title"],
-            "key": key,
+            "title": title,
+            "key": identity,
             "release": release,
-            "last_day": max(rows),
             "rows": rows,
-            "total": total,
+            "total": totals[identity][0],
             "language": next(iter(languages)),
+            "available": available,
         })
 
     except (KeyError, TypeError, ValueError, OverflowError):
         continue
 
 
-for stage in (3, 7, 10):
+stages = [
+    ("weekend1", "First full Friday–Sunday"),
+    ("week1", "At least seven days and first full weekend"),
+    ("weekend2", "Second full Friday–Sunday"),
+]
+
+for stage, label in stages:
     errors = []
-    counts = {}
-    details = []
+    signed_errors = []
+    range_hits = 0
+    language_counts = {}
+    weekday_counts = {}
+
+    print("\n" + label)
 
     for target in sorted(
         films,
         key=lambda film: film["release"],
     ):
+        target_day = stage_day(target["release"], stage)
+        days = data_to(target, target_day)
+        target_weekends = weekends(target, target_day)
+
+        if (
+            not days
+            or not target_weekends
+            or target_weekends[0] <= 0
+            or days[0] <= 0
+        ):
+            continue
+
+        current = sum(days)
+
+        if current <= 0 or current > target["total"]:
+            continue
+
         cutoff = target["release"] + dt.timedelta(
-            days=stage - 1
-        )
-
-        current = sum(
-            target["rows"][day]
-            for day in range(1, stage + 1)
-        )
-
-        opening = sum(
-            target["rows"][day]
-            for day in range(1, 4)
+            days=target_day - 1
         )
 
         candidates = []
@@ -188,81 +255,81 @@ for stage in (3, 7, 10):
             if (
                 peer["key"] == target["key"]
                 or peer["language"] != target["language"]
+                or peer["available"] > cutoff
             ):
                 continue
 
-            # Require the peer's last reported day plus 30 days
-            # to precede the target's forecast date.
-            peer_available = peer["release"] + dt.timedelta(
-                days=peer["last_day"] - 1 + 30
-            )
-
-            if peer_available > cutoff:
-                continue
-
-            peer_opening = sum(
-                peer["rows"][day]
-                for day in range(1, 4)
-            )
-
-            peer_current = sum(
-                peer["rows"][day]
-                for day in range(1, stage + 1)
-            )
+            peer_day = stage_day(peer["release"], stage)
+            peer_days = data_to(peer, peer_day)
+            peer_weekends = weekends(peer, peer_day)
 
             if (
-                peer_opening <= 0
-                or peer_current <= 0
-                or peer["total"] < peer_current
+                not peer_days
+                or not peer_weekends
+                or peer_days[0] <= 0
+                or peer_weekends[0] <= 0
             ):
                 continue
 
-            # Compare opening size at every stage.
+            peer_current = sum(peer_days)
+
+            if (
+                peer_current <= 0
+                or peer_current > peer["total"]
+            ):
+                continue
+
+            # Compare first full weekend size.
             distance = abs(
-                math.log(peer_opening / opening)
+                math.log(
+                    peer_weekends[0] / target_weekends[0]
+                )
             )
 
-            # After week one, also compare day-seven holds.
-            if stage >= 7:
+            # Once week one is available, compare day-seven holds.
+            if stage != "weekend1":
+                if days[6] <= 0 or peer_days[6] <= 0:
+                    continue
+
+                target_hold = days[6] / days[0]
+                peer_hold = peer_days[6] / peer_days[0]
+
+                distance += abs(
+                    math.log(peer_hold / target_hold)
+                )
+
+            # Compare second-weekend holds unless the workflow
+            # explicitly asks for the version without this factor.
+            if (
+                stage == "weekend2"
+                and os.getenv("STAGE_IGNORE_WEEKEND") != "1"
+            ):
                 if (
-                    target["rows"][7] <= 0
-                    or peer["rows"][7] <= 0
+                    not target_weekends[1]
+                    or not peer_weekends[1]
                 ):
                     continue
 
                 target_hold = (
-                    target["rows"][7] / target["rows"][1]
+                    target_weekends[1] / target_weekends[0]
                 )
 
                 peer_hold = (
-                    peer["rows"][7] / peer["rows"][1]
+                    peer_weekends[1] / peer_weekends[0]
                 )
 
                 distance += abs(
                     math.log(peer_hold / target_hold)
                 )
 
-            # After the second weekend, compare weekend holds.
-            if stage >= 10:
-                target_second = sum(
-                    target["rows"][day]
-                    for day in range(8, 11)
-                )
+            same_weekday = (
+                peer["release"].weekday()
+                == target["release"].weekday()
+            )
 
-                peer_second = sum(
-                    peer["rows"][day]
-                    for day in range(8, 11)
-                )
-
-                target_hold = target_second / opening
-                peer_hold = peer_second / peer_opening
-
-                if target_hold <= 0 or peer_hold <= 0:
-                    continue
-
-                distance += abs(
-                    math.log(peer_hold / target_hold)
-                )
+            # Small experimental preference, not a restriction.
+            if not same_weekday:
+                distance += 0.1
 
             estimate = max(
                 current,
@@ -272,54 +339,88 @@ for stage in (3, 7, 10):
             candidates.append((
                 distance,
                 peer["title"],
+                peer["release"].strftime("%a"),
                 estimate,
             ))
 
-        candidates.sort(key=lambda item: item[0])
-        candidates = candidates[:3]
+        candidates.sort(
+            key=lambda item: (item[0], item[1])
+        )
+
+        candidates = candidates[:5]
 
         if len(candidates) < 3:
             continue
 
-        estimate = statistics.median(
-            item[2] for item in candidates
-        )
+        estimates = [item[3] for item in candidates]
+        estimate = statistics.median(estimates)
 
-        error = (
-            abs(estimate - target["total"])
+        signed_error = (
+            (estimate - target["total"])
             / target["total"]
             * 100
         )
 
-        errors.append(error)
+        errors.append(abs(signed_error))
+        signed_errors.append(signed_error)
+
+        if min(estimates) <= target["total"] <= max(estimates):
+            range_hits += 1
 
         language = target["language"]
-        counts[language] = counts.get(language, 0) + 1
-
-        details.append((
-            target["title"],
-            round(estimate, 2),
-            target["total"],
-            round(error, 1),
-        ))
-
-    print(
-        "\nDAY", stage,
-        "| Films:", len(errors),
-        "| Median error:",
-        round(statistics.median(errors), 1)
-        if errors else "N/A",
-        "| Languages:", counts,
-    )
-
-    for title, estimate, reference, error in details:
-        print(
-            f"  {title}: forecast ₹{estimate} Cr; "
-            f"reference ₹{reference} Cr; error {error}%"
+        language_counts[language] = (
+            language_counts.get(language, 0) + 1
         )
 
+        weekday = target["release"].strftime("%a")
+        weekday_counts[weekday] = (
+            weekday_counts.get(weekday, 0) + 1
+        )
+
+        names = ", ".join(
+            item[1] + " (" + item[2] + ")"
+            for item in candidates
+        )
+
+        print(
+            "{} ({}): forecast ₹{:.2f} Cr; "
+            "reference ₹{:.2f} Cr; error {:+.1f}%; "
+            "peers: {}".format(
+                target["title"],
+                weekday,
+                estimate,
+                target["total"],
+                signed_error,
+                names,
+            )
+        )
+
+    median_error = (
+        round(statistics.median(errors), 1)
+        if errors else "N/A"
+    )
+
+    median_signed = (
+        round(statistics.median(signed_errors), 1)
+        if signed_errors else "N/A"
+    )
+
+    print(
+        "Films:", len(errors),
+        "| Median absolute error:", median_error,
+        "| Median signed error:", median_signed,
+        "| Range covered:", str(range_hits) + "/" + str(len(errors)),
+        "| Languages:", language_counts,
+        "| Release weekdays:", weekday_counts,
+    )
+
+
 print(
-    "\nRetrospective test: current totals and daily histories "
-    "may include later revisions. These are not verified "
-    "as-of snapshots or calibrated probabilities."
+    "\nUses 3–5 earlier same-language films. "
+    "The 0.1 distance penalty for a different release weekday "
+    "is experimental. Current totals and daily rows may contain "
+    "later revisions. A 30-day buffer does not prove that a final "
+    "total was known at the forecast date. Samples may differ by "
+    "stage; this is not a verified as-of backtest or calibrated "
+    "probability."
 )
