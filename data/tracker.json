@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-11-29T13:38:59.333425+00:00",
-  "snapshotUpdatedAt": "2026-11-29T13:38:54.254391+00:00",
+  "updatedAt": "2026-11-30T15:55:28.595601+00:00",
+  "snapshotUpdatedAt": "2026-11-30T15:55:23.168139+00:00",
   "films": [
     {
       "title": "Ramayana",
       "url": "https://www.sacnilk.com/movie/ramayana_part_1_2026",
       "year": 2026,
-      "indiaNet": 1015.2,
-      "worldwideGross": 1814.55,
+      "indiaNet": 1032.7,
+      "worldwideGross": 1845.35,
       "days": [
         {
           "date": "2026-11-05",
@@ -128,6 +128,11 @@
           "date": "2026-11-28",
           "day": 24,
           "indiaNet": 14.65
+        },
+        {
+          "date": "2026-11-29",
+          "day": 25,
+          "indiaNet": 17.5
         }
       ]
     },
@@ -135,8 +140,8 @@
       "title": "Jailer 2",
       "url": "https://www.sacnilk.com/movie/Jailer_2_2026",
       "year": 2026,
-      "indiaNet": 475.63,
-      "worldwideGross": 836.21,
+      "indiaNet": 475.66,
+      "worldwideGross": 836.24,
       "days": [
         {
           "date": "2026-10-15",
@@ -362,6 +367,11 @@
           "date": "2026-11-28",
           "day": 45,
           "indiaNet": 0.02
+        },
+        {
+          "date": "2026-11-29",
+          "day": 46,
+          "indiaNet": 0.03
         }
       ]
     },
@@ -369,8 +379,8 @@
       "title": "Drishyam 3: The Conclusion",
       "url": "https://www.sacnilk.com/movie/drishyam_3_hindi_2026",
       "year": 2026,
-      "indiaNet": 381.26,
-      "worldwideGross": 589.59,
+      "indiaNet": 381.27,
+      "worldwideGross": 589.6,
       "days": [
         {
           "date": "2026-10-02",
@@ -661,6 +671,11 @@
           "date": "2026-11-28",
           "day": 58,
           "indiaNet": 0.01
+        },
+        {
+          "date": "2026-11-29",
+          "day": 59,
+          "indiaNet": 0.01
         }
       ]
     },
@@ -668,8 +683,8 @@
       "title": "Scene",
       "url": "https://www.sacnilk.com/movie/Scene_2026",
       "year": 2026,
-      "indiaNet": 153.76,
-      "worldwideGross": 267.32,
+      "indiaNet": 154.46,
+      "worldwideGross": 268.98,
       "days": [
         {
           "date": "2026-11-06",
@@ -784,7 +799,12 @@
         {
           "date": "2026-11-28",
           "day": 23,
-          "indiaNet": 0.71
+          "indiaNet": 0.68
+        },
+        {
+          "date": "2026-11-29",
+          "day": 24,
+          "indiaNet": 0.73
         }
       ]
     }
