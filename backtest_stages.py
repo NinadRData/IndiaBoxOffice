@@ -24,6 +24,23 @@ def number(value):
         and math.isfinite(value)
     )
 
+def holiday_in_window(release, days):
+    # Fixed national dates only. Regional and moving
+    # festivals are not included in this first test.
+    fixed = {
+        (1, 26),  # Republic Day
+        (8, 15),  # Independence Day
+        (10, 2),  # Gandhi Jayanti
+    }
+
+    for offset in range(days):
+        date = release + dt.timedelta(days=offset)
+
+        if (date.month, date.day) in fixed:
+            return True
+
+    return False
+
 
 def stage_day(release, stage):
     # First complete Friday–Sunday following or including release.
@@ -97,6 +114,38 @@ html = (ROOT / "index.html").read_text(encoding="utf-8")
 
 totals = {}
 labels = {}
+
+genres_by_key = {}
+genres_path = ROOT / "data" / "film_genres.json"
+
+if genres_path.exists():
+    genre_data = json.loads(
+        genres_path.read_text(encoding="utf-8")
+    )
+
+    for record in genre_data.get("films", []):
+        if (
+            not isinstance(record, dict)
+            or not isinstance(record.get("genres"), list)
+        ):
+            continue
+
+        identity = (
+            record.get("url"),
+            record.get("year"),
+        )
+
+        clean = {
+            value.strip().lower()
+            for value in record["genres"]
+            if isinstance(value, str) and value.strip()
+        }
+
+        if identity in genres_by_key:
+            # Do not choose between duplicate identities.
+            genres_by_key[identity] = None
+        else:
+            genres_by_key[identity] = clean
 
 # Collect India-net reference totals.
 for film in older.get("films", []) + snapshot.get("films", []):
@@ -202,12 +251,24 @@ for film in history.get("films", []):
             "rows": rows,
             "total": totals[identity][0],
             "language": next(iter(languages)),
+            "genres": genres_by_key.get(identity) or set(),
             "available": available,
         })
 
     except (KeyError, TypeError, ValueError, OverflowError):
         continue
 
+print(
+    "Experimental holiday/genre factors:",
+    os.getenv("STAGE_TEST_FACTORS") == "1",
+)
+
+print(
+    "Films with genre labels:",
+    sum(bool(film["genres"]) for film in films),
+    "of",
+    len(films),
+)
 
 stages = [
     ("weekend1", "First full Friday–Sunday"),
@@ -321,6 +382,30 @@ for stage, label in stages:
                 distance += abs(
                     math.log(peer_hold / target_hold)
                 )
+            if os.getenv("STAGE_TEST_FACTORS") == "1":
+                target_holiday = holiday_in_window(
+                    target["release"],
+                    target_day,
+                )
+
+                peer_holiday = holiday_in_window(
+                    peer["release"],
+                    peer_day,
+                )
+
+                if target_holiday != peer_holiday:
+                    distance += 0.1
+
+                # Missing genres remain unknown; they are not
+                # treated as a mismatch.
+                if (
+                    target["genres"]
+                    and peer["genres"]
+                    and not (
+                        target["genres"] & peer["genres"]
+                    )
+                ):
+                    distance += 0.1
 
             same_weekday = (
                 peer["release"].weekday()
