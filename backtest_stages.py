@@ -336,6 +336,14 @@ for stage, label in stages:
     range_hits = 0
     language_counts = {}
     weekday_counts = {}
+    errors_by_language = {}
+    errors_by_weekday = {}
+
+    skipped = {
+        "incomplete_or_invalid_stage": 0,
+        "invalid_current_total": 0,
+        "fewer_than_three_comparisons": 0,
+    }
 
     print("\n" + label)
 
@@ -353,11 +361,13 @@ for stage, label in stages:
             or target_weekends[0] <= 0
             or days[0] <= 0
         ):
+            skipped["incomplete_or_invalid_stage"] += 1
             continue
 
         current = sum(days)
 
         if current <= 0 or current > target["total"]:
+            skipped["invalid_current_total"] += 1
             continue
 
         cutoff = target["release"] + dt.timedelta(
@@ -491,6 +501,7 @@ for stage, label in stages:
         candidates = candidates[:5]
 
         if len(candidates) < 3:
+            skipped["fewer_than_three_comparisons"] += 1
             continue
 
         estimates = [item[3] for item in candidates]
@@ -517,6 +528,15 @@ for stage, label in stages:
         weekday_counts[weekday] = (
             weekday_counts.get(weekday, 0) + 1
         )
+        errors_by_language.setdefault(
+            language,
+            [],
+        ).append(abs(signed_error))
+
+        errors_by_weekday.setdefault(
+            weekday,
+            [],
+        ).append(abs(signed_error))
 
         names = ", ".join(
             item[1] + " (" + item[2] + ")"
@@ -554,6 +574,25 @@ for stage, label in stages:
         "| Languages:", language_counts,
         "| Release weekdays:", weekday_counts,
     )
+        print(
+        "Skip counts among initially eligible films:",
+        skipped,
+    )
+
+    for description, groups in (
+        ("Language", errors_by_language),
+        ("Release weekday", errors_by_weekday),
+    ):
+        for name, values in sorted(groups.items()):
+            print(
+                "  {} {}: {} films; "
+                "median absolute error {:.1f}%".format(
+                    description,
+                    name,
+                    len(values),
+                    statistics.median(values),
+                )
+            )
 
 
 print(
