@@ -243,6 +243,315 @@
 
         return matches[0];
       }
+            // Experimental calendar-aligned forecast.
+      // The existing forecast remains the fallback.
+      function stagedForecast(page) {
+        function series(film, allowLaterGaps) {
+          if (
+            !film ||
+            !Array.isArray(film.days) ||
+            !film.days.length ||
+            film.days.some(function (row) {
+              return !row || typeof row !== 'object';
+            })
+          ) {
+            return null;
+          }
+
+          var rows = film.days.slice().sort(function (a, b) {
+            return a.day - b.day;
+          });
+
+          if (
+            rows[0].day !== 1 ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(rows[0].date || '')
+          ) {
+            return null;
+          }
+
+          var first = Date.parse(
+            rows[0].date + 'T00:00:00Z'
+          );
+
+          if (!Number.isFinite(first)) return null;
+
+          for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+
+            var expected = new Date(
+              first + (row.day - 1) * 86400000
+            ).toISOString().slice(0, 10);
+
+            if (
+              !Number.isInteger(row.day) ||
+              row.day < 1 ||
+              (i > 0 && row.day <= rows[i - 1].day) ||
+              (!allowLaterGaps && row.day !== i + 1) ||
+              !Number.isFinite(row.indiaNet) ||
+              row.indiaNet < 0 ||
+              row.date !== expected
+            ) {
+              return null;
+            }
+          }
+
+          return {
+            rows: rows,
+            first: first,
+            weekday: new Date(first).getUTCDay()
+          };
+        }
+
+        function bounds(data) {
+          // JavaScript weekdays: Sunday = 0, Friday = 5.
+          var offset = (5 - data.weekday + 7) % 7;
+
+          return {
+            first: offset + 3,
+            week: Math.max(7, offset + 3),
+            second: offset + 10,
+            offset: offset
+          };
+        }
+
+        function total(rows, start, end) {
+          return rows.slice(start, end).reduce(function (sum, row) {
+            return sum + row.indiaNet;
+          }, 0);
+        }
+
+        var film = targetFor(page);
+        var data = series(film);
+
+        if (!data) return null;
+
+        var n = data.rows.length;
+        var b = bounds(data);
+
+        // Later runs use the existing forecast.
+        if (n < b.first || n > b.second) return null;
+
+        var stage = n >= b.second
+          ? 'second'
+          : n >= b.week
+            ? 'week'
+            : 'first';
+
+        var stageDay = b[stage];
+        var lastDate = data.rows[n - 1].date;
+        var stageDate = data.rows[stageDay - 1].date;
+
+        var asOf = Date.parse(
+          stageDate + 'T00:00:00Z'
+        );
+
+        var today = Date.parse(
+          new Date().toISOString().slice(0, 10) +
+          'T00:00:00Z'
+        );
+
+        var lastTime = Date.parse(
+          lastDate + 'T00:00:00Z'
+        );
+
+        if (
+          today - lastTime > 14 * 86400000 ||
+          lastTime - today > 86400000
+        ) {
+          return null;
+        }
+
+        var language = languageFor(film);
+
+        var opening = total(
+          data.rows,
+          b.offset,
+          b.offset + 3
+        );
+
+        var stageTotal = total(data.rows, 0, stageDay);
+        var latestTotal = total(data.rows, 0, n);
+
+        if (
+          !language ||
+          opening <= 0 ||
+          stageTotal <= 0 ||
+          data.rows[0].indiaNet <= 0
+        ) {
+          return null;
+        }
+
+        var candidates = [];
+
+        (documents[2].films || []).forEach(function (other) {
+          if (
+            !other ||
+            other.url === film.url ||
+            other.year < 2021 ||
+            languageFor(other) !== language
+          ) {
+            return;
+          }
+
+          // A historical film may have gaps after the stage
+          // being compared, but not within that stage.
+          var peer = series(other, true);
+
+          if (!peer) return;
+
+          var pb = bounds(peer);
+          var peerDay = pb[stage];
+
+          if (
+            peer.rows.length < peerDay ||
+            peer.rows[peerDay - 1].day !== peerDay ||
+            peer.rows[0].indiaNet <= 0
+          ) {
+            return;
+          }
+
+          var peerOpening = total(
+            peer.rows,
+            pb.offset,
+            pb.offset + 3
+          );
+
+          var peerStage = total(
+            peer.rows,
+            0,
+            peerDay
+          );
+
+          var lastPeer = Date.parse(
+            peer.rows[peer.rows.length - 1].date +
+            'T00:00:00Z'
+          );
+
+          var refs = totals[
+            other.url + '|' + other.year
+          ];
+
+          if (
+            !Number.isFinite(lastPeer) ||
+            lastPeer + 30 * 86400000 > asOf ||
+            !refs ||
+            refs.length !== 1 ||
+            peerOpening <= 0 ||
+            peerStage <= 0 ||
+            refs[0] < peerStage
+          ) {
+            return;
+          }
+
+          var distance = Math.abs(
+            Math.log(peerOpening / opening)
+          );
+
+          if (stage !== 'first') {
+            if (
+              data.rows[6].indiaNet <= 0 ||
+              peer.rows[6].indiaNet <= 0
+            ) {
+              return;
+            }
+
+            var hold =
+              data.rows[6].indiaNet /
+              data.rows[0].indiaNet;
+
+            var peerHold =
+              peer.rows[6].indiaNet /
+              peer.rows[0].indiaNet;
+
+            distance += Math.abs(
+              Math.log(peerHold / hold)
+            );
+          }
+
+          if (stage === 'second') {
+            var second = total(
+              data.rows,
+              b.offset + 7,
+              b.offset + 10
+            );
+
+            var peerSecond = total(
+              peer.rows,
+              pb.offset + 7,
+              pb.offset + 10
+            );
+
+            if (second <= 0 || peerSecond <= 0) {
+              return;
+            }
+
+            distance += Math.abs(
+              Math.log(
+                (peerSecond / peerOpening) /
+                (second / opening)
+              )
+            );
+          }
+
+          // Same-weekday releases get a small preference,
+          // but releases on other weekdays remain eligible.
+          if (peer.weekday !== data.weekday) {
+            distance += 0.1;
+          }
+
+          var weekdays = [
+            'Sun', 'Mon', 'Tue', 'Wed',
+            'Thu', 'Fri', 'Sat'
+          ];
+
+          candidates.push({
+            title: other.title,
+            year: other.year,
+            weekday: weekdays[peer.weekday],
+            firstWeekend: peerOpening,
+            estimate: Math.max(
+              latestTotal,
+              stageTotal * refs[0] / peerStage
+            ),
+            distance: distance
+          });
+        });
+
+        candidates.sort(function (a, b) {
+          return (
+            a.distance - b.distance ||
+            String(a.title).localeCompare(String(b.title))
+          );
+        });
+
+        candidates = candidates.slice(0, 5);
+
+        if (candidates.length < 3) return null;
+
+        var estimates = candidates.map(function (candidate) {
+          return candidate.estimate;
+        });
+
+        var stageLabel = stage === 'first'
+          ? 'First full Friday–Sunday'
+          : stage === 'week'
+            ? 'First week'
+            : 'Second full Friday–Sunday';
+
+        return {
+          method: 'staged',
+          stage: stageLabel,
+          stageDate: stageDate,
+          day: n,
+          date: lastDate,
+          banked: latestTotal,
+          opening: opening,
+          low: Math.min.apply(null, estimates),
+          middle: median(estimates),
+          high: Math.max.apply(null, estimates),
+          peers: candidates
+        };
+      }
 
       function forecast(page) {
         var film = targetFor(page);
@@ -392,7 +701,7 @@
             return;
           }
 
-                    var result = forecast(page);
+                    var result = stagedForecast(page) || forecast(page);
 
           if (!result) {
             var source = targetFor(page);
@@ -439,12 +748,11 @@
               'border:1px solid #414850;border-radius:12px;' +
               'background:#151c21;color:#c7cdd1;font-family:inherit';
 
-            notice.textContent = source.days.length < 7
-              ? 'Experimental live forecast: waiting for at least ' +
-                'seven complete days of India-net data.'
-              : 'Experimental live forecast unavailable: complete ' +
-                'daily data, a confirmed language and three suitable ' +
-                'earlier films are required.';
+            notice.textContent =
+              'Experimental live forecast unavailable: ' +
+              'a complete first Friday–Sunday or seven complete ' +
+              'daily rows, a confirmed language and at least three ' +
+              'suitable earlier films are required.';
 
             node.appendChild(notice);
             return;
@@ -476,12 +784,43 @@
             );
           }).join('');
 
-            var comparisons = result.peers.map(function (peer) {
+          var comparisons = result.peers.map(function (peer) {
+            if (result.method === 'staged') {
+              return safe(peer.title) +
+                ' (' + peer.year + ', ' + peer.weekday +
+                ' release) — first full weekend ' +
+                money(peer.firstWeekend);
+            }
+
             return safe(peer.title) + ' (' + peer.year + ')' +
               ' — first 7 days ' + money(peer.firstWeek) +
               ', day 7 vs day 1 ' +
               Math.round(peer.daySevenHold * 100) + '%';
           }).join('<br>');
+
+          var methodDetails = result.method === 'staged'
+            ? 'Stage: ' + safe(result.stage) +
+              ' · through ' + safe(result.stageDate) +
+              ' · first full weekend ' +
+              money(result.opening) + '.'
+            : 'Current film: first 7 days ' +
+              money(result.firstWeek) +
+              ', day 7 vs day 1 ' +
+              Math.round(result.daySevenHold * 100) + '%.';
+
+          var methodNote = result.method === 'staged'
+            ? 'Uses 3–5 older same-language films and complete ' +
+              'Friday–Sunday weekends. Matching release weekdays ' +
+              'have a small experimental preference. The estimate ' +
+              'uses the latest completed stage and is at least the ' +
+              'reported daily sum. Source totals may have been ' +
+              'revised; holidays and changing conditions can ' +
+              'affect results.'
+            : 'Uses three older same-language films, matched by ' +
+              'first-week size and day-seven hold; projected using ' +
+              'their reported totals through the same day. Source ' +
+              'totals may have been revised. Holidays, releases ' +
+              'and changing conditions are not modelled.';
 
           box.innerHTML =
             '<div style="display:flex;gap:12px;align-items:center;' +
@@ -505,19 +844,12 @@
             '</div>' +
 
             '<p style="font-size:.85rem;color:#c7cdd1">' +
-              'Current film: first 7 days ' +
-              money(result.firstWeek) +
-              ', day 7 vs day 1 ' +
-              Math.round(result.daySevenHold * 100) + '%.' +
+              methodDetails +
               '<br><br>Comparisons:<br>' + comparisons +
             '</p>' +
 
             '<p style="font-size:.75rem;color:#9aa4aa">' +
-              'Uses three older same-language films, matched by first-week ' +
-              'size and day-seven hold; projected using their reported ' +
-              'totals through the same day. Source totals may have been ' +
-              'revised. Holidays, releases and changing conditions are ' +
-              'not modelled.' +
+              methodNote +
             '</p>';
 
           node.appendChild(box);
