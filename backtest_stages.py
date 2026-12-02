@@ -24,22 +24,76 @@ def number(value):
         and math.isfinite(value)
     )
 
-def holiday_in_window(release, days):
-    # Fixed national dates only. Regional and moving
-    # festivals are not included in this first test.
-    fixed = {
-        (1, 26),  # Republic Day
-        (8, 15),  # Independence Day
-        (10, 2),  # Gandhi Jayanti
-    }
+try:
+    import holidays
+except ImportError:
+    holidays = None
+
+if os.getenv("STAGE_TEST_FACTORS") == "1" and holidays is None:
+    raise RuntimeError(
+        "Holiday calendar package missing; factor test was not run"
+    )
+
+HOLIDAY_REGIONS = {
+    "hindi": (None,),
+    "tamil": ("TN",),
+    "telugu": ("AP", "TS"),
+    "malayalam": ("KL",),
+    "kannada": ("KA",),
+}
+
+# Compare named holidays rather than treating every public
+# holiday as interchangeable.
+HOLIDAY_NAMES = (
+    ("republic day", "republic day"),
+    ("independence day", "independence day"),
+    ("gandhi jayanti", "gandhi jayanti"),
+    ("diwali", "diwali"),
+    ("eid al-fitr", "eid al-fitr"),
+    ("eid al-adha", "eid al-adha"),
+    ("christmas", "christmas"),
+    ("pongal", "pongal"),
+    ("onam", "onam"),
+    ("ugadi", "ugadi"),
+    ("dussehra", "dussehra"),
+)
+
+_calendar_cache = {}
+
+
+def holiday_tags(release, days, language):
+    if holidays is None:
+        return set()
+
+    regions = HOLIDAY_REGIONS.get(language)
+
+    if not regions:
+        return set()
+
+    tags = set()
 
     for offset in range(days):
         date = release + dt.timedelta(days=offset)
 
-        if (date.month, date.day) in fixed:
-            return True
+        for region in regions:
+            identity = (date.year, region)
 
-    return False
+            if identity not in _calendar_cache:
+                _calendar_cache[identity] = holidays.India(
+                    subdiv=region,
+                    years=[date.year],
+                    language="en_US",
+                )
+
+            name = str(
+                _calendar_cache[identity].get(date) or ""
+            ).lower()
+
+            for needle, label in HOLIDAY_NAMES:
+                if needle in name:
+                    tags.add(label)
+
+    return tags
 
 
 def stage_day(release, stage):
@@ -383,14 +437,16 @@ for stage, label in stages:
                     math.log(peer_hold / target_hold)
                 )
             if os.getenv("STAGE_TEST_FACTORS") == "1":
-                target_holiday = holiday_in_window(
+                target_holiday = holiday_tags(
                     target["release"],
                     target_day,
+                    target["language"],
                 )
 
-                peer_holiday = holiday_in_window(
+                peer_holiday = holiday_tags(
                     peer["release"],
                     peer_day,
+                    peer["language"],
                 )
 
                 if target_holiday != peer_holiday:
