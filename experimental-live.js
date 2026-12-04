@@ -557,8 +557,8 @@
 
                     // Skip films much larger or smaller than this one.
           if (
-            peerOpening / opening > 3 ||
-            peerOpening / opening < 1 / 3
+            peerOpening / opening > 5 ||
+            peerOpening / opening < 1 / 5
           ) {
             return;
           }
@@ -812,8 +812,8 @@
 
                    // Skip films much larger or smaller than this one.
           if (
-            comparableWeek / firstWeek > 3 ||
-            comparableWeek / firstWeek < 1 / 3
+            comparableWeek / firstWeek > 5 ||
+            comparableWeek / firstWeek < 1 / 5
           ) {
             return;
           }
@@ -1004,7 +1004,7 @@
          
           var methodNote = result.method === 'staged'
             ? 'Uses 3–5 older same-language films and complete ' +
-                  'Friday–Sunday weekends of similar size (within 3×). ' +
+                  'Friday–Sunday weekends of similar size (within 5×). ' +
               (window.EXPERIMENTAL_FORECAST_FACTORS === true
                 ? 'Experimental genre matching checked ' +
                   result.genreChecks + ' of ' +
@@ -1019,7 +1019,7 @@
               'totals can be revised; factors are not calibrated ' +
               'probabilities.'
             : 'Uses three older same-language films, matched by ' +
-              'first-week size (within 3×) and day-seven hold; projected using ' +
+              'first-week size (within 5×) and day-seven hold; projected using ' +
               'their reported totals through the same day. Source ' +
               'totals may have been revised. Holidays, genres, ' +
               'releases and changing conditions are not modelled.';
