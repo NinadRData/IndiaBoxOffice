@@ -330,6 +330,8 @@ stages = [
     ("weekend2", "Second full Friday–Sunday"),
 ]
 
+saved_stages = {}
+
 for stage, label in stages:
     errors = []
     signed_errors = []
@@ -403,6 +405,14 @@ for stage, label in stages:
                 or peer_current > peer["total"]
             ):
                 continue
+
+                        # Skip films much larger or smaller than the target,
+            # matching the live page. STAGE_NO_SIZE_CAP=1 turns this off.
+            if os.getenv("STAGE_NO_SIZE_CAP") != "1":
+                size_ratio = peer_weekends[0] / target_weekends[0]
+
+                if size_ratio > 5 or size_ratio < 1 / 5:
+                    continue
 
             # Compare first full weekend size.
             distance = abs(
@@ -579,6 +589,22 @@ for stage, label in stages:
         skipped,
     )
 
+    saved_stages[stage] = {
+        "label": label,
+        "films": len(errors),
+        "median_abs_error": median_error if errors else None,
+        "median_signed_error": median_signed if errors else None,
+        "range_hits": range_hits,
+        "skipped": dict(skipped),
+        "by_language": {
+            name: {
+                "films": len(values),
+                "median_abs_error": round(statistics.median(values), 1),
+            }
+            for name, values in sorted(errors_by_language.items())
+        },
+    }
+
     for description, groups in (
         ("Language", errors_by_language),
         ("Release weekday", errors_by_weekday),
@@ -604,3 +630,45 @@ print(
     "stage; this is not a verified as-of backtest or calibrated "
     "probability."
 )
+
+# Save this run so results can be compared over time.
+RESULTS_PATH = ROOT / "data" / "backtest_results.json"
+
+run = {
+    "date": dt.datetime.now(dt.timezone.utc).date().isoformat(),
+    "factors": os.getenv("STAGE_TEST_FACTORS") == "1",
+    "size_cap": os.getenv("STAGE_NO_SIZE_CAP") != "1",
+    "films_with_genres": sum(bool(film["genres"]) for film in films),
+    "films_total": len(films),
+    "stages": saved_stages,
+}
+
+try:
+    history = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+    runs = history["runs"] if isinstance(history, dict) else []
+except (OSError, ValueError, KeyError, TypeError):
+    runs = []
+
+# One entry per day and setting; a rerun replaces it.
+runs = [
+    old for old in runs
+    if not (
+        isinstance(old, dict)
+        and old.get("date") == run["date"]
+        and old.get("factors") == run["factors"]
+        and old.get("size_cap") == run["size_cap"]
+    )
+]
+
+runs.append(run)
+runs = runs[-365:]
+
+temporary = RESULTS_PATH.with_suffix(".tmp")
+
+temporary.write_text(
+    json.dumps({"runs": runs}, ensure_ascii=False, indent=2) + "\n",
+    encoding="utf-8",
+)
+
+os.replace(temporary, RESULTS_PATH)
+print("Saved", len(runs), "backtest runs to", RESULTS_PATH.name)
