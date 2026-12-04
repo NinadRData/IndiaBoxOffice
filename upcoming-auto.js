@@ -15,24 +15,112 @@
       return r.json();
     });
   }
-  // Avoid a forecast based solely on a shared language for newly discovered films.
+   var receptionFilms = [];
+
+  function findKnownFilm(record) {
+    var matches = FILMS.filter(function (film) {
+      return film &&
+        Number(film.y) === Number(record.year) &&
+        norm(film.n) === norm(record.title);
+    });
+
+    return matches.length === 1 ? matches[0] : null;
+  }
+
+  function findCollectionPredecessor(film) {
+    if (!film.collectionId || !film.date) return null;
+
+    var cutoff = film.date < today ? film.date : today;
+    var candidates = receptionFilms.filter(function (record) {
+      return record &&
+        record.collectionId === film.collectionId &&
+        record.tmdbId !== film.tmdbId &&
+        /^\d{4}-\d{2}-\d{2}$/.test(record.release || '') &&
+        record.release < cutoff;
+    }).sort(function (a, b) {
+      return b.release.localeCompare(a.release);
+    });
+
+    if (!candidates.length ||
+        (candidates[1] && candidates[1].release === candidates[0].release)) {
+      return null;
+    }
+
+    var prior = findKnownFilm(candidates[0]);
+    return prior &&
+      norm(prior.l) === norm(film.l) &&
+      Number.isFinite(Number(prior.ow)) &&
+      Number(prior.ow) > 0
+      ? prior
+      : null;
+  }
+
   var originalPrediction = window.getUpcomingAutoPrediction;
   if (typeof originalPrediction === 'function') {
     window.getUpcomingAutoPrediction = function (film) {
-      if (film.tmdbAuto) {
-        var actor = norm(film.actor), director = norm(film.director);
-        var peers = FILMS.filter(function (f) {
-                   return f && Number(f.y) >= 2021 &&
-            predictorEligibleFilm(f, film.date) &&
-            Number.isFinite(Number(f.ow)) && Number(f.ow) > 0 &&
-            ((actor && Array.isArray(f.actors) && f.actors.some(function(a){return norm(a) === actor;})) ||
-             (director && norm(f.director) === director));
+      var predecessor = findCollectionPredecessor(film);
+
+      if (film.tmdbAuto && !predecessor) {
+        var actors = [film.actor]
+          .concat(Array.isArray(film.actors) ? film.actors : [])
+          .map(norm)
+          .filter(Boolean);
+        var director = norm(film.director);
+        var peers = FILMS.filter(function (known) {
+          return known &&
+            Number(known.y) >= 2021 &&
+            predictorEligibleFilm(known, film.date) &&
+            Number.isFinite(Number(known.ow)) &&
+            Number(known.ow) > 0 &&
+            ((Array.isArray(known.actors) && known.actors.some(function (name) {
+              return actors.indexOf(norm(name)) !== -1;
+            })) || (director && norm(known.director) === director));
         });
+
         if (peers.length < 3) return null;
       }
-      return originalPrediction(film);
+
+      return originalPrediction(predecessor
+        ? Object.assign({}, film, { collectionPredecessor: predecessor })
+        : film);
     };
   }
+
+  fetch('data/reception.json', { cache: 'no-cache' })
+    .then(function (response) {
+      return response.ok ? response.json() : null;
+    })
+    .then(function (data) {
+      if (!data || data.source !== 'TMDB' || !Array.isArray(data.films)) return;
+
+      receptionFilms = data.films;
+      receptionFilms.forEach(function (record) {
+        if (!record) return;
+        var film = findKnownFilm(record);
+        if (!film) return;
+
+        var cast = Array.isArray(record.actors) ? record.actors : [];
+        film.actors = Array.isArray(film.actors) ? film.actors : [];
+
+        cast.forEach(function (person) {
+          var name = person && person.name;
+          if (name && !film.actors.some(function (existing) {
+            return norm(existing) === norm(name);
+          })) {
+            film.actors.push(name);
+          }
+        });
+
+        if (!film.director && record.director) {
+          film.director = record.director;
+        }
+      });
+
+      if (typeof renderPreds === 'function') renderPreds();
+    })
+    .catch(function (error) {
+      console.warn('[upcoming] TMDB reception metadata unavailable:', error);
+    });
   var requests = Object.keys(names).map(function (lang) {
     return get('discover/movie', {region:'IN', with_release_type:'2|3',
       'release_date.gte':today, 'release_date.lte':endDate,
@@ -66,6 +154,14 @@
             typeof d.belongs_to_collection.name === 'string'
               ? d.belongs_to_collection.name
               : '',
+          collectionId:
+            d.belongs_to_collection &&
+            Number.isInteger(d.belongs_to_collection.id)
+              ? d.belongs_to_collection.id
+              : null,
+          actors: cast.slice(0, 10).map(function (person) {
+            return person && person.name ? person.name : '';
+          }).filter(Boolean),
           note:'TMDB · Indian theatrical release · date subject to change', tmdbAuto:true, tmdbId:item.id});
       }).catch(function () { /* skip a film if its details cannot be checked */ }).then(worker);
     }
@@ -130,6 +226,14 @@
         if (metadata.length > 1) return;
 
         var details = metadata[0] || {};
+        if (!manual.date) manual.date = film.date;
+        if (!manual.tmdbId) manual.tmdbId = film.tmdbId;
+        if (!manual.collectionId && film.collectionId) {
+          manual.collectionId = film.collectionId;
+        }
+        if (!Array.isArray(manual.actors) || !manual.actors.length) {
+          manual.actors = film.actors;
+        }
 
         if (!manual.actor && !details.actor && film.actor) {
           manual.actor = film.actor;
