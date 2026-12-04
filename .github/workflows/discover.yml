@@ -25,8 +25,8 @@ jobs:
       - name: Install forecast holiday calendar
         run: python -m pip install "holidays==0.86"
         continue-on-error: true
-      - name: Install forecast holiday calendar
-        run: python -m pip install "holidays==0.86"
+      - name: Build forecast holiday calendar
+        run: python build_forecast_holidays.py
         continue-on-error: true
 
       - run: python discover.py
@@ -97,5 +97,5 @@ jobs:
 
       - name: Check collector and predictor syntax
         run: |
-          python -m py_compile historical_totals.py historical_daily.py backtest_history.py backtest_live.py worldwide_sync.py
+          python -m py_compile historical_totals.py historical_daily.py backtest_history.py backtest_live.py backtest_stages.py build_forecast_holidays.py collect_film_genres.py worldwide_sync.py
           node --check experimental-live.js
