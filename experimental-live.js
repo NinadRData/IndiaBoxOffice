@@ -555,6 +555,14 @@
             return;
           }
 
+                    // Skip films much larger or smaller than this one.
+          if (
+            peerOpening / opening > 3 ||
+            peerOpening / opening < 1 / 3
+          ) {
+            return;
+          }
+
           var distance = Math.abs(
             Math.log(peerOpening / opening)
           );
@@ -612,15 +620,18 @@
             language
           );
 
-          var genresChecked = !!(
+                    // Genre and holiday matching stays off until tested.
+          // Turn on by setting window.EXPERIMENTAL_FORECAST_FACTORS = true.
+          var useFactors = window.EXPERIMENTAL_FORECAST_FACTORS === true;
+
+          var genresChecked = useFactors && !!(
             targetGenres && peerGenres
           );
 
-          var holidaysChecked = (
+          var holidaysChecked = useFactors && (
             targetHolidays !== null &&
             peerHolidays !== null
           );
-
           if (
             genresChecked &&
             !targetGenres.some(function (genre) {
@@ -799,6 +810,14 @@
             return;
           }
 
+                   // Skip films much larger or smaller than this one.
+          if (
+            comparableWeek / firstWeek > 3 ||
+            comparableWeek / firstWeek < 1 / 3
+          ) {
+            return;
+          }
+
           var estimate = Math.max(
             banked,
             banked * reference[0] / comparableTotal
@@ -903,11 +922,31 @@
               'border:1px solid #414850;border-radius:12px;' +
               'background:#151c21;color:#c7cdd1;font-family:inherit';
 
+                       var ordered = source.days.filter(function (day) {
+              return day && typeof day === 'object';
+            }).sort(function (a, b) {
+              return a.day - b.day;
+            });
+
+            var startTime = Date.parse(
+              ordered[0].date + 'T00:00:00Z'
+            );
+
+            var needed = Number.isFinite(startTime)
+              ? ((5 - new Date(startTime).getUTCDay() + 7) % 7) + 3
+              : 3;
+
+            var reason = !languageFor(source)
+              ? 'the language is not confirmed as Hindi, Tamil, ' +
+                'Telugu, Malayalam or Kannada.'
+              : ordered.length < needed
+                ? 'the first full Friday–Sunday is not reported yet.'
+                : 'fewer than three earlier same-language films ' +
+                  'have a similar size and complete daily data ' +
+                  'through day ' + ordered.length + '.';
+
             notice.textContent =
-              'Experimental live forecast unavailable: ' +
-              'a complete first Friday–Sunday or seven complete ' +
-              'daily rows, a confirmed language and at least three ' +
-              'suitable earlier films are required.';
+              'Experimental live forecast unavailable: ' + reason;
 
             node.appendChild(notice);
             return;
@@ -965,18 +1004,22 @@
          
           var methodNote = result.method === 'staged'
             ? 'Uses 3–5 older same-language films and complete ' +
-              'Friday–Sunday weekends. Experimental genre matching ' +
-              'checked ' + result.genreChecks + ' of ' +
-              result.peers.length + ' comparisons; holiday matching ' +
-              'checked ' + result.holidayChecks + ' of ' +
-              result.peers.length + '. Missing data adds no penalty. ' +
-              'Regional holidays use language as a proxy and dates ' +
-              'may change. The estimate uses the latest completed ' +
+                  'Friday–Sunday weekends of similar size (within 3×). ' +
+              (window.EXPERIMENTAL_FORECAST_FACTORS === true
+                ? 'Experimental genre matching checked ' +
+                  result.genreChecks + ' of ' +
+                  result.peers.length + ' comparisons; holiday ' +
+                  'matching checked ' + result.holidayChecks +
+                  ' of ' + result.peers.length + '. Missing data ' +
+                  'adds no penalty. Regional holidays use language ' +
+                  'as a proxy and dates may change. '
+                : 'Genre and holiday matching is off. ') +
+              'The estimate uses the latest completed ' +
               'stage and is at least the reported daily sum. Source ' +
               'totals can be revised; factors are not calibrated ' +
               'probabilities.'
             : 'Uses three older same-language films, matched by ' +
-              'first-week size and day-seven hold; projected using ' +
+              'first-week size (within 3×) and day-seven hold; projected using ' +
               'their reported totals through the same day. Source ' +
               'totals may have been revised. Holidays, genres, ' +
               'releases and changing conditions are not modelled.';
