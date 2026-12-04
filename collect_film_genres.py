@@ -96,11 +96,17 @@ def main():
         ROOT / "data" / "historical_totals.json",
         {},
     )
+        discovered = load(
+        ROOT / "data" / "discovered.json",
+        {"films": []},
+    )
+
 
     existing = load(PATH, {"films": []})
 
     if (
         not isinstance(history.get("films"), list)
+        or not isinstance(discovered.get("films"), list)
         or not isinstance(reference.get("films"), list)
         or not isinstance(existing.get("films"), list)
     ):
@@ -148,10 +154,35 @@ def main():
 
             labels.setdefault(identity, set()).add(industry)
 
+       # Combine language evidence from both sources.
+    # Conflicting identities are skipped.
+    for row in discovered["films"] + history["films"]:
+        if not isinstance(row, dict):
+            continue
+
+        language = str(
+            row.get("language") or ""
+        ).lower()
+
+        if language in LANG:
+            identity = (
+                row.get("url"),
+                row.get("year"),
+            )
+
+            labels.setdefault(identity, set()).add(language)
+
     now = dt.datetime.now(dt.timezone.utc)
     candidates = []
+    seen = set()
 
-    for film in history["films"]:
+    live_keys = {
+        (row.get("url"), row.get("year"))
+        for row in discovered["films"]
+        if isinstance(row, dict)
+    }
+
+    for film in discovered["films"] + history["films"]:
         if not isinstance(film, dict):
             continue
 
@@ -173,6 +204,10 @@ def main():
             continue
 
         identity = (url, year)
+
+        if identity in seen:
+            continue
+
         known = saved.get(identity)
 
         # Recheck a successful match after 30 days.
@@ -217,6 +252,8 @@ def main():
 
         language = LANG[next(iter(languages))]
 
+        seen.add(identity)
+
         candidates.append((
             url,
             year,
@@ -224,18 +261,37 @@ def main():
             language,
         ))
 
-    candidates.sort()
+        def rotated(items):
+        items = sorted(items)
 
-    if candidates:
-        # Rotate through candidates rather than repeatedly
-        # selecting the same failed matches.
+        if not items:
+            return []
+
         offset = (
-            now.date().toordinal() * 8
-        ) % len(candidates)
+            now.date().toordinal() * 4
+        ) % len(items)
 
-        candidates = (
-            candidates[offset:] + candidates[:offset]
-        )[:8]
+        return items[offset:] + items[:offset]
+
+    live = rotated([
+        item
+        for item in candidates
+        if (item[0], item[1]) in live_keys
+    ])
+
+    historical = rotated([
+        item
+        for item in candidates
+        if (item[0], item[1]) not in live_keys
+    ])
+
+    selected = live[:4] + historical[:4]
+
+    selected += (
+        live[4:] + historical[4:]
+    )[:8 - len(selected)]
+
+    candidates = selected
 
     print("Genre candidates queued:", len(candidates))
 
