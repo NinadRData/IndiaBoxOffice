@@ -25,6 +25,9 @@ jobs:
       - name: Install forecast holiday calendar
         run: python -m pip install "holidays==0.86"
         continue-on-error: true
+      - name: Install forecast holiday calendar
+        run: python -m pip install "holidays==0.86"
+        continue-on-error: true
 
       - run: python discover.py
       - name: Collect historical reference totals
@@ -73,6 +76,9 @@ jobs:
           git add data/discovered.json
           if [ -f data/film_genres.json ]; then
             git add data/film_genres.json
+          fi
+          if [ -f data/forecast_holidays.json ]; then
+            git add data/forecast_holidays.json
           fi
           if [ -f data/historical_totals.json ]; then
             git add data/historical_totals.json
