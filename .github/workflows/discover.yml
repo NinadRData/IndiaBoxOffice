@@ -37,6 +37,15 @@ jobs:
       - name: Collect verified historical daily data
         run: python historical_daily.py
         continue-on-error: true
+      - name: Collect timestamped TMDB audience reception
+        run: python collect_reception.py
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        continue-on-error: true
+
+      - name: Backtest reception beyond day-seven hold
+        run: python backtest_reception.py
+        continue-on-error: true
       - name: Collect historical film genres
         run: python collect_film_genres.py
         continue-on-error: true
@@ -102,8 +111,11 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+          if [ -f data/reception.json ]; then
+            git add data/reception.json
+          fi
 
       - name: Check collector and predictor syntax
         run: |
-          python -m py_compile historical_totals.py historical_daily.py backtest_history.py backtest_live.py backtest_stages.py build_forecast_holidays.py collect_film_genres.py worldwide_sync.py
+          python -m py_compile historical_totals.py historical_daily.py backtest_history.py backtest_live.py backtest_stages.py build_forecast_holidays.py collect_film_genres.py worldwide_sync.py collect_reception.py backtest_reception.py
           node --check experimental-live.js
