@@ -99,11 +99,26 @@
     }) + ' Cr';
   }
 
+          function optionalForecastData(path) {
+        return Promise.race([
+          fetchJson(path).catch(function () {
+            return null;
+          }),
+          new Promise(function (resolve) {
+            setTimeout(function () {
+              resolve(null);
+            }, 4000);
+          })
+        ]);
+      }
+
     Promise.all([
     window.loadDailyFeeds(),
     fetchJson('data/historical.json'),
     fetchJson('data/historical_totals.json'),
-    fetchJson('data/sacnilk.json')
+    fetchJson('data/sacnilk.json'),
+    optionalForecastData('data/film_genres.json'),
+    optionalForecastData('data/forecast_holidays.json')
   ])
     .then(function (results) {
       var liveFeeds = results[0];
@@ -116,6 +131,96 @@
         results[3]
       ];
       if (typeof FILM_PAGES === 'undefined') return;
+            var genreFeed = results[4];
+      var holidayFeed = results[5];
+
+      function filmGenres(film) {
+        if (
+          !genreFeed ||
+          genreFeed.source !== 'TMDB' ||
+          !Array.isArray(genreFeed.films) ||
+          !film
+        ) {
+          return null;
+        }
+
+        var records = genreFeed.films.filter(function (record) {
+          return (
+            record &&
+            record.url === film.url &&
+            record.year === film.year
+          );
+        });
+
+        if (
+          records.length !== 1 ||
+          !Array.isArray(records[0].genres)
+        ) {
+          return null;
+        }
+
+        var values = records[0].genres
+          .filter(function (value) {
+            return typeof value === 'string' && value.trim();
+          })
+          .map(function (value) {
+            return value.trim().toLowerCase();
+          });
+
+        return values.length
+          ? Array.from(new Set(values)).sort()
+          : null;
+      }
+
+      function holidayTags(data, days, language) {
+        if (
+          !holidayFeed ||
+          holidayFeed.source !== 'python-holidays' ||
+          !Array.isArray(holidayFeed.years) ||
+          !holidayFeed.languages ||
+          !holidayFeed.languages[language] ||
+          !data
+        ) {
+          return null;
+        }
+
+        var calendar = holidayFeed.languages[language];
+        var tags = [];
+
+        for (var i = 0; i < days; i++) {
+          var date = new Date(
+            data.first + i * 86400000
+          );
+
+          if (
+            holidayFeed.years.indexOf(
+              date.getUTCFullYear()
+            ) === -1
+          ) {
+            return null;
+          }
+
+          var entries = calendar[
+            date.toISOString().slice(0, 10)
+          ];
+
+          if (entries == null) continue;
+
+          if (
+            !Array.isArray(entries) ||
+            entries.some(function (value) {
+              return typeof value !== 'string';
+            })
+          ) {
+            return null;
+          }
+
+          tags = tags.concat(entries);
+        }
+
+        return Array.from(new Set(tags)).sort();
+      }
+
 
       var pages = [];
       var languages = {};
@@ -380,6 +485,13 @@
         ) {
           return null;
         }
+        var targetGenres = filmGenres(film);
+
+        var targetHolidays = holidayTags(
+          data,
+          stageDay,
+          language
+        );
 
         var candidates = [];
 
@@ -492,6 +604,40 @@
               )
             );
           }
+                    var peerGenres = filmGenres(other);
+
+          var peerHolidays = holidayTags(
+            peer,
+            peerDay,
+            language
+          );
+
+          var genresChecked = !!(
+            targetGenres && peerGenres
+          );
+
+          var holidaysChecked = (
+            targetHolidays !== null &&
+            peerHolidays !== null
+          );
+
+          if (
+            genresChecked &&
+            !targetGenres.some(function (genre) {
+              return peerGenres.indexOf(genre) !== -1;
+            })
+          ) {
+            distance += 0.1;
+          }
+
+          if (
+            holidaysChecked &&
+            targetHolidays.join('|') !==
+              peerHolidays.join('|')
+          ) {
+            distance += 0.1;
+          }
+
 
           // Same-weekday releases get a small preference,
           // but releases on other weekdays remain eligible.
@@ -508,6 +654,8 @@
             title: other.title,
             year: other.year,
             weekday: weekdays[peer.weekday],
+            genresChecked: genresChecked,
+            holidaysChecked: holidaysChecked,
             firstWeekend: peerOpening,
             estimate: Math.max(
               latestTotal,
@@ -546,6 +694,13 @@
           date: lastDate,
           banked: latestTotal,
           opening: opening,
+          genreChecks: candidates.filter(function (candidate) {
+            return candidate.genresChecked;
+          }).length,
+
+          holidayChecks: candidates.filter(function (candidate) {
+            return candidate.holidaysChecked;
+          }).length,
           low: Math.min.apply(null, estimates),
           middle: median(estimates),
           high: Math.max.apply(null, estimates),
@@ -807,20 +962,24 @@
               money(result.firstWeek) +
               ', day 7 vs day 1 ' +
               Math.round(result.daySevenHold * 100) + '%.';
-
+         
           var methodNote = result.method === 'staged'
             ? 'Uses 3–5 older same-language films and complete ' +
-              'Friday–Sunday weekends. Matching release weekdays ' +
-              'have a small experimental preference. The estimate ' +
-              'uses the latest completed stage and is at least the ' +
-              'reported daily sum. Source totals may have been ' +
-              'revised; holidays and changing conditions can ' +
-              'affect results.'
+              'Friday–Sunday weekends. Experimental genre matching ' +
+              'checked ' + result.genreChecks + ' of ' +
+              result.peers.length + ' comparisons; holiday matching ' +
+              'checked ' + result.holidayChecks + ' of ' +
+              result.peers.length + '. Missing data adds no penalty. ' +
+              'Regional holidays use language as a proxy and dates ' +
+              'may change. The estimate uses the latest completed ' +
+              'stage and is at least the reported daily sum. Source ' +
+              'totals can be revised; factors are not calibrated ' +
+              'probabilities.'
             : 'Uses three older same-language films, matched by ' +
               'first-week size and day-seven hold; projected using ' +
               'their reported totals through the same day. Source ' +
-              'totals may have been revised. Holidays, releases ' +
-              'and changing conditions are not modelled.';
+              'totals may have been revised. Holidays, genres, ' +
+              'releases and changing conditions are not modelled.';
 
           box.innerHTML =
             '<div style="display:flex;gap:12px;align-items:center;' +
