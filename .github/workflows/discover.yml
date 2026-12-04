@@ -56,6 +56,11 @@ jobs:
         continue-on-error: true
         env:
           STAGE_TEST_FACTORS: '1'
+      - name: Test staged forecast without the size cap
+        run: python backtest_stages.py
+        continue-on-error: true
+        env:
+          STAGE_NO_SIZE_CAP: '1'
 
       - name: Test live forecast at days 7, 14 and 21
         run: python backtest_live.py
@@ -88,6 +93,9 @@ jobs:
           fi
           if [ -f data/worldwide.json ]; then
             git add data/worldwide.json
+          fi
+          if [ -f data/backtest_results.json ]; then
+            git add data/backtest_results.json
           fi
           if ! git diff --cached --quiet; then
             git commit -m 'Update discovered films'
