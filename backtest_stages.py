@@ -574,7 +574,7 @@ for stage, label in stages:
         "| Languages:", language_counts,
         "| Release weekdays:", weekday_counts,
     )
-        print(
+    print(
         "Skip counts among initially eligible films:",
         skipped,
     )
