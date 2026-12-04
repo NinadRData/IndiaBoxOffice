@@ -19667,7 +19667,10 @@ function predictorEligibleFilm(film, targetDate) {
     return name.indexOf('ntr') !== -1 ? 'ntr' : name;
   }
 
-  var actor = norm(target.actor);
+   var targetActors = (Array.isArray(target.actors) ? target.actors : [target.actor])
+    .map(norm)
+    .filter(Boolean);
+  var collectionPrior = target.sequelOf ? null : target.collectionPredecessor;
   var director = norm(target.director);
   var language = norm(target.lang);
 
@@ -19686,19 +19689,25 @@ function predictorEligibleFilm(film, targetDate) {
       return null;
     }
 
-    var actors = (film.actors || []).map(norm);
-    var actorMatch = actor && actors.indexOf(actor) !== -1;
+       var actors = (Array.isArray(film.actors) ? film.actors : []).map(norm);
+    var actorMatch = targetActors.some(function (name) {
+      return actors.indexOf(name) !== -1;
+    });
     var directorMatch = director && norm(film.director) === director;
     var languageMatch = language && norm(film.l) === language;
+    var collectionMatch = film === collectionPrior;
     var score = (actorMatch ? 5 : 0) +
       (directorMatch ? 4 : 0) +
-      (languageMatch ? 2 : 0);
+      (languageMatch ? 2 : 0) +
+      (collectionMatch ? 4 : 0);
 
     if (!score) return null;
 
     return {
            film: film,
       actorMatch: Boolean(actorMatch),
+            directorMatch: Boolean(directorMatch),
+      collectionMatch: collectionMatch,
       weight: score / (1 + (year - filmYear) / 8),
       ow: ow,
            indiaLegs: Number.isFinite(india) && india > 0
@@ -19733,16 +19742,23 @@ function predictorEligibleFilm(film, targetDate) {
     })
     .slice(0, 4);
 
-  var otherPeers = peers.filter(function (peer) {
-    return !peer.actorMatch;
+    var otherPeers = peers.filter(function (peer) {
+    return !peer.actorMatch ||
+      (peer.collectionMatch && actorPeers.indexOf(peer) === -1);
   });
 
   peers = actorPeers.concat(otherPeers)
     .sort(function (a, b) {
-      return b.weight - a.weight;
+      return Number(b.collectionMatch) - Number(a.collectionMatch) ||
+        b.weight - a.weight;
     })
     .slice(0, 12);
 
+  var directorPeers = peers.filter(function (peer) {
+    return peer.directorMatch;
+  }).sort(function (a, b) {
+    return Number(b.film.y) - Number(a.film.y);
+  });
    if (peers.length < 3) return null;
 
   // Use an explicitly named predecessor when available.
@@ -19761,7 +19777,9 @@ function predictorEligibleFilm(film, targetDate) {
   var priorKey = schedulePredictionKey(priorName);
   var predecessorLabel = '';
 
-  var priorCandidates = priorKey
+   var priorCandidates = collectionPrior && peers.some(function (peer) {
+    return peer.film === collectionPrior;
+  }) ? [collectionPrior] : priorKey
     ? FILMS.filter(function (film) {
         return (
           schedulePredictionKey(film.n) === priorKey &&
@@ -19857,7 +19875,25 @@ function predictorEligibleFilm(film, targetDate) {
       return peer.film.n + ' (' + peer.film.y + ')';
     }).join(', ');
   }
+  var recentDirectorLabel = '';
 
+  if (actorPeers.length < 2 && directorPeers.length >= 2 && !predecessorLabel) {
+    var latestDirectorYear = Number(directorPeers[0].film.y);
+    var latestDirectorPeers = directorPeers.filter(function (peer) {
+      return Number(peer.film.y) === latestDirectorYear;
+    });
+    var latestDirectorMean = latestDirectorPeers.reduce(function (total, peer) {
+      return total + peer.ow;
+    }, 0) / latestDirectorPeers.length;
+
+    owMid = owMid * 0.85 + latestDirectorMean * 0.15;
+    owLow = Math.min(owLow, owMid);
+    owHigh = Math.max(owHigh, owMid);
+
+    recentDirectorLabel = latestDirectorPeers.map(function (peer) {
+      return peer.film.n + ' (' + peer.film.y + ')';
+    }).join(', ');
+  }
   var indiaLowLegs = quantile(function (p) { return p.indiaLegs; }, 0.2);
   var indiaMidLegs = quantile(function (p) { return p.indiaLegs; }, 0.5);
   var indiaHighLegs = quantile(function (p) { return p.indiaLegs; }, 0.8);
@@ -19892,6 +19928,7 @@ function predictorEligibleFilm(film, targetDate) {
         : null,
         predecessorLabel: predecessorLabel,
         recentActorLabel: recentActorLabel,
+        recentDirectorLabel: recentDirectorLabel,
     autoComparableFilms: peers.slice(0, 5).map(function (p) {
       return p.film.n + ' (' + p.film.y + ')';
     })
@@ -19955,8 +19992,11 @@ function getUpcomingAutoPrediction(film) {
     title: film.n,
     sequelOf: film.sequelOf || (metadata && metadata.sequelOf) || '',
     lang: film.l || (metadata && metadata.lang) || '',
-    actor: actor,
+        actors: [actor]
+      .concat(Array.isArray(film.actors) ? film.actors : [])
+      .concat(metadata && Array.isArray(metadata.actors) ? metadata.actors : []),
     director: director,
+    collectionPredecessor: film.collectionPredecessor || null,
     date: film.date ||
       (metadata && metadata.date) ||
       (String(film.y || '') + '-06-15')
@@ -20000,7 +20040,7 @@ function getUpcomingAutoPrediction(film) {
       });
 
     if (clashes.length) {
-      items.push('Same-day releases: ' + clashes.join(', '));
+            items.push('Same-day competition: ' + clashes.join(', '));
     }
   }
 
@@ -20222,6 +20262,12 @@ function renderPreds() {
           context.push(
             'Experimental recent-actor signal: ' +
             prediction.recentActorLabel
+          );
+        }
+                if (prediction && prediction.recentDirectorLabel) {
+          context.push(
+            'Experimental recent-director signal: ' +
+            prediction.recentDirectorLabel
           );
         }
                 if (prediction && prediction.predecessorLabel) {
@@ -23318,7 +23364,7 @@ Object.keys(YR_DATA)
     });
 })();
 </script>
-<script src="upcoming-auto.js?v=4" defer></script>
+<script src="upcoming-auto.js?v=5" defer></script>
   <script>
 (function () {
   /*
