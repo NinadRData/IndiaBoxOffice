@@ -1,0 +1,960 @@
+{
+  "source": "python-holidays",
+  "version": "0.86",
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+  ],
+  "languages": {
+    "hindi": {
+      "2021-01-26": [
+        "republic day"
+      ],
+      "2021-05-14": [
+        "eid al-fitr"
+      ],
+      "2021-07-21": [
+        "eid al-adha"
+      ],
+      "2021-08-15": [
+        "independence day"
+      ],
+      "2021-10-02": [
+        "gandhi jayanti"
+      ],
+      "2021-10-15": [
+        "dussehra"
+      ],
+      "2021-11-04": [
+        "diwali"
+      ],
+      "2021-12-25": [
+        "christmas"
+      ],
+      "2022-01-26": [
+        "republic day"
+      ],
+      "2022-05-03": [
+        "eid al-fitr"
+      ],
+      "2022-07-10": [
+        "eid al-adha"
+      ],
+      "2022-08-15": [
+        "independence day"
+      ],
+      "2022-10-02": [
+        "gandhi jayanti"
+      ],
+      "2022-10-05": [
+        "dussehra"
+      ],
+      "2022-10-24": [
+        "diwali"
+      ],
+      "2022-12-25": [
+        "christmas"
+      ],
+      "2023-01-26": [
+        "republic day"
+      ],
+      "2023-04-22": [
+        "eid al-fitr"
+      ],
+      "2023-06-29": [
+        "eid al-adha"
+      ],
+      "2023-08-15": [
+        "independence day"
+      ],
+      "2023-10-02": [
+        "gandhi jayanti"
+      ],
+      "2023-10-24": [
+        "dussehra"
+      ],
+      "2023-11-12": [
+        "diwali"
+      ],
+      "2023-12-25": [
+        "christmas"
+      ],
+      "2024-01-26": [
+        "republic day"
+      ],
+      "2024-04-11": [
+        "eid al-fitr"
+      ],
+      "2024-06-17": [
+        "eid al-adha"
+      ],
+      "2024-08-15": [
+        "independence day"
+      ],
+      "2024-10-02": [
+        "gandhi jayanti"
+      ],
+      "2024-10-12": [
+        "dussehra"
+      ],
+      "2024-10-31": [
+        "diwali"
+      ],
+      "2024-12-25": [
+        "christmas"
+      ],
+      "2025-01-26": [
+        "republic day"
+      ],
+      "2025-03-31": [
+        "eid al-fitr"
+      ],
+      "2025-06-07": [
+        "eid al-adha"
+      ],
+      "2025-08-15": [
+        "independence day"
+      ],
+      "2025-10-02": [
+        "dussehra",
+        "gandhi jayanti"
+      ],
+      "2025-10-20": [
+        "diwali"
+      ],
+      "2025-12-25": [
+        "christmas"
+      ],
+      "2026-01-26": [
+        "republic day"
+      ],
+      "2026-03-21": [
+        "eid al-fitr"
+      ],
+      "2026-05-28": [
+        "eid al-adha"
+      ],
+      "2026-08-15": [
+        "independence day"
+      ],
+      "2026-10-02": [
+        "gandhi jayanti"
+      ],
+      "2026-10-20": [
+        "dussehra"
+      ],
+      "2026-11-08": [
+        "diwali"
+      ],
+      "2026-12-25": [
+        "christmas"
+      ],
+      "2027-01-26": [
+        "republic day"
+      ],
+      "2027-03-10": [
+        "eid al-fitr"
+      ],
+      "2027-05-17": [
+        "eid al-adha"
+      ],
+      "2027-08-15": [
+        "independence day"
+      ],
+      "2027-10-02": [
+        "gandhi jayanti"
+      ],
+      "2027-10-09": [
+        "dussehra"
+      ],
+      "2027-10-29": [
+        "diwali"
+      ],
+      "2027-12-25": [
+        "christmas"
+      ]
+    },
+    "tamil": {
+      "2021-01-14": [
+        "pongal"
+      ],
+      "2021-01-15": [
+        "pongal"
+      ],
+      "2021-01-26": [
+        "republic day"
+      ],
+      "2021-05-14": [
+        "eid al-fitr"
+      ],
+      "2021-07-21": [
+        "eid al-adha"
+      ],
+      "2021-08-15": [
+        "independence day"
+      ],
+      "2021-10-02": [
+        "gandhi jayanti"
+      ],
+      "2021-10-15": [
+        "dussehra"
+      ],
+      "2021-11-04": [
+        "diwali"
+      ],
+      "2021-12-25": [
+        "christmas"
+      ],
+      "2022-01-14": [
+        "pongal"
+      ],
+      "2022-01-15": [
+        "pongal"
+      ],
+      "2022-01-26": [
+        "republic day"
+      ],
+      "2022-05-03": [
+        "eid al-fitr"
+      ],
+      "2022-07-10": [
+        "eid al-adha"
+      ],
+      "2022-08-15": [
+        "independence day"
+      ],
+      "2022-10-02": [
+        "gandhi jayanti"
+      ],
+      "2022-10-05": [
+        "dussehra"
+      ],
+      "2022-10-24": [
+        "diwali"
+      ],
+      "2022-12-25": [
+        "christmas"
+      ],
+      "2023-01-15": [
+        "pongal"
+      ],
+      "2023-01-16": [
+        "pongal"
+      ],
+      "2023-01-26": [
+        "republic day"
+      ],
+      "2023-04-22": [
+        "eid al-fitr"
+      ],
+      "2023-06-29": [
+        "eid al-adha"
+      ],
+      "2023-08-15": [
+        "independence day"
+      ],
+      "2023-10-02": [
+        "gandhi jayanti"
+      ],
+      "2023-10-24": [
+        "dussehra"
+      ],
+      "2023-11-12": [
+        "diwali"
+      ],
+      "2023-12-25": [
+        "christmas"
+      ],
+      "2024-01-15": [
+        "pongal"
+      ],
+      "2024-01-16": [
+        "pongal"
+      ],
+      "2024-01-26": [
+        "republic day"
+      ],
+      "2024-04-11": [
+        "eid al-fitr"
+      ],
+      "2024-06-17": [
+        "eid al-adha"
+      ],
+      "2024-08-15": [
+        "independence day"
+      ],
+      "2024-10-02": [
+        "gandhi jayanti"
+      ],
+      "2024-10-12": [
+        "dussehra"
+      ],
+      "2024-10-31": [
+        "diwali"
+      ],
+      "2024-12-25": [
+        "christmas"
+      ],
+      "2025-01-14": [
+        "pongal"
+      ],
+      "2025-01-15": [
+        "pongal"
+      ],
+      "2025-01-26": [
+        "republic day"
+      ],
+      "2025-03-31": [
+        "eid al-fitr"
+      ],
+      "2025-06-07": [
+        "eid al-adha"
+      ],
+      "2025-08-15": [
+        "independence day"
+      ],
+      "2025-10-02": [
+        "dussehra",
+        "gandhi jayanti"
+      ],
+      "2025-10-20": [
+        "diwali"
+      ],
+      "2025-12-25": [
+        "christmas"
+      ],
+      "2026-01-14": [
+        "pongal"
+      ],
+      "2026-01-15": [
+        "pongal"
+      ],
+      "2026-01-26": [
+        "republic day"
+      ],
+      "2026-03-21": [
+        "eid al-fitr"
+      ],
+      "2026-05-28": [
+        "eid al-adha"
+      ],
+      "2026-08-15": [
+        "independence day"
+      ],
+      "2026-10-02": [
+        "gandhi jayanti"
+      ],
+      "2026-10-20": [
+        "dussehra"
+      ],
+      "2026-11-08": [
+        "diwali"
+      ],
+      "2026-12-25": [
+        "christmas"
+      ],
+      "2027-01-15": [
+        "pongal"
+      ],
+      "2027-01-16": [
+        "pongal"
+      ],
+      "2027-01-26": [
+        "republic day"
+      ],
+      "2027-03-10": [
+        "eid al-fitr"
+      ],
+      "2027-05-17": [
+        "eid al-adha"
+      ],
+      "2027-08-15": [
+        "independence day"
+      ],
+      "2027-10-02": [
+        "gandhi jayanti"
+      ],
+      "2027-10-09": [
+        "dussehra"
+      ],
+      "2027-10-29": [
+        "diwali"
+      ],
+      "2027-12-25": [
+        "christmas"
+      ]
+    },
+    "telugu": {
+      "2021-01-26": [
+        "republic day"
+      ],
+      "2021-04-13": [
+        "ugadi"
+      ],
+      "2021-05-14": [
+        "eid al-fitr"
+      ],
+      "2021-07-21": [
+        "eid al-adha"
+      ],
+      "2021-08-15": [
+        "independence day"
+      ],
+      "2021-10-02": [
+        "gandhi jayanti"
+      ],
+      "2021-10-15": [
+        "dussehra"
+      ],
+      "2021-11-04": [
+        "diwali"
+      ],
+      "2021-12-25": [
+        "christmas"
+      ],
+      "2022-01-26": [
+        "republic day"
+      ],
+      "2022-04-02": [
+        "ugadi"
+      ],
+      "2022-05-03": [
+        "eid al-fitr"
+      ],
+      "2022-07-10": [
+        "eid al-adha"
+      ],
+      "2022-08-15": [
+        "independence day"
+      ],
+      "2022-10-02": [
+        "gandhi jayanti"
+      ],
+      "2022-10-05": [
+        "dussehra"
+      ],
+      "2022-10-24": [
+        "diwali"
+      ],
+      "2022-12-25": [
+        "christmas"
+      ],
+      "2023-01-26": [
+        "republic day"
+      ],
+      "2023-03-22": [
+        "ugadi"
+      ],
+      "2023-04-22": [
+        "eid al-fitr"
+      ],
+      "2023-06-29": [
+        "eid al-adha"
+      ],
+      "2023-08-15": [
+        "independence day"
+      ],
+      "2023-10-02": [
+        "gandhi jayanti"
+      ],
+      "2023-10-24": [
+        "dussehra"
+      ],
+      "2023-11-12": [
+        "diwali"
+      ],
+      "2023-12-25": [
+        "christmas"
+      ],
+      "2024-01-26": [
+        "republic day"
+      ],
+      "2024-04-09": [
+        "ugadi"
+      ],
+      "2024-04-11": [
+        "eid al-fitr"
+      ],
+      "2024-06-17": [
+        "eid al-adha"
+      ],
+      "2024-08-15": [
+        "independence day"
+      ],
+      "2024-10-02": [
+        "gandhi jayanti"
+      ],
+      "2024-10-12": [
+        "dussehra"
+      ],
+      "2024-10-31": [
+        "diwali"
+      ],
+      "2024-12-25": [
+        "christmas"
+      ],
+      "2025-01-26": [
+        "republic day"
+      ],
+      "2025-03-30": [
+        "ugadi"
+      ],
+      "2025-03-31": [
+        "eid al-fitr"
+      ],
+      "2025-06-07": [
+        "eid al-adha"
+      ],
+      "2025-08-15": [
+        "independence day"
+      ],
+      "2025-10-02": [
+        "dussehra",
+        "gandhi jayanti"
+      ],
+      "2025-10-20": [
+        "diwali"
+      ],
+      "2025-12-25": [
+        "christmas"
+      ],
+      "2026-01-26": [
+        "republic day"
+      ],
+      "2026-03-19": [
+        "ugadi"
+      ],
+      "2026-03-21": [
+        "eid al-fitr"
+      ],
+      "2026-05-28": [
+        "eid al-adha"
+      ],
+      "2026-08-15": [
+        "independence day"
+      ],
+      "2026-10-02": [
+        "gandhi jayanti"
+      ],
+      "2026-10-20": [
+        "dussehra"
+      ],
+      "2026-11-08": [
+        "diwali"
+      ],
+      "2026-12-25": [
+        "christmas"
+      ],
+      "2027-01-26": [
+        "republic day"
+      ],
+      "2027-03-10": [
+        "eid al-fitr"
+      ],
+      "2027-04-07": [
+        "ugadi"
+      ],
+      "2027-05-17": [
+        "eid al-adha"
+      ],
+      "2027-08-15": [
+        "independence day"
+      ],
+      "2027-10-02": [
+        "gandhi jayanti"
+      ],
+      "2027-10-09": [
+        "dussehra"
+      ],
+      "2027-10-29": [
+        "diwali"
+      ],
+      "2027-12-25": [
+        "christmas"
+      ]
+    },
+    "malayalam": {
+      "2021-01-26": [
+        "republic day"
+      ],
+      "2021-05-14": [
+        "eid al-fitr"
+      ],
+      "2021-07-21": [
+        "eid al-adha"
+      ],
+      "2021-08-15": [
+        "independence day"
+      ],
+      "2021-08-21": [
+        "onam"
+      ],
+      "2021-10-02": [
+        "gandhi jayanti"
+      ],
+      "2021-10-15": [
+        "dussehra"
+      ],
+      "2021-11-04": [
+        "diwali"
+      ],
+      "2021-12-25": [
+        "christmas"
+      ],
+      "2022-01-26": [
+        "republic day"
+      ],
+      "2022-05-03": [
+        "eid al-fitr"
+      ],
+      "2022-07-10": [
+        "eid al-adha"
+      ],
+      "2022-08-15": [
+        "independence day"
+      ],
+      "2022-09-08": [
+        "onam"
+      ],
+      "2022-10-02": [
+        "gandhi jayanti"
+      ],
+      "2022-10-05": [
+        "dussehra"
+      ],
+      "2022-10-24": [
+        "diwali"
+      ],
+      "2022-12-25": [
+        "christmas"
+      ],
+      "2023-01-26": [
+        "republic day"
+      ],
+      "2023-04-22": [
+        "eid al-fitr"
+      ],
+      "2023-06-29": [
+        "eid al-adha"
+      ],
+      "2023-08-15": [
+        "independence day"
+      ],
+      "2023-08-29": [
+        "onam"
+      ],
+      "2023-10-02": [
+        "gandhi jayanti"
+      ],
+      "2023-10-24": [
+        "dussehra"
+      ],
+      "2023-11-12": [
+        "diwali"
+      ],
+      "2023-12-25": [
+        "christmas"
+      ],
+      "2024-01-26": [
+        "republic day"
+      ],
+      "2024-04-11": [
+        "eid al-fitr"
+      ],
+      "2024-06-17": [
+        "eid al-adha"
+      ],
+      "2024-08-15": [
+        "independence day"
+      ],
+      "2024-09-15": [
+        "onam"
+      ],
+      "2024-10-02": [
+        "gandhi jayanti"
+      ],
+      "2024-10-12": [
+        "dussehra"
+      ],
+      "2024-10-31": [
+        "diwali"
+      ],
+      "2024-12-25": [
+        "christmas"
+      ],
+      "2025-01-26": [
+        "republic day"
+      ],
+      "2025-03-31": [
+        "eid al-fitr"
+      ],
+      "2025-06-07": [
+        "eid al-adha"
+      ],
+      "2025-08-15": [
+        "independence day"
+      ],
+      "2025-09-05": [
+        "onam"
+      ],
+      "2025-10-02": [
+        "dussehra",
+        "gandhi jayanti"
+      ],
+      "2025-10-20": [
+        "diwali"
+      ],
+      "2025-12-25": [
+        "christmas"
+      ],
+      "2026-01-26": [
+        "republic day"
+      ],
+      "2026-03-21": [
+        "eid al-fitr"
+      ],
+      "2026-05-28": [
+        "eid al-adha"
+      ],
+      "2026-08-15": [
+        "independence day"
+      ],
+      "2026-08-26": [
+        "onam"
+      ],
+      "2026-10-02": [
+        "gandhi jayanti"
+      ],
+      "2026-10-20": [
+        "dussehra"
+      ],
+      "2026-11-08": [
+        "diwali"
+      ],
+      "2026-12-25": [
+        "christmas"
+      ],
+      "2027-01-26": [
+        "republic day"
+      ],
+      "2027-03-10": [
+        "eid al-fitr"
+      ],
+      "2027-05-17": [
+        "eid al-adha"
+      ],
+      "2027-08-15": [
+        "independence day"
+      ],
+      "2027-09-12": [
+        "onam"
+      ],
+      "2027-10-02": [
+        "gandhi jayanti"
+      ],
+      "2027-10-09": [
+        "dussehra"
+      ],
+      "2027-10-29": [
+        "diwali"
+      ],
+      "2027-12-25": [
+        "christmas"
+      ]
+    },
+    "kannada": {
+      "2021-01-26": [
+        "republic day"
+      ],
+      "2021-04-13": [
+        "ugadi"
+      ],
+      "2021-05-14": [
+        "eid al-fitr"
+      ],
+      "2021-07-21": [
+        "eid al-adha"
+      ],
+      "2021-08-15": [
+        "independence day"
+      ],
+      "2021-10-02": [
+        "gandhi jayanti"
+      ],
+      "2021-10-15": [
+        "dussehra"
+      ],
+      "2021-11-04": [
+        "diwali"
+      ],
+      "2021-12-25": [
+        "christmas"
+      ],
+      "2022-01-26": [
+        "republic day"
+      ],
+      "2022-04-02": [
+        "ugadi"
+      ],
+      "2022-05-03": [
+        "eid al-fitr"
+      ],
+      "2022-07-10": [
+        "eid al-adha"
+      ],
+      "2022-08-15": [
+        "independence day"
+      ],
+      "2022-10-02": [
+        "gandhi jayanti"
+      ],
+      "2022-10-05": [
+        "dussehra"
+      ],
+      "2022-10-24": [
+        "diwali"
+      ],
+      "2022-12-25": [
+        "christmas"
+      ],
+      "2023-01-26": [
+        "republic day"
+      ],
+      "2023-03-22": [
+        "ugadi"
+      ],
+      "2023-04-22": [
+        "eid al-fitr"
+      ],
+      "2023-06-29": [
+        "eid al-adha"
+      ],
+      "2023-08-15": [
+        "independence day"
+      ],
+      "2023-10-02": [
+        "gandhi jayanti"
+      ],
+      "2023-10-24": [
+        "dussehra"
+      ],
+      "2023-11-12": [
+        "diwali"
+      ],
+      "2023-12-25": [
+        "christmas"
+      ],
+      "2024-01-26": [
+        "republic day"
+      ],
+      "2024-04-09": [
+        "ugadi"
+      ],
+      "2024-04-11": [
+        "eid al-fitr"
+      ],
+      "2024-06-17": [
+        "eid al-adha"
+      ],
+      "2024-08-15": [
+        "independence day"
+      ],
+      "2024-10-02": [
+        "gandhi jayanti"
+      ],
+      "2024-10-12": [
+        "dussehra"
+      ],
+      "2024-10-31": [
+        "diwali"
+      ],
+      "2024-12-25": [
+        "christmas"
+      ],
+      "2025-01-26": [
+        "republic day"
+      ],
+      "2025-03-30": [
+        "ugadi"
+      ],
+      "2025-03-31": [
+        "eid al-fitr"
+      ],
+      "2025-06-07": [
+        "eid al-adha"
+      ],
+      "2025-08-15": [
+        "independence day"
+      ],
+      "2025-10-02": [
+        "dussehra",
+        "gandhi jayanti"
+      ],
+      "2025-10-20": [
+        "diwali"
+      ],
+      "2025-12-25": [
+        "christmas"
+      ],
+      "2026-01-26": [
+        "republic day"
+      ],
+      "2026-03-19": [
+        "ugadi"
+      ],
+      "2026-03-21": [
+        "eid al-fitr"
+      ],
+      "2026-05-28": [
+        "eid al-adha"
+      ],
+      "2026-08-15": [
+        "independence day"
+      ],
+      "2026-10-02": [
+        "gandhi jayanti"
+      ],
+      "2026-10-20": [
+        "dussehra"
+      ],
+      "2026-11-08": [
+        "diwali"
+      ],
+      "2026-12-25": [
+        "christmas"
+      ],
+      "2027-01-26": [
+        "republic day"
+      ],
+      "2027-03-10": [
+        "eid al-fitr"
+      ],
+      "2027-04-07": [
+        "ugadi"
+      ],
+      "2027-05-17": [
+        "eid al-adha"
+      ],
+      "2027-08-15": [
+        "independence day"
+      ],
+      "2027-10-02": [
+        "gandhi jayanti"
+      ],
+      "2027-10-09": [
+        "dussehra"
+      ],
+      "2027-10-29": [
+        "diwali"
+      ],
+      "2027-12-25": [
+        "christmas"
+      ]
+    }
+  }
+}
