@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-03T04:05:30.838935+00:00",
-  "snapshotUpdatedAt": "2026-12-03T04:05:25.495763+00:00",
+  "updatedAt": "2026-12-04T05:26:17.413126+00:00",
+  "snapshotUpdatedAt": "2026-12-04T05:26:11.597020+00:00",
   "films": [
     {
       "title": "Ramayana",
       "url": "https://www.sacnilk.com/movie/ramayana_part_1_2026",
       "year": 2026,
-      "indiaNet": 1049.95,
-      "worldwideGross": 1874.2,
+      "indiaNet": 1054.35,
+      "worldwideGross": 1881.45,
       "days": [
         {
           "date": "2026-11-05",
@@ -147,7 +147,12 @@
         {
           "date": "2026-12-02",
           "day": 28,
-          "indiaNet": 5.05
+          "indiaNet": 4.95
+        },
+        {
+          "date": "2026-12-03",
+          "day": 29,
+          "indiaNet": 4.5
         }
       ]
     },
@@ -155,8 +160,8 @@
       "title": "Jailer 2",
       "url": "https://www.sacnilk.com/movie/Jailer_2_2026",
       "year": 2026,
-      "indiaNet": 475.7,
-      "worldwideGross": 836.28,
+      "indiaNet": 475.71,
+      "worldwideGross": 836.29,
       "days": [
         {
           "date": "2026-10-15",
@@ -402,6 +407,11 @@
           "date": "2026-12-02",
           "day": 49,
           "indiaNet": 0.01
+        },
+        {
+          "date": "2026-12-03",
+          "day": 50,
+          "indiaNet": 0.01
         }
       ]
     },
@@ -409,8 +419,8 @@
       "title": "Drishyam 3: The Conclusion",
       "url": "https://www.sacnilk.com/movie/drishyam_3_hindi_2026",
       "year": 2026,
-      "indiaNet": 381.3,
-      "worldwideGross": 589.63,
+      "indiaNet": 381.31,
+      "worldwideGross": 589.64,
       "days": [
         {
           "date": "2026-10-02",
@@ -721,6 +731,11 @@
           "date": "2026-12-02",
           "day": 62,
           "indiaNet": 0.01
+        },
+        {
+          "date": "2026-12-03",
+          "day": 63,
+          "indiaNet": 0.01
         }
       ]
     },
@@ -728,8 +743,8 @@
       "title": "Scene",
       "url": "https://www.sacnilk.com/movie/Scene_2026",
       "year": 2026,
-      "indiaNet": 154.98,
-      "worldwideGross": 269.21,
+      "indiaNet": 155.15,
+      "worldwideGross": 269.78,
       "days": [
         {
           "date": "2026-11-06",
@@ -859,12 +874,17 @@
         {
           "date": "2026-12-01",
           "day": 26,
-          "indiaNet": 0.17
+          "indiaNet": 0.16
         },
         {
           "date": "2026-12-02",
           "day": 27,
           "indiaNet": 0.15
+        },
+        {
+          "date": "2026-12-03",
+          "day": 28,
+          "indiaNet": 0.18
         }
       ]
     }
