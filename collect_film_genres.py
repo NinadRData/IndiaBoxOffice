@@ -96,7 +96,7 @@ def main():
         ROOT / "data" / "historical_totals.json",
         {},
     )
-        discovered = load(
+    discovered = load(
         ROOT / "data" / "discovered.json",
         {"films": []},
     )
@@ -261,7 +261,7 @@ def main():
             language,
         ))
 
-        def rotated(items):
+    def rotated(items):
         items = sorted(items)
 
         if not items:
