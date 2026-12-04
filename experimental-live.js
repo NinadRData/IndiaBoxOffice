@@ -119,6 +119,7 @@
     fetchJson('data/sacnilk.json'),
     optionalForecastData('data/film_genres.json'),
     optionalForecastData('data/forecast_holidays.json')
+    optionalForecastData('data/reception.json')
   ])
     .then(function (results) {
       var liveFeeds = results[0];
@@ -131,8 +132,9 @@
         results[3]
       ];
       if (typeof FILM_PAGES === 'undefined') return;
-            var genreFeed = results[4];
-      var holidayFeed = results[5];
+var genreFeed = results[4];
+var holidayFeed = results[5];
+var receptionFeed = results[6];
 
       function filmGenres(film) {
         if (
