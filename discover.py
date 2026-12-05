@@ -50,7 +50,7 @@ class BudgetText(HTMLParser):
             self.parts.append(" ".join(value.split()) + " ")
 
 
-def extract_reported_budget(html):
+def extract_reported_amount(html, field_pattern):
     parser = BudgetText()
     parser.feed(html)
     lines = [
@@ -58,8 +58,8 @@ def extract_reported_budget(html):
         if line.strip()
     ]
 
-    label = re.compile(r"(?:Production\s+)?Budget\s*:?", re.I)
-    inline = re.compile(r"(?:Production\s+)?Budget\s*:\s*(.+)", re.I)
+    label = re.compile(rf"(?:{field_pattern})\s*:?", re.I)
+    inline = re.compile(rf"(?:{field_pattern})\s*:\s*(.+)", re.I)
     currency = re.compile(
         r"₹\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(crores?|cr|lakhs?|l)",
         re.I,
@@ -274,8 +274,8 @@ def main():
             if not net:
                 continue
 
-            budget = extract_reported_budget(html)
-
+            budget = extract_reported_amount(html, r"(?:Production\s+)?Budget")
+            overseas = extract_reported_amount(html, r"Overseas(?:\s+gross)?")
             cache[url] = {
                 "title": title,
                 "year": year,
@@ -286,6 +286,8 @@ def main():
                 "worldwideGross": worldwide_crore,
                 "budget": budget,
                 "budgetSource": url if budget is not None else None,
+                "overseasGross": overseas,
+                "overseasGrossSource": url if overseas is not None else None,
                 "days": days,
                 "fetchedAt": dt.datetime.now(
                     dt.timezone.utc
