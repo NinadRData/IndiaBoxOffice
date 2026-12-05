@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-05T03:02:21.312211+00:00",
+  "updatedAt": "2026-12-05T03:37:23.259323+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -383,6 +383,77 @@
         "thriller"
       ],
       "fetchedAt": "2026-12-05T03:02:21.312211+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Cosmic_Samson_2026",
+      "year": 2026,
+      "title": "Cosmic Samson",
+      "tmdbId": 1179380,
+      "genres": [
+        "action",
+        "comedy",
+        "fantasy",
+        "science fiction"
+      ],
+      "fetchedAt": "2026-12-05T03:37:23.259323+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/ENE_Repeat_2026",
+      "year": 2026,
+      "title": "ENE Repeat",
+      "tmdbId": 1505644,
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "fetchedAt": "2026-12-05T03:37:23.259323+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Eetha_2026",
+      "year": 2026,
+      "title": "Eetha",
+      "tmdbId": 1489396,
+      "genres": [
+        "drama"
+      ],
+      "fetchedAt": "2026-12-05T03:37:23.259323+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Project_K_2024",
+      "year": 2024,
+      "title": "Kalki 2898 AD",
+      "tmdbId": 801688,
+      "genres": [
+        "action",
+        "drama",
+        "fantasy",
+        "science fiction"
+      ],
+      "fetchedAt": "2026-12-05T03:37:23.259323+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/RRR_2020",
+      "year": 2022,
+      "title": "RRR",
+      "tmdbId": 579974,
+      "genres": [
+        "action",
+        "drama",
+        "history"
+      ],
+      "fetchedAt": "2026-12-05T03:37:23.259323+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Raayan_2024",
+      "year": 2024,
+      "title": "Raayan",
+      "tmdbId": 1136418,
+      "genres": [
+        "action",
+        "drama",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-05T03:37:23.259323+00:00"
     }
   ]
 }

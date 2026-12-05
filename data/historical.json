@@ -1,6 +1,6 @@
 {
   "kind": "historical",
-  "updatedAt": "2026-12-05T03:02:21.041162+00:00",
+  "updatedAt": "2026-12-05T03:37:22.983126+00:00",
   "films": [
     {
       "title": "Lokah: Chapter 1 – Chandra",
@@ -18419,6 +18419,105 @@
         }
       ],
       "fetchedAt": "2026-12-05T03:02:19.641605+00:00"
+    },
+    {
+      "title": "Akhanda",
+      "year": 2021,
+      "url": "https://www.sacnilk.com/movie/Akhanda_2021",
+      "release": "2021-12-02",
+      "days": [
+        {
+          "day": 1,
+          "date": "2021-12-02",
+          "indiaNet": 21.2
+        },
+        {
+          "day": 2,
+          "date": "2021-12-03",
+          "indiaNet": 9.75
+        },
+        {
+          "day": 3,
+          "date": "2021-12-04",
+          "indiaNet": 10.5
+        },
+        {
+          "day": 4,
+          "date": "2021-12-05",
+          "indiaNet": 13.2
+        },
+        {
+          "day": 5,
+          "date": "2021-12-06",
+          "indiaNet": 5.35
+        },
+        {
+          "day": 6,
+          "date": "2021-12-07",
+          "indiaNet": 3.8
+        },
+        {
+          "day": 7,
+          "date": "2021-12-08",
+          "indiaNet": 2.2
+        },
+        {
+          "day": 8,
+          "date": "2021-12-09",
+          "indiaNet": 1.55
+        },
+        {
+          "day": 9,
+          "date": "2021-12-10",
+          "indiaNet": 1.35
+        },
+        {
+          "day": 10,
+          "date": "2021-12-11",
+          "indiaNet": 3.6
+        },
+        {
+          "day": 11,
+          "date": "2021-12-12",
+          "indiaNet": 4.2
+        },
+        {
+          "day": 12,
+          "date": "2021-12-13",
+          "indiaNet": 1.25
+        },
+        {
+          "day": 13,
+          "date": "2021-12-14",
+          "indiaNet": 1.1
+        },
+        {
+          "day": 14,
+          "date": "2021-12-15",
+          "indiaNet": 0.68
+        },
+        {
+          "day": 15,
+          "date": "2021-12-16",
+          "indiaNet": 0.47
+        },
+        {
+          "day": 22,
+          "date": "2021-12-23",
+          "indiaNet": 3.8
+        },
+        {
+          "day": 29,
+          "date": "2021-12-30",
+          "indiaNet": 2.6
+        },
+        {
+          "day": 36,
+          "date": "2022-01-06",
+          "indiaNet": 2.4
+        }
+      ],
+      "fetchedAt": "2026-12-05T03:37:22.482987+00:00"
     }
   ]
 }
