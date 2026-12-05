@@ -61,12 +61,29 @@
       counts[key] = (counts[key] || 0) + 1;
     });
 
-    var changed = 0;
+      var changed = 0;
+    var openingRecords = [];
 
     records.forEach(function (film) {
       var key = identity(film.title, film.year);
 
       if (counts[key] !== 1) return;
+
+      var opening = film.points.filter(function (point) {
+        return point && point.day === 1 &&
+          Number.isFinite(point.worldwideGross) && point.worldwideGross > 0 &&
+          /^https:\/\/www\.sacnilk\.com\/quicknews\/[A-Za-z0-9_-]+_Day_1(?:_[A-Za-z0-9_-]+)?$/i.test(point.reportUrl || '');
+      });
+
+      if (opening.length === 1) {
+        openingRecords.push({
+          title: film.title,
+          year: film.year,
+          value: opening[0].worldwideGross,
+          detail: 'Sacnilk Day 1 report',
+          source: opening[0].reportUrl
+        });
+      }
 
       var matches = pages.filter(function (page) {
         if (page.year !== film.year) return false;
@@ -216,6 +233,9 @@
       }
     });
 
+      window.worldwideOpeningRecords = openingRecords;
+    document.dispatchEvent(new Event('worldwide-opening-records-ready'));
+
     if (changed && typeof renderTraj === 'function') {
       renderTraj();
     }
@@ -239,6 +259,8 @@
       sync();
     })
     .catch(function (error) {
+            window.worldwideOpeningRecords = null;
+      document.dispatchEvent(new Event('worldwide-opening-records-ready'));
       console.warn('Worldwide day data unavailable:', error);
     });
 })();
