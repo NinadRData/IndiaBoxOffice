@@ -322,6 +322,7 @@
       });
 
       weekly.append(list);
+      paginateFilmRows(weekly, Array.from(list.children), 'Weekly box office');
       weekly.append(el(
         'p',
         'Ranked among films in the tracker feed. ' +
