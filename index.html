@@ -18768,8 +18768,45 @@ function renderActor(){
   var chartEl=document.getElementById('actor-chart-wrap');
   var tableEl=document.getElementById('actor-table-wrap');
   var rangeWrap=document.getElementById('actor-range-wrap');   // ★ new
-  if(!actor){empty.style.display='block';statsEl.innerHTML='';chartEl.innerHTML='';tableEl.innerHTML='';rangeWrap.style.display='none';return;}   // ★ added rangeWrap.style.display='none';
-  empty.style.display='none';
+  if (!actor) {
+    empty.style.display = 'block';
+    empty.textContent = '← Choose an actor to view their filmography';
+    statsEl.innerHTML = '';
+    chartEl.innerHTML = '';
+    tableEl.innerHTML = '';
+    rangeWrap.style.display = 'none';
+
+    var hero = document.getElementById('actor-hero-bg');
+    if (hero) {
+      delete hero.dataset.peopleProfileKey;
+      hero.classList.remove('people-profile-hero');
+      hero.style.backgroundImage = '';
+
+      var profileStats = hero.querySelector('.people-profile-stats');
+      if (profileStats) profileStats.remove();
+
+      var role = hero.querySelector('.people-profile-role');
+      if (role) role.textContent = 'Indian Cinema · Actor Profiles';
+    }
+
+    var portrait = document.getElementById('actor-hero-img');
+    if (portrait) {
+      portrait.style.backgroundImage = '';
+      portrait.classList.remove('people-profile-portrait');
+    }
+
+    var name = document.getElementById('actor-hero-name');
+    if (name) {
+      name.innerHTML = 'Actor <span style="color:var(--purple)">Filmographies</span>';
+    }
+
+    var subtitle = document.getElementById('actor-hero-sub');
+    if (subtitle) {
+      subtitle.textContent = 'Complete filmographies with box office and footfall data.';
+    }
+
+    return;
+  }  empty.style.display='none';
   rangeWrap.style.display='block';   // ★ new
   var fms=getActorFilms(actor);
   if(!fms.length){empty.style.display='block';empty.textContent='No films found for '+actor;return;}
