@@ -9,6 +9,7 @@ import time
 import urllib.request
 from zoneinfo import ZoneInfo
 
+from sacnilk_amounts import parse_crore_amount
 from tracker import DayParser
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -267,9 +268,9 @@ def main():
 
             worldwide_crore = cache.get(url, {}).get("worldwideGross")
             if worldwide:
-                amount = float(worldwide.group(1).replace(",", ""))
-                unit = worldwide.group(2).lower()
-                worldwide_crore = amount / 100 if unit in {"l", "lakh", "lakhs"} else amount
+                worldwide_crore = parse_crore_amount(
+                    worldwide.group(1), worldwide.group(2)
+                )
 
             if not net:
                 continue
