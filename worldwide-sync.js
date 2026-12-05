@@ -259,7 +259,7 @@
       sync();
     })
     .catch(function (error) {
-            window.worldwideOpeningRecords = null;
+      window.worldwideOpeningRecords = null;
       document.dispatchEvent(new Event('worldwide-opening-records-ready'));
       console.warn('Worldwide day data unavailable:', error);
     });
