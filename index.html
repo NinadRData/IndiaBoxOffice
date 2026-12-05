@@ -5497,7 +5497,8 @@ function openHomeWeekendTable() {
     </select>
   </label>
   <div id="daily-rec-controls" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem">
-    <button class="lf on" onclick="setDailyRecMetric('openingDay',this)">Opening Day</button>
+    <button type="button" class="lf on" onclick="setDailyRecMetric('openingDay',this)">Opening Day · India Net</button>
+    <button type="button" class="lf" onclick="setDailyRecMetric('openingDayWorldwide',this)">Opening Day · Worldwide</button>
     <button class="lf" onclick="setDailyRecMetric('weekend1',this)">1st Weekend</button>
     <button class="lf" onclick="setDailyRecMetric('weekend2',this)">2nd Weekend</button>
     <button class="lf" onclick="setDailyRecMetric('weekend3',this)">3rd Weekend</button>
@@ -20484,7 +20485,9 @@ if (weekdayMatch) {
 
 function renderDailyRecords() {
   initDailyRecWeekdaySelect();
-    var yearSelect = document.getElementById('daily-rec-year');
+  var isWorldwideOpening = dailyRecMetric === 'openingDayWorldwide';
+  var worldwideRows = window.worldwideOpeningRecords;
+  var yearSelect = document.getElementById('daily-rec-year');
   var selectedYear = yearSelect ? yearSelect.value : 'all';
 
   if (yearSelect) {
@@ -20510,8 +20513,15 @@ function renderDailyRecords() {
       }
     });
 
-    yearSelect.innerHTML = '<option value="all">All years</option>';
+    if (isWorldwideOpening || dailyRecMetric === 'openingDay') {
+      (worldwideRows || []).forEach(function (film) {
+        years[film.year] = true;
+      });
+    }
 
+    if (/^\d{4}$/.test(selectedYear)) years[selectedYear] = true;
+
+    yearSelect.innerHTML = '<option value="all">All years</option>';
     Object.keys(years)
       .map(Number)
       .sort(function (a, b) { return b - a; })
@@ -20532,7 +20542,8 @@ function renderDailyRecords() {
 
   var labels = {
     openingDay: 'Opening Day India Net',
-    weekend1: '1st Weekend India Net · Friday–Sunday',
+    openingDayWorldwide: 'Opening Day Worldwide Gross',
+  weekend1: '1st Weekend India Net · Friday–Sunday',
     weekend2: '2nd Weekend India Net · Friday–Sunday',
     weekend3: '3rd Weekend India Net · Friday–Sunday',
     weekend4: '4th Weekend India Net · Friday–Sunday',
@@ -20542,26 +20553,26 @@ function renderDailyRecords() {
 bestThirdWeekendDrop: 'Best 3rd Weekend Drop vs 2nd',
   };
 
-  var data = [];
+   var data = [];
+  var films = isWorldwideOpening
+    ? (worldwideRows || [])
+    : Object.keys(FILM_PAGES).map(function (key) { return FILM_PAGES[key]; });
 
-  Object.keys(FILM_PAGES).forEach(function (key) {
-       var film = FILM_PAGES[key];
-
+  films.forEach(function (film) {
     if (
       !film ||
       (selectedYear !== 'all' && Number(film.year) !== Number(selectedYear))
     ) return;
 
-    var result = getDailyRecValue(film, dailyRecMetric);
-  
-
+    var result = isWorldwideOpening ? film : getDailyRecValue(film, dailyRecMetric);
     if (!result || !isFinite(result.value)) return;
 
     data.push({
-      title: film.title || key,
+      title: film.title || film.key || 'Untitled film',
       year: film.year || '',
       value: Number(result.value),
-      detail: result.detail || ''
+      detail: result.detail || '',
+      source: isWorldwideOpening ? film.source : null
     });
   });
 
@@ -20583,9 +20594,23 @@ bestThirdWeekendDrop: 'Best 3rd Weekend Drop vs 2nd',
   document.getElementById('daily-rec-label').textContent =
     label + ' · ' + data.length + ' films with data';
 
-  if (!data.length) {
+   if (!data.length) {
+    var message = 'No films have enough daily data for this record yet.';
+
+    if (isWorldwideOpening) {
+      if (worldwideRows === undefined) {
+        message = 'Loading worldwide opening-day figures…';
+      } else if (worldwideRows === null) {
+        message = 'Worldwide opening-day data is unavailable.';
+      } else if (selectedYear === 'all') {
+        message = 'No sourced worldwide Day 1 figures are available yet.';
+      } else {
+        message = 'No films in this year selection have a sourced worldwide Day 1 figure.';
+      }
+    }
+
     document.getElementById('daily-rec-chart').innerHTML =
-      '<div class="empty-state">No films have enough daily data for this record yet.</div>';
+      '<div class="empty-state">' + message + '</div>';
     return;
   }
 
@@ -20629,14 +20654,25 @@ var color = isBestHold ? '#4ade80' : isDrop ? '#f87171' : '#4fc3f7';
             '%;background:linear-gradient(90deg,' + color + '88,' + color +
             ');border-radius:3px"></div>' +
         '</div>' +
-        '<div style="font-size:.6rem;color:rgba(255,255,255,.4);margin-top:3px">' +
-          dailyRecEscape(item.detail) + '</div>' +
+               '<div style="font-size:.6rem;color:var(--text-dim);margin-top:3px">' +
+          (item.source
+            ? '<a href="' + dailyRecEscape(item.source) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">' +
+                dailyRecEscape(item.detail) + '</a>'
+            : dailyRecEscape(item.detail)) + '</div>' +
       '</div>' +
       '<strong style="font-size:.78rem;color:' + color + ';white-space:nowrap">' +
         valueLabel + '</strong>' +
     '</div>';
   }).join('');
 }
+
+document.addEventListener('worldwide-opening-records-ready', function () {
+  var panel = document.getElementById('rec-sec-daily');
+  if (panel && panel.style.display === 'block' && dailyRecMetric === 'openingDayWorldwide') {
+    renderDailyRecords();
+  }
+});
+
 var FRANCHISES = [
   {name:'Dhurandhar', films:[{n:'Dhurandhar',y:2025},{n:'Dhurandhar 2',y:2026}]},
   {name:'KGF', films:[{n:'KGF: Chapter 1',y:2018},{n:'KGF 2',y:2022}]},
@@ -24523,7 +24559,7 @@ Object.keys(YR_DATA)
 <script src="sourced-history-conflicts.js?v=1" defer></script>
   <script src="forecast-source-dates.js?v=1" defer></script>
     <script src="auto-pages.js?v=9" defer></script>
-  <script src="worldwide-sync.js?v=2" defer></script>
+  <script src="worldwide-sync.js?v=3" defer></script>
  <script src="daily-chart.js?v=2" defer></script>
   <script>
 (function () {
