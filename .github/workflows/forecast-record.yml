@@ -29,7 +29,7 @@ jobs:
 
       - name: Install the browser
         run: |
-          python -m pip install playwright
+          python -m pip install playwright beautifulsoup4
           python -m playwright install --with-deps chromium
 
       - name: Capture forecasts and calculate errors
@@ -38,6 +38,7 @@ jobs:
       - name: Publish the forecast record
         run: |
           git add data/forecast_log.json data/forecast_actuals.json forecast-record.html
+          git add data/opening_history.json data/opening_snapshots.json data/opening_forecasts.json
           if git diff --cached --quiet; then
             exit 0
           fi
