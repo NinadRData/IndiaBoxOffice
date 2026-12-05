@@ -17617,7 +17617,7 @@ if (ur) {
       '<div class="home-coming-meta">' + escapeHomeScheduleText(meta) + '</div>' +
       '<div class="home-coming-estimate">' +
         '<strong>' + escapeHomeScheduleText(opening) + '</strong>' +
-        '<span>Opening weekend · India net</span>' +
+                '<span>Comparable openings · India net</span>' +
       '</div>' +
     '</article>';
   }).join('');
@@ -20302,10 +20302,36 @@ function renderPreds() {
           );
         }
 
-        var forecast = prediction && prediction.ow
-          ? '₹' + prediction.ow.low + '–₹' +
-              prediction.ow.high + ' Cr'
-          : '';
+                var openingKey = [
+          schedulePredictionKey(film.n),
+          String(film.l || '').toLowerCase(),
+          film.date || ''
+        ].join('|');
+
+        var estimate = window.openingLabForecasts &&
+          window.openingLabForecasts[openingKey];
+
+        var forecast = '';
+        var forecastLabel = '';
+
+        if (estimate &&
+            [estimate.low, estimate.mid, estimate.high].every(Number.isFinite) &&
+            estimate.low <= estimate.mid && estimate.mid <= estimate.high) {
+          forecastLabel = 'Expected opening weekend · India net';
+          forecast = '₹' + estimate.mid + ' Cr';
+          context.push(
+            'Historical error range: ₹' + estimate.low + '–₹' +
+            estimate.high + ' Cr · forecast made ' +
+            estimate.daysToRelease + ' days before release'
+          );
+          if (Array.isArray(estimate.evidence) && estimate.evidence.length) {
+            context.push(estimate.evidence.join(' · '));
+          }
+        } else if (prediction && prediction.ow) {
+          forecastLabel = 'Comparable openings · India net';
+          forecast = '₹' + prediction.ow.low + '–₹' +
+            prediction.ow.high + ' Cr';
+        }
 
         var row =
           '<div class="schedule-row">' +
@@ -20329,7 +20355,7 @@ function renderPreds() {
             '</div>' +
             '<div class="schedule-forecast">' +
               (forecast
-                ? 'Opening weekend · India net<strong>' +
+                      ? escapeScheduleText(forecastLabel) + '<strong>' +
                     escapeScheduleText(forecast) + '</strong>'
                 : 'Forecast unavailable · limited matching history') +
             '</div>' +
