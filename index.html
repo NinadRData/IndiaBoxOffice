@@ -5948,8 +5948,49 @@ function openHomeWeekendTable() {
   <footer>Box Office India · Trajectories aligned by day since release</footer>
 </div>
   
+<div id="page-pastfilms" class="page">
+  <main style="max-width:920px;margin:auto;padding:6rem 1.25rem 3rem">
+    <a href="#/lookup" style="color:var(--text-dim)">← Film Lookup</a>
+    <h1 style="margin:.75rem 0 1rem;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.4rem,6vw,3.6rem)">Past Films</h1>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;padding:1rem;background:var(--bg2);border:1px solid var(--border);border-radius:10px">
+      <label style="flex:2 1 200px;font-size:.8rem">
+        Film title
+        <input id="past-films-search" type="search" placeholder="Search titles"
+          oninput="resetPastFilmsPage()"
+          style="display:block;width:100%;margin-top:4px;padding:.55rem;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:6px">
+      </label>
+      <label style="flex:1 1 120px;font-size:.8rem">
+        Release year
+        <select id="past-films-year" onchange="resetPastFilmsPage()"
+          style="display:block;width:100%;margin-top:4px;padding:.55rem;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:6px">
+          <option value="">All years</option>
+        </select>
+      </label>
+      <label style="flex:1 1 120px;font-size:.8rem">
+        Language
+        <select id="past-films-language" onchange="resetPastFilmsPage()"
+          style="display:block;width:100%;margin-top:4px;padding:.55rem;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:6px">
+          <option value="">All languages</option>
+        </select>
+      </label>
+    </div>
+
+    <p id="past-films-count" aria-live="polite" style="margin:.9rem 0 .35rem;color:var(--text-dim)"></p>
+    <ul id="past-films-results" style="list-style:none;margin:0;padding:0"></ul>
+
+    <div id="past-films-pagination" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:1rem">
+        <button type="button" class="rec-tab" id="past-films-prev" onclick="changePastFilmsPage(-1)">← Previous</button>
+        <span id="past-films-status" aria-live="polite"></span>
+        <button type="button" class="rec-tab" id="past-films-next" onclick="changePastFilmsPage(1)">Next →</button>
+      </div>
+    </div>
+  </main>
+</div>
+
 <!-- ═══════════ PAGE: LOOKUP ═══════════ -->
-<div id="page-lookup" class="page">
+  <div id="page-lookup" class="page">
   <div style="min-height:100vh;background:var(--bg);padding:5.5rem 1.5rem 4rem;display:flex;flex-direction:column;align-items:center">
 
     <!-- Header -->
@@ -5958,6 +5999,8 @@ function openHomeWeekendTable() {
       <div style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.2rem,6vw,3.4rem);font-weight:900;line-height:1;margin-bottom:.5rem">Film <span style="color:#34d399">Lookup</span></div>
       <div style="font-size:.82rem;color:rgba(255,255,255,.35);line-height:1.6">Search any Indian film. Get box office, footfalls, cast, and trivia in one card.</div>
     </div>
+
+    <a class="rec-tab" href="#/past-films" style="margin-bottom:1.25rem;text-decoration:none">Browse Past Films ↗</a>
 
     <!-- Search box -->
     <div style="width:100%;max-width:560px;position:relative;margin-bottom:2rem">
@@ -6161,8 +6204,118 @@ function getLookupPool() {
   return _lookupPool;
 }
 
-function getCatalogFilm(key) {
-  var film = getLookupPool().find(function (entry) {
+var pastFilmsPage = 1;
+var pastFilmsPageSize = 20;
+var pastFilmsCurrentYear = Number(new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  timeZone: 'Asia/Kolkata'
+}).format(new Date()));
+
+function resetPastFilmsPage() {
+  pastFilmsPage = 1;
+  renderPastFilms();
+}
+
+function changePastFilmsPage(step) {
+  pastFilmsPage += step;
+  renderPastFilms();
+}
+
+function openPastFilmLink(event) {
+  if (event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openFilmFromRow(event);
+}
+
+function fillPastFilmsFilter(select, label, values) {
+  var selected = select.value;
+  select.replaceChildren(new Option(label, ''));
+  values.forEach(function (value) {
+    select.add(new Option(value, value));
+  });
+  if (values.indexOf(selected) !== -1) select.value = selected;
+}
+
+function renderPastFilms() {
+  var page = document.getElementById('page-pastfilms');
+  if (!page || !page.classList.contains('active')) return;
+
+  var yearSelect = document.getElementById('past-films-year');
+  var languageSelect = document.getElementById('past-films-language');
+  var query = document.getElementById('past-films-search').value.trim().toLowerCase();
+  var catalogKeys = new Set();
+
+  FILMS.forEach(function (film) {
+    if (film && film.n && film.y) catalogKeys.add(catalogKey(film.n, film.y));
+  });
+  Object.keys(FILM_PAGES).forEach(function (key) {
+    var page = FILM_PAGES[key];
+    if (page && page.title && page.year) catalogKeys.add(catalogKey(page.title, page.year));
+  });
+
+  var released = getLookupPool().filter(function (film) {
+    var year = Number(film.y);
+    if (!Number.isInteger(year) || year < 1 || year > pastFilmsCurrentYear) return false;
+
+    var hasResults = [film.ww, film.india, film.ow, film.ff].some(function (value) {
+      return Number.isFinite(value) && value > 0;
+    });
+
+    return hasResults || (year < pastFilmsCurrentYear && catalogKeys.has(film.key));
+  });
+
+  var years = Array.from(new Set(released.map(function (film) { return String(film.y); })));
+  var languages = Array.from(new Set(released.map(function (film) { return film.l; }).filter(function (name) {
+    return name && name !== '—';
+  })));
+
+  fillPastFilmsFilter(yearSelect, 'All years', years.sort(function (a, b) { return b - a; }));
+  fillPastFilmsFilter(languageSelect, 'All languages', languages.sort(function (a, b) {
+    return a.localeCompare(b);
+  }));
+
+  var matches = released.filter(function (film) {
+    return (!query || film.n.toLowerCase().indexOf(query) !== -1) &&
+      (!yearSelect.value || String(film.y) === yearSelect.value) &&
+      (!languageSelect.value || film.l === languageSelect.value);
+  }).sort(function (a, b) {
+    return Number(b.y) - Number(a.y) || a.n.localeCompare(b.n);
+  });
+
+  var pageCount = Math.max(1, Math.ceil(matches.length / pastFilmsPageSize));
+  pastFilmsPage = Math.max(1, Math.min(pastFilmsPage, pageCount));
+  var offset = (pastFilmsPage - 1) * pastFilmsPageSize;
+  var visible = matches.slice(offset, offset + pastFilmsPageSize);
+  var escape = similarMovieEscape;
+
+  document.getElementById('past-films-count').textContent =
+    matches.length + (matches.length === 1 ? ' film' : ' films');
+  document.getElementById('past-films-status').textContent = 'Page ' + pastFilmsPage + ' of ' + pageCount;
+  document.getElementById('past-films-pagination').hidden = pageCount <= 1;
+  document.getElementById('past-films-prev').disabled = pastFilmsPage === 1;
+  document.getElementById('past-films-next').disabled = pastFilmsPage === pageCount;
+
+  document.getElementById('past-films-results').innerHTML = visible.length
+    ? visible.map(function (film) {
+        var route = getFilmRowKey(film.n, film.y);
+        var title = escape(film.n);
+        var titleHtml = route
+          ? '<a href="#/film/' + escape(encodeURIComponent(route)) + '" data-film-route="' +
+            escape(route) + '" onclick="openPastFilmLink(event)" style="color:var(--text)">' + title + '</a>'
+          : '<span>' + title + '</span>';
+
+        return '<li class="rec-row" style="justify-content:space-between;padding:.75rem .5rem">' +
+          '<strong>' + titleHtml + '</strong>' +
+          '<span style="color:var(--text-dim);text-align:right">' +
+            escape([film.y, film.l].filter(Boolean).join(' · ')) + '</span></li>';
+      }).join('')
+    : '<li style="padding:1rem .5rem;color:var(--text-dim)">No films match these filters.</li>';
+}
+
+document.addEventListener('opening-weekend-data-ready', renderPastFilms);
+
+function getCatalogFilm(key) {  var film = getLookupPool().find(function (entry) {
     return entry.key === key;
   });
   if (!film) return null;
@@ -6177,8 +6330,9 @@ function getCatalogFilm(key) {
       return Number.isFinite(value) && value > 0;
     });
 
-  return hasFigures ? film : null;
-}
+  var isOlderMasterFilm = masterMatches.length === 1 && Number(film.y) < pastFilmsCurrentYear;
+  return hasFigures || isOlderMasterFilm ? film : null;
+                             }
 
 function showCatalogFilmPage(key) {
   var film = getCatalogFilm(key);
@@ -6228,9 +6382,11 @@ function showCatalogFilmPage(key) {
         escape(film.n) + '</h1>' +
       '<p style="color:var(--dim)">' + escape([film.y, film.l].filter(Boolean).join(' · ')) + '</p>' +
       (credits.length ? '<p>' + escape(credits.join(' · ')) + '</p>' : '') +
-      '<h2 style="margin:1.75rem 0 .75rem">Box office</h2>' +
-      '<dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.75rem;margin:0">' +
-        factsHtml + '</dl>' +
+           '<h2 style="margin:1.75rem 0 .75rem">Box office</h2>' +
+      (factsHtml
+        ? '<dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.75rem;margin:0">' +
+          factsHtml + '</dl>'
+        : '<p style="color:var(--text-dim)">Box-office figures have yet to be added for this film.</p>') +
     '</main>';
 
   page.querySelector('button').addEventListener('click', closeFilmRoute);
@@ -17538,8 +17694,9 @@ var siteSectionRoutes = {
   records: 'records',
   predictions: 'schedule',
   compare: 'compare',
-  action: 'analysis',
-  lookup: 'lookup'
+   action: 'analysis',
+  lookup: 'lookup',
+  pastfilms: 'past-films'
 };
 
 function restoreSectionFromUrl() {
@@ -17615,7 +17772,7 @@ function showPage(p, fromHistory) {
   setTimeout(loadAllPosters, 100);
 
   if (p === 'tracking') renderTraj();
-}
+  if (p === 'pastfilms') renderPastFilms();}
 
 // ═══════════════════════════════════════
 // THIS WEEK AT THE BOX OFFICE
