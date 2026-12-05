@@ -3877,13 +3877,15 @@ function getBOMilestones(threshold) {
 }
   var OW_THRESHOLDS = {'50cr':50, '100cr':100, '200cr':200};
 
-function getOWMilestones(threshold) {
+function getOWMilestones(threshold, decade) {
   var minOW = OW_THRESHOLDS[threshold];
   var actorMap = {};
   var filmsByActor = {};
   var seenByActor = {};
 
   function creditActor(a, key, filmObj, qualifies) {
+    var year = Number(filmObj.y);
+    if (decade && !(year >= decade && year < decade + 10)) return;
     if (ACTRESS_LIST.indexOf(a) >= 0) return;
     if (!seenByActor[a]) seenByActor[a] = {};
     if (seenByActor[a][key]) return;
@@ -3897,7 +3899,7 @@ function getOWMilestones(threshold) {
 
   FILMS.forEach(function(f) {
     if (f.ow == null) return;
-    var key = f.n.toLowerCase().trim() + '|' + f.y;
+    var key = catalogKey(f.n, f.y);
     (f.actors||[]).forEach(function(a) {
       creditActor(a, key, {n:f.n, y:f.y, ow:f.ow}, f.ow >= minOW);
     });
@@ -3907,7 +3909,7 @@ function getOWMilestones(threshold) {
     if (ACTRESS_LIST.indexOf(actor) >= 0) return;
     ACTOR_SUPP[actor].forEach(function(f) {
       if (f.ow == null) return;
-      var key = f.n.toLowerCase().trim() + '|' + f.y;
+      var key = catalogKey(f.n, f.y);
       creditActor(actor, key, {n:f.n, y:f.y, ow:f.ow}, f.ow >= minOW);
     });
   });
@@ -5459,8 +5461,18 @@ function openHomeWeekendTable() {
     <strong style="color:rgba(255,255,255,.45)">Note:</strong> ROI = worldwide gross ÷ budget. Only includes films with a known budget on record. Multiplier does not account for print & advertising costs or revenue-sharing.
   </div>
 </div>
-  <!-- OPENING WEEKEND SECTION -->
+    <!-- OPENING WEEKEND SECTION -->
 <div id="rec-sec-opening" style="display:none">
+  <div role="group" aria-label="Release period"
+    style="display:flex;align-items:center;gap:10px;margin-bottom:.85rem;flex-wrap:wrap">
+    <span style="font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim)">Period</span>
+    <button type="button" class="rec-tab on" data-ow-decade="0"
+      aria-pressed="true" onclick="setOWDecade(0)">All Years</button>
+    <button type="button" class="rec-tab" data-ow-decade="2010"
+      aria-pressed="false" onclick="setOWDecade(2010)">2010s</button>
+    <button type="button" class="rec-tab" data-ow-decade="2020"
+      aria-pressed="false" onclick="setOWDecade(2020)">2020s</button>
+  </div>
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;flex-wrap:wrap">
     <span style="font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25)">Threshold</span>
     <button class="rec-tab on" id="owt-50cr" onclick="setOWTab('50cr',this)">50 Cr+</button>
@@ -20122,7 +20134,14 @@ function renderBORecords(){
 }
 
 var curOWTab='50cr';
+var curOWDecade = 0;
 var openOWActor=null;
+
+function setOWDecade(decade) {
+  curOWDecade = decade;
+  openOWActor = null;
+  renderOWRecords();
+}
 function toggleOWActor(name){openOWActor=openOWActor===name?null:name;renderOWRecords();}
 
 function setOWTab(tab,btn){
@@ -20134,10 +20153,29 @@ function setOWTab(tab,btn){
 }
 
 function renderOWRecords(){
-  var data=getOWMilestones(curOWTab);
-  document.getElementById('ow-chart-lbl').textContent='Films ₹'+curOWTab.replace('cr','')+' Cr+ Opening Weekend · By Actor ('+data.length+' actors)';
-  var maxCount=data.length?data[0].count:1;
-  document.getElementById('ow-chart').innerHTML=data.slice(0,10).map(function(d,i){
+  var panel = document.getElementById('rec-sec-opening');
+  if (!panel || panel.style.display === 'none') return;
+
+  panel.querySelectorAll('[data-ow-decade]').forEach(function (button) {
+    var active = Number(button.dataset.owDecade) === curOWDecade;
+    button.classList.toggle('on', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+
+  var data = getOWMilestones(curOWTab, curOWDecade);
+  var period = curOWDecade ? curOWDecade + 's' : 'All years';
+  document.getElementById('ow-chart-lbl').textContent =
+    'Films ₹' + OW_THRESHOLDS[curOWTab] + ' Cr+ Opening Weekend · ' + period +
+    ' · By Actor (' + data.length + ' actors)';
+
+  var chart = document.getElementById('ow-chart');
+  if (!data.length) {
+    chart.innerHTML = '<p class="ff-note">No recorded films match this period and threshold.</p>';
+    return;
+  }
+
+  var maxCount = data[0].count;
+  chart.innerHTML = data.slice(0,10).map(function(d,i){
     var pct=Math.round(d.count/maxCount*100);
     var isTop=i<3;
     var isOpen=openOWActor===d.name;
@@ -20162,6 +20200,9 @@ function renderOWRecords(){
       '</div>'+filmHtml+'</div>';
   }).join('');
 }
+
+document.addEventListener('opening-weekend-data-ready', renderOWRecords);
+
 var dailyRecMetric = 'openingDay';
 
 function initDailyRecWeekdaySelect() {
@@ -25565,8 +25606,9 @@ body.light #page-topgrossers #tg-china-note {
 
     if (!changed) return;
 
-    if (typeof renderYrTable === 'function') renderYrTable();
+      if (typeof renderYrTable === 'function') renderYrTable();
     if (typeof renderTG === 'function') renderTG();
+    renderOWRecords();
 
     changedPages.forEach(function (page) {
       var root = document.getElementById('page-film-' + page.key);
