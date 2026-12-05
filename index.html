@@ -5608,20 +5608,31 @@ function filmPageWithCatalogMetrics(originalPage) {
     return film && film.n && catalogKey(film.n, film.y) === key;
   });
 
-  if (matches.length !== 1) return page;
+  if (matches.length === 1) {
+    var master = matches[0];
+    var pageLanguage = String(page.lang || '').trim().toLowerCase();
+    var masterLanguage = String(master.l || '').trim().toLowerCase();
 
-  var master = matches[0];
-  var pageLanguage = String(page.lang || '').trim().toLowerCase();
-  var masterLanguage = String(master.l || '').trim().toLowerCase();
-  if (pageLanguage && masterLanguage && pageLanguage !== masterLanguage) {
-    return page;
+    if (!pageLanguage || !masterLanguage || pageLanguage === masterLanguage) {
+      if (Number.isFinite(master.ff) && master.ff > 0) {
+        page.ff = master.ff;
+      }
+      if (Number.isFinite(master.budget) && master.budget > 0) {
+        page.budget = master.budget;
+        page.budgetSource = master.budgetSource || null;
+      }
+    }
   }
 
-  if (Number.isFinite(master.ff) && master.ff > 0) {
-    page.ff = master.ff;
-  }
-  if (Number.isFinite(master.budget) && master.budget > 0) {
-    page.budget = master.budget;
+  var sourceUrl = page.sacnilkUrl || page.sourceUrl;
+  var sourceConflict = page.sacnilkUrl && page.sourceUrl &&
+    page.sacnilkUrl !== page.sourceUrl;
+  var reported = !sourceConflict && sourceUrl && window.reportedSacnilkBudgets &&
+    window.reportedSacnilkBudgets[sourceUrl + '|' + page.year];
+
+  if (!(Number(page.budget) > 0) && reported) {
+    page.budget = reported.amount;
+    page.budgetSource = reported.source;
   }
 
   return page;
@@ -23447,7 +23458,7 @@ Object.keys(YR_DATA)
 <script src="daily-page-sync.js?v=5" defer></script>
 <script src="sourced-history-conflicts.js?v=1" defer></script>
   <script src="forecast-source-dates.js?v=1" defer></script>
-    <script src="auto-pages.js?v=7" defer></script>
+    <script src="auto-pages.js?v=8" defer></script>
   <script src="worldwide-sync.js?v=2" defer></script>
  <script src="daily-chart.js?v=1" defer></script>
   <script>
