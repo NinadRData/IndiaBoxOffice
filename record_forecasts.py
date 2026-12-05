@@ -17,6 +17,8 @@ from playwright.sync_api import sync_playwright
 
 from historical_daily import parse as parse_sacnilk_days
 
+import opening_lab
+
 ROOT = Path(__file__).resolve().parent
 LEDGER = ROOT / "data" / "forecast_log.json"
 ACTUALS = ROOT / "data" / "forecast_actuals.json"
@@ -59,8 +61,17 @@ async () => {
     const prediction = window.getUpcomingAutoPrediction(film);
     if (!prediction?.ow) return [];
 
+    const matchingMetadata = (typeof PREDS !== 'undefined' ? PREDS : [])
+      .filter(entry =>
+        schedulePredictionKey(entry.title) === titleKey &&
+        (!entry.lang || entry.lang.toLowerCase() === film.l.toLowerCase())
+      );
+    const details = matchingMetadata.length === 1 ? matchingMetadata[0] : {};
+
     return [{
       kind: 'upcoming',
+      director: film.director || details.director || '',
+      collectionId: film.collectionId || null,
       filmKey: [titleKey, film.l.toLowerCase(), date].join('|'),
       title: film.n,
       language: film.l,
@@ -416,8 +427,10 @@ def main():
     ).strip()
     ledger = load(LEDGER, [])
     actuals = load(ACTUALS, {})
-    added = add_forecasts(ledger, capture(), version)
+    records = capture()
+    added = add_forecasts(ledger, records, version)
     collected = collect_actuals(ledger, actuals)
+    opening_lab.run(records, actuals, version)
     report = render_report(ledger, actuals)
 
     save(LEDGER, json.dumps(ledger, ensure_ascii=False, indent=2) + "\n")
