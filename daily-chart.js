@@ -361,12 +361,15 @@
           return total + entry.daily;
         }, 0);
 
-        table.append(node(
+                table.append(node(
           'div',
           'Combined reported daily net: ' + currency(sum),
           'min-width:760px;padding:.8rem 1rem;' +
           'text-align:right;color:#aab7bd;font-size:.75rem'
         ));
+
+        var filmRows = Array.from(table.children).slice(1, -1);
+        paginateFilmRows(table, filmRows, 'Daily box office');
       }
 
       select.addEventListener('change', render);
