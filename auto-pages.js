@@ -489,6 +489,29 @@
         !Array.isArray(FILMS) ||
         typeof FILM_PAGES === 'undefined'
       ) return;
+           var reportedBudgets = Object.create(null);
+
+      data.films.forEach(function (film) {
+        if (!film || !Number.isInteger(film.year) ||
+            !/^https:\/\/www\.sacnilk\.com\/movie\/[A-Za-z0-9_-]+$/.test(film.url || '')) {
+          return;
+        }
+
+        var budgetKey = film.url + '|' + film.year;
+        if (Object.prototype.hasOwnProperty.call(reportedBudgets, budgetKey)) {
+          reportedBudgets[budgetKey] = null;
+          return;
+        }
+
+        reportedBudgets[budgetKey] =
+          Number.isFinite(film.budget) && film.budget > 0 &&
+          film.budgetSource === film.url
+            ? { amount: film.budget, source: film.budgetSource }
+            : null;
+      });
+
+      window.reportedSacnilkBudgets = reportedBudgets;
+
       var selectedDaily = Object.create(null);
 
       window.resolveDailyFeeds(tracker, data).forEach(function (record) {
