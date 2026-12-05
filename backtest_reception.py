@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 import json
 import math
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 DATA = Path(__file__).resolve().parent / "data"
 MIN_SAMPLES = 20
@@ -52,64 +54,99 @@ def dot(a, b):
 
 
 def build_samples():
-    history = load("historical.json").get("films", [])
-    totals = load("historical_totals.json").get("films", [])
-    reception = load("reception.json").get("films", [])
-
-    total_map = {}
-    for film in totals:
-        if film.get("url") and isinstance(film.get("indiaNet"), (int, float)):
-            total_map.setdefault(
-                f"{film['url']}|{film.get('year')}", []
-            ).append(float(film["indiaNet"]))
-
+    india = ZoneInfo("Asia/Kolkata")
+    actuals = load("forecast_actuals.json")
     ratings = {
-        f"{film.get('url')}|{film.get('year')}": film
-        for film in reception if film.get("url")
+        (film["url"], film["year"]): film.get("observations", [])
+        for film in load("reception.json").get("films", [])
+        if film.get("url") and film.get("year")
     }
-    samples = []
+    samples = {}
 
-    for film in history:
-        if film.get("year", 0) < 2021:
-            continue
-        rows = {row.get("day"): row for row in film.get("days", [])
-                if isinstance(row, dict)}
-        if not all(day in rows for day in range(1, 8)):
-            continue
+    # Prefer the discovery feed. Fall back to tracker and historical rows
+    # when discovery does not have a complete first week.
+    for filename in ("discovered.json", "tracker.json", "historical.json"):
+        for film in load(filename).get("films", []):
+            key = (film.get("url"), film.get("year"))
+            if key in samples:
+                continue
 
-        cutoff = str(rows[7].get("date") or "")
-        record = ratings.get(f"{film.get('url')}|{film.get('year')}", {})
-        eligible = [
-            item for item in record.get("observations", [])
-            if item.get("score") is not None
-            and int(item.get("voteCount") or 0) >= 10
-            and str(item.get("collectedAt") or "")[:10] <= cutoff
-        ]
-        final = total_map.get(f"{film.get('url')}|{film.get('year')}", [])
-        if not eligible or len(final) != 1:
-            continue
+            actual = actuals.get(f"live|{key[0]}|{key[1]}")
+            observations = ratings.get(key)
+            if not actual or not observations:
+                continue
+            if actual.get("source") != key[0]:
+                continue
 
-        observation = max(eligible, key=lambda item: item.get("collectedAt", ""))
-        first = float(rows[1].get("indiaNet") or 0)
-        day7 = float(rows[7].get("indiaNet") or 0)
-        stage_total = sum(float(rows[d].get("indiaNet") or 0)
-                          for d in range(1, 8))
-        if first <= 0 or stage_total <= 0 or final[0] < stage_total:
-            continue
+            week = sorted(
+                (row for row in film.get("days", []) if row.get("day") in range(1, 8)),
+                key=lambda row: row["day"],
+            )
+            if [row["day"] for row in week] != list(range(1, 8)):
+                continue
 
-        samples.append({
-            "hold": math.log(max(day7 / first, 1e-6)),
-            "rating": float(observation["score"]),
-            "remaining": math.log(max(final[0] / stage_total, 1e-6)),
-        })
+            try:
+                release = date.fromisoformat(week[0]["date"])
+                cutoff = release + timedelta(days=6)
+                known_on = date.fromisoformat(actual["verifiedOn"])
+                amounts = [float(row["indiaNet"]) for row in week]
+                final = float(actual["indiaNet"])
+            except (KeyError, TypeError, ValueError):
+                continue
 
-    return samples
+            expected_dates = [
+                (release + timedelta(days=offset)).isoformat()
+                for offset in range(7)
+            ]
+            if [row["date"] for row in week] != expected_dates:
+                continue
+            if not all(math.isfinite(value) and value >= 0 for value in amounts):
+                continue
 
+            stage_total = sum(amounts)
+            if (amounts[0] <= 0 or not math.isfinite(final)
+                    or final < stage_total or known_on <= cutoff):
+                continue
 
+            eligible = []
+            for item in observations:
+                score = item.get("score")
+                votes = item.get("voteCount")
+                if type(score) not in (int, float) or not 0 < score <= 10:
+                    continue
+                if type(votes) is not int or votes < 10:
+                    continue
+
+                try:
+                    stamp = datetime.fromisoformat(item["collectedAt"])
+                    if stamp.tzinfo is None:
+                        continue
+                except (KeyError, TypeError, ValueError):
+                    continue
+
+                if release <= stamp.astimezone(india).date() <= cutoff:
+                    eligible.append((stamp, score))
+
+            if not eligible:
+                continue
+
+            _, rating = max(eligible)
+            samples[key] = {
+                "cutoff": cutoff,
+                "known_on": known_on,
+                "hold": math.log(max(amounts[6] / amounts[0], 1e-6)),
+                "rating": rating,
+                "remaining": math.log(final / stage_total),
+            }
+
+    return sorted(samples.values(), key=lambda row: row["cutoff"])
 def compare(samples):
     base_errors, augmented_errors = [], []
-    for held_index, held in enumerate(samples):
-        train = [row for i, row in enumerate(samples) if i != held_index]
+    for held in samples:
+        train = [row for row in samples if row["known_on"] < held["cutoff"]]
+        if len(train) < 12:
+            continue
+
         base_x = [[1.0, row["hold"]] for row in train]
         y = [row["remaining"] for row in train]
         base = fit(base_x, y)
@@ -140,26 +177,31 @@ def compare(samples):
             dot(augmented, [1.0, held["hold"], test_residual])
         ))
 
-    if not base_errors:
+    if len(base_errors) < 8:
         return None
-    return sum(base_errors) / len(base_errors), \
-        sum(augmented_errors) / len(augmented_errors)
 
+    return (
+        sum(base_errors) / len(base_errors),
+        sum(augmented_errors) / len(augmented_errors),
+        len(base_errors),
+    )
 
 def main():
     samples = build_samples()
-    print(f"Leakage-safe day-seven samples: {len(samples)}")
+    print(f"Day-seven samples with a timely rating and scored lifetime actual: {len(samples)}")
     if len(samples) < MIN_SAMPLES:
-        print(f"Need {MIN_SAMPLES} samples; reception stays out of production forecasts.")
+        print(f"Waiting for at least {MIN_SAMPLES} matched samples.")
         return
 
     result = compare(samples)
     if not result:
-        print("Insufficient variation for a stable comparison.")
+        print("Waiting for 8 evaluation films with at least 12 prior verified outcomes each.")
         return
 
-    print(f"Hold-only LOO MAE, log multiplier: {result[0]:.4f}")
-    print(f"Hold + residualized rating LOO MAE: {result[1]:.4f}")
+    baseline_mae, reception_mae, count = result
+    print(f"Evaluated {count} films in date order.")
+    print(f"Hold-only MAE, log multiplier: {baseline_mae:.4f}")
+    print(f"Hold + residualized rating MAE: {reception_mae:.4f}")
     print("This is a diagnostic only; it does not alter the forecast.")
 
 
