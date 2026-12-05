@@ -118,7 +118,7 @@
     fetchJson('data/historical_totals.json'),
     fetchJson('data/sacnilk.json'),
     optionalForecastData('data/film_genres.json'),
-    optionalForecastData('data/forecast_holidays.json')
+    optionalForecastData('data/forecast_holidays.json'),
     optionalForecastData('data/reception.json')
   ])
     .then(function (results) {
