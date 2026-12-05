@@ -17701,21 +17701,62 @@ if (ur) {
 }
 
 // All-time poster row
-var pr = document.getElementById('posterRow');
-getTopGrossers().slice(0,15).forEach(function(f,i){
-  var hasPg = !!getFilmPage(f.n);
-  var el = document.createElement('div');
-   el.className = 'pcard';
-  if (f.y) el.setAttribute('data-film-year', f.y);
-  if(hasPg) el.style.cursor='pointer';
-  el.innerHTML = '<div class="pcard-img"><div class="pcard-bg" style="background:'+bg(i)+'"><div class="pcard-bg-text">'+f.n.toUpperCase().slice(0,9)+'</div></div>'
-    +'<div class="pcard-num'+(i<3?' r':'')+'">&#35;'+(i+1)+'</div>'
-    +(hasPg?'<div style="position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--gold)"></div>':'')
-    +'<div class="pcard-shade"></div></div>'
-    +'<div class="pcard-title">'+f.n+'</div>'
-    +'<div class="pcard-amt">₹'+f.ww+' Cr</div>';
-  if(hasPg) el.onclick = function(e){ maybeOpenFilm(f.n, e); };
-  pr.appendChild(el);
+function renderHomeWorldwideLeaders() {
+  var row = document.getElementById('posterRow');
+  if (!row) return;
+
+  row.replaceChildren();
+
+  getTopGrossers().slice(0, 15).forEach(function (film, index) {
+    var page = getFilmPageForYear(film.n, film.y);
+    var card = document.createElement('div');
+    card.className = 'pcard';
+    card.setAttribute('data-film-year', film.y);
+
+    card.innerHTML =
+      '<div class="pcard-img">' +
+        '<div class="pcard-bg" style="background:' + bg(index) + '">' +
+          '<div class="pcard-bg-text">' +
+            homeHeroEscape(film.n.toUpperCase().slice(0, 9)) +
+          '</div>' +
+        '</div>' +
+        '<div class="pcard-num' + (index < 3 ? ' r' : '') + '">' +
+          '#' + (index + 1) +
+        '</div>' +
+        '<div class="pcard-shade"></div>' +
+      '</div>' +
+      '<div class="pcard-title">' + homeHeroEscape(film.n) + '</div>' +
+      '<div class="pcard-amt">₹' +
+        Number(film.ww).toLocaleString('en-IN', { maximumFractionDigits: 2 }) +
+      ' Cr</div>';
+
+    if (page) {
+      card.style.cursor = 'pointer';
+      card.onclick = function () {
+        if (page.prediction) showFilmPageWithPredictions(page.key);
+        else showFilmPage(page.key);
+      };
+    }
+
+    row.appendChild(card);
+
+    tmdbSearch(film.n, film.y, function (result) {
+      if (!result || !result.poster || !card.isConnected) return;
+
+      var poster = card.querySelector('.pcard-img');
+      poster.style.backgroundImage = 'url("' + result.poster + '")';
+      poster.style.backgroundSize = 'cover';
+      poster.style.backgroundPosition = 'center top';
+      card.querySelector('.pcard-bg').style.display = 'none';
+    });
+  });
+}
+
+renderHomeWorldwideLeaders();
+
+document.addEventListener('opening-weekend-data-ready', function () {
+  renderHomeWorldwideLeaders();
+  if (homeHeroIndex === 0 || homeHeroIndex === 1) renderHomeHero();
 });
 
 // Yearly table
@@ -23320,13 +23361,58 @@ function key(name, year) {
     }
   }
 
-  fetch('data/sacnilk.json', { cache: 'no-cache' })
-    .then(function (response) {
-      if (!response.ok) throw new Error('Snapshot unavailable');
-      return response.json();
-    })
-    .then(function (data) {
+   Promise.all([
+    fetch('data/sacnilk.json', { cache: 'no-cache' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('Snapshot unavailable');
+        return response.json();
+      }),
+    fetch('data/discovered.json', { cache: 'no-cache' })
+      .then(function (response) {
+        return response.ok ? response.json() : null;
+      })
+      .catch(function () {
+        return null;
+      })
+  ]).then(function (results) {
+      var data = results[0];
+      var discovery = results[1];
       if (!Array.isArray(data.films) || !Array.isArray(FILMS)) return;
+
+      var snapshotTime = Date.parse(data.updatedAt || '');
+      var discoveryByUrl = Object.create(null);
+
+      if (discovery && Array.isArray(discovery.films)) {
+        discovery.films.forEach(function (film) {
+          if (!film || typeof film.url !== 'string') return;
+
+          if (Object.prototype.hasOwnProperty.call(discoveryByUrl, film.url)) {
+            discoveryByUrl[film.url] = null;
+          } else {
+            discoveryByUrl[film.url] = film;
+          }
+        });
+      }
+
+      data.films = data.films.map(function (film) {
+        if (!film) return film;
+        var newer = discoveryByUrl[film.url];
+
+        if (!newer || newer.year !== film.year ||
+            !Number.isFinite(snapshotTime) ||
+            !(Date.parse(newer.fetchedAt || '') > snapshotTime) ||
+            !Number.isFinite(newer.worldwideGross) ||
+            newer.worldwideGross <= 0) {
+          return film;
+        }
+
+        return Object.assign({}, film, {
+          worldwideGross: newer.worldwideGross,
+          indiaNet: Number.isFinite(newer.indiaNet) && newer.indiaNet >= 0
+            ? newer.indiaNet
+            : film.indiaNet
+        });
+      });
 
       var sourceByKey = {};
       var sourceCounts = {};
