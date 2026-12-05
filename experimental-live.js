@@ -745,6 +745,7 @@ var receptionFeed = results[6];
           holidayChecks: candidates.filter(function (candidate) {
             return candidate.holidaysChecked;
           }).length,
+          reception: receptionAt(film, stageDate),
           low: Math.min.apply(null, estimates),
           middle: median(estimates),
           high: Math.max.apply(null, estimates),
@@ -1064,6 +1065,14 @@ var receptionFeed = results[6];
               ', day 7 vs day 1 ' +
               Math.round(result.daySevenHold * 100) + '%.';
          
+          var receptionDetails = result.reception
+            ? '<br>TMDb audience score: ' +
+              result.reception.score.toFixed(1) + '/10 from ' +
+              result.reception.voteCount.toLocaleString('en-IN') +
+              ' votes, collected ' +
+              safe(result.reception.collectedAt.slice(0, 10)) + '.'
+            : '';
+
           var methodNote = result.method === 'staged'
             ? 'Uses 3–5 older same-language films and complete ' +
                   'Friday–Sunday weekends of similar size (within 5×). ' +
@@ -1109,6 +1118,7 @@ var receptionFeed = results[6];
 
             '<p style="font-size:.85rem;color:#c7cdd1">' +
               methodDetails +
+              receptionDetails +
               '<br><br>Comparisons:<br>' + comparisons +
             '</p>' +
 
