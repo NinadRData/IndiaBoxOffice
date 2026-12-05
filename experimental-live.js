@@ -136,6 +136,37 @@ var genreFeed = results[4];
 var holidayFeed = results[5];
 var receptionFeed = results[6];
 
+      function receptionAt(film, cutoffDate) {
+        if (!receptionFeed || receptionFeed.source !== 'TMDB' ||
+            !Array.isArray(receptionFeed.films)) {
+          return null;
+        }
+
+        var matches = receptionFeed.films.filter(function (record) {
+          return record && record.url === film.url && record.year === film.year;
+        });
+        if (matches.length !== 1 || !Array.isArray(matches[0].observations)) {
+          return null;
+        }
+
+        var latest = null;
+        matches[0].observations.forEach(function (item) {
+          if (!item || !Number.isFinite(item.score) ||
+              item.score <= 0 || item.score > 10 ||
+              !Number.isInteger(item.voteCount) || item.voteCount < 10 ||
+              typeof item.collectedAt !== 'string' ||
+              !Number.isFinite(Date.parse(item.collectedAt)) ||
+              item.collectedAt.slice(0, 10) > cutoffDate) {
+            return;
+          }
+          if (!latest || item.collectedAt > latest.collectedAt) {
+            latest = item;
+          }
+        });
+
+        return latest;
+      }
+
       function filmGenres(film) {
         if (
           !genreFeed ||
