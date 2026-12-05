@@ -86,7 +86,7 @@
     };
   }
 
-  fetch('data/reception.json', { cache: 'no-cache' })
+    window.upcomingReceptionReady = fetch('data/reception.json', { cache: 'no-cache' })
     .then(function (response) {
       return response.ok ? response.json() : null;
     })
@@ -126,7 +126,7 @@
       'release_date.gte':today, 'release_date.lte':endDate,
       with_original_language:lang, sort_by:'popularity.desc', page:1});
   });
-  Promise.all(requests).then(function (lists) {
+  window.upcomingDiscoveryReady = Promise.all(requests).then(function (lists) {
     var seenIds = {};
     var candidates = [];
     lists.forEach(function (list) { (list.results || []).forEach(function (m) {
