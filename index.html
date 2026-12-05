@@ -23740,17 +23740,125 @@ Object.keys(YR_DATA)
   document.addEventListener('DOMContentLoaded', function () {
     var weekend = document.getElementById('weekend-box-office');
     var daily = document.getElementById('daily-box-office');
-    var snapshotTitle = document.getElementById('sac-feed-title');
+     var snapshot = document.createElement('section');
+    snapshot.id = 'box-office-snapshot';
 
-    /*
-     * Remove the visible snapshot cards. The saved data and other
-     * scripts that use it remain available.
-     */
-    if (snapshotTitle) {
-      var snapshotSection = snapshotTitle.closest('section');
-      if (snapshotSection) snapshotSection.remove();
+    var snapshotHeading = document.createElement('h3');
+    snapshotHeading.textContent = 'Box office snapshot';
+
+    var snapshotStatus = document.createElement('p');
+    snapshotStatus.setAttribute('aria-live', 'polite');
+
+    var snapshotContent = document.createElement('div');
+    snapshotContent.style.overflowX = 'auto';
+
+    snapshot.append(snapshotHeading, snapshotStatus, snapshotContent);
+
+    var snapshotRequested = false;
+
+    function renderSnapshot() {
+      snapshotStatus.textContent = 'Loading the Sacnilk snapshot…';
+
+      fetch('data/sacnilk.json', { cache: 'no-cache' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('Snapshot unavailable');
+          return response.json();
+        })
+        .then(function (data) {
+          if (!Array.isArray(data.films)) throw new Error('Invalid snapshot');
+
+          var films = data.films.filter(function (film) {
+            return film && typeof film.title === 'string' &&
+              Number.isInteger(film.year) &&
+              /^https:\/\/www\.sacnilk\.com\/movie\/[A-Za-z0-9_-]+$/.test(film.url || '') &&
+              Number.isFinite(film.indiaNet) && film.indiaNet >= 0;
+          }).sort(function (a, b) {
+            return b.indiaNet - a.indiaNet || a.title.localeCompare(b.title);
+          });
+
+          var checked = Date.parse(data.updatedAt || '');
+          snapshotStatus.textContent = films.length + ' films · ranked by India net' +
+            (Number.isFinite(checked) ? ' · Sacnilk snapshot: ' +
+              new Intl.DateTimeFormat('en-IN', {
+                dateStyle: 'medium',
+                timeStyle: 'short',
+                timeZone: 'Asia/Kolkata'
+              }).format(checked) + ' IST' : '');
+
+          snapshotContent.replaceChildren();
+
+          if (!films.length) {
+            snapshotContent.textContent = 'No film totals are available in this snapshot.';
+            return;
+          }
+
+          var table = document.createElement('table');
+          table.style.cssText = 'width:100%;min-width:520px;border-collapse:collapse';
+
+          var header = table.createTHead().insertRow();
+          ['Rank', 'Film', 'India net', 'Worldwide gross'].forEach(function (label, index) {
+            var cell = document.createElement('th');
+            cell.scope = 'col';
+            cell.textContent = label;
+            cell.style.cssText =
+              'padding:.7rem;border-bottom:1px solid var(--border);text-align:' +
+              (index < 2 ? 'left' : 'right');
+            header.appendChild(cell);
+          });
+
+          var body = table.createTBody();
+
+          function addCell(row, text, align) {
+            var cell = row.insertCell();
+            cell.textContent = text;
+            cell.style.cssText =
+              'padding:.7rem;border-bottom:1px solid var(--border);text-align:' + align;
+            return cell;
+          }
+
+          function amount(value) {
+            return Number.isFinite(value) && value >= 0
+              ? '₹' + value.toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' Cr'
+              : '—';
+          }
+
+          films.forEach(function (film, index) {
+            var row = body.insertRow();
+            addCell(row, '#' + (index + 1), 'left');
+
+            var title = addCell(row, '', 'left');
+            var link = document.createElement('a');
+            link.href = film.url;
+            link.textContent = film.title + ' (' + film.year + ')';
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+
+            link.addEventListener('click', function (event) {
+              if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+              var page = getFilmPageForYear(film.title, film.year);
+              if (!page) return;
+
+              event.preventDefault();
+              if (page.prediction) showFilmPageWithPredictions(page.key);
+              else showFilmPage(page.key);
+            });
+
+            title.appendChild(link);
+            addCell(row, amount(film.indiaNet), 'right');
+            addCell(row, amount(film.worldwideGross), 'right');
+          });
+
+          snapshotContent.appendChild(table);
+          paginateFilmRows(snapshotContent, Array.from(body.rows), 'Box office snapshot');
+        })
+        .catch(function (error) {
+          snapshotRequested = false;
+          snapshotStatus.textContent =
+            'Snapshot unavailable. Select another tab and return to retry.';
+          console.warn('Box office snapshot unavailable:', error);
+        });
     }
-
     if (!daily || !weekend || !weeklySection) {
       console.warn(
         'Box Office Results: one or more chart sections were not found.'
@@ -23789,7 +23897,8 @@ Object.keys(YR_DATA)
     var panels = [
       { name: 'Daily', element: daily },
       { name: 'Weekend', element: weekend },
-      { name: 'Weekly', element: weeklySection }
+            { name: 'Weekly', element: weeklySection },
+      { name: 'Snapshot', element: snapshot }
     ];
 
     var buttons = [];
@@ -23799,6 +23908,11 @@ Object.keys(YR_DATA)
         var selected = index === selectedIndex;
 
         panel.element.style.display = selected ? '' : 'none';
+
+        if (selected && panel.element === snapshot && !snapshotRequested) {
+          snapshotRequested = true;
+          renderSnapshot();
+        }
 
         buttons[index].setAttribute(
           'aria-selected',
