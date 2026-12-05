@@ -1048,5 +1048,28 @@
     "actualKey": "live|https://www.sacnilk.com/movie/Cosmic_Samson_2026|2026",
     "recordedAt": "2026-12-05T03:19:43+00:00",
     "modelCommit": "5c272907330e32f729b28bb0c755fb4705aae774"
+  },
+  {
+    "kind": "upcoming",
+    "director": "Anoop Sathyan",
+    "collectionId": null,
+    "filmKey": "l368|malayalam|2027-04-08",
+    "title": "L368",
+    "language": "Malayalam",
+    "stage": "Pre-release",
+    "releaseDate": "2027-04-08",
+    "low": 24,
+    "mid": 38.2,
+    "high": 102.3,
+    "comparisons": [
+      "Drishyam 3 (2026)",
+      "L2: Empuraan (2025)",
+      "Thudarum (2025)",
+      "Jailer (2023)"
+    ],
+    "id": "upcoming|l368|malayalam|2027-04-08|Pre-release",
+    "actualKey": "upcoming|l368|malayalam|2027-04-08",
+    "recordedAt": "2026-12-05T16:25:44+00:00",
+    "modelCommit": "fc4ba0bd19a99fd73673581ab0d0bcc4452c0044"
   }
 ]
