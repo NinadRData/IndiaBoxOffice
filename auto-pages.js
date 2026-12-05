@@ -478,7 +478,7 @@
 
     return result;
   };
-      window.loadDailyFeeds()
+    window.autoFilmPagesReady = window.loadDailyFeeds()
     .then(function (results) {
       var tracker = results[0];
       var data = results[1];
