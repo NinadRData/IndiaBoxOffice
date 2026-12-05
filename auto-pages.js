@@ -446,7 +446,8 @@
         'div[style*="grid-template-columns:1fr 1fr"]'
       );
 
-      if (body && !(page.budget > 0 && page.ww > 0)) {
+      var displayedPage = filmPageWithCatalogMetrics(page);
+      if (body && !(displayedPage.budget > 0 && displayedPage.ww > 0)) {
         var note = document.createElement('div');
         note.style.cssText =
           'grid-column:1/-1;background:var(--bg3);' +
