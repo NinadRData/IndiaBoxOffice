@@ -1,0 +1,506 @@
+import json
+import math
+import re
+import time
+from collections import defaultdict
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from statistics import median
+from urllib.parse import urljoin, urlsplit
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+from bs4 import BeautifulSoup
+
+from historical_daily import parse as parse_daily
+
+DATA = Path(__file__).resolve().parent / "data"
+INDIA = ZoneInfo("Asia/Kolkata")
+HOST = "https://www.sacnilk.com"
+ADVANCE_URL = HOST + "/advance-booking-live"
+METHOD = "opening-v1"
+HORIZONS = {7, 3, 1}
+MIN_BOOKING_HISTORY = 8
+MIN_SCORED = 20
+MIN_IMPROVEMENT = 0.10
+
+MOVIE_URL = re.compile(r"https://www\.sacnilk\.com/movie/[A-Za-z0-9_-]+")
+TRACKER_PATH = re.compile(r"/livetracker/[A-Za-z0-9_-]+_Advance-Booking-Live")
+DAYS_TO_RELEASE = re.compile(r"\b(\d+)\s+days?\s+to\s+release\b", re.I)
+RELEASE_LABEL = re.compile(
+    r"\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(\d{1,2})\s+"
+    r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b",
+    re.I,
+)
+WITHOUT_BLOCKS = re.compile(
+    r"\[\s*₹\s*([\d,.]+)\s*(Cr|L)?\s*\]\s*without block seats",
+    re.I,
+)
+
+# Add only checked Sacnilk movie URLs here. The year is the release year,
+# which can differ from the year embedded in a Sacnilk URL.
+SEEDS = [
+    {
+        "title": "Dunki", "year": 2023, "language": "Hindi",
+        "url": HOST + "/movie/Dunki_2023",
+        "cast": ["Shah Rukh Khan", "Taapsee Pannu"],
+        "director": "Rajkumar Hirani",
+    },
+    {
+        "title": "Radhe Shyam", "year": 2022, "language": "Telugu",
+        "url": HOST + "/movie/Radhe_Shyam_2021",
+        "cast": ["Prabhas", "Pooja Hegde"],
+        "director": "Radha Krishna Kumar",
+    },
+    {
+        "title": "Tu Jhoothi Main Makkar", "year": 2023, "language": "Hindi",
+        "url": HOST + "/movie/Tu_Jhoothi_Main_Makkar_2023",
+        "cast": ["Ranbir Kapoor", "Shraddha Kapoor"],
+        "director": "Luv Ranjan",
+    },
+    {
+        "title": "Devara - Part 1", "year": 2024, "language": "Telugu",
+        "url": HOST + "/movie/NTR_30_2022",
+        "cast": ["N. T. Rama Rao Jr.", "Janhvi Kapoor"],
+        "director": "Koratala Siva",
+    },
+]
+
+
+def load(name, default):
+    path = DATA / name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def save(name, payload):
+    path = DATA / name
+    content = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") == content:
+        return
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(content, encoding="utf-8")
+    temporary.replace(path)
+
+
+def key(value):
+    name = re.sub(r"[^a-z0-9]", "", str(value or "").lower().replace("&", "and"))
+    if name in {"jrntr", "ntrjr", "ntr", "ntramaraojr", "nandamuritarakarama Raojr".lower().replace(" ", "")}:
+        return "jrntr"
+    return name
+
+
+def positive(value):
+    return type(value) in (int, float) and math.isfinite(value) and value > 0
+
+
+def fetch(url):
+    request = Request(url, headers={"User-Agent": "BoxOfficeIndiaFeed/1.0"})
+    with urlopen(request, timeout=12) as response:
+        if response.geturl().rstrip("/") != url.rstrip("/"):
+            raise ValueError("Unexpected Sacnilk redirect")
+        body = response.read(10_000_001)
+    if len(body) > 10_000_000:
+        raise ValueError("Unexpected Sacnilk response size")
+    return body.decode("utf-8")
+
+
+def film_id(row):
+    return row.get("url"), row.get("year")
+
+
+def first_three(row):
+    try:
+        released = date.fromisoformat(row["release"])
+        days = sorted(
+            (day for day in row["days"] if day["day"] in (1, 2, 3)),
+            key=lambda day: day["day"],
+        )
+        if [day["day"] for day in days] != [1, 2, 3]:
+            return None
+        amounts = []
+        for offset, day in enumerate(days):
+            if day["date"] != (released + timedelta(days=offset)).isoformat():
+                return None
+            amount = day["indiaNet"]
+            if type(amount) not in (int, float) or not math.isfinite(amount) or amount < 0:
+                return None
+            amounts.append(amount)
+        total = sum(amounts)
+        return (released, total) if released.year == row["year"] and total > 0 else None
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def build_history(today):
+    discovered = load("discovered.json", {}).get("films", [])
+    historical = load("historical.json", {}).get("films", [])
+    reception = load("reception.json", {}).get("films", [])
+    metadata = {film_id(row): row for row in reception}
+    seeds = {film_id(row): row for row in SEEDS}
+    discovery = {film_id(row): row for row in discovered}
+
+    saved = {
+        film_id(row): row
+        for row in load("opening_history.json", {"films": []})["films"]
+    }
+    known = {
+        film_id(row) for row in [*discovered, *historical, *saved.values()]
+        if first_three(row)
+    }
+
+    # Also add verified movie URLs for films already identified by the
+    # reception collector. Limit requests and rotate through missing films.
+    extra = [
+        row for row in reception
+        if row.get("actors") and row.get("release")
+        and row["release"] <= (today - timedelta(days=4)).isoformat()
+    ]
+    candidates = {
+        film_id(row): row for row in [*SEEDS, *extra]
+        if film_id(row) not in known
+        and MOVIE_URL.fullmatch(row.get("url") or "")
+    }
+    queue = sorted(candidates.values(), key=lambda row: row["url"])
+    if queue:
+        offset = today.toordinal() % len(queue)
+        queue = queue[offset:] + queue[:offset]
+
+    for row in queue[:6]:
+        try:
+            parsed = parse_daily(fetch(row["url"]), row)
+            opening = first_three(parsed)
+            if opening and opening[0] + timedelta(days=3) < today:
+                parsed["days"] = [
+                    day for day in parsed["days"] if day["day"] in (1, 2, 3)
+                ]
+                saved[film_id(row)] = parsed
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            print(f"Opening backfill pending for {row['title']}: {error}")
+        time.sleep(0.5)
+
+    save("opening_history.json", {"films": list(saved.values())})
+
+    history = {}
+    conflicts = set()
+    for row in [*discovered, *historical, *saved.values()]:
+        identity = film_id(row)
+        if not MOVIE_URL.fullmatch(row.get("url") or ""):
+            continue
+        opening = first_three(row)
+        if not opening:
+            continue
+
+        released, actual = opening
+        if identity in history:
+            if history[identity]["release"] != released:
+                conflicts.add(identity)
+            continue
+
+        tmdb = metadata.get(identity, {})
+        seed = seeds.get(identity, {})
+        cast = seed.get("cast") or [
+            person.get("name") for person in tmdb.get("actors", []) if person
+        ]
+        language = seed.get("language") or discovery.get(identity, {}).get("language")
+
+        history[identity] = {
+            "title": row["title"], "url": row["url"], "release": released,
+            "actual": actual, "cast": [key(name) for name in cast[:2] if name],
+            "director": key(seed.get("director") or tmdb.get("director")),
+            "language": key(language),
+            "collection": tmdb.get("collectionId"),
+        }
+
+    return sorted(
+        (row for identity, row in history.items() if identity not in conflicts),
+        key=lambda row: row["release"], reverse=True,
+    )
+
+
+def booking_totals(today):
+    try:
+        soup = BeautifulSoup(fetch(ADVANCE_URL), "html.parser")
+    except (OSError, ValueError) as error:
+        print(f"Advance bookings unavailable: {error}")
+        return {}
+
+    results = defaultdict(dict)
+    for link in soup.select('a[href*="_Advance-Booking-Live"]'):
+        source = urljoin(ADVANCE_URL, link.get("href", ""))
+        parsed = urlsplit(source)
+        title = link.get_text(" ", strip=True)
+        if (parsed.scheme != "https" or parsed.netloc != "www.sacnilk.com"
+                or not TRACKER_PATH.fullmatch(parsed.path) or not title):
+            continue
+
+        for card in link.parents:
+            paths = {
+                urlsplit(urljoin(ADVANCE_URL, item.get("href", ""))).path
+                for item in card.select('a[href*="_Advance-Booking-Live"]')
+            }
+            if len(paths) > 1:
+                break
+
+            content = card.get_text(" ", strip=True)
+            countdown = DAYS_TO_RELEASE.search(content)
+            label = RELEASE_LABEL.search(content)
+            values = WITHOUT_BLOCKS.findall(content)
+            if not countdown or not label or len(values) != 1:
+                continue
+
+            released = today + timedelta(days=int(countdown.group(1)))
+            if released.strftime("%a %d %b").lower() != (
+                f"{label[1]} {int(label[2]):02d} {label[3]}".lower()
+            ):
+                break
+
+            raw, unit = values[0]
+            amount = float(raw.replace(",", ""))
+            multiplier = {"cr": 1, "l": 0.01, "": 0.0000001}[unit.lower()]
+            gross = amount * multiplier
+            if positive(gross) and released > today:
+                results[(key(title), released.isoformat())][parsed.path] = {
+                    "grossCr": gross, "source": HOST + parsed.path,
+                    "metric": "india_total_advance_gross_without_blocks",
+                }
+            break
+
+    return {
+        identity: next(iter(matches.values()))
+        for identity, matches in results.items() if len(matches) == 1
+    }
+
+
+def mix(values):
+    return math.exp(
+        sum(weight * math.log(value) for value, weight in values)
+        / sum(weight for _, weight in values)
+    )
+
+
+def metadata_estimate(baseline, director, language, collection, history, as_of):
+    prior = [
+        film for film in history
+        if film["release"] + timedelta(days=3) < as_of
+    ]
+    director_peers = [
+        film for film in prior
+        if director and language and film["director"] == director
+        and film["language"] == language
+    ][:4]
+    predecessor = next(
+        (film for film in prior if collection and film["collection"] == collection),
+        None,
+    )
+
+    values = [(baseline, 0.65)]
+    evidence = []
+    if len(director_peers) >= 2:
+        values.append((median(film["actual"] for film in director_peers), 0.20))
+        evidence.append("director: " + ", ".join(film["title"] for film in director_peers))
+    if predecessor:
+        values.append((predecessor["actual"], 0.15))
+        evidence.append("franchise: " + predecessor["title"])
+
+    return (mix(values), evidence) if evidence else (None, [])
+
+
+def retrospective(history):
+    rows = []
+    for film in history:
+        if film["release"].weekday() != 4 or not film["cast"]:
+            continue
+        cutoff = film["release"] - timedelta(days=7)
+        lead = film["cast"][0]
+        peers = [
+            prior for prior in history
+            if prior["release"] + timedelta(days=3) < cutoff
+            and lead in prior["cast"]
+        ][:4]
+        if len(peers) < 3:
+            continue
+        baseline = median(peer["actual"] for peer in peers)
+        estimate, _ = metadata_estimate(
+            baseline, film["director"], film["language"],
+            film["collection"], history, cutoff,
+        )
+        if estimate is not None:
+            rows.append((film["actual"], baseline, estimate))
+
+    return {
+        "matchedFilms": len(rows),
+        "baselineMae": round(sum(abs(y - b) for y, b, _ in rows) / len(rows), 2)
+        if rows else None,
+        "candidateMae": round(sum(abs(y - p) for y, _, p in rows) / len(rows), 2)
+        if rows else None,
+    }
+
+
+def scored(rows, actuals, horizon, before):
+    for row in rows:
+        if row["method"] != METHOD or row["daysToRelease"] != horizon:
+            continue
+        actual = actuals.get("upcoming|" + row["filmKey"], {})
+        value = actual.get("indiaNet")
+        known = actual.get("verifiedOn")
+        if not positive(value) or not known:
+            continue
+        # The outcome must have existed before a forecast can train on it.
+        if row["releaseDate"] < known < before.isoformat():
+            yield row, value
+
+
+def grade(pairs, model):
+    matched = [(row, actual) for row, actual in pairs if positive(row.get(model))]
+    if not matched:
+        return {"n": 0, "approved": False}, []
+    # The booking model must beat the metadata estimate and the baseline
+    # on the same films wherever both estimates exist.
+    baseline_mae = sum(abs(row["baseline"] - actual)
+                       for row, actual in matched) / len(matched)
+    model_mae = sum(abs(row[model] - actual)
+                    for row, actual in matched) / len(matched)
+    reference_mae = baseline_mae
+    if model == "bookings":
+        metadata_mae = sum(
+            abs((row.get("metadata") or row["baseline"]) - actual)
+            for row, actual in matched
+        ) / len(matched)
+        reference_mae = min(baseline_mae, metadata_mae)
+    approved = (
+        len(matched) >= MIN_SCORED and reference_mae > 0
+        and model_mae <= reference_mae * (1 - MIN_IMPROVEMENT)
+    )
+    return {
+        "n": len(matched), "baselineMae": round(baseline_mae, 2),
+        "referenceMae": round(reference_mae, 2),
+        "modelMae": round(model_mae, 2), "approved": approved,
+    }, [actual / row[model] for row, actual in matched]
+
+
+def percentile(values, fraction):
+    ordered = sorted(values)
+    index = (len(ordered) - 1) * fraction
+    lower = math.floor(index)
+    upper = math.ceil(index)
+    return ordered[lower] + (ordered[upper] - ordered[lower]) * (index - lower)
+
+
+def run(records, actuals, commit):
+    now = datetime.now(INDIA)
+    today = now.date()
+    history = build_history(today)
+    snapshots = load("opening_snapshots.json", [])
+    current = [row for row in records if row.get("kind") == "upcoming"]
+    due = []
+    for row in current:
+        release = date.fromisoformat(row["releaseDate"])
+        horizon = (release - today).days
+        if release.weekday() == 4 and horizon in HORIZONS and positive(row["mid"]):
+            due.append((row, horizon))
+
+    # Keep comparisons close to the daily workflow's 12:45 p.m. IST slot.
+    minute = now.hour * 60 + now.minute
+    scheduled_window = 12 * 60 + 30 <= minute < 14 * 60 + 30
+    seen = {(row["method"], row["filmKey"], row["daysToRelease"]) for row in snapshots}
+    pending = [
+        (row, horizon) for row, horizon in due
+        if (METHOD, row["filmKey"], horizon) not in seen
+    ]
+    booking_feed = booking_totals(today) if pending and scheduled_window else {}
+    added = 0
+
+    if scheduled_window:
+        for row, horizon in pending:
+            booking = booking_feed.get((key(row["title"]), row["releaseDate"]))
+            metadata, evidence = metadata_estimate(
+                row["mid"], key(row.get("director")), key(row["language"]),
+                row.get("collectionId"), history, today,
+            )
+
+            prior_bookings = [
+                actual / old["booking"]["grossCr"]
+                for old, actual in scored(snapshots, actuals, horizon, today)
+                if old.get("booking") and positive(old["booking"].get("grossCr"))
+            ]
+            booking_estimate = None
+            if booking and len(prior_bookings) >= MIN_BOOKING_HISTORY:
+                implied = booking["grossCr"] * median(prior_bookings)
+                booking_estimate = mix([
+                    (metadata or row["mid"], 0.40), (implied, 0.60),
+                ])
+
+            clashes = [
+                other["title"] for other in current
+                if other["filmKey"] != row["filmKey"]
+                and other["releaseDate"] == row["releaseDate"]
+                and key(other["language"]) == key(row["language"])
+            ]
+            snapshots.append({
+                "method": METHOD, "commit": commit,
+                "filmKey": row["filmKey"], "title": row["title"],
+                "releaseDate": row["releaseDate"], "daysToRelease": horizon,
+                "recordedAt": now.isoformat(timespec="seconds"),
+                "baseline": row["mid"], "metadata": metadata,
+                "bookings": booking_estimate, "booking": booking,
+                "evidence": evidence, "sameLanguageClashes": clashes,
+            })
+            added += 1
+
+    save("opening_snapshots.json", snapshots)
+
+    metrics = {}
+    calibrations = {}
+    for horizon in sorted(HORIZONS, reverse=True):
+        pairs = list(scored(snapshots, actuals, horizon, today))
+        metrics[str(horizon)] = {}
+        for model in ("metadata", "bookings"):
+            metric, errors = grade(pairs, model)
+            metrics[str(horizon)][model] = metric
+            if metric["approved"]:
+                calibrations[(horizon, model)] = errors
+
+    active = {row["filmKey"] for row in current}
+    public = {}
+    for row in reversed(snapshots):
+        identity = row["filmKey"]
+        if row["method"] != METHOD or identity not in active or identity in public:
+            continue
+        horizon = row["daysToRelease"]
+        for model in ("bookings", "metadata"):
+            errors = calibrations.get((horizon, model))
+            estimate = row.get(model)
+            if not errors or not positive(estimate):
+                continue
+
+            evidence = list(row["evidence"])
+            if model == "bookings":
+                evidence.append(
+                    f"Sacnilk advance sales: ₹{row['booking']['grossCr']:.2f} Cr "
+                    "gross excluding blocked seats"
+                )
+            public[identity] = {
+                "model": model, "mid": round(estimate, 1),
+                "low": round(estimate * min(1, percentile(errors, 0.10)), 1),
+                "high": round(estimate * max(1, percentile(errors, 0.90)), 1),
+                "daysToRelease": horizon,
+                "recordedAt": row["recordedAt"],
+                "evidence": evidence,
+            }
+            break
+
+    result = {
+        "method": METHOD,
+        "metric": "Friday–Sunday India net, crore",
+        "historicalFilms": len(history),
+        "retrospective": retrospective(history),
+        "prospective": metrics,
+        "forecasts": public,
+    }
+    save("opening_forecasts.json", result)
+    print(
+        f"Opening model: {len(history)} historical films, "
+        f"{added} new snapshots, {len(public)} approved forecasts."
+    )
+    print("Historical comparison:", result["retrospective"])
+    print("Prospective results by days to release:", metrics)
