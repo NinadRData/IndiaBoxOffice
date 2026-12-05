@@ -16109,6 +16109,48 @@ function getFilmPageForYear(title, year) {
     : null;
 }
 
+function getFilmRowKey(title, year) {
+  if (typeof title !== 'string' || !title.trim() ||
+      !Number.isInteger(Number(year)) || Number(year) < 1) return '';
+
+  var key = catalogKey(title, Number(year));
+  var page = getFilmPageForYear(title, year);
+  var name = title.trim().toLowerCase();
+  var aliases = {
+    'kgf 2': 'kgf-2',
+    'ramayana': 'ramayana-part-1',
+    'baahubali': 'baahubali the beginning',
+    'baahubali 1': 'baahubali the beginning'
+  };
+
+  if (page && page.key &&
+      (catalogKey(page.title, Number(page.year)) === key ||
+       FILM_PAGES[name] === page || FILM_PAGES[aliases[name]] === page)) {
+    return page.key;
+  }
+
+  return getCatalogFilm(key) ? 'catalog:' + key : '';
+}
+
+function filmRowAttributes(key) {
+  if (!key) return ' style="cursor:default"';
+
+  return ' style="cursor:pointer" role="button" tabindex="0"' +
+    ' data-film-route="' + similarMovieEscape(key) + '"' +
+    ' onclick="openFilmFromRow(event)" onkeydown="openFilmFromRow(event)"';
+}
+
+function openFilmFromRow(event) {
+  if (event.type === 'keydown') {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    if (event.repeat) return;
+  }
+
+  rememberFilmRoute(event.currentTarget.dataset.filmRoute);
+  restoreFilmFromUrl();
+}
+
 // Make every film card / row clickable if it has a page
 function maybeOpenFilm(title, e) {
   var p = getFilmPage(title);
@@ -18417,7 +18459,8 @@ function renderYrTable() {
 
   table.innerHTML = data.map(function (film, index) {
     var name = escapeYearTableText(film.n);
-    var year = Number(film.y) || Number(curYr);
+        var year = Number(film.y) || Number(curYr);
+    var routeKey = getFilmRowKey(film.n, year);
     var posterId = 'yr-poster-' + curYr + '-' + index;
     var languageColor = LC[film.l] || '#888';
     var worldwide = Number(film.ww) || 0;
@@ -18433,8 +18476,8 @@ function renderYrTable() {
           ? '#facc15'
           : '#fb7185';
 
-    return '<div class="yr-result-row" data-film-name="' + name +
-      '" data-film-year="' + year + '" tabindex="0" role="button">' +
+       return '<div class="yr-result-row" data-film-name="' + name +
+      '" data-film-year="' + year + '"' + filmRowAttributes(routeKey) + '>' +
                '<div class="yr-rank' + (offset + index < 3 ? ' top-three' : '') +
           '">#' + (offset + index + 1) + '</div>' +
         '<div class="yr-film-cell">' +
@@ -18443,7 +18486,7 @@ function renderYrTable() {
           '</div>' +
           '<div class="yr-film-copy">' +
             '<div class="yr-film-title">' + name +
-                  (getFilmPageForYear(film.n, year)
+                                (routeKey
                 ? ' <span style="color:var(--gold);font-size:.55rem">●</span>'
                 : '') +
             '</div>' +
@@ -18479,27 +18522,7 @@ function renderYrTable() {
       var title = row.getAttribute('data-film-name');
       var year = Number(row.getAttribute('data-film-year'));
 
-            function openFilm() {
-        var filmPage = getFilmPageForYear(title, year);
-
-        if (!filmPage) return;
-
-        if (filmPage.prediction) {
-          showFilmPageWithPredictions(filmPage.key);
-        } else {
-          showFilmPage(filmPage.key);
-        }
-      }
-
-      row.addEventListener('click', openFilm);
-      row.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          openFilm();
-        }
-      });
-
-      var poster = row.querySelector('.yr-poster');
+                  var poster = row.querySelector('.yr-poster');
       tmdbSearch(title, year, function (result) {
         if (!result || !poster || !poster.isConnected || !result.poster) return;
         poster.style.backgroundImage = 'url("' + result.poster + '")';
@@ -18508,7 +18531,6 @@ function renderYrTable() {
     }
   );
 }
-renderYrTable();
 
 // ═══════════════════════════════════════
 // TOP GROSSERS PAGE
@@ -19040,8 +19062,9 @@ var isFiltered=ffLang!=='all'||ffDecade!=='all'||ffActor!=='all'||ffYear!=='all'
     var r=FF_SORTED.indexOf(f)+1;
     var eraCol=EC[era(f.y)]||'#888';
     var langCol=LC[f.l]||'#888';
-    var hasPg=!!getFilmPage(f.n);
-    return '<div class="ff-row" style="cursor:'+(hasPg?'pointer':'default')+'" onclick="maybeOpenFilm(\''+f.n.replace(/'/g,"\\'")+'\')">'
+        var routeKey = getFilmRowKey(f.n, f.y);
+    var hasPg = !!routeKey;
+    return '<div class="ff-row"' + filmRowAttributes(routeKey) + '>'
       +'<span class="ff-rank'+(r<=3?' t3':'')+'">'+r+'</span>'
       +'<div class="ff-info"><div class="ff-title">'+f.n+(hasPg?' <span style="font-size:.5rem;color:var(--gold);vertical-align:middle">●</span>':'')+'</div>'
       +'<div class="ff-meta"><span class="ff-dot" style="background:'+eraCol+'"></span><span style="color:'+eraCol+'">'+era(f.y)+'</span><span style="color:rgba(255,255,255,.12)">|</span><span style="color:'+langCol+'">'+f.l+'</span><span style="color:rgba(255,255,255,.12)">|</span><span>'+(f.actors||[]).slice(0,3).join(' · ')+'</span></div></div>'
@@ -19049,7 +19072,6 @@ var isFiltered=ffLang!=='all'||ffDecade!=='all'||ffActor!=='all'||ffYear!=='all'
       +'<div class="ff-num">'+f.ff+'M</div></div>';
   }).join('');
 }
-renderFF();
 
 // ═══════════════════════════════════════
 // ACTORS PAGE
@@ -19483,8 +19505,9 @@ tableEl.innerHTML =
       else if(curActorSort==='boxoffice'&&f.bo) barPct=Math.round(f.bo/maxSortVal*100);
     else if(curActorSort==='indiaNet'&&f.india) barPct=Math.round(f.india/maxSortVal*100);
       var starsHtml=f.lb?'<span class="table-stars"><span class="filled">'+'★'.repeat(Math.round(f.lb))+'</span><span class="empty">'+'★'.repeat(5-Math.round(f.lb))+'</span></span><span class="table-lb-num">'+f.lb+'</span>':'<span class="table-dim">—</span>';
-      var hasPg=!!getFilmPage(f.n);
-      return '<div class="table-row" style="cursor:'+(hasPg?'pointer':'default')+'" onclick="maybeOpenFilm(\''+f.n.replace(/'/g,"\\'")+'\')">'
+           var routeKey = getFilmRowKey(f.n, f.y);
+      var hasPg = !!routeKey;
+      return '<div class="table-row"' + filmRowAttributes(routeKey) + '>'
   +'<div><div class="table-title">'+f.n+(hasPg?' <span style="font-size:.5rem;color:var(--gold);vertical-align:middle">●</span>':'')+'</div>'+(barPct?'<div class="table-bar"><div class="table-bar-fill" style="width:'+barPct+'%"></div></div>':'')+'</div>'
   +'<div class="table-cell-r"><span class="table-yr">'+f.y+'</span></div>'
   +'<div class="table-cell-r">'+(f.ow?'<span class="table-bo">₹'+f.ow+' Cr</span>':'<span class="table-dim">—</span>')+(f.ow4?'<div style="font-size:.6rem;color:rgba(255,255,255,.35);margin-top:2px">4-day ₹'+f.ow4+' Cr</div>':'')+'</div>'
@@ -21881,6 +21904,10 @@ ACTRESS_DATA['Kareena Kapoor'] = ACTRESS_DATA_OVERRIDE_KAREENA;
 }
 
 mergeSupplementaryFilmographiesIntoFilms();
+_lookupPool = null;
+renderYrTable();
+renderFF();
+
 var actressSel = document.getElementById('actressSelect');
 Object.keys(ACTRESS_DATA).sort().forEach(function(a){
   var o = document.createElement('option'); o.value = a; o.textContent = a; actressSel.appendChild(o);
@@ -24035,6 +24062,8 @@ Object.keys(YR_DATA)
       if (typeof renderTG === 'function') {
   renderTG();
 }
+           _lookupPool = null;
+      renderYrTable();
       document.dispatchEvent(new Event('opening-weekend-data-ready'));
       console.log(
         'Sacnilk database sync:',
