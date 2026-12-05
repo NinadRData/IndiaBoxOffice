@@ -11,6 +11,8 @@ import tempfile
 import urllib.request
 from zoneinfo import ZoneInfo
 
+from sacnilk_amounts import parse_crore_amount
+
 URL = "https://www.sacnilk.com/latest-boxoffice-collection"
 OUT = pathlib.Path(__file__).parent / "data" / "sacnilk.json"
 
@@ -107,9 +109,9 @@ class Parser(html.parser.HTMLParser):
                 day = re.search(r"\bDay\s+(\d+)\s+₹", text)
 
                 if worldwide:
-                    row["worldwideGross"] = float(
-                        worldwide.group(1).replace(",", "")
-                    )
+                    gross = parse_crore_amount(worldwide.group(1))
+                    if gross is not None:
+                        row["worldwideGross"] = gross
                 if day:
                     row["reportedDay"] = int(day.group(1))
 
