@@ -4159,7 +4159,20 @@ var YR_DATA = {
   </div>
   <div class="poster-scroll" id="posterRow"></div>
 </section>
- <!-- WEEKEND BOX OFFICE: India net, Friday–Sunday -->
+<section class="home-topten" aria-labelledby="home-weekend-title">
+  <div class="home-topten-head">
+    <div class="sh">
+      <h2 id="home-weekend-title">Top 10 this weekend</h2>
+      <span id="home-weekend-period">Loading weekend collections…</span>
+    </div>
+    <button type="button" onclick="openHomeWeekendTable()">
+      Full weekend results <span aria-hidden="true">→</span>
+    </button>
+  </div>
+  <div class="poster-scroll" id="home-weekend-posters"></div>
+</section>
+
+<!-- WEEKEND BOX OFFICE: India net, Friday–Sunday -->
 <section id="weekend-box-office" style="padding:1.75rem 2rem 0">
   <h2 style="font-size:1rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5rem">
     Weekend box office
@@ -4240,6 +4253,20 @@ function paginateFilmRows(container, rows, label) {
   controls.append(previous, status, next);
   container.append(controls);
   draw();
+}
+
+function openHomeWeekendTable() {
+  var select = document.getElementById('weekend-date');
+  if (select && select.selectedIndex > 0) {
+    select.selectedIndex = 0;
+    select.dispatchEvent(new Event('change'));
+  }
+
+  var tab = document.getElementById('box-office-tab-weekend');
+  if (tab) tab.click();
+
+  var section = document.getElementById('box-office-results');
+  if (section) section.scrollIntoView({ block: 'start' });
 }
 
 (function () {
@@ -4502,6 +4529,78 @@ function paginateFilmRows(container, rows, label) {
         select.disabled = false;
       }
 
+           function renderHomeWeekend(rows, start, end) {
+        var strip = document.getElementById('home-weekend-posters');
+        var period = document.getElementById('home-weekend-period');
+        if (!strip || !period) return;
+
+        period.textContent = displayDate(start) + ' – ' +
+          displayDate(end) + ' · India net';
+        strip.replaceChildren();
+
+        if (!rows.length) {
+          strip.textContent = 'No collections reported for this weekend yet.';
+          return;
+        }
+
+        rows.slice(0, 10).forEach(function (item, index) {
+          var film = item.film;
+          var card = node('a', null, 'display:block;text-decoration:none;color:inherit');
+          card.className = 'pcard';
+          card.href = film.url;
+
+          var image = node('div', null, 'background:#28333b');
+          image.className = 'pcard-img';
+
+          var rank = node('span', '#' + (index + 1));
+          rank.className = 'pcard-num' + (index < 3 ? ' r' : '');
+
+          var title = node('div', film.title);
+          title.className = 'pcard-title';
+
+          var amount = node('div', money(item.weekend));
+          amount.className = 'pcard-amt';
+
+          var reported = node(
+            'div',
+            item.dayCount + ' of 3 days reported',
+            'font-size:.65rem;color:var(--text-dim);margin-top:.2rem'
+          );
+
+          image.appendChild(rank);
+          card.append(image, title, amount, reported);
+          strip.appendChild(card);
+
+          card.addEventListener('click', function (event) {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+            var page = getFilmPageForYear(film.title, film.year);
+            if (!page) return;
+
+            event.preventDefault();
+            if (page.prediction) showFilmPageWithPredictions(page.key);
+            else showFilmPage(page.key);
+          });
+
+          function loadPoster() {
+            if (typeof tmdbSearch !== 'function') return;
+
+            tmdbSearch(film.title, film.year, function (result) {
+              if (!card.isConnected || !result || !result.poster) return;
+              image.style.backgroundImage = 'url("' + result.poster + '")';
+              image.style.backgroundSize = 'cover';
+              image.style.backgroundPosition = 'center top';
+            });
+          }
+
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadPoster, { once: true });
+          } else {
+            loadPoster();
+          }
+        });
+      }
+
       function renderWeekend(start) {
       var friday = utcDate(start);
       var end = iso(add(friday, 2));
@@ -4547,10 +4646,12 @@ function paginateFilmRows(container, rows, label) {
         });
       });
 
-      rows.sort(function (a, b) {
+           rows.sort(function (a, b) {
         return b.weekend - a.weekend ||
           a.film.title.localeCompare(b.film.title);
       });
+
+      if (start === latestFriday) renderHomeWeekend(rows, start, end);
 
       var stale =
         Date.now() - Date.parse(tracker.updatedAt) >
@@ -23986,7 +24087,8 @@ Object.keys(YR_DATA)
     panels.forEach(function (panel, index) {
       var button = document.createElement('button');
       button.type = 'button';
-      button.textContent = panel.name;
+           button.textContent = panel.name;
+      button.id = 'box-office-tab-' + panel.name.toLowerCase();
       button.setAttribute('role', 'tab');
       button.style.cssText =
         'border:0;border-radius:999px;padding:.65rem 1.1rem;' +
