@@ -15727,7 +15727,8 @@ if (t === 'kgf 2') return FILM_PAGES['kgf-2'] || null;
   }
 
   // Keep Baahubali Part 1 and Part 2 separate in partial title matches.
-  var isPart1 = t.indexOf('beginning') >= 0 || t.indexOf('part 1') >= 0 || /baahubali\s*1\b/.test(t) || t === 'baahubali';
+   var isPart1 = t.indexOf('beginning') >= 0 || t.indexOf('part 1') >= 0 || /baahubali\s*1\b/.test(t) || t === 'baahubali';
+  var isPart2 = t.indexOf('conclusion') >= 0 || t.indexOf('part 2') >= 0 || /baahubali\s*2\b/.test(t);
 
   if(isPart1 && !isPart2) {
     if(FILM_PAGES['baahubali the beginning']) return FILM_PAGES['baahubali the beginning'];
