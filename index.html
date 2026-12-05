@@ -11,8 +11,8 @@ F<!DOCTYPE html>
 :root{--gold:#F5C518;--blue:#4fc3f7;--purple:#c084fc;--green:#22c55e;--orange:#f97316;--bg:#0a0a0a;--bg2:#111;--bg3:#161616;--border:rgba(255,255,255,0.08);--dim:rgba(255,255,255,0.55);--text:#fff;--text-dim:rgba(255,255,255,0.55);--text-muted:rgba(255,255,255,0.25);--nav-bg:rgba(0,0,0,0.92)}
 body.light{--bg:#f0f0f0;--bg2:#e4e4e4;--bg3:#d8d8d8;--border:rgba(0,0,0,0.1);--dim:rgba(0,0,0,0.6);--text:#111;--text-dim:rgba(0,0,0,0.6);--text-muted:rgba(0,0,0,0.35);--nav-bg:rgba(240,240,240,0.95)}
 body.light{background:var(--bg);color:var(--text)}
-body.light nav{background:var(--nav-bg);border-bottom:1px solid var(--border)}
-body.light .nav-links a{color:rgba(0,0,0,0.45)}
+body.light #site-nav{background:var(--nav-bg);border-bottom:1px solid var(--border)}
+  body.light .nav-links a{color:rgba(0,0,0,0.45)}
 body.light .nav-links a:hover,body.light .nav-links a.active{color:#000}
 body.light .stat-card,body.light .chart-box,body.light .rec-row,body.light .ff-row,body.light .table-row,body.light .pcard-title,body.light .pcard-amt{color:var(--text)}
 body.light .pcard-img{filter:brightness(0.92)}
@@ -141,8 +141,7 @@ body.light [id^="page-film-"] [style*="min-height:300px"] [style*="color:rgba(25
 body.light [id^="page-film-"] [style*="min-height:340px"] [style*="color:rgba(255,255,255"]{color:inherit!important}
 html{scroll-behavior:smooth}
 body{font-family:'Barlow',sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.9rem 2rem;background:rgba(0,0,0,.92);backdrop-filter:blur(8px)}
-.nav-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.1rem;color:#fff;cursor:pointer;user-select:none}
+#site-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.9rem 2rem;background:rgba(0,0,0,.92);backdrop-filter:blur(8px)}.nav-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.1rem;color:#fff;cursor:pointer;user-select:none}
 .nav-logo span{color:var(--gold)}
 .nav-links{display:flex;gap:1.75rem;list-style:none}
 .nav-links a{font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s;cursor:pointer}
@@ -283,7 +282,7 @@ body {
   transition: background-color 220ms ease, color 220ms ease;
 }
 
-nav {
+#site-nav {
   background: var(--nav-bg) !important;
   transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
 }
@@ -2443,7 +2442,7 @@ body.light #page-main .home-topten .pcard-amt { color: rgba(255,255,255,.56) !im
 </head>
 <body>
 
-<nav>
+<nav id="site-nav">
   <div class="nav-logo" onclick="showPage('main')">Box Office <span>India</span></div>
   <ul class="nav-links">
     <li><a onclick="showPage('main')" id="nav-main" class="active">Home</a></li>
@@ -4171,6 +4170,13 @@ var YR_DATA = {
     Loading collections…
   </p>
 
+    <label for="weekend-date" style="display:inline-block;margin:0 .5rem .75rem 0">
+    Weekend
+  </label>
+  <select id="weekend-date" class="lf" style="margin-bottom:.75rem" disabled>
+    <option value="">Loading weekends…</option>
+  </select>
+
   <div id="weekend-results"
        style="overflow-x:auto;border:1px solid var(--border);border-radius:8px">
   </div>
@@ -4398,13 +4404,15 @@ function paginateFilmRows(container, rows, label) {
     return number > 0 ? number : null;
   }
 
-  Promise.all([
+    Promise.all([
     fetchJson('data/tracker.json', true),
-    fetchJson('data/discovered.json', false)
+    fetchJson('data/discovered.json', false),
+    fetchJson('data/historical.json', false)
   ])
     .then(function (sources) {
       var tracker = sources[0];
       var discovered = sources[1];
+      var historical = sources[2];
 
       if (
         !tracker ||
@@ -4448,15 +4456,54 @@ function paginateFilmRows(container, rows, label) {
         });
       }
 
+           if (historical && Array.isArray(historical.films)) {
+        historical.films.forEach(function (film) {
+          if (film && typeof film.title === 'string' &&
+              /^https:\/\/www\.sacnilk\.com\/movie\/[A-Za-z0-9_-]+$/.test(film.url || '') &&
+              !films[film.url] && Array.isArray(film.days)) {
+            films[film.url] = film;
+          }
+        });
+      }
+
       var today = indiaToday();
       var now = utcDate(today);
+      var latestFriday = iso(add(now, -((now.getUTCDay() + 2) % 7)));
+      var available = new Set([latestFriday]);
+      var daysByFilm = Object.create(null);
+      var select = document.getElementById('weekend-date');
 
-      var friday = add(
-        now,
-        -((now.getUTCDay() + 2) % 7)
-      );
+      Object.keys(films).forEach(function (url) {
+        var days = validDays(films[url]);
+        daysByFilm[url] = days;
 
-      var start = iso(friday);
+        Object.keys(days).forEach(function (day) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day > today) return;
+
+          var date = utcDate(day);
+          if (!Number.isFinite(date.getTime()) || iso(date) !== day) return;
+
+          var weekday = date.getUTCDay();
+          if (weekday === 5 || weekday === 6 || weekday === 0) {
+            available.add(iso(add(date, -((weekday + 2) % 7))));
+          }
+        });
+      });
+
+      if (select) {
+        select.replaceChildren();
+        Array.from(available).sort().reverse().forEach(function (start) {
+          var option = document.createElement('option');
+          option.value = start;
+          option.textContent =
+            displayDate(start) + ' – ' + displayDate(iso(add(utcDate(start), 2)));
+          select.appendChild(option);
+        });
+        select.disabled = false;
+      }
+
+      function renderWeekend(start) {
+      var friday = utcDate(start);
       var end = iso(add(friday, 2));
       var previousStart = iso(add(friday, -7));
       var previousEnd = iso(add(friday, -5));
@@ -4467,8 +4514,7 @@ function paginateFilmRows(container, rows, label) {
 
         if (!film || typeof film.title !== 'string') return;
 
-        var days = validDays(film);
-
+                var days = daysByFilm[url];
         var current = periodTotal(days, start, end);
         var previous = periodTotal(
           days,
@@ -4510,12 +4556,13 @@ function paginateFilmRows(container, rows, label) {
         Date.now() - Date.parse(tracker.updatedAt) >
         48 * 60 * 60 * 1000;
 
-      meta.textContent =
+           meta.textContent =
         displayDate(start) + ' – ' + displayDate(end) +
         ' · India net · Source-reported estimates' +
-        ' · Tracker updated ' +
-        new Date(tracker.updatedAt).toLocaleString() +
-        (stale ? ' · Data may be out of date' : '');
+        (start === latestFriday
+          ? ' · Tracker updated ' + new Date(tracker.updatedAt).toLocaleString() +
+            (stale ? ' · Data may be out of date' : '')
+          : ' · Archived reports · Film coverage may be incomplete');
 
       results.replaceChildren();
 
@@ -4689,8 +4736,17 @@ function paginateFilmRows(container, rows, label) {
       });
 
             table.appendChild(tbody);
-      results.appendChild(table);
+           results.appendChild(table);
       paginateFilmRows(results, Array.from(tbody.rows), 'Weekend box office');
+      }
+
+      if (select) {
+        select.addEventListener('change', function () {
+          if (available.has(select.value)) renderWeekend(select.value);
+        });
+      }
+
+      renderWeekend(latestFriday);
     })
     .catch(function (error) {
       console.warn('Weekend chart unavailable:', error);
