@@ -316,8 +316,9 @@ def main():
         slug = url.rsplit("/", 1)[-1]
 
         try:
+            movie_html = fetch(url, HOST + "/movie/")
             parser = ReportLinks(slug)
-            parser.feed(fetch(url, HOST + "/movie/"))
+            parser.feed(movie_html)
 
         except (OSError, ValueError, UnicodeError) as error:
             print(
@@ -358,6 +359,34 @@ def main():
                 and isinstance(day.get("day"), int)
             )
         }
+
+                if age <= 14 and reported_days:
+            latest_day = max(reported_days)
+            amount = extract_worldwide(
+                movie_html, latest_day, allow_prose=False
+            )
+            current = next(
+                (point for point in existing["points"]
+                 if point["day"] == latest_day),
+                None,
+            )
+            if (
+                amount is not None
+                and isinstance(film.get("indiaNet"), (int, float))
+                and amount >= film["indiaNet"]
+                and (current is None or current.get("reportUrl") == url)
+            ):
+                point = {
+                    "day": latest_day,
+                    "worldwideGross": amount,
+                    "reportUrl": url,
+                    "fetchedAt": now.isoformat(),
+                }
+                if current is None:
+                    existing["points"].append(point)
+                    existing["points"].sort(key=lambda point: point["day"])
+                else:
+                    current.update(point)
 
         available = sorted(set(parser.links) & reported_days)
 
