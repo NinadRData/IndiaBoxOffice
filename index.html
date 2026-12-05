@@ -16931,6 +16931,10 @@ renderSimilarMoviesHTML(page) +
   document.querySelectorAll('[id^="page-film-"]').forEach(function(el){ el.parentNode.removeChild(el); });
   
 window.addEventListener('popstate', function(e) {
+  if (!e.state || !e.state.filmKey) {
+    if (restoreSectionFromUrl()) return;
+  }
+
   var film = document.querySelector('[id^="page-film-"].active');
   if (film) {
     film.classList.remove('active');
@@ -17123,9 +17127,70 @@ function handleGlobalSearch(q) {
 // ═══════════════════════════════════════
 // NAVIGATION
 // ═══════════════════════════════════════
-function showPage(p) {
-  var page = document.getElementById('page-' + p);
+var siteSectionRoutes = {
+  main: 'home',
+  topgrossers: 'top-grossers',
+  footfalls: 'footfalls',
+  actors: 'actors',
+  actresses: 'actresses',
+  directors: 'directors',
+  tracking: 'tracking',
+  records: 'records',
+  predictions: 'schedule',
+  compare: 'compare',
+  action: 'analysis',
+  lookup: 'lookup'
+};
+
+function restoreSectionFromUrl() {
+  var hash = window.location.hash;
+  var section = Object.keys(siteSectionRoutes).find(function (name) {
+    return hash === '#/' + siteSectionRoutes[name];
+  });
+
+  if (!hash) section = 'main';
+  if (!section) return false;
+
+  var pageId = section === 'directors' ? 'actresses' : section;
+  var active = document.getElementById('page-' + pageId);
+  var peopleTab = section === 'directors' ? 'director' : 'actress';
+  var needsTab = pageId === 'actresses' && curCelebTab !== peopleTab;
+
+  if (!active || !active.classList.contains('active') || needsTab) {
+    showPage(section, true);
+  }
+
+  return true;
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  Object.keys(siteSectionRoutes).forEach(function (section) {
+    var link = document.getElementById('nav-' + section);
+    if (!link || !link.closest('#site-nav')) return;
+
+    link.href = '#/' + siteSectionRoutes[section];
+    link.removeAttribute('onclick');
+  });
+
+  restoreSectionFromUrl();
+});
+
+window.addEventListener('hashchange', function () {
+  if (!history.state || !history.state.filmKey) restoreSectionFromUrl();
+});
+
+function showPage(p, fromHistory) {
+  var pageId = p === 'directors' ? 'actresses' : p;
+  var page = document.getElementById('page-' + pageId);
   if (!page) return;
+
+  var route = siteSectionRoutes[p];
+  if (!fromHistory && route) {
+    var hash = '#/' + route;
+    if (window.location.hash !== hash || (history.state && history.state.filmKey)) {
+      history.pushState({ section: p }, '', hash);
+    }
+  }
 
   document.querySelectorAll('.page').forEach(function (element) {
     element.classList.remove('active');
@@ -17136,9 +17201,15 @@ function showPage(p) {
     link.classList.remove('active');
   });
 
-var navId = (p === 'actors' || p === 'actresses') ? 'nav-people' : 'nav-' + p;
+  var navId = (p === 'actors' || pageId === 'actresses') ? 'nav-people' : 'nav-' + p;
   var navLink = document.getElementById(navId);
   if (navLink) navLink.classList.add('active');
+
+  if (pageId === 'actresses') {
+    var peopleTab = p === 'directors' ? 'director' : 'actress';
+    var tab = document.getElementById('celeb-tab-' + peopleTab);
+    if (tab) setCelebTab(peopleTab, tab, true);
+  }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
   setTimeout(loadAllPosters, 100);
@@ -21460,7 +21531,12 @@ var curActressSort = 'year';
 var curDirSort = 'year';
 var curCelebTab = 'actress';
 
-function setCelebTab(tab, btn) {
+function setCelebTab(tab, btn, fromRoute) {
+  if (!fromRoute) {
+    showPage(tab === 'director' ? 'directors' : 'actresses');
+    return;
+  }
+
   curCelebTab = tab;
   document.querySelectorAll('[id^="celeb-tab-"]').forEach(function(b){ b.classList.remove('on'); });
   btn.classList.add('on');
@@ -21493,10 +21569,7 @@ function openPeopleType(type) {
     return;
   }
 
-  showPage('actresses');
-
-  var tab = document.getElementById('celeb-tab-' + type);
-  if (tab) setCelebTab(type, tab);
+    showPage(type === 'director' ? 'directors' : 'actresses');
 
   var searchInput = document.getElementById(type + 'Search-input');
   if (searchInput) searchInput.focus();
