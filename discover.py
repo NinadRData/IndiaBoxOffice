@@ -8,8 +8,6 @@ import tempfile
 import time
 import urllib.request
 from zoneinfo import ZoneInfo
-
-from sacnilk_amounts import parse_crore_amount
 from tracker import DayParser
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -258,19 +256,9 @@ def main():
                 html,
             )
 
-            worldwide = re.search(
-                r'ds-hero-fig__lbl">Worldwide gross[^<]*</span>\s*'
-                r'<span class="ds-hero-fig__v">\s*₹\s*'
-                r'([\d,]+(?:\.\d+)?)\s*(crores?|cr|lakhs?|l)\b',
-                html,
-                re.IGNORECASE,
-            )
-
-            worldwide_crore = cache.get(url, {}).get("worldwideGross")
-            if worldwide:
-                worldwide_crore = parse_crore_amount(
-                    worldwide.group(1), worldwide.group(2)
-                )
+            previous = cache.get(url, {})
+            if previous.get("worldwideGrossDay") != days[-1]["day"]:
+                previous = {}
 
             if not net:
                 continue
@@ -284,7 +272,9 @@ def main():
                 "url": url,
                 "release": release,
                 "indiaNet": float(net.group(1).replace(",", "")),
-                "worldwideGross": worldwide_crore,
+                "worldwideGross": previous.get("worldwideGross"),
+                "worldwideGrossDay": previous.get("worldwideGrossDay"),
+                "worldwideGrossSource": previous.get("worldwideGrossSource"),
                 "budget": budget,
                 "budgetSource": url if budget is not None else None,
                 "overseasGross": overseas,
