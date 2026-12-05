@@ -4176,7 +4176,66 @@ var YR_DATA = {
   </div>
 </section>
 
+<style>
+  .film-pager-hidden { display: none !important; }
+</style>
 <script>
+function paginateFilmRows(container, rows, label) {
+  var pageSize = 10;
+  var page = 1;
+  var count = Math.ceil(rows.length / pageSize);
+  if (count <= 1) return;
+
+  var controls = document.createElement('nav');
+  controls.setAttribute('aria-label', label + ' pages');
+  controls.style.cssText = 'padding:.75rem;text-align:center';
+
+  var previous = document.createElement('button');
+  previous.type = 'button';
+  previous.className = 'lf';
+  previous.textContent = '← Previous';
+
+  var next = document.createElement('button');
+  next.type = 'button';
+  next.className = 'lf';
+  next.textContent = 'Next →';
+
+  var status = document.createElement('span');
+  status.setAttribute('aria-live', 'polite');
+  status.style.cssText = 'display:inline-block;padding:0 .75rem';
+
+  function draw() {
+    var start = (page - 1) * pageSize;
+    var end = Math.min(start + pageSize, rows.length);
+
+    rows.forEach(function (row, index) {
+      row.classList.toggle('film-pager-hidden', index < start || index >= end);
+    });
+
+    status.textContent = (start + 1) + '–' + end + ' of ' + rows.length;
+    previous.disabled = page === 1;
+    next.disabled = page === count;
+  }
+
+  previous.addEventListener('click', function () {
+    if (page > 1) {
+      page--;
+      draw();
+    }
+  });
+
+  next.addEventListener('click', function () {
+    if (page < count) {
+      page++;
+      draw();
+    }
+  });
+
+  controls.append(previous, status, next);
+  container.append(controls);
+  draw();
+}
+
 (function () {
   var meta = document.getElementById('weekend-meta');
   var results = document.getElementById('weekend-results');
@@ -4629,8 +4688,9 @@ var YR_DATA = {
         tbody.appendChild(tr);
       });
 
-      table.appendChild(tbody);
+            table.appendChild(tbody);
       results.appendChild(table);
+      paginateFilmRows(results, Array.from(tbody.rows), 'Weekend box office');
     })
     .catch(function (error) {
       console.warn('Weekend chart unavailable:', error);
@@ -4726,7 +4786,16 @@ var YR_DATA = {
       <div style="font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.22);text-align:right">Worldwide</div>
       <div style="font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.22);text-align:right">Studio</div>
     </div>
-    <div id="yr-table"></div>
+       <div id="yr-table"></div>
+    <nav id="yr-pagination" aria-label="Yearly box office pages"
+         style="text-align:center;padding:1rem 0" hidden>
+      <button type="button" class="lf" id="yr-prev"
+              onclick="changeYrPage(-1)">← Previous</button>
+      <span id="yr-page-status" aria-live="polite"
+            style="display:inline-block;padding:0 .75rem"></span>
+      <button type="button" class="lf" id="yr-next"
+              onclick="changeYrPage(1)">Next →</button>
+    </nav>
     <div style="font-size:.65rem;color:rgba(255,255,255,.2);padding:.75rem 8px 2rem;border-top:0.5px solid rgba(255,255,255,.06);margin-top:4px">* Figures are approximate. India Net = domestic theatrical nett. Worldwide includes overseas gross.</div>
   <footer>Box Office India · All figures approximate · Data through April 2026</footer>
 </div>
@@ -17793,6 +17862,14 @@ document.addEventListener('opening-weekend-data-ready', function () {
 });
 
 // Yearly table
+var yrPage = 1;
+var YR_PAGE_SIZE = 20;
+
+function changeYrPage(direction) {
+  yrPage += direction;
+  renderYrTable();
+}
+
 var curYr = new Intl.DateTimeFormat('en-US', {
   timeZone: 'Asia/Kolkata',
   year: 'numeric'
@@ -17823,8 +17900,9 @@ var curYr = new Intl.DateTimeFormat('en-US', {
     );
   });
 })();
-  function setYrTab(yr,btn){
+ function setYrTab(yr,btn){
   curYr=yr;
+  yrPage=1;
   document.querySelectorAll('#yr-tabs .lf').forEach(function(b){b.classList.remove('on');});
   btn.classList.add('on');
   renderYrTable();
@@ -17909,11 +17987,8 @@ function getYearFilms(yr) {
       return merged;
     });
 
-  results.sort(function(a,b){ return (b.ww||0)-(a.ww||0); });
-var limit = (Number(yr) >= 2025)
-  ? results.length
-    : (yr === '2020' || yr === '2021') ? 5 : 15;
-  return results.slice(0, limit);
+   results.sort(function(a,b){ return (b.ww||0)-(a.ww||0); });
+  return results;
 }
 
 function escapeYearTableText(value) {
@@ -17932,12 +18007,22 @@ function renderYrTable() {
   var table = document.getElementById('yr-table');
   if (!table) return;
 
-  var data = getYearFilms(curYr);
-  var maxWW = data.length
-    ? Math.max.apply(null, data.map(function (film) {
-        return Number(film.ww) || 0;
-      })) || 1
-    : 1;
+   var allFilms = getYearFilms(curYr);
+  var pageCount = Math.max(1, Math.ceil(allFilms.length / YR_PAGE_SIZE));
+  yrPage = Math.max(1, Math.min(yrPage, pageCount));
+
+  var offset = (yrPage - 1) * YR_PAGE_SIZE;
+  var data = allFilms.slice(offset, offset + YR_PAGE_SIZE);
+  var maxWW = allFilms.length ? Number(allFilms[0].ww) || 1 : 1;
+
+  var pagination = document.getElementById('yr-pagination');
+  if (pagination) {
+    pagination.hidden = pageCount <= 1;
+    document.getElementById('yr-prev').disabled = yrPage === 1;
+    document.getElementById('yr-next').disabled = yrPage === pageCount;
+    document.getElementById('yr-page-status').textContent =
+      'Page ' + yrPage + ' of ' + pageCount;
+  }
 
   table.innerHTML = data.map(function (film, index) {
     var name = escapeYearTableText(film.n);
@@ -17959,8 +18044,8 @@ function renderYrTable() {
 
     return '<div class="yr-result-row" data-film-name="' + name +
       '" data-film-year="' + year + '" tabindex="0" role="button">' +
-        '<div class="yr-rank' + (index < 3 ? ' top-three' : '') +
-          '">#' + (index + 1) + '</div>' +
+               '<div class="yr-rank' + (offset + index < 3 ? ' top-three' : '') +
+          '">#' + (offset + index + 1) + '</div>' +
         '<div class="yr-film-cell">' +
           '<div class="yr-poster" id="' + posterId + '">' +
             '<span>' + escapeYearTableText((film.n || '?').slice(0, 1)) + '</span>' +
