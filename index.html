@@ -16252,7 +16252,7 @@ function showFilmPageWithPredictions(key) {
       '<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(245,197,24,.09) 0%,transparent 65%)"></div>' +
       '<div style="position:relative;max-width:960px;margin:0 auto;width:100%">' +
         '<div style="display:flex;align-items:center;gap:8px;margin-bottom:.75rem;flex-wrap:wrap">' +
-          '<button onclick="history.back()" style="font-family:\'Barlow\',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:3px 11px;border-radius:2px;border:0.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);cursor:pointer">← Back</button>' +
+          '<button onclick="closeFilmRoute()" style="font-family:\'Barlow\',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:3px 11px;border-radius:2px;border:0.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);cursor:pointer">← Back</button>' +
           '<span style="font-size:.62rem;font-weight:700;padding:2px 9px;border-radius:2px;background:'+statusCol+'22;border:0.5px solid '+statusCol+'55;color:'+statusCol+'">'+statusLabel+'</span>' +
           '<span style="font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:'+langCol+';font-weight:600">'+p.lang+'</span>' +
           '<span style="font-size:.6rem;color:rgba(255,255,255,.2)">·</span><span style="font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35)">'+p.year+'</span>' +
@@ -16579,8 +16579,7 @@ renderSimilarMoviesHTML(p) +
 
   document.body.appendChild(div);
    loadSimilarMoviePosters(div);         
-  window._lastPage = document.querySelector('.page.active');
-  history.pushState({filmKey: key}, '', '');
+    rememberFilmRoute(key);
   document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   div.classList.add('active');
   document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.remove('active');});
@@ -16635,7 +16634,7 @@ var maxTL = Math.max.apply(null, page.timeline.map(function (t) {
       '<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(192,132,252,.13) 0%,transparent 65%)"></div>' +
       '<div style="position:relative;max-width:920px;margin:0 auto;width:100%">' +
         '<div style="display:flex;align-items:center;gap:8px;margin-bottom:.75rem;flex-wrap:wrap">' +
-          '<button onclick="history.back()" style="font-family:\'Barlow\',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:3px 11px;border-radius:2px;border:0.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);cursor:pointer" onmouseover="this.style.background=\'rgba(255,255,255,.12)\'" onmouseout="this.style.background=\'rgba(255,255,255,.06)\'">← Back</button>' +
+          '<button onclick="closeFilmRoute()" style="font-family:\'Barlow\',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:3px 11px;border-radius:2px;border:0.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);cursor:pointer" onmouseover="this.style.background=\'rgba(255,255,255,.12)\'" onmouseout="this.style.background=\'rgba(255,255,255,.06)\'">← Back</button>' +
           '<span style="font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:'+langCol+';font-weight:600">'+page.lang+'</span>' +
           '<span style="font-size:.6rem;color:rgba(255,255,255,.2)">·</span>' +
           '<span style="font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35)">'+page.year+'</span>' +
@@ -16930,18 +16929,84 @@ renderSimilarMoviesHTML(page) +
   // Always remove any stale film pages on script init
   document.querySelectorAll('[id^="page-film-"]').forEach(function(el){ el.parentNode.removeChild(el); });
   
-window.addEventListener('popstate', function(e) {
-  if (!e.state || !e.state.filmKey) {
-    if (restoreSectionFromUrl()) return;
+var pendingFilmHash = '';
+
+function rememberFilmRoute(key) {
+  var hash = '#/film/' + encodeURIComponent(key);
+
+  // Data refreshes can reopen the same film. Keep one history entry.
+  if (window.location.hash === hash) return;
+
+  history.pushState({ filmKey: key, openedOnSite: true }, '', hash);
+}
+
+function closeFilmRoute() {
+  if (history.state && history.state.openedOnSite) {
+    history.back();
+    return;
   }
 
-  var film = document.querySelector('[id^="page-film-"].active');
-  if (film) {
-    film.classList.remove('active');
-    if(window._lastPage) window._lastPage.classList.add('active');
-    else document.getElementById('page-main').classList.add('active');
+  // A visitor who opened a shared film URL can go straight to Home.
+  history.replaceState({ section: 'main' }, '', '#/home');
+  showPage('main', true);
+}
+
+function restoreFilmFromUrl() {
+  var hash = window.location.hash;
+  var match = /^#\/film\/([^/]+)$/.exec(hash);
+  if (!match) return false;
+  if (pendingFilmHash === hash) return true;
+
+  var key;
+  try {
+    key = decodeURIComponent(match[1]);
+  } catch (error) {
+    key = '';
   }
-});
+
+  function openIfAvailable() {
+    if (!key) return false;
+
+    var active = document.getElementById('page-film-' + key);
+    if (active && active.classList.contains('active')) return true;
+
+    var page = Object.keys(FILM_PAGES).map(function (pageKey) {
+      return FILM_PAGES[pageKey];
+    }).find(function (film) {
+      return film && film.key === key;
+    });
+
+    if (!page) return false;
+
+    if (page.prediction) showFilmPageWithPredictions(key);
+    else showFilmPage(key);
+    return true;
+  }
+
+  if (openIfAvailable()) return true;
+
+  pendingFilmHash = hash;
+  Promise.resolve(window.autoFilmPagesReady)
+    .catch(function () {})
+    .then(function () {
+      if (pendingFilmHash === hash) pendingFilmHash = '';
+      if (window.location.hash !== hash || openIfAvailable()) return;
+
+      showPage('lookup', true);
+      var results = document.getElementById('lookup-results');
+      if (results) {
+        results.textContent = 'This film page is unavailable. Try searching by title.';
+      }
+    });
+
+  return true;
+}
+
+function restoreSiteFromUrl() {
+  if (!restoreFilmFromUrl()) restoreSectionFromUrl();
+}
+
+window.addEventListener('popstate', restoreSiteFromUrl);
 
 function setBOView(view, uid) {
   var daily   = document.getElementById('viewDaily_'+uid);
@@ -17172,12 +17237,10 @@ document.addEventListener('DOMContentLoaded', function () {
     link.removeAttribute('onclick');
   });
 
-  restoreSectionFromUrl();
+    restoreSiteFromUrl();
 });
 
-window.addEventListener('hashchange', function () {
-  if (!history.state || !history.state.filmKey) restoreSectionFromUrl();
-});
+window.addEventListener('hashchange', restoreSiteFromUrl);
 
 function showPage(p, fromHistory) {
   var pageId = p === 'directors' ? 'actresses' : p;
