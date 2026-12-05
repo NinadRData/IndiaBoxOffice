@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-05T03:37:23.259323+00:00",
+  "updatedAt": "2026-12-05T03:54:10.578319+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -454,6 +454,66 @@
         "thriller"
       ],
       "fetchedAt": "2026-12-05T03:37:23.259323+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Bachelor_Party_Deux_2026",
+      "year": 2026,
+      "title": "Bachelor Party D'eux",
+      "tmdbId": 1533928,
+      "genres": [
+        "action",
+        "comedy",
+        "crime"
+      ],
+      "fetchedAt": "2026-12-05T03:54:10.578319+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Bhogi_2026",
+      "year": 2026,
+      "title": "Bhogi",
+      "tmdbId": 1450342,
+      "genres": [
+        "action",
+        "drama"
+      ],
+      "fetchedAt": "2026-12-05T03:54:10.578319+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Karthikeya_2_2021",
+      "year": 2022,
+      "title": "Karthikeya 2",
+      "tmdbId": 894762,
+      "genres": [
+        "action",
+        "adventure",
+        "mystery",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-05T03:54:10.578319+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Manjummel_Boys_2024",
+      "year": 2024,
+      "title": "Manjummel Boys",
+      "tmdbId": 1069945,
+      "genres": [
+        "adventure",
+        "drama",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-05T03:54:10.578319+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Marco_2024",
+      "year": 2024,
+      "title": "Marco",
+      "tmdbId": 1186350,
+      "genres": [
+        "action",
+        "crime",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-05T03:54:10.578319+00:00"
     }
   ]
 }
