@@ -184,12 +184,14 @@
           seen[point.day]
         ) return;
 
-        if (
-          typeof point.reportUrl !== 'string' ||
-          !/^https:\/\/www\.sacnilk\.com\/quicknews\/[A-Za-z0-9_-]+$/.test(
-            point.reportUrl
-          )
-        ) return;
+        var isMovieSummary = point.reportUrl === film.url &&
+          /^https:\/\/www\.sacnilk\.com\/movie\/[A-Za-z0-9_-]+$/.test(film.url);
+        var isDailyReport =
+          /^https:\/\/www\.sacnilk\.com\/quicknews\/[A-Za-z0-9_-]+$/.test(
+            point.reportUrl || ''
+          );
+
+        if (!isMovieSummary && !isDailyReport) return;
 
         seen[point.day] = true;
 
