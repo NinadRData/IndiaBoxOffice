@@ -193,9 +193,17 @@ def main():
 
             worldwide = re.search(
                 r'ds-hero-fig__lbl">Worldwide gross[^<]*</span>\s*'
-                r'<span class="ds-hero-fig__v">₹\s*([\d,.]+)',
+                r'<span class="ds-hero-fig__v">\s*₹\s*'
+                r'([\d,]+(?:\.\d+)?)\s*(crores?|cr|lakhs?|l)\b',
                 html,
+                re.IGNORECASE,
             )
+
+            worldwide_crore = cache.get(url, {}).get("worldwideGross")
+            if worldwide:
+                amount = float(worldwide.group(1).replace(",", ""))
+                unit = worldwide.group(2).lower()
+                worldwide_crore = amount / 100 if unit in {"l", "lakh", "lakhs"} else amount
 
             if not net:
                 continue
@@ -207,9 +215,7 @@ def main():
                 "url": url,
                 "release": release,
                 "indiaNet": float(net.group(1).replace(",", "")),
-                "worldwideGross": (
-                    float(worldwide.group(1).replace(",", ""))
-                    if worldwide else None
+                "worldwideGross": worldwide_crore,
                 ),
                 "days": days,
                 "fetchedAt": dt.datetime.now(
