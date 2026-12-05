@@ -489,7 +489,7 @@
         !Array.isArray(FILMS) ||
         typeof FILM_PAGES === 'undefined'
       ) return;
-           var reportedBudgets = Object.create(null);
+        var reportedAmounts = Object.create(null);
 
       data.films.forEach(function (film) {
         if (!film || !Number.isInteger(film.year) ||
@@ -497,20 +497,23 @@
           return;
         }
 
-        var budgetKey = film.url + '|' + film.year;
-        if (Object.prototype.hasOwnProperty.call(reportedBudgets, budgetKey)) {
-          reportedBudgets[budgetKey] = null;
+        var sourceKey = film.url + '|' + film.year;
+        if (Object.prototype.hasOwnProperty.call(reportedAmounts, sourceKey)) {
+          reportedAmounts[sourceKey] = null;
           return;
         }
 
-        reportedBudgets[budgetKey] =
-          Number.isFinite(film.budget) && film.budget > 0 &&
-          film.budgetSource === film.url
-            ? { amount: film.budget, source: film.budgetSource }
-            : null;
+        reportedAmounts[sourceKey] = {
+          budget: Number.isFinite(film.budget) && film.budget > 0 &&
+            film.budgetSource === film.url ? film.budget : null,
+          overseasGross: Number.isFinite(film.overseasGross) &&
+            film.overseasGross > 0 &&
+            film.overseasGrossSource === film.url ? film.overseasGross : null,
+          source: film.url
+        };
       });
 
-      window.reportedSacnilkBudgets = reportedBudgets;
+      window.reportedSacnilkAmounts = reportedAmounts;
 
       var selectedDaily = Object.create(null);
 
