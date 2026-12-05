@@ -21290,63 +21290,84 @@ Object.keys(ACTRESS_DATA).sort().forEach(function(a){
   var o = document.createElement('option'); o.value = a; o.textContent = a; actressSel.appendChild(o);
 });
 function buildDirectorFilmographiesFromEntries() {
-  var films = lookupPool();
+  var groups = Object.create(null);
 
-  films.forEach(function (film) {
-    var director = String(film.director || '').trim();
-    if (!director || !film.n || !film.y) return;
+  function directorName(value) {
+    var name = String(value || '').trim().replace(/\s+/g, ' ');
+    var key = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+    return key === 'armurugadoss' ? 'A. R. Murugadoss' : name;
+  }
 
-    if (!DIRECTOR_DATA[director]) DIRECTOR_DATA[director] = [];
+  function filmTitle(value, year) {
+    var title = String(value || '').trim();
+    var key = title.toLowerCase().replace(/[^a-z0-9]/g, '');
 
+    if (year === 2023 &&
+        (key === 'gadar2' || key === 'gadar2thekathacontinues')) {
+      return 'Gadar 2';
+    }
+
+    return title;
+  }
+
+  function merge(director, film, overwrite) {
+    if (!film) return;
+
+    var name = directorName(director);
     var year = Number(film.y);
-    var existing = DIRECTOR_DATA[director].find(function (row) {
-      return String(row.n || '').trim().toLowerCase() ===
-          String(film.n).trim().toLowerCase() &&
-        Number(row.y) === year;
-    });
+    var title = filmTitle(film.n, year);
+    if (!name || !title || !Number.isInteger(year) || year <= 0) return;
 
-    var row = {
-      n: film.n,
-      y: year,
-      bo: film.ww != null && isFinite(Number(film.ww)) ? Number(film.ww) : null,
-      ff: film.ff != null && isFinite(Number(film.ff)) ? Number(film.ff) : null,
-      lb: film.lb != null && isFinite(Number(film.lb)) ? Number(film.lb) : null
+    if (!groups[name]) groups[name] = Object.create(null);
+    var key = title.toLowerCase() + '|' + year;
+    var row = groups[name][key];
+
+    if (!row) {
+      row = groups[name][key] = {
+        n: title, y: year, bo: null, ff: null, lb: null
+      };
+    }
+
+    var values = {
+      bo: film.ww != null ? film.ww : film.bo,
+      ff: film.ff,
+      lb: film.lb
     };
 
-    if (!existing) {
-      DIRECTOR_DATA[director].push(row);
-    } else {
-      if (row.bo != null) existing.bo = row.bo;
-      if (row.ff != null) existing.ff = row.ff;
-      if (row.lb != null) existing.lb = row.lb;
-    }
+    Object.keys(values).forEach(function (field) {
+      var value = values[field];
+      if (value != null && value !== '' && isFinite(Number(value)) &&
+          (overwrite || row[field] == null)) {
+        row[field] = Number(value);
+      }
+    });
+  }
+
+  Object.keys(DIRECTOR_DATA).forEach(function (director) {
+    (DIRECTOR_DATA[director] || []).forEach(function (film) {
+      merge(director, film, false);
+    });
+  });
+
+  lookupPool().forEach(function (film) {
+    if (film) merge(film.director, film, true);
+  });
+
+  // The master catalog supplies credits and fills gaps in the combined view.
+  FILMS.forEach(function (film) {
+    if (film) merge(film.director, film, false);
   });
 
   Object.keys(DIRECTOR_DATA).forEach(function (director) {
-    var seenFilms = {};
-    var uniqueFilms = [];
+    delete DIRECTOR_DATA[director];
+  });
 
-    (DIRECTOR_DATA[director] || []).forEach(function (film) {
-      var filmKey =
-        String(film.n || '').trim().toLowerCase() + '|' +
-        String(Number(film.y) || '');
-
-      if (!film.n || !film.y || seenFilms[filmKey]) return;
-
-      seenFilms[filmKey] = true;
-      uniqueFilms.push(film);
-    });
-
-    if (uniqueFilms.length < 2) {
-      delete DIRECTOR_DATA[director];
-      return;
-    }
-
-    uniqueFilms.sort(function (a, b) {
-      return Number(a.y) - Number(b.y);
-    });
-
-    DIRECTOR_DATA[director] = uniqueFilms;
+  Object.keys(groups).forEach(function (director) {
+    DIRECTOR_DATA[director] = Object.keys(groups[director])
+      .map(function (key) { return groups[director][key]; })
+      .sort(function (a, b) {
+        return a.y - b.y || a.n.localeCompare(b.n);
+      });
   });
 }
 
