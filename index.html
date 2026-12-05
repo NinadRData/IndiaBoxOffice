@@ -5563,19 +5563,7 @@ function openHomeWeekendTable() {
         <div id="cmp-bars"></div>
       </div>
 
-      <!-- Career arc chart -->
-      <div class="chart-box" style="margin-bottom:2rem">
-        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap">
-          <div style="font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.22)">Career Arc · Footfalls (M)</div>
-          <div style="display:flex;gap:1rem">
-            <div style="display:flex;align-items:center;gap:5px" id="cmpA-legend"></div>
-            <div style="display:flex;align-items:center;gap:5px" id="cmpB-legend"></div>
-          </div>
-        </div>
-        <div id="cmp-chart" style="display:flex;align-items:flex-end;gap:3px;height:100px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:rgba(244,114,182,.2) transparent"></div>
-      </div>
-
-      <!-- Film-by-film comparison table -->
+            <!-- Film-by-film comparison table -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem">
         <div>
           <div style="font-size:.57rem;letter-spacing:2px;text-transform:uppercase;color:rgba(244,114,182,.6);margin-bottom:.6rem" id="cmpA-films-lbl"></div>
@@ -23703,11 +23691,24 @@ function renderFilmCompare() {
     clashHtml;
 }
 
-var CMP_ACTORS = ALLOWED_ACTORS;
-['cmpA','cmpB'].forEach(function(id){
-  var sel = document.getElementById(id);
-  CMP_ACTORS.forEach(function(a){
-    var o = document.createElement('option'); o.value = a; o.textContent = a; sel.appendChild(o);
+var comparisonPerformers = new Set();
+FILMS.forEach(function (film) {
+  if (!film || !film.n || !film.y || !Array.isArray(film.actors)) return;
+  film.actors.forEach(function (name) {
+    if (typeof name === 'string' && name.trim()) {
+      comparisonPerformers.add(name.trim());
+    }
+  });
+});
+
+var cmpNames = Array.from(comparisonPerformers).sort(function (a, b) {
+  return a.localeCompare(b);
+});
+
+['cmpA', 'cmpB'].forEach(function (id) {
+  var select = document.getElementById(id);
+  cmpNames.forEach(function (name) {
+    select.add(new Option(name, name));
   });
 });
 
@@ -23755,8 +23756,7 @@ function filmRows(fms, color) {
   return sorted.map(function(f){
     var pct = f.ff ? Math.round(f.ff/maxFF*100) : 0;
     return '<div style="display:flex;align-items:center;gap:8px;padding:.35rem 4px;border-bottom:0.5px solid rgba(255,255,255,.04)">' +
-      '<div style="flex:1;min-width:0"><div style="font-size:.75rem;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+f.n+'</div>' +
-      '<div style="margin-top:3px;height:2px;background:rgba(255,255,255,.05);border-radius:1px"><div style="width:'+pct+'%;height:2px;background:'+color+'88;border-radius:1px"></div></div></div>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:.75rem;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+similarMovieEscape(f.n)+'</div>' +      '<div style="margin-top:3px;height:2px;background:rgba(255,255,255,.05);border-radius:1px"><div style="width:'+pct+'%;height:2px;background:'+color+'88;border-radius:1px"></div></div></div>' +
       '<div style="font-size:.62rem;color:rgba(255,255,255,.3);flex-shrink:0">'+f.y+'</div>' +
       (f.ff?'<div style="font-size:.7rem;font-weight:600;color:var(--blue);flex-shrink:0;min-width:36px;text-align:right">'+f.ff+'M</div>':'') +
       (f.bo?'<div style="font-size:.7rem;color:var(--gold);flex-shrink:0;min-width:42px;text-align:right">₹'+f.bo+'</div>':'') +
@@ -23782,8 +23782,7 @@ function renderCompare() {
   ['A','B'].forEach(function(x){
     var s = x==='A'?sA:sB, nm = x==='A'?a:b, col = x==='A'?colA:colB;
     document.getElementById('cmp'+x+'-badge').innerHTML =
-      '<div style="font-size:.65rem;color:rgba(255,255,255,.35)">'+nm+'\'s peak: <span style="color:'+col+';font-weight:600">'+(s.topFF?s.topFF.ff+'M footfalls ('+s.topFF.n+')':'—')+'</span></div>';
-  });
+      '<div style="font-size:.65rem;color:rgba(255,255,255,.35)">'+similarMovieEscape(nm)+'\'s peak: <span style="color:'+col+';font-weight:600">'+(s.topFF?s.topFF.ff+'M footfalls ('+similarMovieEscape(s.topFF.n)+')':'—')+'</span></div>';  });
 
   // Bars
   var fmtCr = function(v){return v?'₹'+Math.round(v)+' Cr':'—';};
@@ -23801,27 +23800,7 @@ function renderCompare() {
     cmpBar('Avg Letterboxd Rating', sA.avgLB, sB.avgLB, a, b, fmtLb, colA, colB) +
     cmpBar('Career Span (Years)', sA.span, sB.span, a, b, fmtN, colA, colB);
 
-  // Career arc chart — merged timeline by year, alternating bars
-  var yearsA = {}, yearsB = {};
-  sA.withFF.forEach(function(f){if(!yearsA[f.y]||f.ff>yearsA[f.y])yearsA[f.y]=f.ff;});
-  sB.withFF.forEach(function(f){if(!yearsB[f.y]||f.ff>yearsB[f.y])yearsB[f.y]=f.ff;});
-  var allYears = Array.from(new Set(Object.keys(yearsA).concat(Object.keys(yearsB)))).map(Number).sort(function(x,y){return x-y;});
-  var maxFF = Math.max.apply(null, allYears.map(function(y){return Math.max(yearsA[y]||0,yearsB[y]||0);})) || 1;
-  document.getElementById('cmpA-legend').innerHTML = '<div style="width:8px;height:8px;border-radius:1px;background:'+colA+'"></div><span style="font-size:.6rem;color:rgba(255,255,255,.4)">'+a+'</span>';
-  document.getElementById('cmpB-legend').innerHTML = '<div style="width:8px;height:8px;border-radius:1px;background:'+colB+'"></div><span style="font-size:.6rem;color:rgba(255,255,255,.4)">'+b+'</span>';
-  document.getElementById('cmp-chart').innerHTML = allYears.map(function(yr){
-    var hA = yearsA[yr] ? Math.max(3, Math.round(yearsA[yr]/maxFF*88)) : 0;
-    var hB = yearsB[yr] ? Math.max(3, Math.round(yearsB[yr]/maxFF*88)) : 0;
-    return '<div style="display:flex;flex-direction:column;align-items:center;gap:1px;flex-shrink:0">' +
-      '<div style="display:flex;align-items:flex-end;gap:1px;height:88px">' +
-        (hA?'<div title="'+a+' '+yr+': '+yearsA[yr]+'M" style="width:7px;height:'+hA+'px;background:'+colA+';border-radius:1px 1px 0 0;cursor:default"></div>':'<div style="width:7px"></div>') +
-        (hB?'<div title="'+b+' '+yr+': '+yearsB[yr]+'M" style="width:7px;height:'+hB+'px;background:'+colB+';border-radius:1px 1px 0 0;cursor:default"></div>':'<div style="width:7px"></div>') +
-      '</div>' +
-      '<div style="font-size:.42rem;color:rgba(255,255,255,.2);writing-mode:vertical-rl;white-space:nowrap;max-height:36px;overflow:hidden">'+yr+'</div>' +
-    '</div>';
-  }).join('');
-
-  // Film tables
+    // Film tables
   document.getElementById('cmpA-films-lbl').textContent = a + ' · Top Films by Footfalls';
   document.getElementById('cmpB-films-lbl').textContent = b + ' · Top Films by Footfalls';
   document.getElementById('cmpA-films').innerHTML = filmRows(sA.fms, colA);
@@ -23833,10 +23812,10 @@ function renderCompare() {
   var peakWinner = (sA.topFF?sA.topFF.ff:0) > (sB.topFF?sB.topFF.ff:0) ? a : (sB.topFF?sB.topFF.ff:0) > (sA.topFF?sA.topFF.ff:0) ? b : null;
   var lbWinner = sA.avgLB > sB.avgLB ? a : sB.avgLB > sA.avgLB ? b : null;
   var boWinner = sA.hits300 > sB.hits300 ? a : sB.hits300 > sA.hits300 ? b : null;
-  if(ffWinner) verdictLines.push('<strong style="color:'+(ffWinner===a?colA:colB)+'">'+ffWinner+'</strong> has higher cumulative career footfalls.');
-  if(peakWinner) verdictLines.push('<strong style="color:'+(peakWinner===a?colA:colB)+'">'+peakWinner+'</strong> holds the single-film footfall record between the two.');
-  if(boWinner) verdictLines.push('<strong style="color:'+(boWinner===a?colA:colB)+'">'+boWinner+'</strong> has more 300 Cr+ worldwide blockbusters.');
-  if(lbWinner) verdictLines.push('<strong style="color:'+(lbWinner===a?colA:colB)+'">'+lbWinner+'</strong> scores higher on average Letterboxd rating.');
+   if(ffWinner) verdictLines.push('<strong style="color:'+(ffWinner===a?colA:colB)+'">'+similarMovieEscape(ffWinner)+'</strong> has higher cumulative career footfalls.');
+  if(peakWinner) verdictLines.push('<strong style="color:'+(peakWinner===a?colA:colB)+'">'+similarMovieEscape(peakWinner)+'</strong> holds the single-film footfall record between the two.');
+  if(boWinner) verdictLines.push('<strong style="color:'+(boWinner===a?colA:colB)+'">'+similarMovieEscape(boWinner)+'</strong> has more 300 Cr+ worldwide blockbusters.');
+  if(lbWinner) verdictLines.push('<strong style="color:'+(lbWinner===a?colA:colB)+'">'+similarMovieEscape(lbWinner)+'</strong> scores higher on average Letterboxd rating.');
   if(!verdictLines.length) verdictLines.push('Both actors are closely matched across all tracked metrics.');
   document.getElementById('cmp-verdict').innerHTML =
     '<div style="font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:.75rem">Summary</div>' +
