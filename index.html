@@ -5593,18 +5593,43 @@ function clearLookup() {
   document.getElementById('lookup-clear').style.display = 'none';
 }
 
+function catalogKey(title, year) {
+  var name = String(title || '').trim().toLowerCase();
+  if (Number(year) === 2023 && name === 'gadar 2: the katha continues') {
+    name = 'gadar 2';
+  }
+  return name + '|' + year;
+}
+
+function filmPageWithCatalogMetrics(originalPage) {
+  var page = Object.assign({}, originalPage);
+  var key = catalogKey(page.title, page.year);
+  var matches = FILMS.filter(function (film) {
+    return film && film.n && catalogKey(film.n, film.y) === key;
+  });
+
+  if (matches.length !== 1) return page;
+
+  var master = matches[0];
+  var pageLanguage = String(page.lang || '').trim().toLowerCase();
+  var masterLanguage = String(master.l || '').trim().toLowerCase();
+  if (pageLanguage && masterLanguage && pageLanguage !== masterLanguage) {
+    return page;
+  }
+
+  if (Number.isFinite(master.ff) && master.ff > 0) {
+    page.ff = master.ff;
+  }
+  if (Number.isFinite(master.budget) && master.budget > 0) {
+    page.budget = master.budget;
+  }
+
+  return page;
+}
+
 // Build full flat film pool for lookup (deduplicated)
 function lookupPool() {
   var seen = {}, out = [];
-
-  function catalogKey(title, year) {
-    var name = String(title || '').trim().toLowerCase();
-    if (Number(year) === 2023 && name === 'gadar 2: the katha continues') {
-      name = 'gadar 2';
-    }
-    return name + '|' + year;
-  }
-
   function add(n, y, l, ww, india, ff, lb, ow, budget, multiplier, actors, director, studio, synopsis, ott, awards, trivia, cast, music, runtime) {
     var k = catalogKey(n, y);
     if (seen[k]) {
@@ -15929,8 +15954,7 @@ function showFilmPageWithPredictions(key) {
   div.id = 'page-film-'+key;
   div.className = 'page';
 
-    // Work with a copy so opening a page doesn't change saved page data.
-  var p = Object.assign({}, page);
+     var p = filmPageWithCatalogMetrics(page);
 
   var liveEntry = LIVE_FILMS.find(function (film) {
     return film.key === key;
@@ -16320,8 +16344,8 @@ function showFilmPage(key) {
   Object.keys(FILM_PAGES).forEach(function(k){ if(FILM_PAGES[k].key===key) page=FILM_PAGES[k]; });
   if(!page) return;
   // Accept older film-page formats without changing the saved data.
-  var originalPage = page;
-  page = Object.assign({}, originalPage);
+    var originalPage = page;
+  page = filmPageWithCatalogMetrics(originalPage);
   page.cast = (Array.isArray(originalPage.cast) ? originalPage.cast : []).map(function (person) {
     if (typeof person !== 'string') return person || {name:'', role:''};
     var match = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(person);
