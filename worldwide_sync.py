@@ -440,7 +440,7 @@ def main():
         )
 
         try:
-                        next_report = re.sub(
+            next_report = re.sub(
                 r"_Day_\d+$", f"_Day_{day + 1}", report, flags=re.I
             )
             amount = None
@@ -525,7 +525,7 @@ def main():
         "films": list(saved.values()),
     }
 
-       write_json(output_path, output)
+    write_json(output_path, output)
 
     discovery_path = ROOT / "data" / "discovered.json"
     discovery = read_json(discovery_path, {"films": []})
