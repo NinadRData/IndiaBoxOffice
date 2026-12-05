@@ -3,7 +3,6 @@
 import datetime as dt
 import html.parser
 import json
-import math
 import os
 import pathlib
 import re
@@ -12,6 +11,8 @@ import time
 import urllib.request
 
 from zoneinfo import ZoneInfo
+
+from sacnilk_amounts import parse_crore_amount
 
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -118,9 +119,7 @@ def extract_worldwide(html):
     if len(matches) != 1:
         return None
 
-    value = float(matches[0].replace(",", ""))
-
-    return value if math.isfinite(value) and value >= 0 else None
+        return parse_crore_amount(matches[0])
 
 
 def read_json(path, default):
