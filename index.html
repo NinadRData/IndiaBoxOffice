@@ -15722,8 +15722,11 @@ if (t === 'kgf 2') return FILM_PAGES['kgf-2'] || null;
     if(p.title && p.title.toLowerCase() === t) return p;
   }
 
-  // Fuzzy: avoid matching "baahubali" to part 2 if "beginning" or "1" is in query
-  var isPart1 = t.indexOf('beginning') >= 0 || t.indexOf('part 1') >= 0 || /baahubali\s*1\b/.test(t) || t === 'baahubali';
+  if (t === 'ramayana') {
+    return FILM_PAGES['ramayana-part-1'] || null;
+  }
+
+  // Fuzzy: avoid matching "baahubali" to part 2 if "beginning" or "1" is in query  var isPart1 = t.indexOf('beginning') >= 0 || t.indexOf('part 1') >= 0 || /baahubali\s*1\b/.test(t) || t === 'baahubali';
   var isPart2 = t.indexOf('conclusion') >= 0 || t.indexOf('part 2') >= 0 || /baahubali\s*2\b/.test(t);
 
   if(isPart1 && !isPart2) {
@@ -18197,15 +18200,18 @@ function tgRow(f, rank, valKey, valCol, secKey, secLabel, maxVal){
     '<div style="text-align:right;font-size:.78rem;font-weight:700;color:'+legsCol+'">'+(legsVal?legsVal+'×':'—')+'</div>'+
   '</div>';
 }
-  function getTGOverseasValue(film) {
-  if (film.os != null && isFinite(Number(film.os))) {
-    return { value: Number(film.os), estimated: false };
+ function getTGOverseasValue(film) {
+  var page = getFilmPageForYear(film.n, film.y);
+
+  if (page) {
+    var displayedPage = filmPageWithCatalogMetrics(page);
+    if (Number.isFinite(displayedPage.overseasGross)) {
+      return { value: displayedPage.overseasGross, estimated: false };
+    }
   }
 
-  var page = typeof getFilmPage === 'function' ? getFilmPage(film.n) : null;
-
-  if (page && page.overseasGross != null && isFinite(Number(page.overseasGross))) {
-    return { value: Number(page.overseasGross), estimated: false };
+  if (film.os != null && isFinite(Number(film.os))) {
+    return { value: Number(film.os), estimated: false };
   }
 
   var split = getGrossOS(film);
