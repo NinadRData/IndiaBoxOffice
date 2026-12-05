@@ -19668,9 +19668,7 @@ function predictorEligibleFilm(film, targetDate) {
     return name.indexOf('ntr') !== -1 ? 'ntr' : name;
   }
 
-   var targetActors = (Array.isArray(target.actors) ? target.actors : [target.actor])
-    .map(norm)
-    .filter(Boolean);
+     var leadActor = norm(target.leadActor);
   var collectionPrior = target.sequelOf ? null : target.collectionPredecessor;
   var director = norm(target.director);
   var language = norm(target.lang);
@@ -19690,10 +19688,10 @@ function predictorEligibleFilm(film, targetDate) {
       return null;
     }
 
-       var actors = (Array.isArray(film.actors) ? film.actors : []).map(norm);
-    var actorMatch = targetActors.some(function (name) {
-      return actors.indexOf(name) !== -1;
-    });
+         var topBilled = (Array.isArray(film.actors) ? film.actors : [])
+      .slice(0, 2)
+      .map(norm);
+    var actorMatch = leadActor && topBilled.indexOf(leadActor) !== -1;
     var directorMatch = director && norm(film.director) === director;
     var languageMatch = language && norm(film.l) === language;
     var collectionMatch = film === collectionPrior;
@@ -19743,24 +19741,7 @@ function predictorEligibleFilm(film, targetDate) {
     })
     .slice(0, 4);
 
-    var otherPeers = peers.filter(function (peer) {
-    return !peer.actorMatch ||
-      (peer.collectionMatch && actorPeers.indexOf(peer) === -1);
-  });
-
-  peers = actorPeers.concat(otherPeers)
-    .sort(function (a, b) {
-      return Number(b.collectionMatch) - Number(a.collectionMatch) ||
-        b.weight - a.weight;
-    })
-    .slice(0, 12);
-
-  var directorPeers = peers.filter(function (peer) {
-    return peer.directorMatch;
-  }).sort(function (a, b) {
-    return Number(b.film.y) - Number(a.film.y);
-  });
-   if (peers.length < 3) return null;
+      var directorPeers;
 
   // Use an explicitly named predecessor when available.
   // For titles ending in "2", also try an exact match to the
@@ -19793,6 +19774,36 @@ function predictorEligibleFilm(film, targetDate) {
         );
       })
     : [];
+
+    var predecessor = priorCandidates.length === 1
+    ? peers.find(function (peer) {
+        return peer.film === priorCandidates[0];
+      })
+    : null;
+
+  var hasLeadHistory = actorPeers.length >= 3;
+
+  if (hasLeadHistory) {
+    peers = actorPeers.slice();
+    if (predecessor && peers.indexOf(predecessor) === -1) {
+      peers.push(predecessor);
+    }
+  } else {
+    peers = peers.filter(function (peer) {
+      return peer.actorMatch || peer.directorMatch || peer === predecessor;
+    }).sort(function (a, b) {
+      return Number(b === predecessor) - Number(a === predecessor) ||
+        b.weight - a.weight;
+    }).slice(0, 8);
+  }
+
+  if (peers.length < 3) return null;
+
+  directorPeers = peers.filter(function (peer) {
+    return peer.directorMatch;
+  }).sort(function (a, b) {
+    return Number(b.film.y) - Number(a.film.y);
+  });
 
   if (priorCandidates.length === 1) {
     peers.forEach(function (peer) {
@@ -19845,10 +19856,15 @@ function predictorEligibleFilm(film, targetDate) {
     return value == null ? null : Math.round(value * 10) / 10;
   }
 
-    var owLow = quantile(function (p) { return p.ow; }, 0.2, true);
-  var owMid = quantile(function (p) { return p.ow; }, 0.5, true);
-  var owHigh = quantile(function (p) { return p.ow; }, 0.8, true);
-      var recentActorLabel = '';
+      var openingValues = peers.map(function (peer) { return peer.ow; });
+  var owLow = hasLeadHistory
+    ? Math.min.apply(null, openingValues)
+    : quantile(function (peer) { return peer.ow; }, 0.2, true);
+  var owMid = quantile(function (peer) { return peer.ow; }, 0.5, true);
+  var owHigh = hasLeadHistory
+    ? Math.max.apply(null, openingValues)
+    : quantile(function (peer) { return peer.ow; }, 0.8, true);
+  var recentActorLabel = '';
 
   if (actorPeers.length >= 2 && !predecessorLabel) {
     var latestYear = Number(actorPeers[0].film.y);
@@ -19993,9 +20009,7 @@ function getUpcomingAutoPrediction(film) {
     title: film.n,
     sequelOf: film.sequelOf || (metadata && metadata.sequelOf) || '',
     lang: film.l || (metadata && metadata.lang) || '',
-        actors: [actor]
-      .concat(Array.isArray(film.actors) ? film.actors : [])
-      .concat(metadata && Array.isArray(metadata.actors) ? metadata.actors : []),
+          leadActor: actor,
     director: director,
     collectionPredecessor: film.collectionPredecessor || null,
     date: film.date ||
