@@ -139,7 +139,10 @@ def save_atomic(path, payload):
 def main():
     key = os.environ.get("TMDB_API_KEY", "").strip()
     if not key:
-        print("TMDB_API_KEY is not set; leaving reception data unchanged.")
+        print(
+            "::warning title=TMDb reception skipped::"
+            "Set the TMDB_API_KEY repository Actions secret."
+        )
         return
 
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
