@@ -308,6 +308,315 @@
           }
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "factors": false,
+      "size_cap": true,
+      "films_with_genres": 20,
+      "films_total": 73,
+      "stages": {
+        "weekend1": {
+          "label": "First full Friday–Sunday",
+          "films": 52,
+          "median_abs_error": 26.8,
+          "median_signed_error": -10.5,
+          "range_hits": 30,
+          "skipped": {
+            "incomplete_or_invalid_stage": 0,
+            "invalid_current_total": 0,
+            "fewer_than_three_comparisons": 21
+          },
+          "by_language": {
+            "hindi": {
+              "films": 13,
+              "median_abs_error": 35.8
+            },
+            "malayalam": {
+              "films": 3,
+              "median_abs_error": 115.2
+            },
+            "tamil": {
+              "films": 20,
+              "median_abs_error": 28.5
+            },
+            "telugu": {
+              "films": 16,
+              "median_abs_error": 14.7
+            }
+          }
+        },
+        "week1": {
+          "label": "At least seven days and first full weekend",
+          "films": 52,
+          "median_abs_error": 11.1,
+          "median_signed_error": -2.8,
+          "range_hits": 35,
+          "skipped": {
+            "incomplete_or_invalid_stage": 0,
+            "invalid_current_total": 0,
+            "fewer_than_three_comparisons": 21
+          },
+          "by_language": {
+            "hindi": {
+              "films": 13,
+              "median_abs_error": 16.4
+            },
+            "malayalam": {
+              "films": 3,
+              "median_abs_error": 71.1
+            },
+            "tamil": {
+              "films": 20,
+              "median_abs_error": 8.7
+            },
+            "telugu": {
+              "films": 16,
+              "median_abs_error": 11.0
+            }
+          }
+        },
+        "weekend2": {
+          "label": "Second full Friday–Sunday",
+          "films": 52,
+          "median_abs_error": 7.6,
+          "median_signed_error": -1.0,
+          "range_hits": 37,
+          "skipped": {
+            "incomplete_or_invalid_stage": 0,
+            "invalid_current_total": 0,
+            "fewer_than_three_comparisons": 21
+          },
+          "by_language": {
+            "hindi": {
+              "films": 13,
+              "median_abs_error": 10.9
+            },
+            "malayalam": {
+              "films": 3,
+              "median_abs_error": 38.5
+            },
+            "tamil": {
+              "films": 20,
+              "median_abs_error": 5.6
+            },
+            "telugu": {
+              "films": 16,
+              "median_abs_error": 5.8
+            }
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "factors": true,
+      "size_cap": true,
+      "films_with_genres": 20,
+      "films_total": 73,
+      "stages": {
+        "weekend1": {
+          "label": "First full Friday–Sunday",
+          "films": 52,
+          "median_abs_error": 26.8,
+          "median_signed_error": -10.5,
+          "range_hits": 30,
+          "skipped": {
+            "incomplete_or_invalid_stage": 0,
+            "invalid_current_total": 0,
+            "fewer_than_three_comparisons": 21
+          },
+          "by_language": {
+            "hindi": {
+              "films": 13,
+              "median_abs_error": 35.8
+            },
+            "malayalam": {
+              "films": 3,
+              "median_abs_error": 115.2
+            },
+            "tamil": {
+              "films": 20,
+              "median_abs_error": 28.5
+            },
+            "telugu": {
+              "films": 16,
+              "median_abs_error": 14.7
+            }
+          }
+        },
+        "week1": {
+          "label": "At least seven days and first full weekend",
+          "films": 52,
+          "median_abs_error": 11.1,
+          "median_signed_error": -2.1,
+          "range_hits": 35,
+          "skipped": {
+            "incomplete_or_invalid_stage": 0,
+            "invalid_current_total": 0,
+            "fewer_than_three_comparisons": 21
+          },
+          "by_language": {
+            "hindi": {
+              "films": 13,
+              "median_abs_error": 16.4
+            },
+            "malayalam": {
+              "films": 3,
+              "median_abs_error": 71.1
+            },
+            "tamil": {
+              "films": 20,
+              "median_abs_error": 8.7
+            },
+            "telugu": {
+              "films": 16,
+              "median_abs_error": 11.0
+            }
+          }
+        },
+        "weekend2": {
+          "label": "Second full Friday–Sunday",
+          "films": 52,
+          "median_abs_error": 7.6,
+          "median_signed_error": -1.0,
+          "range_hits": 37,
+          "skipped": {
+            "incomplete_or_invalid_stage": 0,
+            "invalid_current_total": 0,
+            "fewer_than_three_comparisons": 21
+          },
+          "by_language": {
+            "hindi": {
+              "films": 13,
+              "median_abs_error": 10.9
+            },
+            "malayalam": {
+              "films": 3,
+              "median_abs_error": 38.5
+            },
+            "tamil": {
+              "films": 20,
+              "median_abs_error": 5.6
+            },
+            "telugu": {
+              "films": 16,
+              "median_abs_error": 5.8
+            }
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "factors": false,
+      "size_cap": false,
+      "films_with_genres": 20,
+      "films_total": 73,
+      "stages": {
+        "weekend1": {
+          "label": "First full Friday–Sunday",
+          "films": 55,
+          "median_abs_error": 25.5,
+          "median_signed_error": -11.4,
+          "range_hits": 33,
+          "skipped": {
+            "incomplete_or_invalid_stage": 0,
+            "invalid_current_total": 0,
+            "fewer_than_three_comparisons": 18
+          },
+          "by_language": {
+            "hindi": {
+              "films": 14,
+              "median_abs_error": 35.1
+            },
+            "kannada": {
+              "films": 2,
+              "median_abs_error": 52.0
+            },
+            "malayalam": {
+              "films": 3,
+              "median_abs_error": 115.2
+            },
+            "tamil": {
+              "films": 20,
+              "median_abs_error": 28.5
+            },
+            "telugu": {
+              "films": 16,
+              "median_abs_error": 14.4
+            }
+          }
+        },
+        "week1": {
+          "label": "At least seven days and first full weekend",
+          "films": 55,
+          "median_abs_error": 11.1,
+          "median_signed_error": -3.2,
+          "range_hits": 38,
+          "skipped": {
+            "incomplete_or_invalid_stage": 0,
+            "invalid_current_total": 0,
+            "fewer_than_three_comparisons": 18
+          },
+          "by_language": {
+            "hindi": {
+              "films": 14,
+              "median_abs_error": 15.5
+            },
+            "kannada": {
+              "films": 2,
+              "median_abs_error": 40.9
+            },
+            "malayalam": {
+              "films": 3,
+              "median_abs_error": 71.1
+            },
+            "tamil": {
+              "films": 20,
+              "median_abs_error": 8.7
+            },
+            "telugu": {
+              "films": 16,
+              "median_abs_error": 11.0
+            }
+          }
+        },
+        "weekend2": {
+          "label": "Second full Friday–Sunday",
+          "films": 55,
+          "median_abs_error": 8.1,
+          "median_signed_error": -1.0,
+          "range_hits": 40,
+          "skipped": {
+            "incomplete_or_invalid_stage": 0,
+            "invalid_current_total": 0,
+            "fewer_than_three_comparisons": 18
+          },
+          "by_language": {
+            "hindi": {
+              "films": 14,
+              "median_abs_error": 10.4
+            },
+            "kannada": {
+              "films": 2,
+              "median_abs_error": 27.1
+            },
+            "malayalam": {
+              "films": 3,
+              "median_abs_error": 38.5
+            },
+            "tamil": {
+              "films": 20,
+              "median_abs_error": 5.6
+            },
+            "telugu": {
+              "films": 16,
+              "median_abs_error": 6.8
+            }
+          }
+        }
+      }
     }
   ]
 }

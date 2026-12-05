@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-04T22:03:19.497025+00:00",
+  "updatedAt": "2026-12-05T02:46:14.842263+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -257,6 +257,74 @@
         "thriller"
       ],
       "fetchedAt": "2026-12-04T22:03:19.497025+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Udta_Teer_2026",
+      "year": 2026,
+      "title": "Udta Teer",
+      "tmdbId": 1375156,
+      "genres": [
+        "action",
+        "comedy"
+      ],
+      "fetchedAt": "2026-12-05T02:46:14.842263+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Vrushakarma_2026",
+      "year": 2026,
+      "title": "Vrushakarma",
+      "tmdbId": 1395627,
+      "genres": [
+        "adventure",
+        "mystery",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-05T02:46:14.842263+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Master_2020",
+      "year": 2021,
+      "title": "Master",
+      "tmdbId": 626392,
+      "genres": [
+        "action",
+        "drama"
+      ],
+      "fetchedAt": "2026-12-05T02:46:14.842263+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Mega_154_2023",
+      "year": 2023,
+      "title": "Waltair Veerayya",
+      "tmdbId": 989017,
+      "genres": [
+        "action",
+        "drama"
+      ],
+      "fetchedAt": "2026-12-05T02:46:14.842263+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/NBK107_2022",
+      "year": 2023,
+      "title": "Veera Simha Reddy",
+      "tmdbId": 896669,
+      "genres": [
+        "action",
+        "drama"
+      ],
+      "fetchedAt": "2026-12-05T02:46:14.842263+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/NBK_108_2023",
+      "year": 2023,
+      "title": "Bhagavanth Kesari",
+      "tmdbId": 979669,
+      "genres": [
+        "action",
+        "drama",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-05T02:46:14.842263+00:00"
     }
   ]
 }
