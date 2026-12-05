@@ -216,7 +216,6 @@ def main():
                 "release": release,
                 "indiaNet": float(net.group(1).replace(",", "")),
                 "worldwideGross": worldwide_crore,
-                ),
                 "days": days,
                 "fetchedAt": dt.datetime.now(
                     dt.timezone.utc
