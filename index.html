@@ -617,11 +617,8 @@ textarea:focus {
   color: #aeb8be;
 }
 
-#page-footfalls > div:nth-of-type(2) > div:nth-of-type(3) {
-  padding: 1.25rem !important;
-  border-radius: 8px !important;
-  background: #192126 !important;
-  border-color: #35424a !important;
+#page-footfalls #ff-filter-panel[open] > div {
+  margin: .6rem .75rem;
 }
 
 #page-footfalls #ff-lang-filters,
@@ -5143,8 +5140,10 @@ function openHomeWeekendTable() {
         <button class="lf" onclick="setTGFilter('era','2010s',this)">2010s</button>
       </div>
     </div>
-    <div id="tg-stats" class="stat-grid" style="margin-bottom:1.75rem"></div>
-
+    <details class="compact-disclosure">
+      <summary>Box office summary</summary>
+      <div id="tg-stats" class="stat-grid"></div>
+    </details>
     <!-- SUB-LIST TABS -->
     <div style="display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap" id="tg-list-tabs">
       <button class="rec-tab on" id="tgtab-ww" onclick="setTGListTab('ww',this)">Worldwide Gross</button>
@@ -5242,14 +5241,16 @@ function openHomeWeekendTable() {
     </div>
   </div>
   <div style="max-width:960px;margin:0 auto;padding:2rem">
-    <div id="ff-stats" class="stat-grid"></div>
-    <div style="position:relative;margin-bottom:1rem">
+    <details class="compact-disclosure">
+      <summary>Footfalls summary</summary>
+      <div id="ff-stats" class="stat-grid"></div>
+    </details>    <div style="position:relative;margin-bottom:1rem">
       <input id="ff-search" type="text" placeholder="Search films…" oninput="renderFF()"
         style="width:100%;background:rgba(255,255,255,.05);border:0.5px solid rgba(79,195,247,.25);border-radius:4px;color:#fff !important;font-family:'Barlow',sans-serif;font-size:.85rem;padding:.55rem 2.5rem .55rem 2.75rem;outline:none;box-sizing:border-box;caret-color:#fff;-webkit-text-fill-color:#fff">
       <span style="position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:rgba(79,195,247,.5);font-size:.9rem;pointer-events:none">⌕</span>
     </div>
-    <div style="background:var(--bg2);border:0.5px solid var(--border);border-radius:6px;padding:1.1rem 1.25rem;margin-bottom:1.5rem">
-      <div style="margin-bottom:.85rem">
+    <details id="ff-filter-panel" class="compact-disclosure">
+      <summary>Filters · Language, Decade, Year, Actor</summary>      <div style="margin-bottom:.85rem">
         <div style="font-size:.57rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:.5rem">Language</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap" id="ff-lang-filters"></div>
       </div>
@@ -5266,9 +5267,9 @@ function openHomeWeekendTable() {
   </div>
       <div>
         <div style="font-size:.57rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:.5rem">Actor</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap" id="ff-actor-filters"></div>
+               <div style="display:flex;gap:6px;flex-wrap:wrap" id="ff-actor-filters"></div>
       </div>
-    </div>
+    </details>
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem">
       <div style="display:flex;align-items:baseline;gap:.75rem">
         <span style="font-size:.62rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.35)">Ranking</span>
@@ -5853,11 +5854,9 @@ function openHomeWeekendTable() {
     </div>
   </div>
 
-  <div style="max-width:1100px;margin:0 auto;padding:2rem">
-    <div style="background:var(--bg3);border:0.5px solid var(--border);border-radius:6px;padding:1rem;margin-bottom:1.25rem">
-  <div style="font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-bottom:.6rem">
-    Compare past releases from a similar time of year
-  </div>
+  <div id="traj-content" style="max-width:1100px;margin:0 auto">
+    <details id="traj-period-panel" class="compact-disclosure">
+      <summary>Compare past releases from a similar time of year</summary>
 
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
     <select id="traj-period-anchor"
@@ -5879,8 +5878,8 @@ function openHomeWeekendTable() {
     Comparisons align films by day since release.
   </div>
 
-  <div id="traj-period-results" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:.7rem"></div>
-</div>
+       <div id="traj-period-results" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:.7rem"></div>
+    </details>
     <div id="traj-metric" style="display:flex;align-items:center;gap:8px;margin-bottom:1rem;flex-wrap:wrap">
       <span style="font-size:.57rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3)">Metric</span>
       <button class="lf on" onclick="setTrajMetric('india',this)">India Net</button>
@@ -25524,6 +25523,100 @@ Object.keys(YR_DATA)
   #page-topgrossers #tg-os-list > div {
     min-width:680px;
   }
+}
+
+#page-topgrossers > .page-hero,
+#page-footfalls > .page-hero,
+#page-tracking > .page-hero {
+  min-height: 0 !important;
+  padding: 4.75rem clamp(16px, 4vw, 48px) .9rem;
+}
+
+#page-topgrossers .page-hero-inner,
+#page-footfalls .page-hero-inner {
+  width: 100%;
+  max-width: 1328px;
+}
+
+#page-tracking .page-hero-inner {
+  width: 100%;
+  max-width: 1040px;
+}
+
+#page-topgrossers .page-hero-inner > div:nth-child(2),
+#page-footfalls .page-hero-inner > div:nth-child(2),
+#page-tracking .page-hero-inner > div:nth-child(2) {
+  font-size: clamp(1.8rem, 4vw, 2.65rem) !important;
+  margin-bottom: .25rem !important;
+}
+
+#page-topgrossers > div:nth-of-type(2),
+#page-footfalls > div:nth-of-type(2) {
+  padding: .9rem clamp(16px, 4vw, 56px) 2rem !important;
+}
+
+#page-tracking #traj-content {
+  padding: .9rem clamp(16px, 3vw, 30px) 2rem;
+}
+
+#page-topgrossers #tg-search,
+#page-footfalls #ff-search {
+  min-height: 42px;
+}
+
+#page-topgrossers #tg-list-tabs {
+  margin-top: .65rem;
+  margin-bottom: .65rem !important;
+}
+
+.compact-disclosure {
+  margin: 0 0 .65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg2);
+  color: var(--text);
+}
+
+.compact-disclosure > summary {
+  padding: .48rem .75rem;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.compact-disclosure > summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+#page-topgrossers #tg-stats,
+#page-footfalls #ff-stats {
+  margin: .15rem .75rem .65rem;
+  gap: .55rem;
+}
+
+#page-topgrossers #tg-stats .stat-card,
+#page-footfalls #ff-stats .stat-card {
+  min-height: 0;
+  padding: .5rem .7rem !important;
+}
+
+#page-topgrossers #tg-stats .stat-val,
+#page-footfalls #ff-stats .stat-val {
+  font-size: 1.25rem;
+}
+
+#page-tracking #traj-period-panel[open] > div {
+  margin: .45rem .75rem .65rem;
+}
+
+#page-tracking .traj-ui-selection {
+  padding: .55rem .75rem;
+  margin-bottom: .65rem;
+}
+
+#page-tracking #traj-empty {
+  padding: 1.15rem !important;
 }
 
 /* Light mode */
