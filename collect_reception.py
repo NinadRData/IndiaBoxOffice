@@ -156,8 +156,8 @@ def main():
     failures = 0
 
     for film in candidates():
-        key = (film["url"], film["year"])
-        record = dict(old_by_key.get(key, {}))
+        film_key = (film["url"], film["year"])
+        record = dict(old_by_key.get(film_key, {}))
         record.update({
             "url": film["url"],
             "year": film["year"],
