@@ -23380,6 +23380,20 @@ Object.keys(YR_DATA)
 })();
 </script>
 <script src="upcoming-auto.js?v=5" defer></script>
+<script type="module">
+  fetch('data/opening_forecasts.json', { cache: 'no-cache' })
+    .then(function (response) {
+      return response.ok ? response.json() : null;
+    })
+    .then(function (data) {
+      if (!data || !data.forecasts) return;
+      window.openingLabForecasts = data.forecasts;
+      if (typeof renderPreds === 'function') renderPreds();
+    })
+    .catch(function (error) {
+      console.warn('Opening model results unavailable:', error);
+    });
+</script>
   <script>
 (function () {
   /*
