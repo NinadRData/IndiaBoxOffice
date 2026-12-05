@@ -3,7 +3,10 @@ import functools
 import html
 import json
 import math
+import re
 import subprocess
+import time
+import urllib.request
 import threading
 from collections import defaultdict
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -11,6 +14,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from playwright.sync_api import sync_playwright
+
+from historical_daily import parse as parse_sacnilk_days
 
 ROOT = Path(__file__).resolve().parent
 LEDGER = ROOT / "data" / "forecast_log.json"
@@ -267,6 +272,144 @@ the forecast midpoint was too high.</p>
 """
 
 
+SACNILK_MOVIE_URL = re.compile(
+    r"https://www\.sacnilk\.com/movie/[A-Za-z0-9_-]+"
+)
+SACNILK_INDIA_NET = re.compile(
+    r'ds-stat__k">India net</div>\s*'
+    r'<div class="ds-stat__v">₹\s*([\d,.]+)\s*Cr'
+)
+
+
+def title_key(title):
+    return re.sub(r"[^a-z0-9]", "", title.lower().replace("&", "and"))
+
+
+def fetch_sacnilk_movie(url):
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "BoxOfficeIndiaFeed/1.0 (forecast scoring)"}
+    )
+    with urllib.request.urlopen(request, timeout=12) as response:
+        if response.geturl().rstrip("/") != url:
+            raise ValueError("Sacnilk redirected to a different movie URL")
+        body = response.read(10_000_001)
+    if len(body) > 10_000_000:
+        raise ValueError("Sacnilk response was too large")
+    return body.decode("utf-8")
+
+
+def collect_actuals(ledger, actuals):
+    today = dt.datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    discovery = load(ROOT / "data" / "discovered.json", {})
+    discovered_urls = defaultdict(set)
+
+    for film in discovery.get("films", []):
+        url = film.get("url", "")
+        title = film.get("title", "")
+        language = film.get("language") or ""
+        release = film.get("release") or ""
+        if title and language and release and SACNILK_MOVIE_URL.fullmatch(url):
+            identity = (title_key(title), language.lower(), release)
+            discovered_urls[identity].add(url)
+
+    # Use the earliest saved forecast for each outcome. All live stages of
+    # the same film share one lifetime actual.
+    pending = {}
+    for row in sorted(ledger, key=lambda entry: entry["recordedAt"]):
+        key = row["actualKey"]
+        if key not in actuals:
+            pending.setdefault(key, row)
+
+    requests_made = 0
+    collected = 0
+
+    for key, row in pending.items():
+        recorded = dt.datetime.fromisoformat(row["recordedAt"]).astimezone(
+            ZoneInfo("Asia/Kolkata")
+        ).date()
+        if recorded >= today:
+            continue
+
+        if row["kind"] == "upcoming":
+            release = dt.date.fromisoformat(row["releaseDate"])
+            # A Friday release has an unambiguous Friday–Sunday result.
+            # Wait until Tuesday before looking up the weekend.
+            if release.weekday() != 4 or (today - release).days < 4:
+                continue
+            identity = (
+                title_key(row["title"]),
+                row["language"].lower(),
+                release.isoformat(),
+            )
+            urls = discovered_urls.get(identity, set())
+            if len(urls) != 1:
+                continue
+            url = next(iter(urls))
+            year = release.year
+        else:
+            # The release cannot be later than the last day reported in
+            # the forecast. This avoids querying recently released films.
+            last_report = dt.date.fromisoformat(row["lastReportedDate"])
+            if (today - last_report).days < 50:
+                continue
+            url, year_text = row["filmKey"].rsplit("|", 1)
+            year = int(year_text)
+            if not SACNILK_MOVIE_URL.fullmatch(url):
+                continue
+
+        if requests_made >= 20:
+            print("Reached the Sacnilk lookup limit for this run.")
+            break
+
+        if requests_made:
+            time.sleep(1)
+        requests_made += 1
+
+        try:
+            page = fetch_sacnilk_movie(url)
+            film = parse_sacnilk_days(page, {
+                "url": url,
+                "year": year,
+                "title": row["title"],
+            })
+            source_release = dt.date.fromisoformat(film["release"])
+            days = film["days"]
+
+            if row["kind"] == "upcoming":
+                if source_release != release:
+                    continue
+                if [day["day"] for day in days[:3]] != [1, 2, 3]:
+                    continue
+                amount = sum(day["indiaNet"] for day in days[:3])
+            else:
+                if source_release + dt.timedelta(
+                    days=row["lastReportedDay"] - 1
+                ) != last_report:
+                    continue
+                latest = dt.date.fromisoformat(days[-1]["date"])
+                if (today - source_release).days < 60 or (today - latest).days < 14:
+                    continue
+                match = SACNILK_INDIA_NET.search(page)
+                if not match:
+                    continue
+                amount = float(match.group(1).replace(",", ""))
+
+            if not valid_number(amount) or amount < 0:
+                continue
+        except (OSError, ValueError, TypeError) as error:
+            print(f"Actual still pending for {row['title']}: {error}")
+            continue
+
+        actuals[key] = {
+            "indiaNet": round(amount, 2),
+            "source": url,
+            "verifiedOn": today.isoformat(),
+        }
+        collected += 1
+
+    return collected
+
+
 def main():
     version = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
@@ -274,11 +417,16 @@ def main():
     ledger = load(LEDGER, [])
     actuals = load(ACTUALS, {})
     added = add_forecasts(ledger, capture(), version)
+    collected = collect_actuals(ledger, actuals)
     report = render_report(ledger, actuals)
 
     save(LEDGER, json.dumps(ledger, ensure_ascii=False, indent=2) + "\n")
+    save(ACTUALS, json.dumps(actuals, ensure_ascii=False, indent=2) + "\n")
     save(REPORT, report)
-    print(f"Saved {added} new forecasts. Ledger contains {len(ledger)} forecasts.")
+    print(
+        f"Saved {added} new forecasts and {collected} Sacnilk actuals. "
+        f"Ledger contains {len(ledger)} forecasts."
+    )
 
 
 if __name__ == "__main__":
