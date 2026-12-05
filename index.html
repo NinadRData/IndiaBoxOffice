@@ -5596,8 +5596,17 @@ function clearLookup() {
 // Build full flat film pool for lookup (deduplicated)
 function lookupPool() {
   var seen = {}, out = [];
+
+  function catalogKey(title, year) {
+    var name = String(title || '').trim().toLowerCase();
+    if (Number(year) === 2023 && name === 'gadar 2: the katha continues') {
+      name = 'gadar 2';
+    }
+    return name + '|' + year;
+  }
+
   function add(n, y, l, ww, india, ff, lb, ow, budget, multiplier, actors, director, studio, synopsis, ott, awards, trivia, cast, music, runtime) {
-    var k = n.toLowerCase().trim() + '|' + y;
+    var k = catalogKey(n, y);
     if (seen[k]) {
       // merge missing fields
       var ex = out.find(function(x){ return x.key === k; });
@@ -5632,20 +5641,20 @@ function lookupPool() {
   FILMS.forEach(function (film) {
     if (!film || typeof film.n !== 'string') return;
 
-    var key = film.n.toLowerCase().trim() + '|' + film.y;
+       var key = catalogKey(film.n, film.y);
     masterCounts[key] = (masterCounts[key] || 0) + 1;
   });
 
   FILMS.forEach(function (f) {
     if (!f || typeof f.n !== 'string') return;
 
-    add(
+       add(
       f.n, f.y, f.l, f.ww, f.india, f.ff, f.lb, f.ow,
-      null, null, f.actors || [], f.director || null,
+      f.budget, null, f.actors || [], f.director || null,
       f.studio, null, null, [], [], [], null, null
     );
 
-    var key = f.n.toLowerCase().trim() + '|' + f.y;
+    var key = catalogKey(f.n, f.y);
 
     if (masterCounts[key] !== 1) return;
 
@@ -5655,8 +5664,10 @@ function lookupPool() {
 
     if (!entry) return;
 
-    if (Number.isFinite(f.ww)) entry.ww = f.ww;
+        if (Number.isFinite(f.ww)) entry.ww = f.ww;
     if (Number.isFinite(f.india)) entry.india = f.india;
+    if (Number.isFinite(f.ff)) entry.ff = f.ff;
+    if (Number.isFinite(f.budget)) entry.budget = f.budget;
   });
   // From FF_SORTED
   FF_SORTED.forEach(function(f) {
