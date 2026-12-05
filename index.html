@@ -5968,6 +5968,90 @@ function getLookupPool() {
   return _lookupPool;
 }
 
+function getCatalogFilm(key) {
+  var film = getLookupPool().find(function (entry) {
+    return entry.key === key;
+  });
+  if (!film) return null;
+
+  var masterMatches = FILMS.filter(function (entry) {
+    return entry && entry.n && catalogKey(entry.n, entry.y) === key;
+  });
+  if (masterMatches.length > 1) return null;
+
+  var hasFigures = [film.ww, film.india, film.ow, film.ff, film.budget]
+    .some(function (value) {
+      return Number.isFinite(value) && value > 0;
+    });
+
+  return hasFigures ? film : null;
+}
+
+function showCatalogFilmPage(key) {
+  var film = getCatalogFilm(key);
+  if (!film) return false;
+
+  var routeKey = 'catalog:' + key;
+  var previous = document.getElementById('page-film-catalog');
+  if (previous && previous.classList.contains('active') &&
+      previous.dataset.filmKey === routeKey) {
+    return true;
+  }
+
+  var escape = similarMovieEscape;
+  var facts = [
+    ['Worldwide gross', film.ww, '₹', ' Cr'],
+    ['India net', film.india, '₹', ' Cr'],
+    ['Opening weekend India net', film.ow, '₹', ' Cr'],
+    ['Footfalls', film.ff, '', ' million tickets'],
+    ['Budget', film.budget, '₹', ' Cr']
+  ];
+
+  var factsHtml = facts.filter(function (fact) {
+    return Number.isFinite(fact[1]) && fact[1] > 0;
+  }).map(function (fact) {
+    var amount = fact[1].toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    return '<div style="padding:1rem;background:var(--bg2);border:1px solid var(--border);border-radius:8px">' +
+      '<dt style="color:var(--dim);font-size:.82rem">' + fact[0] + '</dt>' +
+      '<dd style="margin:.3rem 0 0;font-size:1.3rem;font-weight:700">' +
+      fact[2] + amount + fact[3] + '</dd></div>';
+  }).join('');
+
+  var credits = [
+    film.director ? 'Directed by ' + film.director : '',
+    (film.actors || []).filter(function (name) {
+      return typeof name === 'string' && name.trim();
+    }).join(', ')
+  ].filter(Boolean);
+
+  var page = document.createElement('div');
+  page.id = 'page-film-catalog';
+  page.className = 'page';
+  page.dataset.filmKey = routeKey;
+  page.innerHTML =
+    '<main style="max-width:920px;margin:auto;padding:6rem 1.25rem 3rem;color:var(--text)">' +
+      '<button type="button" style="cursor:pointer;padding:.4rem .75rem;border:1px solid var(--border);border-radius:5px;background:var(--bg2);color:var(--text)">← Back</button>' +
+      '<h1 style="margin:1rem 0 .25rem;font-family:Barlow Condensed,sans-serif;font-size:clamp(2.25rem,7vw,4rem);line-height:1">' +
+        escape(film.n) + '</h1>' +
+      '<p style="color:var(--dim)">' + escape([film.y, film.l].filter(Boolean).join(' · ')) + '</p>' +
+      (credits.length ? '<p>' + escape(credits.join(' · ')) + '</p>' : '') +
+      '<h2 style="margin:1.75rem 0 .75rem">Box office</h2>' +
+      '<dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.75rem;margin:0">' +
+        factsHtml + '</dl>' +
+    '</main>';
+
+  page.querySelector('button').addEventListener('click', closeFilmRoute);
+  if (previous) previous.remove();
+  document.body.appendChild(page);
+
+  rememberFilmRoute(routeKey);
+  document.querySelectorAll('.page.active, .nav-links a.active').forEach(function (element) {
+    element.classList.remove('active');
+  });
+  page.classList.add('active');
+  window.scrollTo({ top: 0 });
+  return true;
+}
 function lookupSearch(q) {
   q = q.trim().toLowerCase();
   if (!q) return [];
@@ -6202,9 +6286,21 @@ function openLookupResult(f) {
           '<div style="text-align:center;padding:1.25rem 0;font-size:.78rem;color:rgba(255,255,255,.2)">Basic data only — no extended profile available for this film.</div>' : '') +
       '</div>' +
 
-    '</div>' +
-    // Hint
-    (hasFullPage ? '<div style="text-align:center;margin-top:.75rem;font-size:.62rem;color:rgba(52,211,153,.4)">This film has a full detail page — click "Full Page ↗" above for daily box office, overseas breakdown, and more.</div>' : '');
+       '</div>';
+
+  if (!hasFullPage && getCatalogFilm(f.key)) {
+    var catalogButton = document.createElement('button');
+    catalogButton.type = 'button';
+    catalogButton.textContent = 'Open film page ↗';
+    catalogButton.style.cssText =
+      'margin:0 0 .75rem;padding:.4rem .75rem;cursor:pointer;' +
+      'border:1px solid var(--border);border-radius:5px;' +
+      'background:var(--bg2);color:var(--text)';
+    catalogButton.addEventListener('click', function () {
+      showCatalogFilmPage(f.key);
+    });
+    el.prepend(catalogButton);
+  }
 }
 </script>
 
@@ -16901,7 +16997,7 @@ renderSimilarMoviesHTML(page) +
   document.body.appendChild(div);
      loadSimilarMoviePosters(div);
   window._lastPage = document.querySelector('.page.active');
-  history.pushState({filmKey: key}, '', '');
+   rememberFilmRoute(key);
   document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   div.classList.add('active');
   document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.remove('active');});
@@ -16964,8 +17060,12 @@ function restoreFilmFromUrl() {
     key = '';
   }
 
-  function openIfAvailable() {
+   function openIfAvailable() {
     if (!key) return false;
+
+    if (key.indexOf('catalog:') === 0) {
+      return showCatalogFilmPage(key.slice('catalog:'.length));
+    }
 
     var active = document.getElementById('page-film-' + key);
     if (active && active.classList.contains('active')) return true;
