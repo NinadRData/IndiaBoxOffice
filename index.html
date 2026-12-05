@@ -5200,8 +5200,9 @@ function openHomeWeekendTable() {
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:2rem;flex-wrap:wrap">
     <button class="rec-tab on" onclick="setRecSection('footfalls',this)">Footfall Milestones</button>
 <button class="rec-tab" onclick="setRecSection('boxoffice',this)">Box Office Milestones</button>
+<button class="rec-tab" onclick="setRecSection('people-gross',this)">People Totals</button>
 <button class="rec-tab" onclick="setRecSection('franchise',this)">Franchise Totals</button>
-<button class="rec-tab" onclick="setRecSection('profitable',this)">Most Profitable</button>
+      <button class="rec-tab" onclick="setRecSection('profitable',this)">Most Profitable</button>
 <button class="rec-tab" onclick="setRecSection('opening',this)">Opening Weekend Milestones</button>
   <button class="rec-tab" onclick="setRecSection('daily',this)">Daily Records</button>
     </div>
@@ -5239,8 +5240,41 @@ function openHomeWeekendTable() {
       </div>
     </div>
 
+    <div id="rec-sec-people-gross" style="display:none">
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem">
+        <label>
+          Role
+          <select id="people-gross-role" onchange="renderPeopleGrossRecords()">
+            <option value="actor">Actors</option>
+            <option value="actress">Actresses</option>
+            <option value="director">Directors</option>
+          </select>
+        </label>
+        <label id="people-gross-year-label">
+          Release year
+          <select id="people-gross-year" onchange="renderPeopleGrossRecords()">
+            <option value="">All years</option>
+          </select>
+        </label>
+      </div>
+      <p style="margin-bottom:1rem;color:var(--dim)">
+        Top 25 by recorded lifetime worldwide gross. A year filter counts films released in that year.
+      </p>
+      <table style="width:100%;border-collapse:collapse">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border)">
+            <th scope="col" style="text-align:left;padding:.55rem">Rank</th>
+            <th scope="col" style="text-align:left;padding:.55rem">Name</th>
+            <th scope="col" style="text-align:right;padding:.55rem">Films</th>
+            <th scope="col" style="text-align:right;padding:.55rem">Worldwide</th>
+          </tr>
+        </thead>
+        <tbody id="people-gross-results"></tbody>
+      </table>
+    </div>
+
     <!-- FRANCHISE TOTALS SECTION -->
-    <div id="rec-sec-franchise" style="display:none">
+  <div id="rec-sec-franchise" style="display:none">
       <div id="franchise-chart-lbl" style="font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:1rem">Combined Worldwide Gross · By Franchise</div>
       <div id="franchise-chart"></div>
       <div class="ff-note" style="margin-top:1.5rem;border-left-color:rgba(245,197,24,.3);background:rgba(245,197,24,.04)">
@@ -19536,11 +19570,117 @@ function setRecSection(sec, btn) {
   if (btn) btn.classList.add('on');
 
   if (sec === 'boxoffice') renderBORecords();
+  if (sec === 'people-gross') renderPeopleGrossRecords();
   if (sec === 'franchise') renderFranchiseRecords();
   if (sec === 'profitable') renderProfitableRecords();
   if (sec === 'opening') renderOWRecords();
   if (sec === 'daily') renderDailyRecords();
 }
+
+function getPeopleGrossFilms() {
+  var releases = new Map();
+
+  FILMS.forEach(function (film) {
+    var year = Number(film && film.y);
+    if (!film || !film.n || !Number.isInteger(year) || year < 1) return;
+
+    var key = catalogKey(film.n, year);
+    if (!releases.has(key)) {
+      releases.set(key, {
+        year: year, gross: null, conflict: false, cast: new Set(), directors: new Set()
+      });
+    }
+
+    var release = releases.get(key);
+    var gross = Number(film.ww);
+    if (Number.isFinite(gross) && gross > 0) {
+      if (release.gross != null && release.gross !== gross) release.conflict = true;
+      release.gross = gross;
+    }
+
+    (Array.isArray(film.actors) ? film.actors : []).forEach(function (name) {
+      if (typeof name === 'string' && name.trim()) release.cast.add(name.trim());
+    });
+
+    String(film.director || '').split('&').forEach(function (name) {
+      name = name.trim();
+      if (!name) return;
+      if (name.toLowerCase().replace(/[^a-z]/g, '') === 'armurugadoss') {
+        name = 'A. R. Murugadoss';
+      }
+      release.directors.add(name);
+    });
+  });
+
+  return Array.from(releases.values()).filter(function (release) {
+    return release.gross != null && !release.conflict;
+  });
+}
+
+function renderPeopleGrossRecords() {
+  var panel = document.getElementById('rec-sec-people-gross');
+  if (!panel || panel.style.display === 'none') return;
+
+  var role = document.getElementById('people-gross-role').value;
+  var yearSelect = document.getElementById('people-gross-year');
+  var selectedYear = yearSelect.value;
+  var releases = getPeopleGrossFilms();
+  var years = Array.from(new Set(releases.map(function (release) {
+    return release.year;
+  }))).sort(function (a, b) { return b - a; });
+
+  yearSelect.replaceChildren(new Option('All years', ''));
+  years.forEach(function (year) {
+    yearSelect.add(new Option(String(year), String(year)));
+  });
+  if (years.indexOf(Number(selectedYear)) !== -1) yearSelect.value = selectedYear;
+  document.getElementById('people-gross-year-label').hidden = role !== 'actor';
+  var yearFilter = role === 'actor' ? Number(yearSelect.value) : 0;
+
+  var actresses = new Set(ACTRESS_LIST.concat(Object.keys(ACTRESS_DATA)).map(function (name) {
+    return name.trim().toLowerCase();
+  }));
+  ['ahaan panday', 'sanjay dutt', 'vicky kaushal', 'rana daggubati'].forEach(function (name) {
+    actresses.delete(name);
+  });
+
+  var totals = new Map();
+  releases.forEach(function (release) {
+    if (yearFilter && release.year !== yearFilter) return;
+
+    var credits = role === 'director' ? release.directors : release.cast;
+    var counted = new Set();
+    credits.forEach(function (name) {
+      var key = name.toLowerCase();
+      if (counted.has(key)) return;
+      if (role === 'actor' && actresses.has(key)) return;
+      if (role === 'actress' && !actresses.has(key)) return;
+      counted.add(key);
+
+      if (!totals.has(key)) totals.set(key, { name: name, gross: 0, films: 0 });
+      var total = totals.get(key);
+      total.gross += release.gross;
+      total.films++;
+    });
+  });
+
+  var rows = Array.from(totals.values()).sort(function (a, b) {
+    return b.gross - a.gross || a.name.localeCompare(b.name);
+  }).slice(0, 25);
+
+  document.getElementById('people-gross-results').innerHTML = rows.length
+    ? rows.map(function (row, index) {
+        return '<tr><td style="padding:.55rem">#' + (index + 1) + '</td>' +
+          '<th scope="row" style="text-align:left;padding:.55rem">' +
+          similarMovieEscape(row.name) + '</th>' +
+          '<td style="text-align:right;padding:.55rem">' + row.films + '</td>' +
+          '<td style="text-align:right;padding:.55rem;color:var(--gold)">₹' +
+          row.gross.toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' Cr</td></tr>';
+      }).join('')
+    : '<tr><td colspan="4" style="padding:.75rem">No matching films with worldwide gross.</td></tr>';
+}
+
+document.addEventListener('opening-weekend-data-ready', renderPeopleGrossRecords);
 
 function setFFTab(tab,btn){
   curFFTab=tab;
@@ -22068,8 +22208,9 @@ tableEl.innerHTML =
       var starsHtml = f.lb
         ? '<span class="table-stars"><span class="filled">'+'★'.repeat(Math.round(f.lb))+'</span><span class="empty">'+'★'.repeat(5-Math.round(f.lb))+'</span></span><span class="table-lb-num">'+f.lb+'</span>'
         : '<span class="table-dim">—</span>';
-      var hasPg = !!getFilmPage(f.n);
-      return '<div class="table-row" style="cursor:'+(hasPg?'pointer':'default')+'" onclick="maybeOpenFilm(\''+f.n.replace(/'/g,"\\'")+'\')">'+
+           var routeKey = getFilmRowKey(f.n, f.y);
+      var hasPg = !!routeKey;
+      return '<div class="table-row"' + filmRowAttributes(routeKey) + '>' +
         '<div><div class="table-title">'+f.n+(hasPg?' <span style="font-size:.5rem;color:var(--gold);vertical-align:middle">●</span>':'')+'</div>'+
         (barPct?'<div class="table-bar"><div class="table-bar-fill" style="width:'+barPct+'%;background:#22c55e66"></div></div>':'')+
         '</div>'+
@@ -22170,8 +22311,9 @@ tableEl.innerHTML =
       var starsHtml = f.lb
         ? '<span class="table-stars"><span class="filled">'+'★'.repeat(Math.round(f.lb))+'</span><span class="empty">'+'★'.repeat(5-Math.round(f.lb))+'</span></span><span class="table-lb-num">'+f.lb+'</span>'
         : '<span class="table-dim">—</span>';
-      var hasPg = !!getFilmPage(f.n);
-      return '<div class="table-row" style="cursor:'+(hasPg?'pointer':'default')+'" onclick="maybeOpenFilm(\''+f.n.replace(/'/g,"\\'")+'\')">'+
+            var routeKey = getFilmRowKey(f.n, f.y);
+      var hasPg = !!routeKey;
+      return '<div class="table-row"' + filmRowAttributes(routeKey) + '>' +
         '<div><div class="table-title">'+f.n+(hasPg?' <span style="font-size:.5rem;color:var(--gold);vertical-align:middle">●</span>':'')+'</div>'+
         (barPct?'<div class="table-bar"><div class="table-bar-fill" style="width:'+barPct+'%;background:#fb7185"></div></div>':'')+
         '</div>'+
@@ -25414,6 +25556,8 @@ body.light #page-topgrossers #tg-china-note {
     if (typeof renderTG === 'function') renderTG();
     if (typeof renderAction === 'function') renderAction();
     if (typeof renderTraj === 'function') renderTraj();
+
+       renderPeopleGrossRecords();
 
     // Refresh a film page if the visitor already has it open.
     changedPages.forEach(function (page) {
