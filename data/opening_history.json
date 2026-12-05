@@ -1,0 +1,52 @@
+{
+  "films": [
+    {
+      "title": "Tu Jhoothi Main Makkar",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Tu_Jhoothi_Main_Makkar_2023",
+      "release": "2023-03-08",
+      "days": [
+        {
+          "day": 1,
+          "date": "2023-03-08",
+          "indiaNet": 15.73
+        },
+        {
+          "day": 2,
+          "date": "2023-03-09",
+          "indiaNet": 10.34
+        },
+        {
+          "day": 3,
+          "date": "2023-03-10",
+          "indiaNet": 10.52
+        }
+      ],
+      "fetchedAt": "2026-12-05T04:54:16.908694+00:00"
+    },
+    {
+      "title": "Radhe Shyam",
+      "year": 2022,
+      "url": "https://www.sacnilk.com/movie/Radhe_Shyam_2021",
+      "release": "2022-03-11",
+      "days": [
+        {
+          "day": 1,
+          "date": "2022-03-11",
+          "indiaNet": 43.1
+        },
+        {
+          "day": 2,
+          "date": "2022-03-12",
+          "indiaNet": 24.6
+        },
+        {
+          "day": 3,
+          "date": "2022-03-13",
+          "indiaNet": 22.3
+        }
+      ],
+      "fetchedAt": "2026-12-05T04:54:17.823326+00:00"
+    }
+  ]
+}
