@@ -2438,6 +2438,157 @@ body.light #page-main .home-topten .pcard-amt { color: rgba(255,255,255,.56) !im
     overflow-x: auto;
   }
 }
+#rec-sec-people-gross .people-gross-controls {
+  padding: 14px;
+  margin-bottom: 1.25rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+#rec-sec-people-gross .people-gross-metrics,
+#rec-sec-people-gross .people-gross-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#rec-sec-people-gross .people-gross-filters {
+  margin-top: 12px;
+}
+
+#rec-sec-people-gross .people-gross-filters label {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 125px;
+  color: var(--text-dim);
+  font-size: .75rem;
+}
+
+#rec-sec-people-gross select {
+  width: 100%;
+  padding: .48rem .6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg3);
+  color: var(--text);
+  font: inherit;
+}
+
+#people-gross-heading {
+  margin: 0 0 .65rem;
+  color: var(--text-dim);
+  font-size: .72rem;
+  letter-spacing: .07em;
+}
+
+#people-gross-results {
+  margin-bottom: 1rem;
+}
+
+#rec-sec-people-gross .people-gross-entry {
+  border-bottom: 1px solid var(--border);
+}
+
+#rec-sec-people-gross .people-gross-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1.25fr) minmax(55px, 1fr) minmax(90px, auto);
+  gap: 10px;
+  padding: .65rem .4rem;
+}
+
+#rec-sec-people-gross .rec-rank,
+#rec-sec-people-gross .people-gross-count {
+  color: var(--text-dim);
+}
+
+#rec-sec-people-gross .rec-rank.t3 {
+  color: var(--gold);
+}
+
+#rec-sec-people-gross .people-gross-name {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+
+#rec-sec-people-gross .people-gross-name:hover,
+#rec-sec-people-gross .people-gross-name:focus-visible {
+  color: var(--gold);
+}
+
+#rec-sec-people-gross .people-gross-count {
+  margin-top: .18rem;
+  font-size: .72rem;
+}
+
+#rec-sec-people-gross .people-gross-bar {
+  height: 8px;
+  background: var(--border);
+}
+
+#rec-sec-people-gross .people-gross-bar > div {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #956b12, var(--gold));
+}
+
+#rec-sec-people-gross .people-gross-amount {
+  color: var(--gold);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#rec-sec-people-gross .people-gross-details {
+  margin: 0 .4rem .6rem 2.8rem;
+  padding: .4rem .65rem;
+  background: var(--bg2);
+  border-radius: 6px;
+  font-size: .78rem;
+}
+
+#rec-sec-people-gross .people-gross-details summary {
+  cursor: pointer;
+  color: var(--text);
+}
+
+#rec-sec-people-gross .people-gross-details ul {
+  list-style: none;
+  padding: 0;
+  margin: .45rem 0 0;
+}
+
+#rec-sec-people-gross .people-gross-details li {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .4rem 0;
+  border-top: 1px solid var(--border);
+}
+
+#rec-sec-people-gross .people-gross-details li strong {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  #rec-sec-people-gross .people-gross-row {
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+    gap: 6px 8px;
+  }
+
+  #rec-sec-people-gross .people-gross-bar {
+    grid-row: 2;
+    grid-column: 2 / -1;
+    height: 4px;
+  }
+
+  #rec-sec-people-gross .people-gross-details {
+    margin-left: 2rem;
+  }
+}
 </style>
 </head>
 <body>
@@ -5241,36 +5392,43 @@ function openHomeWeekendTable() {
     </div>
 
     <div id="rec-sec-people-gross" style="display:none">
-      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem">
-        <label>
-          Role
-          <select id="people-gross-role" onchange="renderPeopleGrossRecords()">
-            <option value="actor">Actors</option>
-            <option value="actress">Actresses</option>
-            <option value="director">Directors</option>
-          </select>
-        </label>
-        <label id="people-gross-year-label">
-          Release year
-          <select id="people-gross-year" onchange="renderPeopleGrossRecords()">
-            <option value="">All years</option>
-          </select>
-        </label>
+      <div class="people-gross-controls">
+        <div class="people-gross-metrics" role="group" aria-label="Box office metric">
+          <button type="button" class="rec-tab on" data-people-metric="ww"
+            aria-pressed="true" onclick="setPeopleGrossMetric('ww')">Worldwide Gross</button>
+          <button type="button" class="rec-tab" data-people-metric="india"
+            aria-pressed="false" onclick="setPeopleGrossMetric('india')">India Net</button>
+        </div>
+
+        <div class="people-gross-filters">
+          <label>
+            Role
+            <select id="people-gross-role" onchange="renderPeopleGrossRecords()">
+              <option value="actor">Actors</option>
+              <option value="actress">Actresses</option>
+              <option value="director">Directors</option>
+            </select>
+          </label>
+          <label>
+            Language
+            <select id="people-gross-language" onchange="renderPeopleGrossRecords()">
+              <option value="">All languages</option>
+            </select>
+          </label>
+          <label>
+            Release year
+            <select id="people-gross-year" onchange="renderPeopleGrossRecords()">
+              <option value="">All years</option>
+            </select>
+          </label>
+        </div>
       </div>
-      <p style="margin-bottom:1rem;color:var(--dim)">
-        Top 25 by recorded lifetime worldwide gross. A year filter counts films released in that year.
+
+      <h2 id="people-gross-heading" aria-live="polite"></h2>
+      <div id="people-gross-results"></div>
+      <p class="ff-note">
+        Totals use recorded lifetime figures for the films counted. Language refers to the film’s catalog language.
       </p>
-      <table style="width:100%;border-collapse:collapse">
-        <thead>
-          <tr style="border-bottom:1px solid var(--border)">
-            <th scope="col" style="text-align:left;padding:.55rem">Rank</th>
-            <th scope="col" style="text-align:left;padding:.55rem">Name</th>
-            <th scope="col" style="text-align:right;padding:.55rem">Films</th>
-            <th scope="col" style="text-align:right;padding:.55rem">Worldwide</th>
-          </tr>
-        </thead>
-        <tbody id="people-gross-results"></tbody>
-      </table>
     </div>
 
     <!-- FRANCHISE TOTALS SECTION -->
@@ -17372,6 +17530,8 @@ var siteSectionRoutes = {
 };
 
 function restoreSectionFromUrl() {
+  if (restorePeopleProfileFromUrl()) return true;
+
   var hash = window.location.hash;
   var section = Object.keys(siteSectionRoutes).find(function (name) {
     return hash === '#/' + siteSectionRoutes[name];
@@ -19577,6 +19737,21 @@ function setRecSection(sec, btn) {
   if (sec === 'daily') renderDailyRecords();
 }
 
+var peopleGrossMetric = 'ww';
+
+function setPeopleGrossMetric(metric) {
+  peopleGrossMetric = metric;
+  renderPeopleGrossRecords();
+}
+
+function peopleGrossDirectorNames(value) {
+  return String(value || '').split('&').map(function (name) {
+    name = name.trim();
+    return name.toLowerCase().replace(/[^a-z]/g, '') === 'armurugadoss'
+      ? 'A. R. Murugadoss' : name;
+  }).filter(Boolean);
+}
+
 function getPeopleGrossFilms() {
   var releases = new Map();
 
@@ -19587,34 +19762,47 @@ function getPeopleGrossFilms() {
     var key = catalogKey(film.n, year);
     if (!releases.has(key)) {
       releases.set(key, {
-        year: year, gross: null, conflict: false, cast: new Set(), directors: new Set()
+        title: film.n, year: year, amounts: { ww: null, india: null },
+        conflicts: new Set(), languages: new Set(), cast: new Set(), directors: new Set()
       });
     }
 
     var release = releases.get(key);
-    var gross = Number(film.ww);
-    if (Number.isFinite(gross) && gross > 0) {
-      if (release.gross != null && release.gross !== gross) release.conflict = true;
-      release.gross = gross;
-    }
+    var language = String(film.l || '').trim();
+    if (language && language !== '—') release.languages.add(language);
+
+    ['ww', 'india'].forEach(function (metric) {
+      var amount = Number(film[metric]);
+      if (!Number.isFinite(amount) || amount <= 0) return;
+      if (release.amounts[metric] != null && release.amounts[metric] !== amount) {
+        release.conflicts.add(metric);
+      }
+      release.amounts[metric] = amount;
+    });
 
     (Array.isArray(film.actors) ? film.actors : []).forEach(function (name) {
       if (typeof name === 'string' && name.trim()) release.cast.add(name.trim());
     });
 
-    String(film.director || '').split('&').forEach(function (name) {
-      name = name.trim();
-      if (!name) return;
-      if (name.toLowerCase().replace(/[^a-z]/g, '') === 'armurugadoss') {
-        name = 'A. R. Murugadoss';
-      }
+    peopleGrossDirectorNames(film.director).forEach(function (name) {
       release.directors.add(name);
     });
   });
 
   return Array.from(releases.values()).filter(function (release) {
-    return release.gross != null && !release.conflict;
+    return ['ww', 'india'].some(function (metric) {
+      return release.amounts[metric] != null && !release.conflicts.has(metric);
+    });
   });
+}
+
+function fillPeopleGrossFilter(select, label, values) {
+  var selected = select.value;
+  select.replaceChildren(new Option(label, ''));
+  values.forEach(function (value) {
+    select.add(new Option(value, value));
+  });
+  if (values.indexOf(selected) !== -1) select.value = selected;
 }
 
 function renderPeopleGrossRecords() {
@@ -19623,20 +19811,34 @@ function renderPeopleGrossRecords() {
 
   var role = document.getElementById('people-gross-role').value;
   var yearSelect = document.getElementById('people-gross-year');
-  var selectedYear = yearSelect.value;
-  var releases = getPeopleGrossFilms();
-  var years = Array.from(new Set(releases.map(function (release) {
-    return release.year;
-  }))).sort(function (a, b) { return b - a; });
+  var languageSelect = document.getElementById('people-gross-language');
+  var result = document.getElementById('people-gross-results');
+  var expanded = new Set(Array.from(result.querySelectorAll('details[open]'), function (details) {
+    return details.dataset.person;
+  }));
+  var metric = peopleGrossMetric;
+  var label = metric === 'ww' ? 'worldwide gross' : 'India net';
 
-  yearSelect.replaceChildren(new Option('All years', ''));
-  years.forEach(function (year) {
-    yearSelect.add(new Option(String(year), String(year)));
+  panel.querySelectorAll('[data-people-metric]').forEach(function (button) {
+    var active = button.dataset.peopleMetric === metric;
+    button.classList.toggle('on', active);
+    button.setAttribute('aria-pressed', String(active));
   });
-  if (years.indexOf(Number(selectedYear)) !== -1) yearSelect.value = selectedYear;
-  document.getElementById('people-gross-year-label').hidden = role !== 'actor';
-  var yearFilter = role === 'actor' ? Number(yearSelect.value) : 0;
 
+  var releases = getPeopleGrossFilms();
+  var years = new Set();
+  var languages = new Set();
+  releases.forEach(function (release) {
+    years.add(String(release.year));
+    release.languages.forEach(function (name) { languages.add(name); });
+  });
+  fillPeopleGrossFilter(yearSelect, 'All years', Array.from(years).sort(function (a, b) { return b - a; }));
+  fillPeopleGrossFilter(languageSelect, 'All languages', Array.from(languages).sort(function (a, b) {
+    return a.localeCompare(b);
+  }));
+
+  var year = Number(yearSelect.value);
+  var language = languageSelect.value;
   var actresses = new Set(ACTRESS_LIST.concat(Object.keys(ACTRESS_DATA)).map(function (name) {
     return name.trim().toLowerCase();
   }));
@@ -19646,7 +19848,10 @@ function renderPeopleGrossRecords() {
 
   var totals = new Map();
   releases.forEach(function (release) {
-    if (yearFilter && release.year !== yearFilter) return;
+    var amount = release.amounts[metric];
+    if (amount == null || release.conflicts.has(metric)) return;
+    if (year && release.year !== year) return;
+    if (language && !release.languages.has(language)) return;
 
     var credits = role === 'director' ? release.directors : release.cast;
     var counted = new Set();
@@ -19655,29 +19860,117 @@ function renderPeopleGrossRecords() {
       if (counted.has(key)) return;
       if (role === 'actor' && actresses.has(key)) return;
       if (role === 'actress' && !actresses.has(key)) return;
-      counted.add(key);
 
-      if (!totals.has(key)) totals.set(key, { name: name, gross: 0, films: 0 });
-      var total = totals.get(key);
-      total.gross += release.gross;
-      total.films++;
+      counted.add(key);
+      if (!totals.has(key)) totals.set(key, { name: name, total: 0, films: [] });
+      var row = totals.get(key);
+      row.total += amount;
+      row.films.push({ title: release.title, amount: amount });
     });
   });
 
   var rows = Array.from(totals.values()).sort(function (a, b) {
-    return b.gross - a.gross || a.name.localeCompare(b.name);
+    return b.total - a.total || a.name.localeCompare(b.name);
   }).slice(0, 25);
+  var max = rows.length ? rows[0].total : 1;
+  var escape = similarMovieEscape;
 
-  document.getElementById('people-gross-results').innerHTML = rows.length
-    ? rows.map(function (row, index) {
-        return '<tr><td style="padding:.55rem">#' + (index + 1) + '</td>' +
-          '<th scope="row" style="text-align:left;padding:.55rem">' +
-          similarMovieEscape(row.name) + '</th>' +
-          '<td style="text-align:right;padding:.55rem">' + row.films + '</td>' +
-          '<td style="text-align:right;padding:.55rem;color:var(--gold)">₹' +
-          row.gross.toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' Cr</td></tr>';
-      }).join('')
-    : '<tr><td colspan="4" style="padding:.75rem">No matching films with worldwide gross.</td></tr>';
+  function formatAmount(value) {
+    return '₹' + value.toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' Cr';
+  }
+
+  document.getElementById('people-gross-heading').textContent =
+    'Top ' + (rows.length || 25) + ' by ' + label +
+    (year ? ' · ' + year + ' releases' : ' · all years') +
+    (language ? ' · ' + language : '');
+
+  result.innerHTML = rows.length ? rows.map(function (row, index) {
+    var section = role === 'actress' ? 'actresses' : role + 's';
+    var profile = '#/' + section + '/' + encodeURIComponent(row.name);
+    var filmCount = row.films.length + (row.films.length === 1 ? ' film' : ' films');
+    var details = '';
+
+    if (year) {
+      var person = role + '|' + year + '|' + row.name;
+      var films = row.films.sort(function (a, b) {
+        return b.amount - a.amount || a.title.localeCompare(b.title);
+      });
+      details = '<details class="people-gross-details" data-person="' + escape(person) + '"' +
+        (expanded.has(person) ? ' open' : '') + '>' +
+        '<summary aria-label="Show ' + escape(row.name) + ' films from ' + year + '">View ' +
+          filmCount + ' from ' + year + '</summary>' +
+        '<ul>' + films.map(function (film) {
+          return '<li><span>' + escape(film.title) + '</span><strong>' +
+            formatAmount(film.amount) + '</strong></li>';
+        }).join('') + '</ul></details>';
+    }
+
+    return '<div class="people-gross-entry">' +
+      '<div class="rec-row people-gross-row">' +
+        '<span class="rec-rank' + (index < 3 ? ' t3' : '') + '">#' + (index + 1) + '</span>' +
+        '<div><a class="people-gross-name" href="' + escape(profile) + '">' + escape(row.name) +
+          '</a><div class="people-gross-count">' + filmCount + '</div></div>' +
+        '<div class="rec-bar-bg people-gross-bar" aria-hidden="true"><div style="width:' +
+          Math.round(row.total / max * 100) + '%"></div></div>' +
+        '<strong class="people-gross-amount">' + formatAmount(row.total) + '</strong>' +
+      '</div>' + details + '</div>';
+  }).join('') : '<p class="ff-note">No films with recorded ' + label + ' match these filters.</p>';
+}
+
+function getPeopleRecordDirectorFilms(name) {
+  var films = new Map();
+  FILMS.forEach(function (film) {
+    if (!film || !film.n || !film.y || !peopleGrossDirectorNames(film.director).includes(name)) return;
+    var key = catalogKey(film.n, film.y);
+    if (!films.has(key)) {
+      films.set(key, { n: film.n, y: film.y, bo: film.ww, ff: film.ff, lb: film.lb, india: film.india });
+    }
+  });
+  return Array.from(films.values()).sort(function (a, b) { return a.y - b.y; });
+}
+
+function restorePeopleProfileFromUrl() {
+  var match = /^#\/(actors|actresses|directors)\/([^/]+)$/.exec(window.location.hash);
+  if (!match) return false;
+
+  var section = match[1];
+  var name;
+  try {
+    name = decodeURIComponent(match[2]);
+  } catch (error) {
+    return false;
+  }
+
+  if (section === 'actors') {
+    if (!getActorFilms(name).length) return false;
+    if (!document.getElementById('page-actors').classList.contains('active') || currentActor !== name) {
+      showPage(section, true);
+      selectActorSearch(name);
+    }
+    return true;
+  }
+
+  var role = section === 'directors' ? 'director' : 'actress';
+  var films = role === 'director'
+    ? (Object.prototype.hasOwnProperty.call(DIRECTOR_DATA, name)
+      ? DIRECTOR_DATA[name] : getPeopleRecordDirectorFilms(name))
+    : getActorFilms(name);
+  if (!films.length) return false;
+
+  var select = document.getElementById(role + 'Select');
+  if (!document.getElementById('page-actresses').classList.contains('active') ||
+      curCelebTab !== role || select.value !== name) {
+    showPage(section, true);
+    if (!Array.from(select.options).some(function (option) { return option.value === name; })) {
+      select.add(new Option(name, name));
+    }
+    select.value = name;
+    document.getElementById(role + 'Search-input').value = name;
+    document.getElementById(role + 'Search-drop').style.display = 'none';
+    if (role === 'director') renderDirector();
+    else renderActress();
+  }
+  return true;
 }
 
 document.addEventListener('opening-weekend-data-ready', renderPeopleGrossRecords);
@@ -22148,7 +22441,9 @@ function renderDirector() {
   var tableEl = document.getElementById('director-table-wrap');
   if (!dir) { emptyEl.style.display='block'; statsEl.innerHTML=''; chartEl.innerHTML=''; tableEl.innerHTML=''; return; }
   emptyEl.style.display = 'none';
-  var fms = DIRECTOR_DATA[dir] || [];
+   var fms = Object.prototype.hasOwnProperty.call(DIRECTOR_DATA, dir)
+    ? DIRECTOR_DATA[dir]
+    : getPeopleRecordDirectorFilms(dir);
   if (!fms.length) { emptyEl.style.display='block'; emptyEl.textContent='No data for '+dir; return; }
 updatePeopleProfileHero('director', dir, fms);
   var withFF  = fms.filter(function(f){ return f.ff > 0; });
@@ -22235,24 +22530,7 @@ function renderActress() {
   var tableEl  = document.getElementById('actress-table-wrap');
   if (!actress) { emptyEl.style.display='block'; statsEl.innerHTML=''; chartEl.innerHTML=''; tableEl.innerHTML=''; return; }
   emptyEl.style.display = 'none';
-var fms = FILMS
-  .filter(function (film) {
-    return (film.actors || []).indexOf(actress) !== -1;
-  })
-  .map(function (film) {
-    return {
-      n: film.n,
-      y: film.y,
-      bo: film.ww,
-      ff: film.ff,
-      lb: film.lb,
-      ow: film.ow,
-      india: film.india
-    };
-  })
-  .sort(function (a, b) {
-    return Number(a.y) - Number(b.y);
-  });
+  var fms = getActorFilms(actress);
   if (!fms.length) { emptyEl.style.display='block'; emptyEl.textContent='No data for '+actress; return; }
   updatePeopleProfileHero('actress', actress, fms);
 
