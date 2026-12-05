@@ -1,7 +1,7 @@
 {
   "source": "TMDB",
   "scale": "0-10",
-  "updatedAt": "2026-12-05T13:49:11Z",
+  "updatedAt": "2026-12-05T22:04:07Z",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/Akhanda_2021",
@@ -9402,6 +9402,117 @@
       "director": "",
       "directorId": null,
       "actors": []
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Makkal_Kaavalan_2026",
+      "year": 2026,
+      "title": "Makkal Kaavalan",
+      "release": "2026-12-04",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-05T22:04:07Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1503283,
+          "collectionId": null,
+          "director": "Santhosh Kumar",
+          "directorId": 5875894,
+          "actors": [
+            {
+              "name": "Manikandan",
+              "id": 1721513
+            },
+            {
+              "name": "Vagai Chandrasekar",
+              "id": 583943
+            },
+            {
+              "name": "Divya Sripada",
+              "id": 2827518
+            },
+            {
+              "name": "Unnimaya Prasad",
+              "id": 2180490
+            },
+            {
+              "name": "A. Venkatesh",
+              "id": 584471
+            },
+            {
+              "name": "R. K. Vijaimurugan",
+              "id": 1328271
+            },
+            {
+              "name": "Shanmugam Muthusamy",
+              "id": 1811508
+            },
+            {
+              "name": "Sabumon Abdusamad",
+              "id": 1382642
+            },
+            {
+              "name": "Jenson Dhivakar",
+              "id": 2668204
+            },
+            {
+              "name": "Lallu Prasath",
+              "id": 1353425
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-05T22:04:07Z",
+      "collectedAt": null,
+      "score": null,
+      "voteCount": null,
+      "tmdbId": 1503283,
+      "collectionId": null,
+      "director": "Santhosh Kumar",
+      "directorId": 5875894,
+      "actors": [
+        {
+          "name": "Manikandan",
+          "id": 1721513
+        },
+        {
+          "name": "Vagai Chandrasekar",
+          "id": 583943
+        },
+        {
+          "name": "Divya Sripada",
+          "id": 2827518
+        },
+        {
+          "name": "Unnimaya Prasad",
+          "id": 2180490
+        },
+        {
+          "name": "A. Venkatesh",
+          "id": 584471
+        },
+        {
+          "name": "R. K. Vijaimurugan",
+          "id": 1328271
+        },
+        {
+          "name": "Shanmugam Muthusamy",
+          "id": 1811508
+        },
+        {
+          "name": "Sabumon Abdusamad",
+          "id": 1382642
+        },
+        {
+          "name": "Jenson Dhivakar",
+          "id": 2668204
+        },
+        {
+          "name": "Lallu Prasath",
+          "id": 1353425
+        }
+      ]
     },
     {
       "url": "https://www.sacnilk.com/movie/Mayan__Beyond_The_Shadows_2026",
