@@ -22,6 +22,72 @@ LANGS = {
 }
 
 
+class BudgetText(HTMLParser):
+    blocks = {
+        "article", "br", "dd", "div", "dt", "li", "p", "section",
+        "td", "th", "tr",
+    }
+
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+        self.skip = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style"}:
+            self.skip = tag
+        elif not self.skip and tag in self.blocks:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag == self.skip:
+            self.skip = None
+        elif not self.skip and tag in self.blocks:
+            self.parts.append("\n")
+
+    def handle_data(self, value):
+        if not self.skip and value.strip():
+            self.parts.append(" ".join(value.split()) + " ")
+
+
+def extract_reported_budget(html):
+    parser = BudgetText()
+    parser.feed(html)
+    lines = [
+        line.strip() for line in "".join(parser.parts).splitlines()
+        if line.strip()
+    ]
+
+    label = re.compile(r"(?:Production\s+)?Budget\s*:?", re.I)
+    inline = re.compile(r"(?:Production\s+)?Budget\s*:\s*(.+)", re.I)
+    currency = re.compile(
+        r"₹\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(crores?|cr|lakhs?|l)",
+        re.I,
+    )
+    amounts = set()
+
+    for index, line in enumerate(lines):
+        match = inline.fullmatch(line)
+        if match:
+            value_text = match.group(1)
+        elif label.fullmatch(line) and index + 1 < len(lines):
+            value_text = lines[index + 1]
+        else:
+            continue
+
+        amount = currency.fullmatch(value_text)
+        if not amount:
+            continue
+
+        value = float(amount.group(1).replace(",", ""))
+        if amount.group(2).lower() in {"l", "lakh", "lakhs"}:
+            value /= 100
+        if 0 < value < float("inf"):
+            amounts.add(value)
+
+    return next(iter(amounts)) if len(amounts) == 1 else None
+
+
 class Discovery(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -208,6 +274,8 @@ def main():
             if not net:
                 continue
 
+            budget = extract_reported_budget(html)
+
             cache[url] = {
                 "title": title,
                 "year": year,
@@ -216,6 +284,8 @@ def main():
                 "release": release,
                 "indiaNet": float(net.group(1).replace(",", "")),
                 "worldwideGross": worldwide_crore,
+                "budget": budget,
+                "budgetSource": url if budget is not None else None,
                 "days": days,
                 "fetchedAt": dt.datetime.now(
                     dt.timezone.utc
