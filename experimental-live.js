@@ -112,7 +112,7 @@
         ]);
       }
 
-    Promise.all([
+    window.liveForecastReady = Promise.all([
     window.loadDailyFeeds(),
     fetchJson('data/historical.json'),
     fetchJson('data/historical_totals.json'),
@@ -863,6 +863,35 @@ var receptionFeed = results[6];
           peers: peers
         };
       }
+            window.getLiveForecastRecords = function () {
+        refreshPages();
+
+        return pages.map(function (page) {
+          var film = targetFor(page);
+          if (!film) return null;
+
+          var result = stagedForecast(page) || forecast(page);
+          if (!result) return null;
+
+          return {
+            kind: 'live',
+            filmKey: film.url + '|' + film.year,
+            title: page.title,
+            language: languageFor(film),
+            stage: result.stage || 'Daily-data fallback',
+            stageDate: result.stageDate || result.date,
+            lastReportedDate: result.date,
+            lastReportedDay: result.day,
+            banked: result.banked,
+            low: result.low,
+            mid: result.middle,
+            high: result.high,
+            comparisons: result.peers.map(function (peer) {
+              return peer.title + ' (' + peer.year + ')';
+            })
+          };
+        }).filter(Boolean);
+      };
 
       function render() {
         refreshPages();
