@@ -101,17 +101,56 @@ class WorldwideParagraph(html.parser.HTMLParser):
             )
 
 
-def extract_worldwide(html):
+class ReportText(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+        self.skip = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style"}:
+            self.skip = tag
+
+    def handle_endtag(self, tag):
+        if tag == self.skip:
+            self.skip = None
+
+    def handle_data(self, data):
+        if self.skip is None:
+            self.parts.append(data)
+
+
+def extract_worldwide(html, day, *, allow_prose=True):
+    text = ReportText()
+    text.feed(html)
+    labeled = re.findall(
+        r"\bWorldwide\s+gross\s*[·:]\s*"
+        r"(?:to\s+date\s*\(Day\s+(\d+)\)|(\d+)\s+days?)\s*"
+        r"₹\s*([\d,]+(?:\.\d+)?)\s*(crores?|cr|lakhs?|l)\b",
+        " ".join(text.parts),
+        re.I,
+    )
+
+    if labeled:
+        amounts = {
+            parse_crore_amount(raw, unit)
+            for recap_day, total_days, raw, unit in labeled
+            if int(recap_day or total_days) == day
+        }
+        return next(iter(amounts)) if len(amounts) == 1 else None
+
+    if not allow_prose:
+        return None
+
     parser = WorldwideParagraph()
     parser.feed(html)
 
     if len(parser.paragraphs) != 1:
         return None
 
-    # Accept only a figure explicitly described as worldwide gross.
     matches = re.findall(
         r"\bworldwide\s+gross(?:\s+collection)?\s+to\s*"
-        r"₹\s*([\d,]+(?:\.\d+)?)\s*Cr\b",
+        r"₹\s*([\d,]+(?:\.\d+)?)\s*(crores?|cr|lakhs?|l)\b",
         parser.paragraphs[0],
         re.I,
     )
@@ -119,7 +158,7 @@ def extract_worldwide(html):
     if len(matches) != 1:
         return None
 
-        return parse_crore_amount(matches[0])
+    return parse_crore_amount(*matches[0])
 
 
 def read_json(path, default):
@@ -159,6 +198,17 @@ def record_missing_failure(record, day, when):
         record["missingReportAttempts"] = attempts
 
     attempts[str(day)] = when.isoformat()
+
+
+def write_json(path, data):
+    with tempfile.NamedTemporaryFile(
+        "w", encoding="utf-8", dir=path.parent, delete=False
+    ) as file:
+        json.dump(data, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+        temporary = file.name
+
+    os.replace(temporary, path)
 
 
 def main():
@@ -390,8 +440,26 @@ def main():
         )
 
         try:
-            text = fetch(report, HOST + "/quicknews/")
-            amount = extract_worldwide(text)
+                        next_report = re.sub(
+                r"_Day_\d+$", f"_Day_{day + 1}", report, flags=re.I
+            )
+            amount = None
+
+            for source_url, allow_prose in ((report, True), (next_report, False)):
+                try:
+                    text = fetch(source_url, HOST + "/quicknews/")
+                    amount = extract_worldwide(
+                        text, day, allow_prose=allow_prose
+                    )
+                except (OSError, ValueError, UnicodeError) as error:
+                    print("Worldwide report unavailable:", source_url, str(error))
+
+                if amount is not None:
+                    report = source_url
+                    break
+
+                if allow_prose:
+                    time.sleep(0.25)
 
             if amount is None:
                 if was_missing:
@@ -457,17 +525,37 @@ def main():
         "films": list(saved.values()),
     }
 
-    with tempfile.NamedTemporaryFile(
-        "w",
-        encoding="utf-8",
-        dir=output_path.parent,
-        delete=False,
-    ) as file:
-        json.dump(output, file, ensure_ascii=False, indent=2)
-        file.write("\n")
-        temporary = file.name
+       write_json(output_path, output)
 
-    os.replace(temporary, output_path)
+    discovery_path = ROOT / "data" / "discovered.json"
+    discovery = read_json(discovery_path, {"films": []})
+    changed = False
+
+    for film in discovery["films"]:
+        days = film.get("days") or []
+        record = saved.get(film.get("url"))
+        if not days or not record or record.get("year") != film.get("year"):
+            continue
+
+        latest_day = max(day["day"] for day in days)
+        point = next(
+            (point for point in record["points"] if point["day"] == latest_day),
+            None,
+        )
+        if point is None or point["worldwideGross"] < film["indiaNet"]:
+            continue
+
+        fields = {
+            "worldwideGross": point["worldwideGross"],
+            "worldwideGrossDay": latest_day,
+            "worldwideGrossSource": point["reportUrl"],
+        }
+        if any(film.get(key) != value for key, value in fields.items()):
+            film.update(fields)
+            changed = True
+
+    if changed:
+        write_json(discovery_path, discovery)
 
     print(
         "Worldwide reports checked:",
