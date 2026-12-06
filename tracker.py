@@ -9,6 +9,8 @@ import time
 import urllib.request
 from zoneinfo import ZoneInfo
 
+from sacnilk_amounts import parse_crore_amount
+
 ROOT = pathlib.Path(__file__).resolve().parent
 TODAY = dt.datetime.now(ZoneInfo("Asia/Kolkata")).date()
 
@@ -101,6 +103,103 @@ class DayParser(html.parser.HTMLParser):
                 self.in_panel = False
 
 
+class LanguageDayParser(html.parser.HTMLParser):
+    languages = {
+        "Hindi", "Telugu", "Tamil", "Malayalam", "Kannada",
+        "Marathi", "Punjabi", "Bengali", "Gujarati", "Assamese",
+        "Odia", "Bhojpuri", "English", "Urdu",
+    }
+
+    def __init__(self):
+        super().__init__()
+        self.language = None
+        self.row = None
+        self.cell = None
+        self.amounts = {}
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.language = None
+        elif tag == "tr":
+            self.row = []
+        elif tag in ("th", "td") and self.row is not None:
+            self.cell = []
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("th", "td") and self.cell is not None:
+            self.row.append(" ".join(" ".join(self.cell).split()))
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            self.read_row(self.row)
+            self.row = None
+        elif tag == "table":
+            self.language = None
+
+    def read_row(self, cells):
+        if len(cells) < 2:
+            return
+
+        if cells[0].casefold() == "day":
+            header = re.fullmatch(r"([a-z]+)\s+net", cells[1], re.I)
+            language = header[1].title() if header else None
+            self.language = language if language in self.languages else None
+            return
+
+        if self.language is None:
+            return
+
+        day = re.match(
+            r"Day\s+(\d+)\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+"
+            r"(\d{1,2})\s+([A-Za-z]{3})\b",
+            cells[0],
+            re.I,
+        )
+        amount = re.fullmatch(
+            r"₹\s*([\d,]+(?:\.\d+)?)\s*(Cr|L|K)\s*\*?",
+            cells[1],
+            re.I,
+        )
+
+        if not day or not amount:
+            return
+
+        raw, unit = amount.groups()
+        value = parse_crore_amount(raw, "Cr" if unit.lower() == "k" else unit)
+        if value is None:
+            return
+        if unit.lower() == "k":
+            value /= 10_000
+
+        key = int(day[1]), int(day[2]), day[3].title()
+        amounts = self.amounts.setdefault(key, {})
+        amounts.setdefault(self.language, set()).add(value)
+
+
+def parse_movie_days(html):
+    totals = DayParser()
+    totals.feed(html)
+
+    versions = LanguageDayParser()
+    versions.feed(html)
+
+    for day in totals.days:
+        date = dt.date.fromisoformat(day["date"])
+        key = day["day"], date.day, date.strftime("%b")
+        split = {
+            language: next(iter(values))
+            for language, values in versions.amounts.get(key, {}).items()
+            if len(values) == 1 and next(iter(values)) <= day["indiaNet"] + 0.005
+        }
+        if split:
+            day["indiaNetByLanguage"] = split
+
+    return totals.days
+
+
 def main():
     snapshot_path = ROOT / "data" / "sacnilk.json"
     snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
@@ -143,9 +242,10 @@ def main():
             if len(page) > 10_000_000:
                 raise ValueError("Page too large")
 
-            parser = DayParser()
-            parser.feed(page.decode("utf-8"))
-            days = sorted(parser.days, key=lambda day: day["date"])
+            days = sorted(
+                parse_movie_days(page.decode("utf-8")),
+                key=lambda day: day["date"],
+            )
 
             if not days:
                 raise ValueError("No daily rows")
