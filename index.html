@@ -6771,12 +6771,14 @@ function openLookupResult(f) {
 
       // Cast + Awards + Trivia
       '<div style="padding:.9rem 1.4rem">' +
-        castHtml + awardsHtml + triviaHtml +
+                castHtml + awardsHtml + '<section data-film-languages hidden></section>' + triviaHtml +
         (!castHtml && !awardsHtml && !triviaHtml && !f.synopsis ?
           '<div style="text-align:center;padding:1.25rem 0;font-size:.78rem;color:rgba(255,255,255,.2)">Basic data only — no extended profile available for this film.</div>' : '') +
       '</div>' +
 
        '</div>';
+
+    mountFilmLanguageBreakdown(el, fp || { title: f.n, year: f.y });
 
   if (!hasFullPage && getCatalogFilm(f.key)) {
     var catalogButton = document.createElement('button');
@@ -17217,17 +17219,79 @@ function showFilmPageWithPredictions(key) {
         '<div style="font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:.6rem">About the Film</div>' +
         '<div style="font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.75">'+p.synopsis+'</div>' +
       '</div>' +
+'<section data-film-languages hidden></section>' +
 renderSimilarMoviesHTML(p) +
     '</div>' +
     '<footer style="font-size:.6rem;color:rgba(255,255,255,.15);text-align:center;padding:2rem;border-top:0.5px solid rgba(255,255,255,.05);margin-top:1rem">Box Office India · Predictions are model estimates only · Data through April 2026</footer>';
 
-  document.body.appendChild(div);
-   loadSimilarMoviePosters(div);         
-    rememberFilmRoute(key);
+    document.body.appendChild(div);
+  loadSimilarMoviePosters(div);
+  mountFilmLanguageBreakdown(div, p);
   document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   div.classList.add('active');
   document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.remove('active');});
   window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function mountFilmLanguageBreakdown(root, page) {
+  var section = root.querySelector('[data-film-languages]');
+  if (!section || typeof window.loadDailyFeeds !== 'function') return;
+
+  window.loadDailyFeeds().then(function (feeds) {
+    if (!section.isConnected) return;
+
+    var url = page.sacnilkUrl || page.sourceUrl;
+    var key = catalogKey(page.title, page.year);
+    var matches = window.resolveDailyFeeds(feeds[0], feeds[1]).filter(function (record) {
+      var film = record.film;
+      return Number(film.year) === Number(page.year) &&
+        (url ? film.url === url : catalogKey(film.title, film.year) === key);
+    });
+
+    if (matches.length !== 1) return;
+
+    var totals = new Map();
+    var seenDates = new Set();
+    matches[0].film.days.forEach(function (day) {
+      if (!day || !day.date || seenDates.has(day.date)) return;
+      seenDates.add(day.date);
+
+      var splits = day.indiaNetByLanguage || {};
+      Object.keys(splits).forEach(function (language) {
+        var value = splits[language];
+        if (!Number.isFinite(value) || value < 0) return;
+
+        var total = totals.get(language) || { language: language, net: 0, days: 0 };
+        total.net += value;
+        total.days++;
+        totals.set(language, total);
+      });
+    });
+
+    if (!totals.size) return;
+
+    section.style.cssText =
+      'grid-column:1/-1;background:var(--bg3);border:1px solid var(--border);' +
+      'border-radius:8px;padding:1rem 1.25rem;margin:.65rem 0;';
+    section.innerHTML =
+      '<h3 style="margin:0 0 .4rem;font-size:1rem">By Language</h3>' +
+      '<p style="margin:0 0 .65rem;font-size:.75rem;color:var(--text-dim)">' +
+      'India net from days with a reported split</p>' +
+      Array.from(totals.values()).sort(function (a, b) {
+        return b.net - a.net;
+      }).map(function (item) {
+        return '<div style="display:grid;grid-template-columns:1fr auto auto;gap:.75rem;' +
+          'padding:.4rem 0;border-top:1px solid var(--border);font-size:.8rem">' +
+          '<span>' + similarMovieEscape(item.language) + '</span>' +
+          '<span style="color:var(--text-dim)">' + item.days +
+            (item.days === 1 ? ' day' : ' days') + '</span>' +
+          '<strong>₹' + item.net.toLocaleString('en-IN', { maximumFractionDigits: 6 }) +
+            ' Cr</strong></div>';
+      }).join('');
+    section.hidden = false;
+  }).catch(function (error) {
+    console.warn('Film language splits unavailable:', error);
+  });
 }
 
 function showFilmPage(key) {
@@ -17519,6 +17583,7 @@ var breakeven = page.budget * 2;
         }).join('') +
       '</div>' +
 
+'<section data-film-languages hidden></section>' +
 renderSimilarMoviesHTML(page) +
 
 
@@ -17526,8 +17591,9 @@ renderSimilarMoviesHTML(page) +
     '</div>' +
     '<footer style="font-size:.6rem;color:rgba(255,255,255,.15);text-align:center;padding:2rem;border-top:0.5px solid rgba(255,255,255,.05);margin-top:2rem">Box Office India · All figures approximate · Data through April 2026</footer>';
 
-  document.body.appendChild(div);
-     loadSimilarMoviePosters(div);
+   document.body.appendChild(div);
+  loadSimilarMoviePosters(div);
+  mountFilmLanguageBreakdown(div, page);
   window._lastPage = document.querySelector('.page.active');
    rememberFilmRoute(key);
   document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
@@ -24935,7 +25001,7 @@ Object.keys(YR_DATA)
   <script src="forecast-source-dates.js?v=1" defer></script>
     <script src="auto-pages.js?v=10" defer></script>
   <script src="worldwide-sync.js?v=4" defer></script>
- <script src="daily-chart.js?v=2" defer></script>
+ <script src="daily-chart.js?v=3" defer></script>
   <script>
 (function () {
   var banner = document.createElement('div');
