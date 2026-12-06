@@ -1,6 +1,17 @@
 (function () {
     // Manual budgets are in ₹ crore.
-  var manualDetails = {
+ var manualDetails = {
+    'https://www.sacnilk.com/movie/Battle_of_Galwan_2026': {
+      director: 'Apoorva Lakhia',
+      runtime: 154,
+      actors: [
+        {name: 'Salman Khan'},
+        {name: 'Chitrangada Singh'},
+        {name: 'Ankur Bhatia'},
+        {name: 'Zeyn Shaw'},
+        {name: 'Yashpal Sharma'}
+      ]
+    },
     'https://www.sacnilk.com/movie/OM_Chapter_1_Udhiram_2026': {
       budget: null,
       budgetSource: ''
@@ -12,6 +23,7 @@
   ];
   var weekdays = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   var originalShow = window.showFilmPage;
+  var filmPageCredits = Object.create(null);
 
     var aliases = {
     '2026:ramayana': 'ramayanapart1',
@@ -352,11 +364,36 @@
       return originalShow.apply(this, arguments);
     }
 
-    // Supply safe defaults while preserving any real details.
-    page.cast = Array.isArray(page.cast) ? page.cast : [];
-    page.director = page.director || '—';
+       var metadata = filmPageCredits[page.sourceUrl + '|' + page.year];
+    if (metadata && metadata.release && metadata.release !== page.release) {
+      metadata = null;
+    }
+
+    var manual = manualDetails[page.sourceUrl] || {};
+    var credit = metadata || {};
+    var actors = Array.isArray(credit.actors) && credit.actors.length
+      ? credit.actors
+      : manual.actors || [];
+
+    if (!Array.isArray(page.cast) || !page.cast.length) {
+      page.cast = actors.filter(function (person) {
+        return person && typeof person.name === 'string' && person.name.trim();
+      }).slice(0, 10).map(function (person) {
+        return { name: person.name.trim(), role: '' };
+      });
+    }
+
+    if (!page.director || page.director === '—') {
+      page.director = credit.director || manual.director || '—';
+    }
+
+    if (!page.runtime || page.runtime === '—') {
+      page.runtime = Number.isInteger(credit.runtime) && credit.runtime > 0
+        ? credit.runtime
+        : manual.runtime || '—';
+    }
+
     page.studio = page.studio || '—';
-    page.runtime = page.runtime || '—';
     page.synopsis = page.synopsis || 'Synopsis not available.';
 
     var release = new Date(page.release + 'T00:00:00Z');
@@ -479,10 +516,31 @@
 
     return result;
   };
-    window.autoFilmPagesReady = window.loadDailyFeeds()
-    .then(function (results) {
-      var tracker = results[0];
-      var data = results[1];
+        window.autoFilmPagesReady = Promise.all([
+      window.loadDailyFeeds(),
+      fetch('data/reception.json', { cache: 'no-cache' })
+        .then(function (response) {
+          return response.ok ? response.json() : null;
+        })
+        .catch(function () {
+          return null;
+        })
+    ]).then(function (results) {
+      var tracker = results[0][0];
+      var data = results[0][1];
+      var reception = results[1];
+
+      if (reception && reception.source === 'TMDB' && Array.isArray(reception.films)) {
+        reception.films.forEach(function (film) {
+          if (!film || typeof film.url !== 'string' ||
+              !Number.isInteger(film.year) || !Number.isInteger(film.tmdbId)) return;
+
+          var key = film.url + '|' + film.year;
+          filmPageCredits[key] = Object.prototype.hasOwnProperty.call(filmPageCredits, key)
+            ? null
+            : film;
+        });
+      }
       if (
         !data ||
         !Array.isArray(data.films) ||
