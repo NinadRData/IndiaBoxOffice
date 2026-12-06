@@ -16817,6 +16817,43 @@ function loadSimilarMoviePosters(root) {
   });
 }  
 
+function buildFilmWeekendRows(daily) {
+  var weekends = [];
+
+  daily.forEach(function (fri, index) {
+    if (!fri || fri.day !== 'Fri' || fri.bucket || !Number.isFinite(fri.gross)) return;
+
+    var next = daily[index + 1];
+    var sat = next && next.day === 'Sat' ? next : null;
+    var sun = sat ? daily[index + 2] : next;
+    var hasSat = sat && !sat.bucket && Number.isFinite(sat.gross);
+    var hasSun = sun && sun.day === 'Sun' && !sun.bucket && Number.isFinite(sun.gross);
+    var end = hasSun ? sun : hasSat ? sat : fri;
+    var complete = Boolean(hasSat && hasSun);
+    var gross = fri.gross + (hasSat ? sat.gross : 0) + (hasSun ? sun.gross : 0);
+    var previous = weekends[weekends.length - 1];
+
+    var label = String(fri.date || '').replace(/^Fri\s+/, '');
+    if (end !== fri) {
+      label += ' – ' + String(end.date || '').replace(/^(?:Sat|Sun)\s+/, '');
+    }
+    if (!complete) label += ' (partial)';
+
+    weekends.push({
+      label: label,
+      gross: Math.round(gross * 100) / 100,
+      total: end.total,
+      complete: complete,
+      chg: complete && previous && previous.complete && previous.gross > 0
+        ? Math.round((gross / previous.gross - 1) * 1000) / 10
+        : null,
+      wk: weekends.length + 1
+    });
+  });
+
+  return weekends;
+}
+
 function showFilmPageWithPredictions(key) {
   var page = null;
   Object.keys(FILM_PAGES).forEach(function(k){ if(FILM_PAGES[k].key===key) page=FILM_PAGES[k]; });
@@ -17065,29 +17102,8 @@ function showFilmPageWithPredictions(key) {
           var uid = 'predTab_' + p.key.replace(/-/g,'_');
           var maxD = Math.max.apply(null, p.daily.filter(function(d){return d.gross;}).map(function(d){return d.gross;})) || 1;
 
-          // Build weekend rows from daily data
-          var weekends = [];
-          var di = 0;
-          while(di < p.daily.length) {
-            var d = p.daily[di];
-            if(d.bucket){ di++; continue; }
-            if(d.day==='Thu'){ di++; continue; } // skip preview day for weekend grouping
-            if(d.day==='Fri') {
-              var fri=p.daily[di], sat=p.daily[di+1]||null, sun=p.daily[di+2]||null;
-              if(sat && sat.bucket) sat=null;
-              if(sun && sun.bucket) sun=null;
-              var wkGross = (fri?fri.gross:0) + (sat&&!sat.bucket?sat.gross:0) + (sun&&!sun.bucket?sun.gross:0);
-              var wkTotal = sun&&!sun.bucket ? sun.total : sat&&!sat.bucket ? sat.total : fri.total;
-              var endDate = sun&&!sun.bucket ? sun.date.split(' ').slice(-1)[0] : sat&&!sat.bucket ? sat.date.split(' ').slice(-1)[0] : '';
-              weekends.push({label: fri.date.replace('Fri ','') + (endDate?' – '+endDate:''), gross:+wkGross.toFixed(2), total:wkTotal, chg:null, wk:weekends.length+1});
-              di += 3; continue;
-            }
-            di++;
-          }
-          for(var wi=1;wi<weekends.length;wi++){
-            weekends[wi].chg = weekends[wi-1].gross ? Math.round((weekends[wi].gross/weekends[wi-1].gross-1)*1000)/10 : null;
-          }
-          var maxWknd = weekends.length ? Math.max.apply(null, weekends.map(function(w){return w.gross;})) : 1;
+                   var weekends = buildFilmWeekendRows(p.daily);
+          var maxWknd = Math.max(1, ...weekends.map(function(w){return w.gross;}));
 
           var dailyRows = p.daily.map(function(d){
             if(d.bucket){
@@ -17138,9 +17154,9 @@ function showFilmPageWithPredictions(key) {
                 '<div style="font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Date</div>' +
                 '<div style="font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Day</div>' +
                 '<div></div>' +
-                '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Gross</div>' +
+                '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">India Net</div>' +
                 '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">% Chg</div>' +
-                '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Total</div>' +
+                '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Net to Date</div>' +
               '</div>' +
               dailyRows +
             '</div>' +
@@ -17149,9 +17165,9 @@ function showFilmPageWithPredictions(key) {
               '<div style="display:grid;grid-template-columns:160px 1fr 90px 80px 80px 50px;padding:.35rem 1rem;border-bottom:0.5px solid rgba(255,255,255,.07)">' +
                 '<div style="font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Weekend</div>' +
                 '<div></div>' +
-                '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Gross</div>' +
+                '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">India Net</div>' +
                 '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Chg</div>' +
-                '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Total</div>' +
+                '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Net to Date</div>' +
                 '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Wk</div>' +
               '</div>' +
               wkndRows +
@@ -17367,31 +17383,8 @@ var breakeven = page.budget * 2;
         var hasFF = page.daily.some(function(d){ return d.ff != null; });   // ★ new
         var dCols = hasFF ? '110px 50px 1fr 75px 70px 80px 80px 75px' : '110px 50px 1fr 75px 70px 80px 80px';   // ★ new
 
-        // Build weekend data from daily
-        var weekends = [];
-        var i = 0;
-        while(i < page.daily.length) {
-          var d = page.daily[i];
-          if(d.day==='Fri') {
-            var fri = page.daily[i], sat = page.daily[i+1]||null, sun = page.daily[i+2]||null;
-            var wkGross = (fri?fri.gross:0) + (sat?sat.gross:0) + (sun?sun.gross:0);
-            var wkTotal = sun ? sun.total : sat ? sat.total : fri.total;
-                        var endDay = sun && sun.day === 'Sun' && !sun.bucket ? sun : sat && sat.day === 'Sat' && !sat.bucket ? sat : null;
-
-            var wkLabel = String(fri.date || '').replace(/^Fri\s+/, '') + (endDay && endDay.date ? ' – ' + String(endDay.date).replace(/^(?:Fri|Sat|Sun)\s+/, '') : '');
-            weekends.push({label:wkLabel, gross:wkGross, total:wkTotal, chg:null, wk:weekends.length+1});
-            i += 3; continue;
-          }
-          // Handle if starts on non-Fri (e.g. Thu opening)
-          if(d.day==='Thu') { i++; continue; }
-          i++;
-        }
-        // Compute weekend-on-weekend chg
-        for(var w=1;w<weekends.length;w++){
-          weekends[w].chg = Math.round((weekends[w].gross/weekends[w-1].gross-1)*1000)/10;
-        }
-        var maxWknd = weekends.length ? Math.max.apply(null,weekends.map(function(w){return w.gross;})) : 1;
-
+               var weekends = buildFilmWeekendRows(page.daily);
+        var maxWknd = Math.max(1, ...weekends.map(function(w){return w.gross;}));
         var dailyRows = page.daily.map(function(d){
           var isWeekend = d.day==='Sat'||d.day==='Sun'||d.day==='Fri';
           var pct = Math.round(d.gross/maxDaily*100);
@@ -17416,7 +17409,7 @@ var breakeven = page.budget * 2;
           return '<div style="display:grid;grid-template-columns:120px 1fr 85px 80px 80px 50px;align-items:center;padding:.5rem 1rem;border-bottom:0.5px solid rgba(255,255,255,.04)" onmouseover="this.style.background=\'rgba(192,132,252,.05)\'" onmouseout="this.style.background=\'transparent\'">'+
             '<div style="font-size:.75rem;color:rgba(255,255,255,.6)">'+w.label+'</div>'+
             '<div style="padding-right:1rem"><div style="height:5px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden"><div style="height:5px;width:'+pct+'%;background:linear-gradient(90deg,#7c3aed,#c084fc);border-radius:3px"></div></div></div>'+
-            '<div style="text-align:right;font-size:.78rem;font-weight:600;color:#c084fc">₹'+w.gross.toFixed(1)+' Cr</div>'+
+            '<div style="text-align:right;font-size:.78rem;font-weight:600;color:#c084fc">₹'+w.gross.toFixed(2)+' Cr</div>'+
             '<div style="text-align:right">'+chgHtml+'</div>'+
             '<div style="text-align:right;font-size:.72rem;color:rgba(255,255,255,.35)">₹'+w.total+' Cr</div>'+
             '<div style="text-align:right;font-size:.68rem;color:rgba(255,255,255,.28)">'+w.wk+'</div>'+
@@ -17443,10 +17436,10 @@ var breakeven = page.budget * 2;
               '<div style="font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Date</div>' +
               '<div style="font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Day</div>' +
               '<div></div>' +
-              '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Gross</div>' +
+              '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">India Net</div>' +
               '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Daily Chg</div>' +
               '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Weekly Chg</div>' +
-              '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Total</div>' +
+              '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Net to Date</div>' +
               (hasFF ? '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Footfalls</div>' : '') +   // ★ new
             '</div>' +
             dailyRows +
@@ -17457,9 +17450,9 @@ var breakeven = page.budget * 2;
             '<div style="display:grid;grid-template-columns:120px 1fr 85px 80px 80px 50px;padding:.35rem 1rem;border-bottom:0.5px solid rgba(255,255,255,.07)">' +
               '<div style="font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Weekend</div>' +
               '<div></div>' +
-              '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Gross</div>' +
+              '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">India Net</div>' +
               '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Chg</div>' +
-              '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Total</div>' +
+              '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Net to Date</div>' +
               '<div style="text-align:right;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2)">Wks</div>' +
             '</div>' +
             wkndRows +
@@ -17499,8 +17492,15 @@ var breakeven = page.budget * 2;
         }).join('') +
         '<div style="margin-top:.75rem;padding-top:.6rem;border-top:0.5px solid rgba(255,255,255,.06);display:flex;justify-content:space-between">' +
           '<span style="font-size:.65rem;color:rgba(255,255,255,.28)">Total Overseas</span>' +
-                    '<span style="font-size:.78rem;font-weight:600;color:#4fc3f7">'+(page.overseas.length ? '₹'+page.overseas.reduce(function(s,o){return s+o.val;},0)+' Cr' : '—')+'</span>' +
-        '</div>' +
+          '<span style="font-size:.78rem;font-weight:600;color:#4fc3f7">'+
+            (Number.isFinite(page.overseasGross)
+              ? '₹' + page.overseasGross + ' Cr'
+              : page.overseas.length
+                ? '₹' + Math.round(page.overseas.reduce(function(sum, market){
+                    return sum + market.val;
+                  }, 0) * 100) / 100 + ' Cr'
+                : '—')+
+          '</span>' +        '</div>' +
       '</div>' +
 
       // Comparable films
