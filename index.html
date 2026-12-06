@@ -4271,19 +4271,17 @@ var FF_BASE = [
   {n:'Bees Saal Baad',         y:1962, l:'Hindi',   ff:25,   actors:['Biswajit','Waheeda Rehman']},
 ];
 
-var FF_MIN = 25;   // lowest footfall (M) shown on this page; lower it to include more films
 function ffKey(f){ return f.n.toLowerCase().trim()+'|'+f.y; }
 
 var FF_SORTED = (function(){
   var map = {};
   FF_BASE.forEach(function(f){ map[ffKey(f)] = {n:f.n, y:f.y, l:f.l, ff:f.ff, actors:f.actors||[]}; });
   FILMS.forEach(function(f){
-    if (!f.ff) return;
+    if (!Number.isFinite(f.ff) || f.ff <= 0) return;
     var k = ffKey(f), old = map[k];
     map[k] = {n:f.n, y:f.y, l:f.l, ff:f.ff, actors:(f.actors && f.actors.length) ? f.actors : (old ? old.actors : [])};
   });
   return Object.keys(map).map(function(k){ return map[k]; })
-    .filter(function(f){ return f.ff >= FF_MIN; })
     .sort(function(a,b){ return b.ff - a.ff; });
 })();
 
@@ -6623,7 +6621,7 @@ function openLookupResult(f) {
     f = Object.assign({}, f, {
       ww: f.ww != null ? f.ww : fp.ww,
       india: f.india != null ? f.india : fp.india,
-      ff: fp.ff || f.ff,
+           ff: Number.isFinite(f.ff) && f.ff > 0 ? f.ff : fp.ff,
       lb: fp.lb || f.lb,
       ow: fp.ow || f.ow,
       budget: fp.budget || f.budget,
@@ -19466,9 +19464,35 @@ var ffActorSet={};
 FF_SORTED.forEach(function(f){(f.actors||[]).forEach(function(a){ffActorSet[a]=true;});});
 var ffActorList=Object.keys(ffActorSet).sort();
 
-document.getElementById('ff-lang-filters').innerHTML=
-  '<button class="lf" style="background:rgba(79,195,247,.12);border-color:rgba(79,195,247,.3);color:var(--blue)" onclick="setFF(\'lang\',\'all\',this)">All</button>'+
-  ['Hindi','Telugu','Tamil','Kannada'].map(function(l){return '<button class="lf" onclick="setFF(\'lang\',\''+l+'\',this)">'+l+'</button>';}).join('');
+(function populateFFLanguages() {
+  var container = document.getElementById('ff-lang-filters');
+  if (!container) return;
+
+  var languages = Array.from(new Set(FF_SORTED.map(function (film) {
+    return film.l;
+  }).filter(function (language) {
+    return language && language !== '—';
+  }))).sort();
+
+  container.textContent = '';
+  ['all'].concat(languages).forEach(function (language) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'lf';
+    button.textContent = language === 'all' ? 'All' : language;
+
+    if (language === 'all') {
+      button.style.background = 'rgba(79,195,247,.12)';
+      button.style.borderColor = 'rgba(79,195,247,.3)';
+      button.style.color = 'var(--blue)';
+    }
+
+    button.addEventListener('click', function () {
+      setFF('lang', language, button);
+    });
+    container.appendChild(button);
+  });
+})();
 
 document.getElementById('ff-decade-filters').innerHTML=
   '<button class="lf" style="background:rgba(79,195,247,.12);border-color:rgba(79,195,247,.3);color:var(--blue)" onclick="setFF(\'decade\',\'all\',this)">All</button>'+
@@ -19478,17 +19502,23 @@ var ffActorAllowed = ['Amitabh Bachchan','Dilip Kumar','Rajesh Khanna','Raj Kapo
 document.getElementById('ff-actor-filters').innerHTML=
   '<button class="lf" style="background:rgba(79,195,247,.12);border-color:rgba(79,195,247,.3);color:var(--blue)" onclick="setFF(\'actor\',\'all\',this)">All</button>'+
   ffActorAllowed.map(function(a){return '<button class="lf" onclick="setFF(\'actor\',\''+a.replace(/'/g,"\\'")+ '\',this)">'+a+'</button>';}).join('');
-  (function populateFFYearFilter(){
-  var sel = document.getElementById('ff-year-filter');
-  if (!sel) return;
-  for (var y = 2026; y >= 1970; y--) {
-    var opt = document.createElement('option');
-    opt.value = y;
-    opt.textContent = y;
-    sel.appendChild(opt);
-  }
+  (function populateFFYearFilter() {
+  var select = document.getElementById('ff-year-filter');
+  if (!select) return;
+
+  var years = Array.from(new Set(FF_SORTED.map(function (film) {
+    return Number(film.y);
+  }).filter(Number.isInteger))).sort(function (a, b) {
+    return b - a;
+  });
+
+  years.forEach(function (year) {
+    var option = document.createElement('option');
+    option.value = year;
+    option.textContent = year;
+    select.appendChild(option);
+  });
 })();
-  
 
 function setFF(type,val,btn){
   if(type==='lang') ffLang=val;
