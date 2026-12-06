@@ -325,15 +325,16 @@ def metadata_estimate(baseline, director, language, collection, history, as_of):
     return (mix(values), evidence) if evidence else (None, [])
 
 
-def retrospective(history):
-    friday_films = [
-        film for film in history if film["release"].weekday() == 4
+def retrospective(history, release_weekday=4):
+    target_films = [
+        film for film in history
+        if film["release"].weekday() == release_weekday
     ]
-    rows = []
+    ws = []
     actor_baselines = 0
     language_baselines = 0
 
-    for film in friday_films:
+    for film in target_films:
         cutoff = film["release"] - timedelta(days=7)
         prior = [
             peer for peer in history
@@ -362,7 +363,7 @@ def retrospective(history):
 
     matched = [row for row in rows if row[2] is not None]
     return {
-        "fridayFilms": len(friday_films),
+        "targetFilms": len(target_films),
         "actorBaselineFilms": actor_baselines,
         "languageBaselineFilms": language_baselines,
         "allBaselineMae": round(
@@ -531,11 +532,22 @@ def run(records, actuals, commit):
             }
             break
 
+        by_release_day = {
+        "Wednesday": retrospective(history, 2),
+        "Thursday": retrospective(history, 3),
+        "Friday": retrospective(history, 4),
+    }
+    friday_baseline = by_release_day["Friday"]
+
     result = {
         "method": METHOD,
         "metric": "Friday–Sunday India net, crore",
         "historicalFilms": len(history),
-        "retrospective": retrospective(history),
+        "retrospective": {
+            "fridayFilms": friday_baseline["targetFilms"],
+            **friday_baseline,
+        },
+        "retrospectiveByReleaseDay": by_release_day,
         "prospective": metrics,
         "forecasts": public,
     }
