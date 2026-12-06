@@ -360,7 +360,7 @@ def main():
             )
         }
 
-                if age <= 14 and reported_days:
+            if age <= 14 and reported_days:
             latest_day = max(reported_days)
             amount = extract_worldwide(
                 movie_html, latest_day, allow_prose=False
