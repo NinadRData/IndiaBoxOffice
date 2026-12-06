@@ -108,25 +108,35 @@ def film_id(row):
     return row.get("url"), row.get("year")
 
 
-def first_three(row):
+def first_weekend(row):
     try:
         released = date.fromisoformat(row["release"])
+        weekday = released.weekday()
+        if released.year != row["year"] or weekday not in (2, 3, 4):
+            return None
+
+        friday = released + timedelta(days=4 - weekday)
+        sunday = friday + timedelta(days=2)
+        first_day = (friday - released).days + 1
+        expected_days = list(range(first_day, first_day + 3))
         days = sorted(
-            (day for day in row["days"] if day["day"] in (1, 2, 3)),
+            (day for day in row["days"] if day["day"] in expected_days),
             key=lambda day: day["day"],
         )
-        if [day["day"] for day in days] != [1, 2, 3]:
+        if [day["day"] for day in days] != expected_days:
             return None
+
         amounts = []
         for offset, day in enumerate(days):
-            if day["date"] != (released + timedelta(days=offset)).isoformat():
+            if day["date"] != (friday + timedelta(days=offset)).isoformat():
                 return None
             amount = day["indiaNet"]
             if type(amount) not in (int, float) or not math.isfinite(amount) or amount < 0:
                 return None
             amounts.append(amount)
+
         total = sum(amounts)
-        return (released, total) if released.year == row["year"] and total > 0 else None
+        return (released, sunday, total) if total > 0 else None
     except (KeyError, TypeError, ValueError):
         return None
 
@@ -150,7 +160,7 @@ def build_history(today):
     }
     known = {
         film_id(row) for row in [*discovered, *historical, *saved.values()]
-        if first_three(row)
+        if first_weekend(row)
     }
 
     # Also add verified movie URLs for films already identified by the
@@ -173,10 +183,11 @@ def build_history(today):
     for row in queue[:6]:
         try:
             parsed = parse_daily(fetch(row["url"]), row)
-            opening = first_three(parsed)
-            if opening and opening[0] + timedelta(days=3) < today:
+            opening = first_weekend(parsed)
+            if opening and opening[1] + timedelta(days=1) < today:
                 parsed["days"] = [
-                    day for day in parsed["days"] if day["day"] in (1, 2, 3)
+                    day for day in parsed["days"]
+                    if day["date"] <= opening[1].isoformat()
                 ]
                 saved[film_id(row)] = parsed
         except (OSError, ValueError, TypeError, KeyError) as error:
@@ -191,11 +202,11 @@ def build_history(today):
         identity = film_id(row)
         if not MOVIE_URL.fullmatch(row.get("url") or ""):
             continue
-        opening = first_three(row)
+        opening = first_weekend(row)
         if not opening:
             continue
 
-        released, actual = opening
+        released, sunday, actual = opening
         if identity in history:
             if history[identity]["release"] != released:
                 conflicts.add(identity)
@@ -213,6 +224,7 @@ def build_history(today):
         )
         history[identity] = {
             "title": row["title"], "url": row["url"], "release": released,
+            "weekendEnd": sunday,
             "actual": actual, "cast": [key(name) for name in cast[:2] if name],
             "director": key(seed.get("director") or tmdb.get("director")),
             "language": key(language),
@@ -289,7 +301,7 @@ def mix(values):
 def metadata_estimate(baseline, director, language, collection, history, as_of):
     prior = [
         film for film in history
-        if film["release"] + timedelta(days=3) < as_of
+        if film["weekendEnd"] + timedelta(days=1) < as_of
     ]
     director_peers = [
         film for film in prior
@@ -324,8 +336,8 @@ def retrospective(history):
     for film in friday_films:
         cutoff = film["release"] - timedelta(days=7)
         prior = [
-            peer for peer in friday_films
-            if peer["release"] + timedelta(days=3) < cutoff
+            peer for peer in history
+            if peer["weekendEnd"] + timedelta(days=1) < cutoff
         ]
         lead = film["cast"][0] if film["cast"] else None
         peers = [peer for peer in prior if lead and lead in peer["cast"]][:4]
@@ -344,7 +356,7 @@ def retrospective(history):
         baseline = median(peer["actual"] for peer in peers)
         estimate, _ = metadata_estimate(
             baseline, film["director"], film["language"],
-            film["collection"], friday_films, cutoff,
+            film["collection"], history, cutoff,
         )
         rows.append((film["actual"], baseline, estimate))
 
