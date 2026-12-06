@@ -5702,7 +5702,7 @@ function openHomeWeekendTable() {
   <div class="page-hero" style="background:linear-gradient(135deg,#0d0500,#1a0a00)">
     <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 65% 50%,rgba(251,146,60,.09),transparent 65%)"></div>
     <div class="page-hero-inner">
-      <div style="font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#fb923c;margin-bottom:.6rem;opacity:.8">Indian Cinema · Action Films</div>
+      <div style="font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#fb923c;margin-bottom:.6rem;opacity:.8">Indian Cinema · Box Office Analysis</div>
       <div style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900;line-height:1.05;margin-bottom:.5rem">Opening Weekend <span style="color:#fb923c">&amp; Legs</span></div>
 
     </div>
@@ -5720,7 +5720,16 @@ function openHomeWeekendTable() {
         <button class="lf" onclick="setActFilter('lang','Malayalam',this)">Malayalam</button>
       </div>
 
-      <div style="display:flex;gap:6px" id="act-sort-btns">
+           <label style="display:flex;align-items:center;gap:.5rem;color:var(--text-dim);font-size:.8rem">
+        India net
+        <select id="act-minimum-net" class="lf" onchange="renderAction()">
+          <option value="0">All recorded totals</option>
+          <option value="150" selected>₹150 Cr and up</option>
+          <option value="300">₹300 Cr and up</option>
+        </select>
+      </label>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="act-sort-btns">
         <span style="font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.25);align-self:center">Sort:</span>
         <button class="lf on" onclick="setActSort('ow',this)">OW</button>
         <button class="lf" onclick="setActSort('legs',this)">Legs</button>
@@ -21860,12 +21869,23 @@ renderPreds();
 // ACTION OW & LEGS PAGE
 // ═══════════════════════════════════════
 function getActionFilms(){
-  return FILMS.filter(function(f){ return (f.india||0)>=150 && f.ow!=null; })
-    .map(function(f){
-      return {n:f.n, y:f.y, l:f.l, ow:f.ow, india:f.india, ww:f.ww, ff:f.ff,
-        legs: (f.ow && f.india) ? Math.round(f.india/f.ow*100)/100 : null,
-        liveKey: f.liveKey||null};
-    });
+  var minimum = Number(document.getElementById('act-minimum-net').value);
+  return FILMS.filter(function (film) {
+    return Number.isFinite(film.india) && film.india >= minimum &&
+      Number.isFinite(film.ow) && film.ow > 0;
+  }).map(function (film) {
+    return {
+      n: film.n,
+      y: film.y,
+      l: film.l,
+      ow: film.ow,
+      india: film.india,
+      ww: film.ww,
+      ff: film.ff,
+      legs: Math.round(film.india / film.ow * 100) / 100,
+      liveKey: film.liveKey || null
+    };
+  });
 }
 
 var actLang='all', actEra='all', actSort='ow';
@@ -21904,8 +21924,14 @@ function renderAction(){
     if(actEra!=='all' && era(f.y)!==actEra) return false;
     return true;
   });
-  // ...rest of renderAction (sort, stats, charts, table) stays exactly the same
-
+  if (!list.length) {
+    document.getElementById('act-stats').textContent =
+      'No films with a recorded opening weekend match these filters.';
+    ['act-ow-chart', 'act-legs-chart', 'act-table'].forEach(function (id) {
+      document.getElementById(id).replaceChildren();
+    });
+    return;
+  }
   // Sort
   list = list.slice().sort(function(a,b){
     var va = actSort==='ow'?a.ow : actSort==='legs'?a.legs : actSort==='india'?a.india : actSort==='ww'?a.ww : a.ff;
@@ -21915,25 +21941,34 @@ function renderAction(){
 
   // Stats
   var withOW  = list.filter(function(f){return f.ow&&f.india;});
-  var withLegs= list.filter(function(f){return f.legs && f.india>=150;});
+   var withLegs = list.filter(function (f) { return Number.isFinite(f.legs); });
   var withFF  = list.filter(function(f){return f.ff;});
   var maxLegs = withLegs.length?withLegs.reduce(function(a,b){return b.legs>a.legs?b:a;}):null;
   var maxOW   = withOW.length?withOW.reduce(function(a,b){return b.ow>a.ow?b:a;}):null;
-  var avgLegs = withLegs.length?(withLegs.reduce(function(s,f){return s+f.legs;},0)/withLegs.length).toFixed(2):null;
+  var orderedLegs = withLegs.map(function (f) { return f.legs; })
+    .sort(function (a, b) { return a - b; });
+  var middle = Math.floor(orderedLegs.length / 2);
+  var medianLegs = orderedLegs.length
+    ? (orderedLegs[middle] + orderedLegs[Math.floor((orderedLegs.length - 1) / 2)]) / 2
+    : null;
   var maxFF   = withFF.length?withFF.reduce(function(a,b){return b.ff>a.ff?b:a;}):null;
 
   document.getElementById('act-stats').innerHTML=[
     {l:'Biggest OW',  v:maxOW?'₹'+maxOW.ow+' Cr':'—',   s:maxOW?maxOW.n+' ('+maxOW.y+')':''},
     {l:'Best Legs',   v:maxLegs?maxLegs.legs+'×':'—',     s:maxLegs?maxLegs.n+' ('+maxLegs.y+')':''},
-    {l:'Avg Legs',    v:avgLegs?avgLegs+'×':'—',           s:'across '+withLegs.length+' films'},
-    {l:'Peak Footfalls', v:maxFF?maxFF.ff+'M':'—',         s:maxFF?maxFF.n+'':''},
+    {l:'Median Legs', v:medianLegs != null ? medianLegs.toFixed(2)+'×' : '—', s:withLegs.length+' films with recorded openings'},
+  {l:'Peak Footfalls', v:maxFF?maxFF.ff+'M':'—',         s:maxFF?maxFF.n+'':''},
   ].map(function(m){
     return '<div class="stat-card" style="background:var(--bg3);border:0.5px solid rgba(251,146,60,.18)"><div class="stat-lbl">'+m.l+'</div><div class="stat-val" style="color:#fb923c">'+m.v+'</div><div class="stat-sub">'+m.s+'</div></div>';
   }).join('');
 
-  // OW vs Lifetime dual bar chart (top 20 with OW data, sorted by current sort)
-  var chartList = withOW.slice(0,25);
-  var maxIndia = Math.max.apply(null, chartList.map(function(f){return f.india||0;})) || 1;
+    // The table sort does not change which films lead the opening chart.
+  var chartList = withOW.slice().sort(function (a, b) {
+    return b.ow - a.ow;
+  }).slice(0, 25);
+  var maxIndia = Math.max.apply(null, chartList.map(function (f) {
+    return Math.max(f.ow, f.india);
+  })) || 1;
   document.getElementById('act-ow-chart').innerHTML = chartList.map(function(f){
     var owPct  = Math.round(f.ow   / maxIndia * 100);
     var indPct = Math.round(f.india/ maxIndia * 100);
@@ -21956,8 +21991,7 @@ function renderAction(){
   }).join('');
 
   // Legs ranking — all films with legs data, sorted by legs desc
-  var legsRanked = list.filter(function(f){return f.legs && f.india>=150;}).slice().sort(function(a,b){return b.legs-a.legs;}).slice(0,100);
-  var maxLegsVal = legsRanked.length?legsRanked[0].legs:1;
+  var legsRanked = withLegs.slice().sort(function(a,b){return b.legs-a.legs;}).slice(0,100);  var maxLegsVal = legsRanked.length?legsRanked[0].legs:1;
   document.getElementById('act-legs-chart').innerHTML = legsRanked.map(function(f,i){
 var pct = Math.round(Math.sqrt(f.legs/maxLegsVal)*100);
     var col = f.legs>=10?'#4ade80':f.legs>=4?'#86efac':f.legs>=2.5?'#facc15':'#f87171';
