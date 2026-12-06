@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-06T00:05:32.042220+00:00",
+  "updatedAt": "2026-12-06T00:10:52.261626+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -1026,6 +1026,31 @@
         "thriller"
       ],
       "fetchedAt": "2026-12-06T00:05:32.042220+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Amaran_2024",
+      "year": 2024,
+      "title": "Amaran",
+      "tmdbId": 927342,
+      "genres": [
+        "action",
+        "adventure",
+        "drama",
+        "war"
+      ],
+      "fetchedAt": "2026-12-06T00:10:52.261626+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Dhurandhar_2025",
+      "year": 2025,
+      "title": "Dhurandhar",
+      "tmdbId": 1291608,
+      "genres": [
+        "action",
+        "crime",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-06T00:10:52.261626+00:00"
     }
   ]
 }
