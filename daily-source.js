@@ -121,16 +121,35 @@
               day.date === expected.toISOString().slice(0, 10);
           });
 
-        if (
-          Number.isFinite(tracked.stamp) &&
+               var useTracker = Number.isFinite(tracked.stamp) &&
           Number.isFinite(found.stamp) &&
-          tracked.stamp > found.stamp &&
-          valid
-        ) {
-          return tracked;
-        }
+          tracked.stamp > found.stamp && valid;
+        var chosen = useTracker ? tracked : found;
+        var other = useTracker ? found : tracked;
+        var otherDays = new Map();
 
-        return found;
+        other.film.days.forEach(function (day) {
+          if (!day || !day.date) return;
+          otherDays.set(day.date, otherDays.has(day.date) ? null : day);
+        });
+
+        var merged = chosen.film.days.map(function (day) {
+          if (!day || (day.indiaNetByLanguage &&
+              Object.keys(day.indiaNetByLanguage).length)) return day;
+
+          var fallback = otherDays.get(day.date);
+          if (!fallback || fallback.day !== day.day ||
+              fallback.indiaNet !== day.indiaNet ||
+              !fallback.indiaNetByLanguage) return day;
+
+          return Object.assign({}, day, {
+            indiaNetByLanguage: fallback.indiaNetByLanguage
+          });
+        });
+
+        return Object.assign({}, chosen, {
+          film: Object.assign({}, chosen.film, { days: merged })
+        });
       })
       .filter(Boolean);
   };
