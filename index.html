@@ -862,11 +862,38 @@ textarea:focus {
   grid-template-columns: minmax(260px, 2fr) repeat(4, minmax(72px, .7fr));
 }
 
-#actor-table-wrap,
 #actress-table-wrap,
 #director-table-wrap {
   max-height: min(72vh, 46rem);
   overflow: auto;
+}
+
+#actor-table-wrap .actor-sticky-head {
+  position: sticky;
+  top: var(--actor-table-top, 64px);
+  z-index: 5;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+
+#actor-table-wrap .actor-head-scroll {
+  overflow: hidden;
+}
+
+#actor-table-wrap .actor-rows-scroll {
+  overflow-x: auto;
+}
+
+#actor-table-wrap .table-hdr,
+#actor-table-wrap .table-row {
+  min-width: 720px;
+  padding-inline: 8px;
+}
+
+#actor-table-wrap .table-hdr {
+  margin-bottom: 0;
+  min-height: 42px;
+  align-items: center;
 }
 
 :is(#actor-table-wrap, #actress-table-wrap, #director-table-wrap) > .table-hdr {
@@ -19725,6 +19752,24 @@ function renderFF(){
 // ═══════════════════════════════════════
 // ACTORS PAGE
 // ═══════════════════════════════════════
+(function sizeActorTableHeader() {
+  var nav = document.getElementById('site-nav');
+  var table = document.getElementById('actor-table-wrap');
+  if (!nav || !table) return;
+
+  function updateOffset() {
+    table.style.setProperty('--actor-table-top', Math.ceil(nav.getBoundingClientRect().bottom) + 'px');
+  }
+
+  updateOffset();
+  if (typeof ResizeObserver === 'function') {
+    var observer = new ResizeObserver(updateOffset);
+    observer.observe(nav);
+  } else {
+    window.addEventListener('resize', updateOffset);
+  }
+})();
+
 var curActorSort='year';
 var currentActor='';
 var ALLOWED_ACTORS = ['Akshay Kumar','Amitabh Bachchan','Allu Arjun','Chiranjeevi','Dilip Kumar','Rajesh Khanna','Raj Kapoor','Dharmendra','Vinod Khanna','Sunny Deol','Shah Rukh Khan','Aamir Khan','Salman Khan','Shashi Kapoor','Rajinikanth','Ranbir Kapoor','Ranveer Singh','Kamal Haasan','Prabhas','Hrithik Roshan','Vijay','Ajay Devgn','N. T. Rama Rao Jr.'];
@@ -20138,7 +20183,11 @@ else if(curActorSort==='boxoffice') maxSortVal=Math.max.apply(null,sorted.map(fu
 else if(curActorSort==='openingweekend') maxSortVal=Math.max.apply(null,sorted.map(function(f){return f.ow||0;}))||1;   // ★ new
   else if(curActorSort==='indiaNet') maxSortVal=Math.max.apply(null,sorted.map(function(f){return f.india||0;}))||1;
 
+var previousActorRows = tableEl.querySelector('.actor-rows-scroll');
+var actorScrollLeft = previousActorRows ? previousActorRows.scrollLeft : 0;
+
 tableEl.innerHTML =
+  '<div class="actor-sticky-head"><div class="actor-head-scroll">' +
   '<div class="table-hdr">' +
     '<div class="table-hdr-cell">Film</div>' +
     '<div class="table-hdr-cell r people-sortable" onclick="setSort(\'year\')">Year</div>' +
@@ -20147,7 +20196,8 @@ tableEl.innerHTML =
     '<div class="table-hdr-cell r people-sortable" onclick="setSort(\'boxoffice\')">Box Office</div>' +
     '<div class="table-hdr-cell r people-sortable" onclick="setSort(\'footfalls\')">Footfalls</div>' +
     '<div class="table-hdr-cell r people-sortable" onclick="setSort(\'letterboxd\')">Letterboxd</div>' +
-  '</div>' +
+    '</div></div></div>' +
+  '<div class="actor-rows-scroll" tabindex="0" aria-label="Actor filmography rows">' +
   sorted.map(function(f){
       var barPct=0;
       if(curActorSort==='footfalls'&&f.ff) barPct=Math.round(f.ff/maxSortVal*100);
@@ -20165,7 +20215,15 @@ tableEl.innerHTML =
   +'<div class="table-cell-r">'+(f.ff?'<span class="table-ff">'+f.ff+'M</span>':'<span class="table-dim">—</span>')+'</div>'
   +'<div class="table-cell-r">'+starsHtml+'</div>'
 +'</div>';
-    }).join('');
+       }).join('') + '</div>';
+
+  var actorHead = tableEl.querySelector('.actor-head-scroll');
+  var actorRows = tableEl.querySelector('.actor-rows-scroll');
+  actorRows.scrollLeft = actorScrollLeft;
+  actorHead.scrollLeft = actorRows.scrollLeft;
+  actorRows.addEventListener('scroll', function () {
+    actorHead.scrollLeft = actorRows.scrollLeft;
+  }, { passive: true });
 
   // ★ new — reset range selector to "All Films" whenever a new actor is rendered
   actorRangeMode='all';
@@ -20939,10 +20997,14 @@ if (weekdayMatch) {
 
 function renderDailyRecords() {
   initDailyRecWeekdaySelect();
-  var isWorldwideOpening = dailyRecMetric === 'openingDayWorldwide';
+    var isWorldwideOpening = dailyRecMetric === 'openingDayWorldwide';
+  var isFirstWeekend = dailyRecMetric === 'weekend1';
   var worldwideRows = window.worldwideOpeningRecords;
   var yearSelect = document.getElementById('daily-rec-year');
   var selectedYear = yearSelect ? yearSelect.value : 'all';
+  var selectedDecade = isFirstWeekend && /^(2010|2020)s$/.test(selectedYear)
+    ? Number(selectedYear.slice(0, 4))
+    : null;
 
   if (yearSelect) {
     var years = {};
@@ -20975,7 +21037,11 @@ function renderDailyRecords() {
 
     if (/^\d{4}$/.test(selectedYear)) years[selectedYear] = true;
 
-    yearSelect.innerHTML = '<option value="all">All years</option>';
+        yearSelect.innerHTML = isFirstWeekend
+      ? '<option value="all">Combined · All years</option>' +
+        '<option value="2010s">2010s</option>' +
+        '<option value="2020s">2020s</option>'
+      : '<option value="all">All years</option>';
     Object.keys(years)
       .map(Number)
       .sort(function (a, b) { return b - a; })
@@ -20987,7 +21053,7 @@ function renderDailyRecords() {
       });
 
     yearSelect.value =
-      selectedYear === 'all' || years[selectedYear]
+           selectedYear === 'all' || selectedDecade !== null || years[selectedYear]
         ? selectedYear
         : 'all';
 
@@ -21015,7 +21081,9 @@ bestThirdWeekendDrop: 'Best 3rd Weekend Drop vs 2nd',
   films.forEach(function (film) {
     if (
       !film ||
-      (selectedYear !== 'all' && Number(film.year) !== Number(selectedYear))
+            (selectedDecade !== null
+        ? Math.floor(Number(film.year) / 10) * 10 !== selectedDecade
+        : selectedYear !== 'all' && Number(film.year) !== Number(selectedYear))
     ) return;
 
     var result = isWorldwideOpening ? film : getDailyRecValue(film, dailyRecMetric);
@@ -21046,7 +21114,8 @@ bestThirdWeekendDrop: 'Best 3rd Weekend Drop vs 2nd',
     : (labels[dailyRecMetric] || 'Daily Records');
 
   document.getElementById('daily-rec-label').textContent =
-    label + ' · ' + data.length + ' films with data';
+       label + (selectedDecade !== null ? ' · ' + selectedDecade + 's' : '') +
+    ' · ' + data.length + ' films with data';
 
    if (!data.length) {
     var message = 'No films have enough daily data for this record yet.';
