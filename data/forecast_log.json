@@ -1071,5 +1071,27 @@
     "actualKey": "upcoming|l368|malayalam|2027-04-08",
     "recordedAt": "2026-12-05T16:25:44+00:00",
     "modelCommit": "fc4ba0bd19a99fd73673581ab0d0bcc4452c0044"
+  },
+  {
+    "kind": "upcoming",
+    "director": "Raj Mehta",
+    "collectionId": null,
+    "filmKey": "lagjaagale|hindi|2027-05-14",
+    "title": "Lag Jaa Gale",
+    "language": "Hindi",
+    "stage": "Pre-release",
+    "releaseDate": "2027-05-14",
+    "low": 7,
+    "mid": 10.3,
+    "high": 36.9,
+    "comparisons": [
+      "Ganapath - A Hero Is Born (2023)",
+      "Selfiee (2023)",
+      "Jugjugg Jeeyo (2022)"
+    ],
+    "id": "upcoming|lagjaagale|hindi|2027-05-14|Pre-release",
+    "actualKey": "upcoming|lagjaagale|hindi|2027-05-14",
+    "recordedAt": "2026-12-06T02:16:03+00:00",
+    "modelCommit": "b0c6ed3075b03057bf2d3a673ab226f0b0910d4e"
   }
 ]
