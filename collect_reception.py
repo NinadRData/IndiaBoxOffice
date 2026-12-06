@@ -109,6 +109,9 @@ def choose_match(film, results):
 
 
 def refresh_due(record, film, today):
+    if record.get("tmdbId") and "runtime" not in record:
+        return True
+
     checked = str(record.get("checkedAt") or "")[:10]
     try:
         last_checked = dt.date.fromisoformat(checked)
@@ -184,6 +187,10 @@ def main():
                     if match else {}
                 )
 
+                runtime = details.get("runtime")
+                if type(runtime) is not int or runtime <= 0:
+                    runtime = None
+
                 score = details.get("vote_average")
                 votes = details.get("vote_count")
                 if not isinstance(score, (int, float)) or not isinstance(votes, int) \
@@ -232,6 +239,7 @@ def main():
                     "director": observation["director"],
                     "directorId": observation["directorId"],
                     "actors": observation["actors"],
+                    "runtime": runtime if details.get("id") else record.get("runtime"),
                 })
             except Exception as error:
                 failures += 1
