@@ -17285,15 +17285,15 @@ var maxTL = Math.max.apply(null, page.timeline.map(function (t) {
         '</div>' +
         '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:clamp(2.8rem,7vw,4.5rem);font-weight:900;line-height:1;letter-spacing:-1px;margin-bottom:.5rem">'+page.title+'</div>' +
         '<div style="font-size:.8rem;color:rgba(255,255,255,.4);margin-bottom:1rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center">' +
-          '<span>dir. '+page.director+'</span><span style="color:rgba(255,255,255,.15)">·</span>' +
-          '<span>'+page.runtime+' min</span><span style="color:rgba(255,255,255,.15)">·</span>' +
+          '<span>dir. '+similarMovieEscape(page.director)+'</span><span style="color:rgba(255,255,255,.15)">·</span>' +
+  '<span>'+page.runtime+' min</span><span style="color:rgba(255,255,255,.15)">·</span>' +
           '<span>'+page.studio+'</span>' +
         '</div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
           page.cast.map(function(c){
             return '<div style="background:rgba(255,255,255,.07);border:0.5px solid rgba(255,255,255,.1);border-radius:3px;padding:4px 10px">' +
-              '<div style="font-size:.72rem;font-weight:600;color:rgba(255,255,255,.82)">'+c.name+'</div>' +
-              '<div style="font-size:.6rem;color:rgba(255,255,255,.3);margin-top:1px">'+c.role+'</div>' +
+                            '<div style="font-size:.72rem;font-weight:600;color:rgba(255,255,255,.82)">'+similarMovieEscape(c.name)+'</div>' +
+              (c.role ? '<div style="font-size:.6rem;color:rgba(255,255,255,.3);margin-top:1px">'+similarMovieEscape(c.role)+'</div>' : '') +
             '</div>';
           }).join('') +
         '</div>' +
@@ -24933,7 +24933,7 @@ Object.keys(YR_DATA)
 <script src="daily-page-sync.js?v=5" defer></script>
 <script src="sourced-history-conflicts.js?v=1" defer></script>
   <script src="forecast-source-dates.js?v=1" defer></script>
-    <script src="auto-pages.js?v=9" defer></script>
+    <script src="auto-pages.js?v=10" defer></script>
   <script src="worldwide-sync.js?v=4" defer></script>
  <script src="daily-chart.js?v=2" defer></script>
   <script>
