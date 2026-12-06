@@ -19534,6 +19534,20 @@ renderTG();
 var ffLang='all',ffDecade='all',ffActor='all',ffYear='all',ffPage=1;
 var FF_PAGE_SIZE=50;
 
+function getFootfallSearchFilms() {
+  var films = new Map(FF_SORTED.map(function (film) {
+    return [ffKey(film), film];
+  }));
+
+  FILMS.forEach(function (film) {
+    if (!film || !film.n || !Number.isInteger(film.y)) return;
+    var key = ffKey(film);
+    if (!films.has(key)) films.set(key, film);
+  });
+
+  return Array.from(films.values());
+}
+
 // Build unique actor list from FF_SORTED
 var ffActorSet={};
 FF_SORTED.forEach(function(f){(f.actors||[]).forEach(function(a){ffActorSet[a]=true;});});
@@ -19543,8 +19557,7 @@ var ffActorList=Object.keys(ffActorSet).sort();
   var container = document.getElementById('ff-lang-filters');
   if (!container) return;
 
-  var languages = Array.from(new Set(FF_SORTED.map(function (film) {
-    return film.l;
+  var languages = Array.from(new Set(getFootfallSearchFilms().map(function (film) {    return film.l;
   }).filter(function (language) {
     return language && language !== '—';
   }))).sort();
@@ -19581,8 +19594,8 @@ document.getElementById('ff-actor-filters').innerHTML=
   var select = document.getElementById('ff-year-filter');
   if (!select) return;
 
-  var years = Array.from(new Set(FF_SORTED.map(function (film) {
-    return Number(film.y);
+  var years = Array.from(new Set(getFootfallSearchFilms().map(function (film) {
+  return Number(film.y);
   }).filter(Number.isInteger))).sort(function (a, b) {
     return b - a;
   });
@@ -19625,19 +19638,27 @@ document.getElementById('ff-stats').innerHTML=[
 document.getElementById('ff-note').innerHTML='<strong style="color:rgba(255,255,255,.45)">Why footfalls matter:</strong> Box office revenue in rupees is distorted by 100× ticket price inflation since 1975. Footfalls are the only honest measure of how many Indians truly watched a film. Sholay\'s 127M remains the most staggering achievement in Indian cinema history.';
 
 function renderFF(){
-  var q=(document.getElementById('ff-search').value||'').trim().toLowerCase();
-  var list=FF_SORTED.slice();
-if (q) {
-  list = list.filter(function (f) {
-    var filmName = (f.n || '').toLowerCase();
-    var actorNames = (f.actors || []).join(' ').toLowerCase();
-    return filmName.indexOf(q) !== -1 || actorNames.indexOf(q) !== -1;
-  });
-}  if(ffLang!=='all') list=list.filter(function(f){return f.l===ffLang;});
-  if(ffDecade!=='all') list=list.filter(function(f){return era(f.y)===ffDecade;});
-  if(ffActor!=='all') list=list.filter(function(f){return (f.actors||[]).indexOf(ffActor)>=0;});
-  if(ffYear!=='all') list=list.filter(function(f){return f.y===parseInt(ffYear,10);});   // ★ new
-var isFiltered=ffLang!=='all'||ffDecade!=='all'||ffActor!=='all'||ffYear!=='all'||q;   // ★ ffYear added here too
+   var query = (document.getElementById('ff-search').value || '').trim().toLowerCase();
+  var match = query.match(/(?:\s*\(((?:19|20)\d{2})\)|\s+((?:19|20)\d{2}))$/);
+  var searchYear = match ? Number(match[1] || match[2]) : null;
+  var q = match ? query.slice(0, match.index).trim() : query;
+  var isFiltered = ffLang !== 'all' || ffDecade !== 'all' ||
+    ffActor !== 'all' || ffYear !== 'all' || Boolean(query);
+
+  var list = isFiltered ? getFootfallSearchFilms() : FF_SORTED;
+  if (query) {
+    list = list.filter(function (film) {
+      var title = film.n.toLowerCase();
+      var actors = (film.actors || []).join(' ').toLowerCase();
+      return title.indexOf(query) !== -1 ||
+        ((!searchYear || film.y === searchYear) &&
+          (title.indexOf(q) !== -1 || actors.indexOf(q) !== -1));
+    });
+  }
+  if (ffLang !== 'all') list = list.filter(function (f) { return f.l === ffLang; });
+  if (ffDecade !== 'all') list = list.filter(function (f) { return era(f.y) === ffDecade; });
+  if (ffActor !== 'all') list = list.filter(function (f) { return (f.actors || []).includes(ffActor); });
+  if (ffYear !== 'all') list = list.filter(function (f) { return f.y === Number(ffYear); });
   var cnt=list.length;
   var totalPages=Math.min(3,Math.ceil(cnt/FF_PAGE_SIZE));
   if(isFiltered) ffPage=1;
@@ -19656,11 +19677,11 @@ var isFiltered=ffLang!=='all'||ffDecade!=='all'||ffActor!=='all'||ffYear!=='all'
         var routeKey = getFilmRowKey(f.n, f.y);
     var hasPg = !!routeKey;
     return '<div class="ff-row"' + filmRowAttributes(routeKey) + '>'
-      +'<span class="ff-rank'+(r<=3?' t3':'')+'">'+r+'</span>'
-      +'<div class="ff-info"><div class="ff-title">'+f.n+(hasPg?' <span style="font-size:.5rem;color:var(--gold);vertical-align:middle">●</span>':'')+'</div>'
+      +'<span class="ff-rank'+(r>0&&r<=3?' t3':'')+'">'+(r||'—')+'</span>'
+  +'<div class="ff-info"><div class="ff-title">'+f.n+(hasPg?' <span style="font-size:.5rem;color:var(--gold);vertical-align:middle">●</span>':'')+'</div>'
       +'<div class="ff-meta"><span class="ff-dot" style="background:'+eraCol+'"></span><span style="color:'+eraCol+'">'+era(f.y)+'</span><span style="color:rgba(255,255,255,.12)">|</span><span style="color:'+langCol+'">'+f.l+'</span><span style="color:rgba(255,255,255,.12)">|</span><span>'+(f.actors||[]).slice(0,3).join(' · ')+'</span></div></div>'
-      +'<div class="ff-bar-wrap"><div class="ff-bar-bg"><div class="ff-bar-fill" style="width:'+(f.ff/MAX_FF*100).toFixed(1)+'%;background:linear-gradient(90deg,#0277bd,'+eraCol+')"></div></div></div>'
-      +'<div class="ff-num">'+f.ff+'M</div></div>';
+          +'<div class="ff-bar-wrap"><div class="ff-bar-bg"><div class="ff-bar-fill" style="width:'+(r ? (f.ff/MAX_FF*100).toFixed(1) : '0')+'%;background:linear-gradient(90deg,#0277bd,'+eraCol+')"></div></div></div>'
+      +'<div class="ff-num">'+(r ? f.ff+'M' : '—')+'</div></div>';
   }).join('');
 }
 
