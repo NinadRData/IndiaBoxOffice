@@ -136,6 +136,11 @@ def build_history(today):
     historical = load("historical.json", {}).get("films", [])
     reception = load("reception.json", {}).get("films", [])
     metadata = {film_id(row): row for row in reception}
+    language_by_film = {
+        film_id(row): row["industry"]
+        for row in load("historical_totals.json", {}).get("industryFilms", [])
+        if isinstance(row, dict) and row.get("industry")
+    }
     seeds = {film_id(row): row for row in SEEDS}
     discovery = {film_id(row): row for row in discovered}
 
@@ -201,8 +206,11 @@ def build_history(today):
         cast = seed.get("cast") or [
             person.get("name") for person in tmdb.get("actors", []) if person
         ]
-        language = seed.get("language") or discovery.get(identity, {}).get("language")
-
+        language = (
+            seed.get("language")
+            or discovery.get(identity, {}).get("language")
+            or language_by_film.get(identity)
+        )
         history[identity] = {
             "title": row["title"], "url": row["url"], "release": released,
             "actual": actual, "cast": [key(name) for name in cast[:2] if name],
@@ -306,33 +314,55 @@ def metadata_estimate(baseline, director, language, collection, history, as_of):
 
 
 def retrospective(history):
+    friday_films = [
+        film for film in history if film["release"].weekday() == 4
+    ]
     rows = []
-    for film in history:
-        if film["release"].weekday() != 4 or not film["cast"]:
-            continue
+    actor_baselines = 0
+    language_baselines = 0
+
+    for film in friday_films:
         cutoff = film["release"] - timedelta(days=7)
-        lead = film["cast"][0]
-        peers = [
-            prior for prior in history
-            if prior["release"] + timedelta(days=3) < cutoff
-            and lead in prior["cast"]
-        ][:4]
-        if len(peers) < 3:
-            continue
+        prior = [
+            peer for peer in friday_films
+            if peer["release"] + timedelta(days=3) < cutoff
+        ]
+        lead = film["cast"][0] if film["cast"] else None
+        peers = [peer for peer in prior if lead and lead in peer["cast"]][:4]
+
+        if len(peers) >= 3:
+            actor_baselines += 1
+        else:
+            peers = [
+                peer for peer in prior
+                if film["language"] and peer["language"] == film["language"]
+            ][:8]
+            if len(peers) < 3:
+                continue
+            language_baselines += 1
+
         baseline = median(peer["actual"] for peer in peers)
         estimate, _ = metadata_estimate(
             baseline, film["director"], film["language"],
-            film["collection"], history, cutoff,
+            film["collection"], friday_films, cutoff,
         )
-        if estimate is not None:
-            rows.append((film["actual"], baseline, estimate))
+        rows.append((film["actual"], baseline, estimate))
 
+    matched = [row for row in rows if row[2] is not None]
     return {
-        "matchedFilms": len(rows),
-        "baselineMae": round(sum(abs(y - b) for y, b, _ in rows) / len(rows), 2)
-        if rows else None,
-        "candidateMae": round(sum(abs(y - p) for y, _, p in rows) / len(rows), 2)
-        if rows else None,
+        "fridayFilms": len(friday_films),
+        "actorBaselineFilms": actor_baselines,
+        "languageBaselineFilms": language_baselines,
+        "allBaselineMae": round(
+            sum(abs(actual - baseline) for actual, baseline, _ in rows) / len(rows), 2
+        ) if rows else None,
+        "matchedFilms": len(matched),
+        "baselineMae": round(
+            sum(abs(actual - baseline) for actual, baseline, _ in matched) / len(matched), 2
+        ) if matched else None,
+        "candidateMae": round(
+            sum(abs(actual - estimate) for actual, _, estimate in matched) / len(matched), 2
+        ) if matched else None,
     }
 
 
