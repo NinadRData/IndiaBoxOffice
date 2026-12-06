@@ -8,7 +8,7 @@ import tempfile
 import time
 import urllib.request
 from zoneinfo import ZoneInfo
-from tracker import DayParser
+from tracker import parse_movie_days
 
 ROOT = pathlib.Path(__file__).resolve().parent
 HOST = "https://www.sacnilk.com"
@@ -224,11 +224,8 @@ def main():
                 None,
             )
 
-            day_parser = DayParser()
-            day_parser.feed(html)
-
-            days = sorted(
-                day_parser.days,
+                        days = sorted(
+                parse_movie_days(html),
                 key=lambda day: day["day"],
             )
 
