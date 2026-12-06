@@ -224,7 +224,7 @@ def main():
                 None,
             )
 
-                        days = sorted(
+            days = sorted(
                 parse_movie_days(html),
                 key=lambda day: day["day"],
             )
