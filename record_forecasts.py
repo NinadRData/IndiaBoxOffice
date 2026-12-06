@@ -343,9 +343,12 @@ def collect_actuals(ledger, actuals):
 
         if row["kind"] == "upcoming":
             release = dt.date.fromisoformat(row["releaseDate"])
-            # A Friday release has an unambiguous Friday–Sunday result.
-            # Wait until Tuesday before looking up the weekend.
-            if release.weekday() != 4 or (today - release).days < 4:
+                       weekday = release.weekday()
+            if weekday not in (2, 3, 4):
+                continue
+
+            sunday = release + dt.timedelta(days=6 - weekday)
+            if today < sunday + dt.timedelta(days=2):
                 continue
             identity = (
                 title_key(row["title"]),
@@ -389,9 +392,11 @@ def collect_actuals(ledger, actuals):
             if row["kind"] == "upcoming":
                 if source_release != release:
                     continue
-                if [day["day"] for day in days[:3]] != [1, 2, 3]:
+
+                weekend = opening_lab.first_weekend(film)
+                if weekend is None:
                     continue
-                amount = sum(day["indiaNet"] for day in days[:3])
+                _, _, amount = weekend
             else:
                 if source_release + dt.timedelta(
                     days=row["lastReportedDay"] - 1
