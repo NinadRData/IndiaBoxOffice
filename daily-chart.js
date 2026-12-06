@@ -18,7 +18,7 @@
   function currency(value) {
     return Number.isFinite(value)
       ? '₹' + value.toLocaleString('en-IN', {
-          maximumFractionDigits: 2
+          maximumFractionDigits: 6
         }) + ' Cr'
       : '—';
   }
@@ -128,6 +128,14 @@
 
   dateLabel.append(select);
 
+  var languageLabel = node(
+    'label', 'Language version  ',
+    'margin-left:1rem;color:#a6b0b5;font-size:.75rem'
+  );
+  var languageSelect = select.cloneNode(false);
+  languageLabel.append(languageSelect);
+  languageLabel.hidden = true;
+
   var table = node(
     'div',
     null,
@@ -142,7 +150,7 @@
     'color:#87949c;font-size:.7rem;line-height:1.5;margin:.7rem 0 0'
   );
 
-  section.append(title, detail, dateLabel, table, note);
+  section.append(title, detail, dateLabel, languageLabel, table, note);
 
    window.loadDailyFeeds()
     .then(function (sources) {
@@ -180,14 +188,53 @@
         select.append(option);
       });
 
+            function netFor(day, language) {
+        if (!day) return null;
+        var value = language
+          ? (day.indiaNetByLanguage || {})[language]
+          : day.indiaNet;
+        return Number.isFinite(value) && value >= 0 ? value : null;
+      }
+
+      function refreshLanguages() {
+        var previous = languageSelect.value;
+        var languages = new Set();
+
+        films.forEach(function (record) {
+          record.film.days.forEach(function (day) {
+            if (!day || day.date !== select.value) return;
+            Object.keys(day.indiaNetByLanguage || {}).forEach(function (language) {
+              if (netFor(day, language) !== null) languages.add(language);
+            });
+          });
+        });
+
+        var all = node('option', 'All languages');
+        all.value = '';
+        languageSelect.replaceChildren(all);
+
+        Array.from(languages).sort().forEach(function (language) {
+          var option = node('option', language);
+          option.value = language;
+          languageSelect.append(option);
+        });
+
+        languageSelect.value = languages.has(previous) ? previous : '';
+        languageLabel.hidden = !languages.size;
+      }
+
       function render() {
         var selected = select.value;
+        var language = languageSelect.value;
         var entries = [];
 
         films.forEach(function (record) {
           var film = record.film;
 
-          var rows = film.days.filter(function (day) {
+          var rows = film.days.map(function (day) {
+            if (!day || !language) return day;
+            return Object.assign({}, day, { indiaNet: netFor(day, language) });
+          }).filter(function (day) {
             return day &&
               /^\d{4}-\d{2}-\d{2}$/.test(day.date) &&
               Number.isFinite(day.indiaNet) &&
@@ -253,7 +300,7 @@
 
         detail.textContent =
           displayDate(selected) +
-          ' · India net · ₹ crore · ' +
+          ' · ' + (language ? language + ' India net' : 'India net') + ' · ₹ crore · ' +
           entries.length +
           ' film' + (entries.length === 1 ? '' : 's') +
           ' in the available feed';
@@ -372,7 +419,12 @@
         paginateFilmRows(table, filmRows, 'Daily box office');
       }
 
-      select.addEventListener('change', render);
+      select.addEventListener('change', function () {
+        refreshLanguages();
+        render();
+      });
+      languageSelect.addEventListener('change', render);
+      refreshLanguages();
       render();
     })
     .catch(function () {
