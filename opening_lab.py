@@ -343,7 +343,7 @@ def retrospective(history, release_weekday=4):
         lead = film["cast"][0] if film["cast"] else None
         peers = [peer for peer in prior if lead and lead in peer["cast"]][:4]
 
-        if len(peers) >= 3:
+            if len(peers) >= 3:
             actor_baselines += 1
         else:
             peers = [
