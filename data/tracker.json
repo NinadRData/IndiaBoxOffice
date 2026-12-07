@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-06T13:48:22.260425+00:00",
-  "snapshotUpdatedAt": "2026-12-06T13:48:18.002623+00:00",
+  "updatedAt": "2026-12-07T15:54:59.020695+00:00",
+  "snapshotUpdatedAt": "2026-12-07T15:54:54.711696+00:00",
   "films": [
     {
       "title": "Ramayana",
       "url": "https://www.sacnilk.com/movie/ramayana_part_1_2026",
       "year": 2026,
-      "indiaNet": 1063.9,
-      "worldwideGross": 1898.3,
+      "indiaNet": 1072.45,
+      "worldwideGross": 1911.45,
       "days": [
         {
           "date": "2026-11-05",
@@ -380,6 +380,18 @@
             "Telugu": 0.1,
             "Tamil": 0.75
           }
+        },
+        {
+          "date": "2026-12-06",
+          "day": 32,
+          "indiaNet": 8.55,
+          "indiaNetByLanguage": {
+            "Hindi": 5.45,
+            "Kannada": 0.85,
+            "Malayalam": 1.1,
+            "Telugu": 0.15,
+            "Tamil": 1.0
+          }
         }
       ]
     },
@@ -387,8 +399,8 @@
       "title": "Jailer 2",
       "url": "https://www.sacnilk.com/movie/Jailer_2_2026",
       "year": 2026,
-      "indiaNet": 475.73,
-      "worldwideGross": 836.31,
+      "indiaNet": 475.74,
+      "worldwideGross": 836.32,
       "days": [
         {
           "date": "2026-10-15",
@@ -933,6 +945,14 @@
           "indiaNetByLanguage": {
             "Tamil": 0.01
           }
+        },
+        {
+          "date": "2026-12-06",
+          "day": 53,
+          "indiaNet": 0.01,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01
+          }
         }
       ]
     },
@@ -940,8 +960,8 @@
       "title": "Scene",
       "url": "https://www.sacnilk.com/movie/Scene_2026",
       "year": 2026,
-      "indiaNet": 155.27,
-      "worldwideGross": 269.91,
+      "indiaNet": 155.36,
+      "worldwideGross": 270.01,
       "days": [
         {
           "date": "2026-11-06",
@@ -1209,6 +1229,15 @@
           "indiaNet": 0.08,
           "indiaNetByLanguage": {
             "Tamil": 0.07,
+            "Telugu": 0.01
+          }
+        },
+        {
+          "date": "2026-12-06",
+          "day": 31,
+          "indiaNet": 0.09,
+          "indiaNetByLanguage": {
+            "Tamil": 0.08,
             "Telugu": 0.01
           }
         }
