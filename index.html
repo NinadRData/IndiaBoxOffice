@@ -25481,6 +25481,11 @@ Object.keys(YR_DATA)
   }
 
   var artwork = {
+    'page-actors': [{ title: 'Dil Chahta Hai', year: 2001 }],
+    'page-actresses': [{ title: 'Queen', year: 2014 }],
+    'page-action': [{ title: 'Vikram', year: 2022 }],
+    'page-pastfilms': [{ title: 'Kabhi Khushi Kabhie Gham', year: 2001 }],
+    'page-lookup': [{ title: 'Om Shanti Om', year: 2007 }],
     'page-footfalls': [{ title: 'Sholay', year: 1975 }],
     'page-tracking': [{ title: 'Baahubali 2: The Conclusion', year: 2017 }],
     'page-compare': [{ title: 'Pathaan', year: 2023 }, { title: 'Jawan', year: 2023 }],
@@ -25538,8 +25543,13 @@ Object.keys(YR_DATA)
     })
     : null;
 
-  Object.keys(artwork).forEach(function (id) {
-    var hero = document.querySelector('#' + id + ' > .page-hero');
+    Object.keys(artwork).forEach(function (id) {
+    var page = document.getElementById(id);
+    if (!page) return;
+
+    var hero = id === 'page-pastfilms' || id === 'page-lookup'
+      ? page.firstElementChild
+      : page.querySelector(':scope > .page-hero');
     if (!hero || typeof tmdbSearch !== 'function') return;
     if (observer) observer.observe(hero);
     else setArtwork(hero, artwork[id]);
@@ -26929,5 +26939,171 @@ body.light #page-topgrossers #tg-china-note {
 })();
 </script>
 <script src="experimental-live.js?v=13" defer></script>
-  </body>
+<style>
+:root {
+  --site-fallback-still: url('https://image.tmdb.org/t/p/original/jjsoczqMGkSZJANJEqhFUeZFwDX.jpg');
+}
+
+#page-pastfilms > main,
+#page-lookup > div:first-child {
+  position: relative;
+  isolation: isolate;
+}
+
+#page-pastfilms .section-artwork,
+#page-lookup .section-artwork {
+  bottom: auto;
+  height: min(34rem, 72vh);
+  z-index: -1;
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+
+#page-actors .people-profile-hero > .section-artwork,
+#page-actresses .people-profile-hero > .section-artwork {
+  display: none;
+}
+
+#page-predictions .schedule-feature:not([style*="url("]),
+.page[id^="page-film-"]:not(#page-film-catalog) > div:first-child:not([style*="url("]),
+#page-film-catalog {
+  background-image:
+    linear-gradient(0deg, var(--bg, #10171b), rgba(13, 19, 23, .68)),
+    var(--site-fallback-still) !important;
+  background-position: center 25% !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+
+#page-film-catalog {
+  background-size: auto 30rem !important;
+}
+
+.actor-compare-results {
+  position: absolute;
+  z-index: 50;
+  inset: calc(100% + 4px) 0 auto;
+  max-height: 17rem;
+  overflow: auto;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 12px 24px #0004;
+}
+
+.actor-compare-results button {
+  display: block;
+  width: 100%;
+  padding: .65rem .85rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.actor-compare-results button:is(:hover, :focus-visible) {
+  background: var(--bg3);
+}
+
+.actor-compare-name {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-top: .65rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.actor-compare-name img {
+  width: 36px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.film-feature-table {
+  margin-bottom: 1rem;
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg2);
+}
+
+.film-feature-table table,
+.gross-history table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.film-feature-table th, .film-feature-table td,
+.gross-history th, .gross-history td {
+  padding: .65rem .75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.film-feature-table thead th,
+.gross-history thead th {
+  color: var(--gold);
+}
+
+#page-tracking #traj-chips:empty {
+  display: none !important;
+}
+
+#page-tracking #traj-content {
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+#page-records .records-field,
+.gross-history label {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: .65rem;
+  flex-wrap: wrap;
+  margin: 0 0 .85rem;
+  color: var(--text);
+}
+
+.records-field input, .records-field select,
+.gross-history input {
+  background: var(--bg3);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: .5rem .7rem;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.people-gross-values {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .3rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.people-gross-values small {
+  display: block;
+  color: var(--text-dim);
+}
+
+.gross-history {
+  max-width: 1040px;
+  margin: 1rem auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg2);
+}
+
+.gross-history > summary { cursor: pointer; font-weight: 700; }
+.gross-history label { margin-top: .85rem; }
+.gross-history [data-history-results] { overflow-x: auto; }
+</style>
+</body>
 </html>
