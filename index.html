@@ -17232,8 +17232,8 @@ function showFilmPageWithPredictions(key) {
 
 
 
-      // ── PREDICTION SECTION ──
-      '<div style="background:#111;border:0.5px solid rgba(255,255,255,.1);border-radius:10px;padding:1.5rem 1.75rem">' +
+          // ── PREDICTION SECTION ──
+      '<div data-film-forecast-legacy style="background:#111;border:0.5px solid rgba(255,255,255,.1);border-radius:10px;padding:1.5rem 1.75rem">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.5rem">' +
           '<div style="font-size:1rem;font-weight:700;color:#fff">Box Office Prediction</div>' +
           '<span style="font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:10px;background:rgba(249,115,22,.15);border:0.5px solid rgba(249,115,22,.35);color:#f97316">' +
@@ -17282,9 +17282,7 @@ function showFilmPageWithPredictions(key) {
             return '<div style="background:'+s.bg+';border:0.5px solid '+s.border+';border-radius:6px;padding:.85rem 1rem;text-align:center">' +
               '<div style="font-size:.55rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:'+s.col+';margin-bottom:.45rem">'+s.label+'</div>' +
               '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:1.5rem;font-weight:900;color:'+s.col+';line-height:1;margin-bottom:.2rem">₹'+s.indiaV+'<span style="font-size:.8rem;font-weight:600"> Cr</span></div>' +
-              '<div style="font-size:.6rem;color:rgba(255,255,255,.35);margin-bottom:.5rem">WW ₹'+s.wwV+' Cr</div>' +
-              '<div style="font-size:.68rem;font-weight:700;color:'+s.col+'">'+(s.prob > 0 ? s.prob : '~5')+'%</div>' +
-              '<div style="font-size:.52rem;color:rgba(255,255,255,.25)">probability</div>' +
+                            '<div style="font-size:.6rem;color:rgba(255,255,255,.55)">WW ₹'+s.wwV+' Cr</div>' +
             '</div>';
           }).join('') +
         '</div>' +
@@ -17694,8 +17692,8 @@ var maxTL = Math.max.apply(null, page.timeline.map(function (t) {
 
 
 
-    // BODY
-    '<div style="max-width:920px;margin:0 auto;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">' +
+       // BODY
+    '<div data-film-forecast-body style="max-width:920px;margin:0 auto;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">' +
 
       // Profitability widget
       (page.budget && page.ww ? (function(){
