@@ -330,7 +330,7 @@ def retrospective(history, release_weekday=4):
         film for film in history
         if film["release"].weekday() == release_weekday
     ]
-    ws = []
+    rows = []
     actor_baselines = 0
     language_baselines = 0
 
@@ -532,7 +532,7 @@ def run(records, actuals, commit):
             }
             break
 
-        by_release_day = {
+    by_release_day = {
         "Wednesday": retrospective(history, 2),
         "Thursday": retrospective(history, 3),
         "Friday": retrospective(history, 4),
