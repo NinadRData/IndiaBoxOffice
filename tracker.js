@@ -233,184 +233,44 @@
         return b.amount - a.amount;
       });
 
-      var max = rows.length ? rows[0].amount : 0;
-
-      var list = el(
-        'div',
-        null,
-        'border:1px solid #29343c;border-radius:10px;' +
-        'overflow:hidden;background:#151e23'
+          window.renderHomeResultsTable(
+        weekly,
+        'Weekly box office',
+        ['#', 'Film', 'Weekly India net', 'Days reported'],
+        rows.map(function (row) {
+          return {
+            film: row.film,
+            values: [
+              money(row.amount),
+              row.count + ' of ' + row.expected + (row.count < row.expected ? ' · partial' : '')
+            ]
+          };
+        }),
+        'No reported daily collections for this week.'
       );
 
-      if (!rows.length) {
-        list.append(el(
-          'p',
-          'No reported daily collections for this week.',
-          'padding:1rem;color:#a5afb6'
-        ));
-      }
-
-      rows.forEach(function (rowData, index) {
-        var row = el(
-          'div',
-          null,
-          'display:flex;gap:1rem;align-items:center;' +
-          'padding:1rem;border-bottom:1px solid #29343c'
-        );
-
-        row.append(el(
-          'strong',
-          String(index + 1),
-          'color:#facc15;font-size:1.1rem;min-width:1.5rem'
-        ));
-
-        var body = el('div', null, 'flex:1;min-width:0');
-
-        var name = el(
-          'a',
-          rowData.film.title,
-          'color:#f3f4f6;font-weight:700;text-decoration:none'
-        );
-        name.href = rowData.film.url;
-        name.target = '_blank';
-        name.rel = 'noopener noreferrer';
-        body.append(name);
-
-        var track = el(
-          'div',
-          null,
-          'height:4px;background:#29343c;border-radius:4px;' +
-          'margin-top:.55rem;max-width:340px'
-        );
-
-        var width = max > 0
-          ? Math.max(0, Math.min(100, rowData.amount / max * 100))
-          : 0;
-
-        var bar = el(
-          'div',
-          null,
-          'height:100%;border-radius:4px;background:#facc15;' +
-          'width:' + width + '%'
-        );
-
-        track.append(bar);
-        body.append(track);
-        row.append(body);
-
-        var right = el(
-          'div',
-          null,
-          'text-align:right;white-space:nowrap'
-        );
-
-        right.append(el('strong', money(rowData.amount), 'color:#facc15'));
-
-        var completeness = rowData.count < rowData.expected
-          ? rowData.count + ' of ' + rowData.expected +
-            ' days reported · partial'
-          : 'Reported days complete';
-
-        right.append(el(
-          'div',
-          completeness,
-          'font-size:.66rem;color:#9aa5ad;margin-top:.3rem'
-        ));
-
-        row.append(right);
-        list.append(row);
+      cards.sort(function (a, b) {
+        return b.last.date.localeCompare(a.last.date) ||
+          b.last.indiaNet - a.last.indiaNet;
       });
 
-      weekly.append(list);
-      paginateFilmRows(weekly, Array.from(list.children), 'Weekly box office');
-      weekly.append(el(
-        'p',
-        'Ranked among films in the tracker feed. ' +
-        'Source estimates can change.',
-        'font-size:.7rem;color:#87939b;margin-top:.75rem'
-      ));
-
-      var grid = el(
-        'div',
-        null,
-        'display:grid;' +
-        'grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));' +
-        'gap:12px'
+      window.renderHomeResultsTable(
+        live,
+        'Live tracker',
+        ['#', 'Film', 'India net', 'Worldwide', 'Latest day net', 'Report date'],
+        cards.map(function (entry) {
+          return {
+            film: entry.film,
+            values: [
+              money(entry.film.indiaNet),
+              money(entry.film.worldwideGross),
+              money(entry.last.indiaNet),
+              showDate(entry.last.date) + ' · Day ' + entry.last.day
+            ]
+          };
+        }),
+        'No recent daily reports available.'
       );
-
-      cards.forEach(function (entry) {
-        var card = el(
-          'a',
-          null,
-          'display:block;background:#171f24;border:1px solid #29343c;' +
-          'border-radius:10px;padding:1.15rem;color:inherit;' +
-          'text-decoration:none'
-        );
-
-        card.href = entry.film.url;
-        card.target = '_blank';
-        card.rel = 'noopener noreferrer';
-
-        card.append(el(
-          'h3',
-          entry.film.title,
-          'margin:0 0 .35rem;font-size:1.1rem;color:#f3f4f6'
-        ));
-
-        card.append(el(
-          'p',
-          'Latest report · Day ' + entry.last.day +
-          ' · ' + showDate(entry.last.date),
-          'font-size:.72rem;color:#a5afb6;margin:0 0 1rem'
-        ));
-
-        var stats = el(
-          'div',
-          null,
-          'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));' +
-          'gap:.6rem'
-        );
-
-        [
-          ['India net', money(entry.film.indiaNet)],
-          ['Worldwide', money(entry.film.worldwideGross)],
-          ['Latest day', money(entry.last.indiaNet)]
-        ].forEach(function (pair) {
-          var stat = el(
-            'div',
-            null,
-            'background:#11181d;border-radius:6px;' +
-            'padding:.65rem;min-width:0'
-          );
-
-          stat.append(el(
-            'div',
-            pair[0],
-            'font-size:.64rem;color:#99a4ab;margin-bottom:.35rem'
-          ));
-
-          stat.append(el(
-            'strong',
-            pair[1],
-            'font-size:.85rem;color:#facc15;overflow-wrap:anywhere'
-          ));
-
-          stats.append(stat);
-        });
-
-        card.append(stats);
-        grid.append(card);
-      });
-
-      if (!cards.length) {
-        grid.append(el(
-          'p',
-          'No recent daily reports available.',
-          'color:#a5afb6'
-        ));
-      }
-
-      live.append(grid);
     })
     .catch(function () {
       reset(
