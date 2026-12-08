@@ -148,7 +148,10 @@
         });
 
         return Object.assign({}, chosen, {
-          film: Object.assign({}, chosen.film, { days: merged })
+          film: Object.assign({}, chosen.film, {
+            days: merged,
+            language: chosen.film.language || other.film.language
+          })
         });
       })
       .filter(Boolean);
