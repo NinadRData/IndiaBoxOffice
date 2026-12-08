@@ -1,18 +1,11 @@
 {
-  "updatedAt": "2026-12-09T00:58:22+05:30",
+  "updatedAt": "2026-12-09T01:37:31+05:30",
   "films": [
     {
       "title": "Avengers: Doomsday",
       "releaseDate": "2026-12-17",
-      "grossCr": 120.26,
+      "grossCr": 120.28,
       "source": "https://www.sacnilk.com/livetracker/Avengers_Doomsday_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
-    },
-    {
-      "title": "Amba",
-      "releaseDate": "2026-12-11",
-      "grossCr": 0.0028077,
-      "source": "https://www.sacnilk.com/livetracker/Amba_2026_Advance-Booking-Live",
       "metric": "india_total_advance_gross_without_blocks"
     },
     {
@@ -28,6 +21,14 @@
       "grossCr": 6.5e-05,
       "source": "https://www.sacnilk.com/livetracker/Lok_Parlok_2026_Advance-Booking-Live",
       "metric": "india_total_advance_gross_without_blocks"
+    },
+    {
+      "title": "Mr Bhaarath",
+      "releaseDate": "2026-12-11",
+      "grossCr": 2.6e-05,
+      "source": "https://www.sacnilk.com/livetracker/Mr_Bhaarath_2026_Advance-Booking-Live",
+      "metric": "india_total_advance_gross_without_blocks"
     }
-  ]
+  ],
+  "inRelease": []
 }
