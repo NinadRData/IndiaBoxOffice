@@ -5377,10 +5377,16 @@ function openHomeWeekendTable() {
     <div style="font-size:.6rem;color:rgba(255,255,255,.18);padding:.5rem 0 0">Last updated: Wednesday, August 5 2026 · Figures are India nett in ₹ Crore · Click any card to open full film page</div>
   </div>
 
-  <div style="padding:1.5rem 2rem 0">
-    <div class="sh"><h2>Recent Box Office</h2><span>Recent releases · India Net · ₹ Crore</span></div>
-    <div class="poster-scroll" id="recentRow"></div>
-  </div>
+   <section class="home-topten" id="home-year-leaders" aria-labelledby="home-year-title">
+    <div class="home-topten-head">
+      <div class="sh">
+        <h2 id="home-year-title">Top films this year</h2>
+        <span>Worldwide gross · ₹ crore</span>
+      </div>
+      <button type="button" onclick="showHomeYearTable()">Full yearly table →</button>
+    </div>
+    <div class="poster-scroll" id="homeYearRow"></div>
+  </section>
 <section class="home-coming-soon" aria-label="Coming soon">
   <div class="home-coming-head">
     <div>
@@ -5397,8 +5403,9 @@ function openHomeWeekendTable() {
   </div>
 </section>
 
-  <div style="padding:2rem 2rem 0">
-  <div style="display:flex;gap:6px;flex-wrap:wrap" id="yr-tabs">
+   <div class="yearly-box-office-intro">
+    <h2 id="yearly-box-office-title" tabindex="-1">Yearly Box Office</h2>
+    <div id="yr-tabs" style="display:flex;gap:6px;flex-wrap:wrap">
   <button class="lf on" onclick="setYrTab('2026',this)">2026</button>
   <button class="lf" onclick="setYrTab('2025',this)">2025</button>
   <button class="lf" onclick="setYrTab('2024',this)">2024</button>
@@ -5412,16 +5419,18 @@ function openHomeWeekendTable() {
   <button class="lf" onclick="setYrTab('2016',this)">2016</button>
 </div>
     </div>
-    <div style="display:grid;grid-template-columns:40px 1fr 70px 90px 90px 120px 100px;padding:.35rem 8px;margin-bottom:2px;border-bottom:1px solid rgba(255,255,255,.08)">
-      <div style="font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.22)">#</div>
-      <div style="font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.22)">Film</div>
-      <div style="font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.22);text-align:right">Lang</div>
-      <div style="font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.22);text-align:right">Opening Wknd</div>
-      <div style="font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.22);text-align:right">India Net</div>
-      <div style="font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.22);text-align:right">Worldwide</div>
-      <div style="font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.22);text-align:right">Studio</div>
+        <div id="yr-scroll" tabindex="0" role="region" aria-label="Yearly box office results">
+      <div id="yr-column-head">
+        <span>#</span>
+        <span>Film</span>
+        <span>Language</span>
+        <span>Opening weekend</span>
+        <span>India net</span>
+        <span>Worldwide</span>
+        <span>Studio</span>
+      </div>
+      <div id="yr-table"></div>
     </div>
-       <div id="yr-table"></div>
     <nav id="yr-pagination" aria-label="Yearly box office pages"
          style="text-align:center;padding:1rem 0" hidden>
       <button type="button" class="lf" id="yr-prev"
@@ -7002,24 +7011,30 @@ function openLookupResult(f) {
 // ═══════════════════════════════════════
 // DARK / LIGHT MODE
 // ═══════════════════════════════════════
+function setSiteTheme(isLight) {
+  document.body.classList.toggle('light', isLight);
+  document.getElementById('theme-icon').textContent = isLight ? '🌙' : '☀️';
+  document.getElementById('theme-label').textContent = isLight ? 'Dark' : 'Light';
+
+  var button = document.getElementById('theme-toggle');
+  button.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+}
+
 function toggleTheme() {
-  var isLight = document.body.classList.toggle('light');
-  var icon  = document.getElementById('theme-icon');
-  var label = document.getElementById('theme-label');
-  var btn   = document.getElementById('theme-toggle');
-  if (isLight) {
-    icon.textContent  = '🌙';
-    label.textContent = 'Dark';
-    btn.style.background    = 'rgba(0,0,0,0.08)';
-    btn.style.borderColor   = 'rgba(0,0,0,0.2)';
-    btn.style.color         = 'rgba(0,0,0,0.6)';
-  } else {
-    icon.textContent  = '☀️';
-    label.textContent = 'Light';
-    btn.style.background    = 'rgba(255,255,255,.07)';
-    btn.style.borderColor   = 'rgba(255,255,255,.2)';
-    btn.style.color         = 'rgba(255,255,255,.7)';
+  var isLight = !document.body.classList.contains('light');
+  setSiteTheme(isLight);
+
+  try {
+    localStorage.setItem('india-box-office-theme', isLight ? 'light' : 'dark');
+  } catch (error) {
+    // The theme still works when browser storage is unavailable.
   }
+}
+
+try {
+  setSiteTheme(localStorage.getItem('india-box-office-theme') === 'light');
+} catch (error) {
+  setSiteTheme(false);
 }
 
 // ═══════════════════════════════════════
@@ -18941,25 +18956,7 @@ homeHeroTimer = setInterval(function () {
 // Live tracker
 renderLiveTracker();
 
-// Recent row
-var rr = document.getElementById('recentRow');
-RECENT_FILMS.slice(0,15).forEach(function(f,i){
-  var col = LC[f.l]||'#888';
-  var hasPg = !!getFilmPage(f.n);
-  var el = document.createElement('div');
-  el.className = 'pcard';
-  if (f.y) el.setAttribute('data-film-year', f.y);
-  if(hasPg) el.style.cursor='pointer';
-  el.innerHTML = '<div class="pcard-img" style="border-top:2px solid '+col+(hasPg?';box-shadow:0 0 0 1px '+col+'44':'')+'">'
-    +'<div class="pcard-bg" style="background:'+bg(i)+'"><div class="pcard-bg-text">'+f.n.toUpperCase().slice(0,9)+'</div></div>'
-    +(hasPg?'<div style="position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--gold)"></div>':'')
-    +'<div class="pcard-shade"></div></div>'
-    +'<div class="pcard-title">'+f.n+'</div>'
-    +'<div class="pcard-amt">'+f.y+' · <span style="color:'+col+'">'+f.l+'</span></div>'
-    +'<div class="pcard-amt">₹'+f.india+' Cr India</div>';
-      if(hasPg) el.onclick = function(fn){ return function(e){ var p=getFilmPage(fn); if(p&&p.prediction) showFilmPageWithPredictions(p.key); else if(p) showFilmPage(p.key); }; }(f.n);
-  rr.appendChild(el);
-});
+
 
 // Homepage Coming Soon cards
 function escapeHomeScheduleText(value) {
@@ -19115,17 +19112,50 @@ function renderHomeUpcoming(scheduleFilms) {
   });
 }
 
-// All-time poster row
+function currentBoxOfficeYear() {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric'
+  }).format(new Date());
+}
+
 function renderHomeWorldwideLeaders() {
-  var row = document.getElementById('posterRow');
+  renderHomeWorldwidePosters('posterRow', getTopGrossers().slice(0, 15));
+
+  var year = Number(currentBoxOfficeYear());
+  var heading = document.getElementById('home-year-title');
+  if (heading) heading.textContent = 'Top Films of ' + year;
+
+  var seen = new Set();
+  var leaders = getYearFilms(year).filter(function (film) {
+    var key = catalogKey(film.n, year);
+    var gross = Number(film.ww);
+    if (!Number.isFinite(gross) || gross <= 0 || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, 10).map(function (film) {
+    return Object.assign({}, film, { y: year });
+  });
+
+  renderHomeWorldwidePosters('homeYearRow', leaders);
+}
+
+function renderHomeWorldwidePosters(rowId, films) {
+  var row = document.getElementById(rowId);
   if (!row) return;
 
   row.replaceChildren();
 
-  getTopGrossers().slice(0, 15).forEach(function (film, index) {
-    var page = getFilmPageForYear(film.n, film.y);
-    var card = document.createElement('div');
-    card.className = 'pcard';
+  if (!films.length) {
+    row.textContent = 'No worldwide figures have been recorded for this year yet.';
+    return;
+  }
+
+  films.forEach(function (film, index) {
+    var card = document.createElement('a');
+    var route = getFilmRowKey(film.n, film.y);
+    card.className = 'pcard home-ranked-card';
+    card.href = route ? '#/film/' + encodeURIComponent(route) : '#/lookup';
     card.setAttribute('data-film-year', film.y);
 
     card.innerHTML =
@@ -19145,15 +19175,7 @@ function renderHomeWorldwideLeaders() {
         Number(film.ww).toLocaleString('en-IN', { maximumFractionDigits: 2 }) +
       ' Cr</div>';
 
-    if (page) {
-      card.style.cursor = 'pointer';
-      card.onclick = function () {
-        if (page.prediction) showFilmPageWithPredictions(page.key);
-        else showFilmPage(page.key);
-      };
-    }
-
-    row.appendChild(card);
+       row.appendChild(card);
 
     tmdbSearch(film.n, film.y, function (result) {
       if (!result || !result.poster || !card.isConnected) return;
@@ -19183,10 +19205,30 @@ function changeYrPage(direction) {
   renderYrTable();
 }
 
-var curYr = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'Asia/Kolkata',
-  year: 'numeric'
-}).format(new Date());
+var curYr = currentBoxOfficeYear();
+
+function showHomeYearTable() {
+  var year = currentBoxOfficeYear();
+  var tabs = Array.from(document.querySelectorAll('#yr-tabs .lf'));
+  var currentTab = tabs.find(function (tab) {
+    return tab.textContent.trim() === year;
+  });
+
+  if (currentTab) {
+    setYrTab(year, currentTab);
+  } else {
+    curYr = year;
+    yrPage = 1;
+    tabs.forEach(function (tab) { tab.classList.remove('on'); });
+    renderYrTable();
+  }
+
+  var heading = document.getElementById('yearly-box-office-title');
+  if (heading) {
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'start' });
+  }
+}
 
 (function () {
   var tabs = document.getElementById('yr-tabs');
@@ -27434,6 +27476,204 @@ body.light #page-topgrossers #tg-china-note {
 
   panel.addEventListener('toggle', function () { if (panel.open) render(); });
   month.addEventListener('change', render);
+})();
+</script>
+<style>
+#site-nav { gap: .75rem; }
+#site-nav .nav-links { gap: clamp(.45rem, 1.35vw, 1.2rem); align-items: center; }
+#site-nav .nav-links a,
+#tools-nav summary { white-space: nowrap; }
+
+#tools-nav { position: relative; }
+
+#tools-nav summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--text-dim);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+#tools-nav summary::-webkit-details-marker { display: none; }
+
+#tools-nav:hover summary,
+#tools-nav.active summary,
+#tools-nav[open] summary { color: var(--text); }
+
+#tools-nav-menu {
+  position: absolute;
+  top: calc(100% + .65rem);
+  right: 0;
+  min-width: 10rem;
+  padding: .3rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: 0 10px 24px #0004;
+}
+
+#site-nav #tools-nav-menu a {
+  display: block;
+  padding: .6rem .7rem;
+  border-radius: 4px;
+  color: var(--text);
+  font-size: .82rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#site-nav #tools-nav-menu a:is(:hover, :focus-visible, .active) {
+  background: var(--bg3);
+}
+
+#site-nav :is(a, button, summary):focus-visible,
+#yr-scroll:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+#page-main .home-ranked-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+#page-main #home-year-leaders { padding-top: 1.1rem; }
+
+.yearly-box-office-intro {
+  padding: 2rem clamp(1rem, 3vw, 2rem) .75rem;
+}
+
+#yearly-box-office-title {
+  margin-bottom: .75rem;
+  scroll-margin-top: 8rem;
+}
+
+#yr-scroll { overflow-x: auto; }
+
+#yr-scroll #yr-table { overflow: visible; }
+
+#yr-column-head,
+#yr-scroll #yr-table > .yr-result-row {
+  display: grid;
+  grid-template-columns: 40px minmax(180px, 1fr) 70px 90px 90px 120px 100px;
+  min-width: 700px;
+  padding-inline: 8px;
+}
+
+#yr-column-head {
+  align-items: center;
+  padding-block: .7rem;
+  background: #1c2630;
+  color: #dbe5ed;
+  border-bottom: 1px solid var(--border);
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+#yr-column-head > :nth-child(n+3) { text-align: right; }
+
+body.light #yr-column-head {
+  background: #e7edf2;
+  color: #283847;
+}
+
+body.light #yr-table :is(.yr-worldwide, .yr-rank.top-three) {
+  color: #764c0d;
+}
+
+body.light #site-nav :is(.nav-logo, .nav-links > li > a, #tools-nav summary) {
+  color: #263441 !important;
+  opacity: 1 !important;
+}
+
+body.light #site-nav .nav-logo span { color: #764c0d; }
+
+body.light #site-nav :is(.nav-links > li > a.active, #tools-nav.active summary) {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+body.light #site-nav :is(#theme-toggle, #global-search) {
+  color: #263441 !important;
+  border-color: #a7b4bf !important;
+  background: #fff !important;
+}
+
+body.light #site-nav .people-nav-menu {
+  background: var(--bg2);
+  border-color: var(--border);
+}
+
+body.light #site-nav .people-nav-menu button {
+  color: var(--text);
+}
+
+body.light #site-nav .people-nav-menu button:is(:hover, :focus-visible) {
+  background: var(--bg3);
+  color: var(--text);
+}
+
+body.light #page-main .home-topten .pcard-title {
+  color: var(--text) !important;
+}
+
+body.light #page-main .home-topten :is(.pcard-amt, .home-topten-head button) {
+  color: #465665 !important;
+  border-color: var(--border);
+}
+
+body.light #page-compare > .page-hero .page-hero-inner,
+body.light #page-compare > .page-hero .page-hero-inner * {
+  color: #f5f7fa !important;
+}
+
+@media (max-width: 940px) {
+  #site-nav {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .55rem;
+    padding: .55rem .8rem;
+  }
+
+  #site-nav .nav-links {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: .65rem .85rem;
+  }
+
+  #site-nav > div:last-child { grid-column: 1 / -1; }
+  #site-nav #global-search { width: 100% !important; }
+  #site-nav #gs-results { width: min(320px, 100%) !important; }
+
+  #tools-nav { position: static; }
+  #tools-nav-menu { top: 100%; right: .8rem; }
+}
+</style>
+<script>
+(function () {
+  var tools = document.getElementById('tools-nav');
+  if (!tools) return;
+
+  document.addEventListener('click', function (event) {
+    if (tools.open &&
+        (!tools.contains(event.target) || event.target.closest('#tools-nav-menu a'))) {
+      tools.open = false;
+    }
+  });
+
+  tools.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && tools.open) {
+      tools.open = false;
+      tools.querySelector('summary').focus();
+    }
+  });
 })();
 </script>
 </body>
