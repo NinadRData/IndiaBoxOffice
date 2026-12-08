@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 
 from historical_daily import parse as parse_daily
+from sacnilk_amounts import parse_crore_amount
 
 DATA = Path(__file__).resolve().parent / "data"
 INDIA = ZoneInfo("Asia/Kolkata")
@@ -33,7 +34,7 @@ RELEASE_LABEL = re.compile(
     re.I,
 )
 WITHOUT_BLOCKS = re.compile(
-    r"\[\s*₹\s*([\d,.]+)\s*(Cr|L)?\s*\]\s*without block seats",
+    r"\[\s*₹\s*([\d,]+(?:\.\d+)?)\s*(Cr|L|K)?\s*\]\s*without block seats",
     re.I,
 )
 
@@ -242,7 +243,12 @@ def booking_totals(today):
         soup = BeautifulSoup(fetch(ADVANCE_URL), "html.parser")
     except (OSError, ValueError) as error:
         print(f"Advance bookings unavailable: {error}")
-        return {}
+        return None
+
+    heading = soup.find("h1")
+    if not heading or heading.get_text(" ", strip=True).casefold() != "advance booking live":
+        print("Advance bookings unavailable: unrecognized directory page")
+        return None
 
     results = defaultdict(dict)
     for link in soup.select('a[href*="_Advance-Booking-Live"]'):
@@ -275,12 +281,18 @@ def booking_totals(today):
                 break
 
             raw, unit = values[0]
-            amount = float(raw.replace(",", ""))
-            multiplier = {"cr": 1, "l": 0.01, "": 0.0000001}[unit.lower()]
-            gross = amount * multiplier
+            unit = unit.lower()
+            amount = parse_crore_amount(raw, unit if unit in ("cr", "l") else "Cr")
+            if amount is None:
+                continue
+            gross = amount / {"k": 10_000, "": 10_000_000}.get(unit, 1)
+
             if positive(gross) and released > today:
                 results[(key(title), released.isoformat())][parsed.path] = {
-                    "grossCr": gross, "source": HOST + parsed.path,
+                    "title": title,
+                    "releaseDate": released.isoformat(),
+                    "grossCr": gross,
+                    "source": HOST + parsed.path,
                     "metric": "india_total_advance_gross_without_blocks",
                 }
             break
@@ -289,6 +301,20 @@ def booking_totals(today):
         identity: next(iter(matches.values()))
         for identity, matches in results.items() if len(matches) == 1
     }
+
+
+def publish_advance_bookings():
+    now = datetime.now(INDIA)
+    results = booking_totals(now.date())
+    if results is None:
+        raise RuntimeError("Sacnilk advance bookings could not be refreshed")
+
+    films = sorted(results.values(), key=lambda row: row["grossCr"], reverse=True)
+    save("advance_bookings.json", {
+        "updatedAt": now.isoformat(timespec="seconds"),
+        "films": films,
+    })
+    print(f"Published advance bookings for {len(films)} upcoming films.")
 
 
 def mix(values):
