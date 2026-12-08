@@ -129,7 +129,7 @@
   dateLabel.append(select);
 
   var languageLabel = node(
-    'label', 'Language version  ',
+    'label', 'Language  ',
     'margin-left:1rem;color:#a6b0b5;font-size:.75rem'
   );
   var languageSelect = select.cloneNode(false);
@@ -188,39 +188,70 @@
         select.append(option);
       });
 
-            function netFor(day, language) {
+      function releaseLanguage(film) {
+        return String(film.language || '').trim();
+      }
+
+      function netFor(day, selection) {
         if (!day) return null;
-        var value = language
-          ? (day.indiaNetByLanguage || {})[language]
+
+        var value = selection.indexOf('version:') === 0
+          ? (day.indiaNetByLanguage || {})[selection.slice(8)]
           : day.indiaNet;
+
         return Number.isFinite(value) && value >= 0 ? value : null;
       }
 
       function refreshLanguages() {
         var previous = languageSelect.value;
-        var languages = new Set();
+        var releases = new Set();
+        var versions = new Set();
 
         films.forEach(function (record) {
-          record.film.days.forEach(function (day) {
-            if (!day || day.date !== select.value) return;
-            Object.keys(day.indiaNetByLanguage || {}).forEach(function (language) {
-              if (netFor(day, language) !== null) languages.add(language);
-            });
+          var film = record.film;
+          var day = film.days.find(function (entry) {
+            return entry && entry.date === select.value;
+          });
+
+          if (netFor(day, '') === null) return;
+
+          var primary = releaseLanguage(film);
+          if (primary) releases.add(primary);
+
+          Object.keys(day.indiaNetByLanguage || {}).forEach(function (version) {
+            if (netFor(day, 'version:' + version) !== null) versions.add(version);
           });
         });
 
-        var all = node('option', 'All languages');
+        var all = node('option', 'All films');
         all.value = '';
         languageSelect.replaceChildren(all);
 
-        Array.from(languages).sort().forEach(function (language) {
-          var option = node('option', language);
-          option.value = language;
-          languageSelect.append(option);
+        [
+          { prefix: 'release:', label: 'Film totals by release language', names: releases },
+          { prefix: 'version:', label: 'Reported language versions', names: versions }
+        ].forEach(function (group) {
+          if (!group.names.size) return;
+
+          var options = node('optgroup');
+          options.label = group.label;
+
+          Array.from(group.names).sort().forEach(function (name) {
+            var option = node('option', name +
+              (group.prefix === 'release:' ? ' · film totals' : ' · version only'));
+            option.value = group.prefix + name;
+            options.append(option);
+          });
+
+          languageSelect.append(options);
         });
 
-        languageSelect.value = languages.has(previous) ? previous : '';
-        languageLabel.hidden = !languages.size;
+        var available = Array.from(languageSelect.options).some(function (option) {
+          return option.value === previous;
+        });
+
+        languageSelect.value = available ? previous : '';
+        languageLabel.hidden = !(releases.size || versions.size);
       }
 
       function render() {
@@ -230,6 +261,9 @@
 
         films.forEach(function (record) {
           var film = record.film;
+
+          if (language.indexOf('release:') === 0 &&
+              releaseLanguage(film) !== language.slice(8)) return;
 
           var rows = film.days.map(function (day) {
             if (!day || !language) return day;
@@ -300,7 +334,9 @@
 
         detail.textContent =
           displayDate(selected) +
-          ' · ' + (language ? language + ' India net' : 'India net') + ' · ₹ crore · ' +
+            ' · ' + (language
+            ? languageSelect.selectedOptions[0].textContent + ' · India net'
+            : 'India net') + ' · ₹ crore · ' +
           entries.length +
           ' film' + (entries.length === 1 ? '' : 's') +
           ' in the available feed';
