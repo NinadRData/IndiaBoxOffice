@@ -5653,7 +5653,15 @@ function openHomeWeekendTable() {
   </div>
   </div><!-- closes rec-sec-opening -->
 <div id="rec-sec-daily" style="display:none">
-    <label for="daily-rec-year" style="display:block;color:#d4dce0;margin-bottom:.75rem">
+  <div role="group" aria-label="Daily Records release period"
+    style="display:flex;align-items:center;gap:8px;margin-bottom:.85rem;flex-wrap:wrap">
+    <button type="button" class="rec-tab on" data-daily-rec-decade="0"
+      aria-pressed="true" onclick="setDailyRecDecade(0)">All</button>
+    <button type="button" class="rec-tab" data-daily-rec-decade="2010"
+      aria-pressed="false" onclick="setDailyRecDecade(2010)">2010s</button>
+    <button type="button" class="rec-tab" data-daily-rec-decade="2020"
+      aria-pressed="false" onclick="setDailyRecDecade(2020)">2020s</button>
+  </div>    <label for="daily-rec-year" style="display:block;color:#d4dce0;margin-bottom:.75rem">
     Release year
     <select
       id="daily-rec-year"
@@ -20717,7 +20725,22 @@ function renderOWRecords(){
 document.addEventListener('opening-weekend-data-ready', renderOWRecords);
 
 var dailyRecMetric = 'openingDay';
+var dailyRecDecade = 0;
 
+function setDailyRecDecade(decade) {
+  dailyRecDecade = decade;
+
+  var yearSelect = document.getElementById('daily-rec-year');
+  if (yearSelect) yearSelect.value = 'all';
+
+  document.querySelectorAll('[data-daily-rec-decade]').forEach(function (button) {
+    var active = Number(button.dataset.dailyRecDecade) === dailyRecDecade;
+    button.classList.toggle('on', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+
+  renderDailyRecords();
+}
 function initDailyRecWeekdaySelect() {
   var select = document.getElementById('daily-rec-weekday');
   if (!select || select.dataset.ready) return;
@@ -20997,15 +21020,16 @@ if (weekdayMatch) {
 
 function renderDailyRecords() {
   initDailyRecWeekdaySelect();
-    var isWorldwideOpening = dailyRecMetric === 'openingDayWorldwide';
-  var isFirstWeekend = dailyRecMetric === 'weekend1';
+  var isWorldwideOpening = dailyRecMetric === 'openingDayWorldwide';
   var worldwideRows = window.worldwideOpeningRecords;
   var yearSelect = document.getElementById('daily-rec-year');
   var selectedYear = yearSelect ? yearSelect.value : 'all';
-  var selectedDecade = isFirstWeekend && /^(2010|2020)s$/.test(selectedYear)
-    ? Number(selectedYear.slice(0, 4))
-    : null;
+  var selectedDecade = dailyRecDecade || null;
 
+  function inPeriod(year) {
+    return selectedDecade === null ||
+      (Number(year) >= selectedDecade && Number(year) < selectedDecade + 10);
+  }
   if (yearSelect) {
     var years = {};
 
@@ -21035,15 +21059,10 @@ function renderDailyRecords() {
       });
     }
 
-    if (/^\d{4}$/.test(selectedYear)) years[selectedYear] = true;
-
-        yearSelect.innerHTML = isFirstWeekend
-      ? '<option value="all">Combined · All years</option>' +
-        '<option value="2010s">2010s</option>' +
-        '<option value="2020s">2020s</option>'
-      : '<option value="all">All years</option>';
+        yearSelect.innerHTML = '<option value="all">All years</option>';
     Object.keys(years)
       .map(Number)
+      .filter(inPeriod)
       .sort(function (a, b) { return b - a; })
       .forEach(function (year) {
         var option = document.createElement('option');
@@ -21053,7 +21072,7 @@ function renderDailyRecords() {
       });
 
     yearSelect.value =
-           selectedYear === 'all' || selectedDecade !== null || years[selectedYear]
+      selectedYear !== 'all' && years[selectedYear] && inPeriod(selectedYear)
         ? selectedYear
         : 'all';
 
@@ -21079,11 +21098,10 @@ bestThirdWeekendDrop: 'Best 3rd Weekend Drop vs 2nd',
     : Object.keys(FILM_PAGES).map(function (key) { return FILM_PAGES[key]; });
 
   films.forEach(function (film) {
-    if (
+        if (
       !film ||
-            (selectedDecade !== null
-        ? Math.floor(Number(film.year) / 10) * 10 !== selectedDecade
-        : selectedYear !== 'all' && Number(film.year) !== Number(selectedYear))
+      !inPeriod(film.year) ||
+      (selectedYear !== 'all' && Number(film.year) !== Number(selectedYear))
     ) return;
 
     var result = isWorldwideOpening ? film : getDailyRecValue(film, dailyRecMetric);
@@ -21125,10 +21143,10 @@ bestThirdWeekendDrop: 'Best 3rd Weekend Drop vs 2nd',
         message = 'Loading worldwide opening-day figures…';
       } else if (worldwideRows === null) {
         message = 'Worldwide opening-day data is unavailable.';
-      } else if (selectedYear === 'all') {
+      } else if (selectedDecade === null && selectedYear === 'all') {
         message = 'No sourced worldwide Day 1 figures are available yet.';
       } else {
-        message = 'No films in this year selection have a sourced worldwide Day 1 figure.';
+        message = 'No films in this period have a sourced worldwide Day 1 figure.';
       }
     }
 
