@@ -5032,7 +5032,7 @@ function openHomeWeekendTable() {
           var film = item.film;
           var card = node('a', null, 'display:block;text-decoration:none;color:inherit');
           card.className = 'pcard';
-          card.href = film.url;
+                   card.href = filmTitleHref(film.title, film.year);
 
           var image = node('div', null, 'background:#28333b');
           image.className = 'pcard-img';
@@ -5056,16 +5056,7 @@ function openHomeWeekendTable() {
           card.append(image, title, amount, reported);
           strip.appendChild(card);
 
-          card.addEventListener('click', function (event) {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-
-            var page = getFilmPageForYear(film.title, film.year);
-            if (!page) return;
-
-            event.preventDefault();
-            if (page.prediction) showFilmPageWithPredictions(page.key);
-            else showFilmPage(page.key);
-          });
+          
 
           function loadPoster() {
             if (typeof tmdbSearch !== 'function') return;
@@ -5262,11 +5253,13 @@ function openHomeWeekendTable() {
 
         var name = node('div', null, 'min-width:0;');
 
-        name.appendChild(node(
-          'div',
+               var titleLink = node(
+          'a',
           item.film.title,
-          'font-weight:700;color:#f1f3f5;'
-        ));
+          'font-weight:700;color:#f1f3f5;text-underline-offset:.18em;'
+        );
+        titleLink.href = filmTitleHref(item.film.title, item.film.year);
+        name.appendChild(titleLink);
 
         name.appendChild(node(
           'div',
@@ -6815,26 +6808,13 @@ function renderLookupResults(q) {
 }
 
 function openLookupResult(f) {
-  // Enrich from FILM_PAGES if available
-    var fp = getFilmPage(f.n);
-
-  // If the first page is from a different year, look for an
-  // unambiguous exact-title match in the requested year.
-  if (fp && Number(fp.year) !== Number(f.y)) {
-    var titleMatches = Object.keys(FILM_PAGES)
-      .map(function (key) {
-        return FILM_PAGES[key];
+  var route = getFilmRowKey(f.n, f.y);
+  var fp = route && route.indexOf('lookup:') !== 0
+    ? Object.values(FILM_PAGES).find(function (page) {
+        return page && page.key === route;
       })
-      .filter(function (page, index, all) {
-        return page &&
-          page.title &&
-          Number(page.year) === Number(f.y) &&
-          page.title.trim().toLowerCase() === f.n.trim().toLowerCase() &&
-          all.indexOf(page) === index;
-      });
+    : null;
 
-    fp = titleMatches.length === 1 ? titleMatches[0] : null;
-  }
   if (fp) {
     f = Object.assign({}, f, {
       ww: f.ww != null ? f.ww : fp.ww,
@@ -16811,12 +16791,18 @@ function getFilmPageForYear(title, year) {
 }
 
 function getFilmRowKey(title, year) {
-  if (typeof title !== 'string' || !title.trim() ||
-      !Number.isInteger(Number(year)) || Number(year) < 1) return '';
+  if (typeof title !== 'string' || !title.trim()) return '';
 
-  var key = catalogKey(title, Number(year));
+  title = title.trim();
+  year = Number(year);
+
+  if (!Number.isInteger(year) || year < 1) {
+    return 'lookup:' + JSON.stringify([title, 0]);
+  }
+
+  var key = catalogKey(title, year);
   var page = getFilmPageForYear(title, year);
-  var name = title.trim().toLowerCase();
+  var name = title.toLowerCase();
   var aliases = {
     'kgf 2': 'kgf-2',
     'ramayana': 'ramayana-part-1',
@@ -16830,7 +16816,81 @@ function getFilmRowKey(title, year) {
     return page.key;
   }
 
-  return getCatalogFilm(key) ? 'catalog:' + key : '';
+  return 'lookup:' + JSON.stringify([title, year]);
+}
+
+function filmTitleHref(title, year) {
+  var key = getFilmRowKey(title, year);
+  return key ? '#/film/' + encodeURIComponent(key) : '#/lookup';
+}
+
+function filmTitleLink(title, year) {
+  return '<a href="' + similarMovieEscape(filmTitleHref(title, year)) +
+    '" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"' +
+    ' style="color:inherit;text-decoration:underline;text-underline-offset:.18em">' +
+    similarMovieEscape(title) + '</a>';
+}
+
+function openLinkedFilmLookup(payload) {
+  var parts;
+
+  try {
+    parts = JSON.parse(payload);
+  } catch (error) {
+    return false;
+  }
+
+  if (!Array.isArray(parts) || typeof parts[0] !== 'string' ||
+      !parts[0].trim() || !Number.isInteger(parts[1]) || parts[1] < 0) {
+    return false;
+  }
+
+  var title = parts[0];
+  var year = parts[1];
+  var hash = window.location.hash;
+
+  showPage('lookup', true);
+
+  var input = document.getElementById('lookup-input');
+  var results = document.getElementById('lookup-results');
+
+  input.value = title;
+  document.getElementById('lookup-clear').style.display = 'block';
+  document.getElementById('lookup-chips').style.display = 'none';
+  results.textContent = 'Looking up ' + title + '…';
+
+  Promise.resolve(window.autoFilmPagesReady).catch(function () {}).then(function () {
+    if (window.location.hash !== hash || input.value !== title) return;
+
+    var titleKey = catalogKey(title, 0);
+    var matches = getLookupPool().filter(function (film) {
+      return (!year || Number(film.y) === year) &&
+        catalogKey(film.n, 0) === titleKey;
+    });
+
+    var fullRoute = year ? getFilmRowKey(title, year) :
+      (matches.length === 1 ? getFilmRowKey(matches[0].n, matches[0].y) : '');
+
+    if (fullRoute && fullRoute.indexOf('lookup:') !== 0) {
+      history.replaceState(history.state, '', '#/film/' + encodeURIComponent(fullRoute));
+      restoreFilmFromUrl();
+      return;
+    }
+
+    if (matches.length === 1) {
+      openLookupResult(matches[0]);
+    } else if (matches.length > 1) {
+      results.innerHTML = matches.map(function (film) {
+        return '<p>' + filmTitleLink(film.n, film.y) +
+          ' · ' + similarMovieEscape(film.y) + '</p>';
+      }).join('');
+    } else {
+      results.textContent = 'No lookup record for ' + title +
+        (year ? ' (' + year + ')' : '') + '.';
+    }
+  });
+
+  return true;
 }
 
 function filmRowAttributes(key) {
@@ -17906,6 +17966,10 @@ function restoreFilmFromUrl() {
 
    function openIfAvailable() {
     if (!key) return false;
+
+       if (key.indexOf('lookup:') === 0) {
+      return openLinkedFilmLookup(key.slice('lookup:'.length));
+    }
 
     if (key.indexOf('catalog:') === 0) {
       return showCatalogFilmPage(key.slice('catalog:'.length));
@@ -25328,6 +25392,8 @@ Object.keys(YR_DATA)
     });
 })();
 </script>
+</script>
+<script>
   (function () {
   'use strict';
 
