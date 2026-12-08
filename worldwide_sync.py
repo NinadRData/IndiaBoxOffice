@@ -304,6 +304,59 @@ def main():
     jobs_missing = []
     now = dt.datetime.now(dt.timezone.utc)
 
+    reference = read_json(
+        ROOT / "data" / "historical_totals.json",
+        {"films": []},
+    )
+    opening_candidates = {}
+
+    for film in reference.get("films", []):
+        if not isinstance(film, dict):
+            continue
+
+        url = film.get("url")
+        title = film.get("title")
+        year = film.get("year")
+
+        if (
+            not isinstance(url, str)
+            or not re.fullmatch(r"https://www\.sacnilk\.com/movie/[A-Za-z0-9_-]+", url)
+            or url in active
+            or not isinstance(title, str)
+            or not title.strip()
+            or not isinstance(year, int)
+            or not 1888 <= year < TODAY.year
+        ):
+            continue
+
+        record = saved.get(url, {})
+        has_opening_report = any(
+            isinstance(point, dict)
+            and point.get("day") == 1
+            and str(point.get("reportUrl") or "").startswith(HOST + "/quicknews/")
+            for point in record.get("points", [])
+        )
+
+        if has_opening_report or retry_delayed(record, 1, now):
+            continue
+
+        opening_candidates[url] = {
+            "url": url,
+            "title": title,
+            "year": year,
+            "openingOnly": True,
+        }
+
+    opening_urls = sorted(opening_candidates)
+    if opening_urls:
+        offset = TODAY.toordinal() * 4 % len(opening_urls)
+        opening_urls = opening_urls[offset:] + opening_urls[:offset]
+
+        for url in opening_urls[:4]:
+            film = opening_candidates[url]
+            age = (TODAY - dt.date(film["year"], 12, 31)).days
+            active[url] = (now, film, max(age, 15))
+
     for _, film, age in active.values():
         url = film["url"]
 
@@ -349,15 +402,16 @@ def main():
             point.get("day")
             for point in existing["points"]
             if isinstance(point, dict)
+            and (
+                point.get("day") != 1
+                or str(point.get("reportUrl") or "").startswith(HOST + "/quicknews/")
+            )
         }
 
-        reported_days = {
+        reported_days = {1} if film.get("openingOnly") else {
             day.get("day")
             for day in film["days"]
-            if (
-                isinstance(day, dict)
-                and isinstance(day.get("day"), int)
-            )
+            if isinstance(day, dict) and isinstance(day.get("day"), int)
         }
 
         if age <= 14 and reported_days:
