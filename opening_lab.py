@@ -21,6 +21,7 @@ HOST = "https://www.sacnilk.com"
 ADVANCE_URL = HOST + "/advance-booking-live"
 METHOD = "opening-v1"
 HORIZONS = {7, 3, 1}
+RELEASE_WEEKDAYS = {2: "Wednesday", 3: "Thursday", 4: "Friday"}
 MIN_BOOKING_HISTORY = 8
 MIN_SCORED = 20
 MIN_IMPROVEMENT = 0.10
@@ -405,9 +406,11 @@ def retrospective(history, release_weekday=4):
     }
 
 
-def scored(rows, actuals, horizon, before):
+def scored(rows, actuals, horizon, before, weekday):
     for row in rows:
         if row["method"] != METHOD or row["daysToRelease"] != horizon:
+            continue
+        if date.fromisoformat(row["releaseDate"]).weekday() != weekday:
             continue
         actual = actuals.get("upcoming|" + row["filmKey"], {})
         value = actual.get("indiaNet")
@@ -465,22 +468,23 @@ def run(records, actuals, commit):
     for row in current:
         release = date.fromisoformat(row["releaseDate"])
         horizon = (release - today).days
-        if release.weekday() == 4 and horizon in HORIZONS and positive(row["mid"]):
-            due.append((row, horizon))
+        weekday = release.weekday()
+        if weekday in RELEASE_WEEKDAYS and horizon in HORIZONS and positive(row["mid"]):
+            due.append((row, horizon, weekday))
 
     # Keep comparisons close to the daily workflow's 12:45 p.m. IST slot.
     minute = now.hour * 60 + now.minute
     scheduled_window = 12 * 60 + 30 <= minute < 14 * 60 + 30
     seen = {(row["method"], row["filmKey"], row["daysToRelease"]) for row in snapshots}
     pending = [
-        (row, horizon) for row, horizon in due
+        (row, horizon, weekday) for row, horizon, weekday in due
         if (METHOD, row["filmKey"], horizon) not in seen
     ]
-    booking_feed = booking_totals(today) if pending and scheduled_window else {}
+    booking_feed = (booking_totals(today) or {}) if pending and scheduled_window else {}
     added = 0
 
-    if scheduled_window:
-        for row, horizon in pending:
+    if pending:
+        for row, horizon, weekday in pending:
             booking = booking_feed.get((key(row["title"]), row["releaseDate"]))
             metadata, evidence = metadata_estimate(
                 row["mid"], key(row.get("director")), key(row["language"]),
@@ -489,7 +493,7 @@ def run(records, actuals, commit):
 
             prior_bookings = [
                 actual / old["booking"]["grossCr"]
-                for old, actual in scored(snapshots, actuals, horizon, today)
+                for old, actual in scored(snapshots, actuals, horizon, today, weekday)
                 if old.get("booking") and positive(old["booking"].get("grossCr"))
             ]
             booking_estimate = None
@@ -518,16 +522,20 @@ def run(records, actuals, commit):
 
     save("opening_snapshots.json", snapshots)
 
-    metrics = {}
+    metrics_by_day = {}
     calibrations = {}
-    for horizon in sorted(HORIZONS, reverse=True):
-        pairs = list(scored(snapshots, actuals, horizon, today))
-        metrics[str(horizon)] = {}
-        for model in ("metadata", "bookings"):
-            metric, errors = grade(pairs, model)
-            metrics[str(horizon)][model] = metric
-            if metric["approved"]:
-                calibrations[(horizon, model)] = errors
+    for weekday, label in RELEASE_WEEKDAYS.items():
+        daily_metrics = {}
+        for horizon in sorted(HORIZONS, reverse=True):
+            pairs = list(scored(snapshots, actuals, horizon, today, weekday))
+            daily_metrics[str(horizon)] = {}
+            for model in ("metadata", "bookings"):
+                metric, errors = grade(pairs, model)
+                daily_metrics[str(horizon)][model] = metric
+                if metric["approved"]:
+                    calibrations[(weekday, horizon, model)] = errors
+        metrics_by_day[label] = daily_metrics
+    metrics = metrics_by_day["Friday"]
 
     active = {row["filmKey"] for row in current}
     public = {}
@@ -536,8 +544,9 @@ def run(records, actuals, commit):
         if row["method"] != METHOD or identity not in active or identity in public:
             continue
         horizon = row["daysToRelease"]
+        weekday = date.fromisoformat(row["releaseDate"]).weekday()
         for model in ("bookings", "metadata"):
-            errors = calibrations.get((horizon, model))
+            errors = calibrations.get((weekday, horizon, model))
             estimate = row.get(model)
             if not errors or not positive(estimate):
                 continue
@@ -575,6 +584,7 @@ def run(records, actuals, commit):
         },
         "retrospectiveByReleaseDay": by_release_day,
         "prospective": metrics,
+        "prospectiveByReleaseDay": metrics_by_day,
         "forecasts": public,
     }
     save("opening_forecasts.json", result)
