@@ -361,14 +361,7 @@
             'color:#f1f5f9;font-weight:700;text-decoration:none'
           );
 
-          name.href = item.film.url;
-          name.target = '_blank';
-          name.rel = 'noopener noreferrer';
-
-          name.addEventListener('click', function (event) {
-            if (openFilm(item.film)) event.preventDefault();
-          });
-
+          name.href = filmTitleHref(item.film.title, item.film.year);
           row.append(name);
 
           row.append(node(
