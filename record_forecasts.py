@@ -343,7 +343,7 @@ def collect_actuals(ledger, actuals):
 
         if row["kind"] == "upcoming":
             release = dt.date.fromisoformat(row["releaseDate"])
-                       weekday = release.weekday()
+            weekday = release.weekday()
             if weekday not in (2, 3, 4):
                 continue
 
