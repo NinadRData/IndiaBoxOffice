@@ -5694,6 +5694,12 @@ function openHomeWeekendTable() {
   <button class="rec-tab" onclick="setRecSection('daily',this)">Daily Records</button>
     </div>
 
+      <label class="records-field" id="rec-actor-search-field">
+      Find an actor
+      <input id="rec-actor-search" type="search" placeholder="Search actors…"
+        oninput="renderFFRecords(); renderBORecords();">
+    </label>
+
     <!-- FOOTFALLS SECTION -->
     <div id="rec-sec-footfalls">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;flex-wrap:wrap">
@@ -5760,6 +5766,13 @@ function openHomeWeekendTable() {
         </div>
       </div>
 
+            <label class="records-field">
+        Sort by
+        <select id="people-gross-sort" onchange="renderPeopleGrossRecords()">
+          <option value="total">Total gross</option>
+          <option value="average">Average per film</option>
+        </select>
+      </label>
       <h2 id="people-gross-heading" aria-live="polite"></h2>
       <div id="people-gross-results"></div>
       <p class="ff-note">
@@ -20505,8 +20518,14 @@ function setRecSection(sec, btn) {
     b.classList.remove('on');
   });
 
-  if (btn) btn.classList.add('on');
+   if (btn) btn.classList.add('on');
 
+  var actorSearch = document.getElementById('rec-actor-search-field');
+  if (actorSearch) {
+    actorSearch.style.display = sec === 'footfalls' || sec === 'boxoffice' ? '' : 'none';
+  }
+
+  if (sec === 'footfalls') renderFFRecords();
   if (sec === 'boxoffice') renderBORecords();
   if (sec === 'people-gross') renderPeopleGrossRecords();
   if (sec === 'franchise') renderFranchiseRecords();
@@ -20647,10 +20666,17 @@ function renderPeopleGrossRecords() {
     });
   });
 
-  var rows = Array.from(totals.values()).sort(function (a, b) {
-    return b.total - a.total || a.name.localeCompare(b.name);
+   var sort = document.getElementById('people-gross-sort');
+  var rankBy = sort && sort.value === 'average' ? 'average' : 'total';
+
+  var rows = Array.from(totals.values()).map(function (row) {
+    row.average = row.total / row.films.length;
+    return row;
+  }).sort(function (a, b) {
+    return b[rankBy] - a[rankBy] || b.total - a.total || a.name.localeCompare(b.name);
   }).slice(0, 25);
-  var max = rows.length ? rows[0].total : 1;
+
+  var max = rows.length ? rows[0][rankBy] : 1;
   var escape = similarMovieEscape;
 
   function formatAmount(value) {
@@ -20658,7 +20684,8 @@ function renderPeopleGrossRecords() {
   }
 
   document.getElementById('people-gross-heading').textContent =
-    'Top ' + (rows.length || 25) + ' by ' + label +
+      'Top ' + (rows.length || 25) + ' by ' +
+    (rankBy === 'average' ? 'average ' + label + ' per film' : 'total ' + label) +
     (year ? ' · ' + year + ' releases' : ' · all years') +
     (language ? ' · ' + language : '');
 
@@ -20689,8 +20716,11 @@ function renderPeopleGrossRecords() {
         '<div><a class="people-gross-name" href="' + escape(profile) + '">' + escape(row.name) +
           '</a><div class="people-gross-count">' + filmCount + '</div></div>' +
         '<div class="rec-bar-bg people-gross-bar" aria-hidden="true"><div style="width:' +
-          Math.round(row.total / max * 100) + '%"></div></div>' +
-        '<strong class="people-gross-amount">' + formatAmount(row.total) + '</strong>' +
+                   Math.round(row[rankBy] / max * 100) + '%"></div></div>' +
+        '<div class="people-gross-values">' +
+          '<span><small>Total</small><strong>' + formatAmount(row.total) + '</strong></span>' +
+          '<span><small>Avg / film</small><strong>' + formatAmount(row.average) + '</strong></span>' +
+        '</div>' +
       '</div>' + details + '</div>';
   }).join('') : '<p class="ff-note">No films with recorded ' + label + ' match these filters.</p>';
 }
@@ -20817,14 +20847,31 @@ var FF_EXCLUDE = {
   '3cr':['Sanjay Dutt','Rana Daggubati','R. Madhavan','Anil Kapoor','Sunil Dutt','Jackie Shroff'],
   '4cr':['Sanjay Dutt','Manoj Kumar','Rana Daggubati','Sunil Dutt','Allu Arjun','Rajendra Kumar','Jackie Shroff','R. Madhavan']
 };
+function recordActorQuery() {
+  var input = document.getElementById('rec-actor-search');
+  return input ? input.value.trim().toLowerCase() : '';
+}
+
+function searchMilestoneActors(rows, query) {
+  return rows.map(function (row, index) {
+    return Object.assign({}, row, { rank: index + 1 });
+  }).filter(function (row) {
+    return row.name.toLowerCase().includes(query);
+  });
+}
+
 function renderFFRecords(){
-  var data=getFFMilestones(curFFTab);
-  var cutoff=FF_CUTOFFS[curFFTab];
-  var excludes=FF_EXCLUDE[curFFTab]||[];
-  if(excludes.length) data=data.filter(function(d){return excludes.indexOf(d.name)<0;});
-  if(cutoff){
-    var idx=data.findIndex(function(d){return d.name===cutoff;});
-    if(idx>=0) data=data.slice(0,idx+1);
+  var data = getFFMilestones(curFFTab);
+  var query = recordActorQuery();
+  var cutoff = FF_CUTOFFS[curFFTab];
+  var excludes = FF_EXCLUDE[curFFTab] || [];
+
+  if (query) {
+    data = searchMilestoneActors(data, query);
+  } else {
+    data = data.filter(function (row) { return !excludes.includes(row.name); });
+    var idx = data.findIndex(function (row) { return row.name === cutoff; });
+    if (idx >= 0) data = data.slice(0, idx + 1);
   }
   var lblMap={'1cr':'10M+ tickets','2cr':'20M+ tickets','3cr':'30M+ tickets','4cr':'40M+ tickets'};
   document.getElementById('rec-chart-lbl').textContent='Films with '+lblMap[curFFTab]+' · By Actor ('+data.length+' actors)';
@@ -20856,10 +20903,12 @@ function renderFFRecords(){
 }
 
 function renderBORecords(){
-  var data=getBOMilestones(curBOTab);
+  var data = getBOMilestones(curBOTab);
+  var query = recordActorQuery();
+  if (query) data = searchMilestoneActors(data, query);
   document.getElementById('bo-chart-lbl').textContent='Films ₹'+curBOTab+' Cr+ Worldwide · By Actor ('+data.length+' actors)';
   var maxCount=data.length?data[0].count:1;
-  document.getElementById('bo-chart').innerHTML=data.slice(0,10).map(function(d,i){
+  document.getElementById('bo-chart').innerHTML=(query ? data : data.slice(0, 10)).map(function(d,i){
     var pct=Math.round(d.count/maxCount*100);
     var isTop=i<3;
     var isOpen=openBOActor===d.name;
@@ -20885,7 +20934,7 @@ function renderBORecords(){
   }).join('');
 
   // Strike rate
-  var strikeData=data.slice(0,10).map(function(d){
+  var strikeData=(query ? data : data.slice(0, 10)).map(function(d){
     var total=d.count+d.sub;
     return {name:d.name,hits:d.count,total:total,rate:total?Math.round(d.count/total*100):0};
   }).sort(function(a,b){return b.rate-a.rate;});
@@ -20958,7 +21007,7 @@ function renderOWRecords(){
     }
     return '<div style="border-bottom:0.5px solid rgba(255,255,255,.04)">' +
       '<div class="rec-row" onclick="toggleOWActor(\''+d.name.replace(/'/g,"\\'")+'\');" style="cursor:pointer;border-bottom:none;padding-right:8px">' +
-        '<span class="rec-rank'+(isTop?' t3':'')+'">&#35;'+(i+1)+'</span>' +
+               '<span class="rec-rank'+((d.rank || i + 1) <= 3 ? ' t3' : '')+'">&#35;'+(d.rank || i + 1)+'</span>' +
         '<span class="rec-name">'+d.name+'</span>' +
         '<div class="rec-bar-wrap"><div class="rec-bar-bg"><div class="rec-bar-fill" style="width:'+pct+'%;background:'+(isTop?'linear-gradient(90deg,#0277bd,var(--blue))':'linear-gradient(90deg,#013a52,#025b82)')+'"><span class="rec-bar-lbl">'+d.count+' films</span></div></div></div>' +
         '<span class="rec-count">'+d.count+'</span>' +
@@ -24195,16 +24244,15 @@ initTrajPeriodSelect();
   var films = trajPool();
   var searchInput = document.getElementById('traj-search');
   var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
-  var visibleFilms = films.filter(function (film) {
-    return !query || film.title.toLowerCase().indexOf(query) !== -1;
-  });
+    var visibleFilms = query ? films.filter(function (film) {
+    return film.title.toLowerCase().includes(query) &&
+      !trajSel.includes(film.key);
+  }).slice(0, 12) : [];
 
-  chipHost.innerHTML = '';
+  chipHost.replaceChildren();
 
   if (!visibleFilms.length) {
-    chipHost.textContent = query
-      ? 'No matching films.'
-      : 'No films with trajectory data yet.';
+    chipHost.textContent = query ? 'No additional matching films.' : '';
   } else {
     visibleFilms.forEach(function (film) {
       var index = trajSel.indexOf(film.key);
@@ -24220,8 +24268,11 @@ initTrajPeriodSelect();
         button.style.color = '#000';
       }
 
-      button.addEventListener('click', function () {
+           button.addEventListener('click', function () {
+        if (trajSel.length >= TRAJ_COLORS.length) return;
+        if (searchInput) searchInput.value = '';
         toggleTraj(film.key);
+        if (searchInput) searchInput.focus();
       });
 
       chipHost.appendChild(button);
@@ -24713,8 +24764,8 @@ function selectFilmCmpMulti(film) {
     multiplier: film.multiplier
   };
 
-  var fullPage = getFilmPage(film.n);
-  if (fullPage) {
+    var fullPage = getFilmPageForYear(film.n, film.y);
+  if (fullPage && catalogKey(fullPage.title, fullPage.year) === catalogKey(film.n, film.y)) {
     selected.n = fullPage.title || selected.n;
     selected.y = fullPage.year || selected.y;
     selected.l = fullPage.lang || selected.l;
@@ -25002,9 +25053,55 @@ function renderFilmCompare() {
           leaders +
         '</div>'
       : '') +
-    clashHtml;
-}
+       clashHtml;
 
+  var features = document.createElement('section');
+  features.className = 'film-feature-table';
+
+  var columns = filmCmpSelected.map(function (film) {
+    var key = catalogKey(film.n, film.y);
+    var master = FILMS.find(function (entry) {
+      return catalogKey(entry.n, entry.y) === key;
+    }) || {};
+    var page = getFilmPageForYear(film.n, film.y);
+
+    if (!page || catalogKey(page.title, page.year) !== key) page = {};
+
+    var cast = Array.isArray(page.cast) && page.cast.length
+      ? page.cast.map(function (person) { return person && person.name; })
+      : (master.actors || []);
+    var runtime = Number.parseFloat(page.runtime || master.runtime);
+
+    return {
+      film: film,
+      values: [
+        film.y,
+        film.l || master.l,
+        page.director || master.director,
+        cast.filter(Boolean).slice(0, 3).join(', '),
+        runtime > 0 ? runtime + ' min' : ''
+      ]
+    };
+  });
+
+  features.innerHTML = '<table><caption>Film details</caption><thead><tr>' +
+    '<th scope="col">Feature</th>' +
+    columns.map(function (column) {
+      var film = column.film;
+      var title = typeof filmTitleLink === 'function'
+        ? filmTitleLink(film.n, film.y)
+        : escapeFilmCmpText(film.n);
+      return '<th scope="col">' + title + '</th>';
+    }).join('') + '</tr></thead><tbody>' +
+    ['Release year', 'Language', 'Director', 'Lead cast', 'Runtime'].map(function (label, index) {
+      return '<tr><th scope="row">' + label + '</th>' +
+        columns.map(function (column) {
+          return '<td>' + escapeFilmCmpText(column.values[index] || '—') + '</td>';
+        }).join('') + '</tr>';
+    }).join('') + '</tbody></table>';
+
+  content.prepend(features);
+}
 var comparisonPerformers = new Set();
 FILMS.forEach(function (film) {
   if (!film || !film.n || !film.y || !Array.isArray(film.actors)) return;
@@ -25019,11 +25116,95 @@ var cmpNames = Array.from(comparisonPerformers).sort(function (a, b) {
   return a.localeCompare(b);
 });
 
-var cmpNameOptions = document.getElementById('cmp-actor-names');
-cmpNames.forEach(function (name) {
-  var option = document.createElement('option');
-  option.value = name;
-  cmpNameOptions.appendChild(option);
+['cmpA', 'cmpB'].forEach(function (id) {
+  var input = document.getElementById(id);
+  var anchor = document.createElement('div');
+  var results = document.createElement('div');
+  var selection = document.createElement('div');
+
+  input.removeAttribute('list');
+  anchor.style.position = 'relative';
+  results.className = 'actor-compare-results';
+  results.id = id + '-results';
+  results.hidden = true;
+  selection.className = 'actor-compare-name';
+  input.setAttribute('aria-controls', results.id);
+  input.before(anchor);
+  anchor.append(input, results);
+  anchor.after(selection);
+
+  function choose(name) {
+    input.value = name;
+    results.hidden = true;
+    selection.replaceChildren();
+    renderCompare();
+
+    var link = document.createElement('a');
+    link.href = '#/actors/' + encodeURIComponent(name);
+    link.textContent = name;
+    selection.append(link);
+
+    if (typeof fetchWikiHeadshot === 'function') {
+      fetchWikiHeadshot(name, function (url) {
+        if (!link.isConnected || !/^https:\/\/upload\.wikimedia\.org\//.test(url || '')) return;
+        var image = document.createElement('img');
+        image.alt = '';
+        image.src = url;
+        image.addEventListener('error', function () { image.remove(); });
+        selection.prepend(image);
+      });
+    }
+  }
+
+  function suggest() {
+    var query = input.value.trim().toLowerCase();
+    results.replaceChildren();
+
+    var matches = cmpNames.filter(function (name) {
+      return name.toLowerCase().includes(query);
+    }).sort(function (a, b) {
+      return Number(b.toLowerCase().startsWith(query)) -
+        Number(a.toLowerCase().startsWith(query)) || a.localeCompare(b);
+    }).slice(0, 12);
+
+    matches.forEach(function (name) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = name;
+      button.addEventListener('click', function () { choose(name); });
+      results.append(button);
+    });
+
+    results.hidden = matches.length === 0;
+  }
+
+  input.addEventListener('focus', suggest);
+  input.addEventListener('input', function () {
+    selection.replaceChildren();
+    suggest();
+  });
+
+  anchor.addEventListener('focusout', function (event) {
+    if (!anchor.contains(event.relatedTarget)) results.hidden = true;
+  });
+
+  anchor.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      results.hidden = true;
+      input.focus();
+      results.hidden = true;
+    }
+
+    if (event.target === input && !results.hidden && results.firstElementChild) {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        results.firstElementChild.focus();
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        results.firstElementChild.click();
+      }
+    }
+  });
 });
 
 function resolveCompareActor(inputId) {
@@ -27105,5 +27286,155 @@ body.light #page-topgrossers #tg-china-note {
 .gross-history label { margin-top: .85rem; }
 .gross-history [data-history-results] { overflow-x: auto; }
 </style>
+<script>
+(function () {
+  var hero = document.querySelector('#page-topgrossers > .page-hero');
+  if (!hero) return;
+
+  var panel = document.createElement('details');
+  panel.className = 'gross-history';
+  panel.innerHTML =
+    '<summary>Highest grossing as of a month</summary>' +
+    '<label>Through the end of <input type="month" min="1888-01" value="2012-03"></label>' +
+    '<p data-history-status role="status"></p><div data-history-results></div>';
+  hero.after(panel);
+
+  var month = panel.querySelector('input');
+  var status = panel.querySelector('[data-history-status]');
+  var results = panel.querySelector('[data-history-results]');
+  var pending;
+
+  function read(path) {
+    return fetch(path, { cache: 'no-cache' }).then(function (response) {
+      if (!response.ok) throw new Error(path);
+      return response.json();
+    });
+  }
+
+  function datedWorldwideLeaders(feeds, worldwide, cutoff) {
+    var calendars = new Map();
+    var movieUrl = /^https:\/\/www\.sacnilk\.com\/movie\/[A-Za-z0-9_-]+$/;
+    var reportUrl = /^https:\/\/www\.sacnilk\.com\/quicknews\/[A-Za-z0-9_-]+$/;
+
+    feeds.forEach(function (feed) {
+      ((feed && feed.films) || []).forEach(function (film) {
+        if (!film || !movieUrl.test(film.url) || !Array.isArray(film.days)) return;
+
+        var key = film.url + '|' + film.year;
+        if (!calendars.has(key)) calendars.set(key, new Map());
+        var dates = calendars.get(key);
+
+        film.days.forEach(function (day) {
+          if (!day || !Number.isInteger(day.day) || day.day < 1 ||
+              !/^\d{4}-\d{2}-\d{2}$/.test(day.date)) return;
+
+          if (dates.has(day.day) && dates.get(day.day) !== day.date) {
+            dates.set(day.day, null);
+          } else {
+            dates.set(day.day, day.date);
+          }
+        });
+      });
+    });
+
+    var latest = new Map();
+
+    ((worldwide && worldwide.films) || []).forEach(function (film) {
+      if (!film || !movieUrl.test(film.url) || !Number.isInteger(film.year) ||
+          typeof film.title !== 'string' || !Array.isArray(film.points)) return;
+
+      var key = film.url + '|' + film.year;
+      var dates = calendars.get(key);
+      if (!dates) return;
+
+      film.points.forEach(function (point) {
+        if (!point || !Number.isFinite(point.worldwideGross) || point.worldwideGross <= 0 ||
+            !reportUrl.test(point.reportUrl)) return;
+
+        var date = dates.get(point.day);
+        var previous = latest.get(key);
+        if (!date || date > cutoff || (previous && previous.date >= date)) return;
+
+        latest.set(key, {
+          title: film.title, year: film.year, gross: point.worldwideGross,
+          date: date, source: point.reportUrl
+        });
+      });
+    });
+
+    return Array.from(latest.values()).sort(function (a, b) {
+      return b.gross - a.gross || a.title.localeCompare(b.title);
+    });
+  }
+
+  async function render() {
+    var selected = month.value;
+    results.replaceChildren();
+
+    var parts = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(selected);
+    if (!parts || Number(parts[1]) < 1888) {
+      status.textContent = 'Choose a month and year.';
+      return;
+    }
+
+    var cutoff = new Date(Date.UTC(Number(parts[1]), Number(parts[2]), 0))
+      .toISOString().slice(0, 10);
+    status.textContent = 'Loading dated worldwide reports…';
+
+    if (!pending) {
+      pending = Promise.all([
+        read('data/worldwide.json'),
+        Promise.allSettled([
+          read('data/tracker.json'),
+          read('data/discovered.json'),
+          read('data/historical.json')
+        ])
+      ]).catch(function (error) {
+        pending = null;
+        throw error;
+      });
+    }
+
+    try {
+      var data = await pending;
+      if (month.value !== selected) return;
+
+      var feeds = data[1].filter(function (result) {
+        return result.status === 'fulfilled';
+      }).map(function (result) { return result.value; });
+
+      if (!feeds.length) throw new Error('Release calendars unavailable');
+
+      var rows = datedWorldwideLeaders(feeds, data[0], cutoff);
+      if (!rows.length) {
+        status.textContent = 'No dated Sacnilk worldwide figures are available through ' + cutoff + '.';
+        return;
+      }
+
+      status.textContent = rows.length + ' films with a dated report through ' + cutoff +
+        '. Each figure is the last available report by that date. Historical coverage is incomplete.';
+
+      results.innerHTML =
+        '<table><thead><tr><th>Rank</th><th>Film</th><th>Worldwide gross</th>' +
+        '<th>Report date</th></tr></thead><tbody>' +
+        rows.slice(0, 25).map(function (row, index) {
+          var title = typeof filmTitleLink === 'function'
+            ? filmTitleLink(row.title, row.year)
+            : similarMovieEscape(row.title);
+          return '<tr><td>' + (index + 1) + '</td><td>' + title + ' · ' + row.year +
+            '</td><td>₹' + row.gross.toLocaleString('en-IN', { maximumFractionDigits: 2 }) +
+            ' Cr</td><td><a href="' + row.source + '">' + row.date + '</a></td></tr>';
+        }).join('') + '</tbody></table>';
+    } catch (error) {
+      if (month.value === selected) {
+        status.textContent = 'Dated worldwide reports could not be loaded.';
+      }
+    }
+  }
+
+  panel.addEventListener('toggle', function () { if (panel.open) render(); });
+  month.addEventListener('change', render);
+})();
+</script>
 </body>
 </html>
