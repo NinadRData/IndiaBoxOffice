@@ -4488,6 +4488,22 @@ var YR_DATA = {
   <div class="poster-scroll" id="home-weekend-posters"></div>
 </section>
 
+<section class="home-topten" aria-labelledby="home-booking-title">
+  <div class="home-topten-head">
+    <div class="sh">
+      <h2 id="home-booking-title">Advance bookings in India</h2>
+      <span>Gross across show dates on sale · Excludes blocked seats</span>
+    </div>
+  </div>
+  <p id="home-booking-status" role="status" style="font-size:.8rem;color:var(--text-dim)">
+    Loading advance bookings…
+  </p>
+  <ul id="home-booking-list"
+    style="list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem">
+  </ul>
+</section>
+<script src="advance-bookings.js?v=1" defer></script>
+
 <!-- WEEKEND BOX OFFICE: India net, Friday–Sunday -->
 <section id="weekend-box-office" style="padding:1.75rem 2rem 0">
   <h2 style="font-size:1rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5rem">
