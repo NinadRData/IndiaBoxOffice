@@ -721,8 +721,7 @@ var receptionFeed = results[6];
             genresChecked: genresChecked,
             holidaysChecked: holidaysChecked,
             firstWeekend: peerOpening,
-                       estimate: latestTotal + (refs[0] - peerToDate) * pace,
-            ),
+                                  estimate: latestTotal + (refs[0] - peerToDate) * pace,
             distance: distance
           });
         });
