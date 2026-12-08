@@ -925,6 +925,17 @@ var receptionFeed = results[6];
         }).filter(Boolean);
       };
 
+      function mountForecast(root, panel, hasEstimate) {
+        var legacy = root.querySelector('[data-film-forecast-legacy]');
+        if (legacy) {
+          if (hasEstimate) legacy.replaceWith(panel);
+          return;
+        }
+
+        var body = root.querySelector('[data-film-forecast-body]');
+        if (body) body.prepend(panel);
+      }
+
       function render() {
         refreshPages();
 
@@ -981,9 +992,9 @@ var receptionFeed = results[6];
             );
 
             notice.style.cssText =
-              'margin:24px auto;padding:20px;max-width:960px;' +
-              'border:1px solid #414850;border-radius:12px;' +
-              'background:#151c21;color:#c7cdd1;font-family:inherit';
+              'grid-column:1/-1;padding:1rem 1.25rem;' +
+              'border:1px solid var(--border);border-radius:12px;' +
+              'background:var(--bg3);color:var(--text);font-family:inherit';
 
                        var ordered = source.days.filter(function (day) {
               return day && typeof day === 'object';
@@ -1011,7 +1022,7 @@ var receptionFeed = results[6];
             notice.textContent =
               'Experimental live forecast unavailable: ' + reason;
 
-            node.appendChild(notice);
+            mountForecast(node, notice, false);
             return;
           }
 
@@ -1019,26 +1030,22 @@ var receptionFeed = results[6];
           box.setAttribute('data-experimental-live-forecast', '');
 
           box.style.cssText =
-            'margin:24px auto;padding:22px;max-width:960px;' +
-            'border:1px solid #414850;border-radius:12px;' +
-            'background:#151c21;color:#f2f4f6;font-family:inherit';
+            'grid-column:1/-1;min-width:0;padding:clamp(1rem,3vw,1.75rem);' +
+            'border:1px solid #534729;border-radius:16px;' +
+            'background:radial-gradient(ellipse at top right,#3a2d16,transparent 65%),#171918;' +
+            'color:#f6f1e7;font-family:inherit';
 
           var cards = [
-            ['Low', result.low],
-            ['Middle', result.middle],
-            ['High', result.high]
+            ['Low estimate', money(result.low)],
+            ['High estimate', money(result.high)],
+            ['Reported through day ' + result.day, money(result.banked)]
           ].map(function (item) {
-            return (
-              '<div style="flex:1;min-width:140px;background:#202a30;' +
-                'border-radius:8px;padding:14px">' +
-                '<span style="color:#aab2b8;font-size:.75rem">' +
-                  item[0] +
-                '</span><br>' +
-                '<strong style="font-size:1.2rem;color:#f5c518">' +
-                  money(item[1]) +
-                '</strong>' +
-              '</div>'
-            );
+            return '<div style="min-width:0;padding:.8rem 1rem;' +
+              'background:#202120;border:1px solid #393a35;border-radius:10px">' +
+              '<div style="font-size:.76rem;color:#c6c1b6">' + item[0] + '</div>' +
+              '<strong style="display:block;margin-top:.2rem;font-size:1.15rem">' +
+                item[1] +
+              '</strong></div>';
           }).join('');
 
           var comparisons = result.peers.map(function (peer) {
@@ -1095,38 +1102,39 @@ var receptionFeed = results[6];
               'totals may have been revised. Holidays, genres, ' +
               'releases and changing conditions are not modelled.';
 
-          box.innerHTML =
-            '<div style="display:flex;gap:12px;align-items:center;' +
-              'flex-wrap:wrap">' +
-              '<strong style="font-size:1.15rem">' +
-                'Experimental live forecast' +
-              '</strong>' +
-              '<span style="font-size:.75rem;color:#aaa">' +
-                'India net · estimates, not probabilities' +
+            box.innerHTML =
+            '<div style="display:flex;align-items:baseline;justify-content:space-between;' +
+              'gap:.5rem 1rem;flex-wrap:wrap">' +
+              '<h2 style="margin:0;font-size:1.1rem;font-weight:750">Live box office forecast</h2>' +
+              '<span style="font-size:.75rem;color:#d8c99f">' +
+                safe(result.stage || 'Daily-data fallback') +
               '</span>' +
             '</div>' +
 
-            '<p style="color:#aaa;font-size:.85rem">' +
-              'Based on reports through ' + safe(result.date) +
-              ' (day ' + result.day + '); reported daily sum ' +
-              money(result.banked) + '.' +
-            '</p>' +
+            '<div style="margin:1rem 0;color:#f5d374">' +
+              '<div style="font-size:.82rem;color:#e2d9c7">Lifetime India net · central estimate</div>' +
+              '<strong style="display:block;font-family:Barlow Condensed,sans-serif;' +
+                'font-size:clamp(2.35rem,7vw,4.3rem);line-height:1.05">' +
+                money(result.middle) +
+              '</strong>' +
+              '<div style="margin-top:.4rem;font-size:.78rem;color:#c6c1b6">' +
+                'Collections reported through ' + safe(result.date) +
+              '</div>' +
+            '</div>' +
 
-            '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.6rem">' +
               cards +
             '</div>' +
 
-            '<p style="font-size:.85rem;color:#c7cdd1">' +
-              methodDetails +
-              receptionDetails +
-              '<br><br>Comparisons:<br>' + comparisons +
-            '</p>' +
+            '<details style="margin-top:1rem;padding-top:.8rem;border-top:1px solid #454539;' +
+              'font-size:.85rem;color:#ddd7ca;line-height:1.6">' +
+              '<summary style="cursor:pointer;font-weight:700">Comparisons and method</summary>' +
+              '<p>' + methodDetails + receptionDetails + '</p>' +
+              '<p>' + comparisons + '</p>' +
+              '<p style="font-size:.78rem;color:#c6c1b6">' + methodNote + '</p>' +
+            '</details>';
 
-            '<p style="font-size:.75rem;color:#9aa4aa">' +
-              methodNote +
-            '</p>';
-
-          node.appendChild(box);
+          mountForecast(node, box, true);
         });
       }
 
