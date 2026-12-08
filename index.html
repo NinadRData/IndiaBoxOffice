@@ -2841,6 +2841,7 @@ body.light #page-main .home-topten .pcard-amt { color: rgba(255,255,255,.56) !im
   z-index: 1;
 }
 </style>
+<link rel="stylesheet" href="site-ui.css?v=1">
 </head>
 <body>
 
@@ -5468,8 +5469,13 @@ function openHomeWeekendTable() {
        <button class="lf" onclick="setTGFilter('lang','Malayalam',this)">Malayalam</button>
 
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap" id="tg-era-filters">
-        <button class="lf" style="background:rgba(249,115,22,.12);border-color:rgba(249,115,22,.3);color:var(--orange)" onclick="setTGFilter('era','all',this)">All Eras</button>
+      <label class="ranking-year-field" for="tg-year-filter">
+        Release year
+        <select id="tg-year-filter" onchange="renderTG()">
+          <option value="all">All years</option>
+        </select>
+      </label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="tg-era-filters">        <button class="lf" style="background:rgba(249,115,22,.12);border-color:rgba(249,115,22,.3);color:var(--orange)" onclick="setTGFilter('era','all',this)">All Eras</button>
         <button class="lf" onclick="setTGFilter('era','2020s',this)">2020s</button>
         <button class="lf" onclick="setTGFilter('era','2010s',this)">2010s</button>
       </div>
@@ -6216,7 +6222,7 @@ function openHomeWeekendTable() {
       <option value="30">Within ±30 days</option>
     </select>
 
-    <button class="lf" onclick="findTrajPeriodMatches(true)">Find past releases</button>
+    <button type="button" class="lf" onclick="findTrajPeriodMatches(true)">Generate comparison</button>
   </div>
 
   <div id="traj-period-note" style="font-size:.68rem;color:var(--text-dim);margin-top:.65rem">
@@ -19626,9 +19632,18 @@ extendedPool.sort(function (a, b) {
   // so searching a film shows its real rank instead of resetting to #1.
   // `arr` must already be sorted by the relevant metric before calling this.
 function applyFilters(arr, cap){
-  var filtered = arr.filter(function(f){ return (tgLang==='all'||f.l===tgLang)&&(tgEra==='all'||era(f.y)===tgEra); });
+   var yearSelect = document.getElementById('tg-year-filter');
+  var year = yearSelect ? yearSelect.value : 'all';
+
+  var filtered = arr.filter(function (film) {
+    return (tgLang === 'all' || film.l === tgLang) &&
+      (tgEra === 'all' || era(film.y) === tgEra) &&
+      (year === 'all' || Number(film.y) === Number(year));
+  });
+
   filtered.forEach(function(f, idx){ f._rank = idx + 1; });
   if (q) return filtered.filter(function(f){ return f.n.toLowerCase().indexOf(q) >= 0; });
+  if (year !== 'all') return filtered;
   var effectiveCap;
   if (tgLang === 'Hindi') effectiveCap = 60;
   else if (tgLang !== 'all' || tgEra !== 'all') effectiveCap = 30;
@@ -23698,7 +23713,9 @@ function findTrajPeriodMatches(resetSelection) {
   });
 
   if (resetSelection !== false) {
-    trajSel = [anchor.key];
+       trajSel = [anchor.key].concat(matches.slice(0, 4).map(function (match) {
+      return match.film.key;
+    }));
     renderTraj();
   }
 
@@ -24171,6 +24188,10 @@ initTrajPeriodSelect();
       missing.push(film.title);
     }
   });
+
+    if (typeof window.setTrackingArtwork === 'function') {
+    window.setTrackingArtwork(items.map(function (item) { return item.film; }));
+  }
 
   var metricName = trajMetric === 'india' ? 'India Net' : 'Worldwide';
 
@@ -25461,7 +25482,7 @@ Object.keys(YR_DATA)
   });
 })();
 <script src="daily-source.js?v=2" defer></script>
-<script src="tracker.js?v=6" defer></script>
+<script src="tracker.js?v=7" defer></script>
 <script src="daily-page-sync.js?v=5" defer></script>
 <script src="sourced-history-conflicts.js?v=1" defer></script>
   <script src="forecast-source-dates.js?v=1" defer></script>
@@ -25545,125 +25566,7 @@ Object.keys(YR_DATA)
   document.addEventListener('DOMContentLoaded', function () {
     var weekend = document.getElementById('weekend-box-office');
     var daily = document.getElementById('daily-box-office');
-     var snapshot = document.createElement('section');
-    snapshot.id = 'box-office-snapshot';
-
-    var snapshotHeading = document.createElement('h3');
-    snapshotHeading.textContent = 'Box office snapshot';
-
-    var snapshotStatus = document.createElement('p');
-    snapshotStatus.setAttribute('aria-live', 'polite');
-
-    var snapshotContent = document.createElement('div');
-    snapshotContent.style.overflowX = 'auto';
-
-    snapshot.append(snapshotHeading, snapshotStatus, snapshotContent);
-
-    var snapshotRequested = false;
-
-    function renderSnapshot() {
-      snapshotStatus.textContent = 'Loading the Sacnilk snapshot…';
-
-      fetch('data/sacnilk.json', { cache: 'no-cache' })
-        .then(function (response) {
-          if (!response.ok) throw new Error('Snapshot unavailable');
-          return response.json();
-        })
-        .then(function (data) {
-          if (!Array.isArray(data.films)) throw new Error('Invalid snapshot');
-
-          var films = data.films.filter(function (film) {
-            return film && typeof film.title === 'string' &&
-              Number.isInteger(film.year) &&
-              /^https:\/\/www\.sacnilk\.com\/movie\/[A-Za-z0-9_-]+$/.test(film.url || '') &&
-              Number.isFinite(film.indiaNet) && film.indiaNet >= 0;
-          }).sort(function (a, b) {
-            return b.indiaNet - a.indiaNet || a.title.localeCompare(b.title);
-          });
-
-          var checked = Date.parse(data.updatedAt || '');
-          snapshotStatus.textContent = films.length + ' films · ranked by India net' +
-            (Number.isFinite(checked) ? ' · Sacnilk snapshot: ' +
-              new Intl.DateTimeFormat('en-IN', {
-                dateStyle: 'medium',
-                timeStyle: 'short',
-                timeZone: 'Asia/Kolkata'
-              }).format(checked) + ' IST' : '');
-
-          snapshotContent.replaceChildren();
-
-          if (!films.length) {
-            snapshotContent.textContent = 'No film totals are available in this snapshot.';
-            return;
-          }
-
-          var table = document.createElement('table');
-          table.style.cssText = 'width:100%;min-width:520px;border-collapse:collapse';
-
-          var header = table.createTHead().insertRow();
-          ['Rank', 'Film', 'India net', 'Worldwide gross'].forEach(function (label, index) {
-            var cell = document.createElement('th');
-            cell.scope = 'col';
-            cell.textContent = label;
-            cell.style.cssText =
-              'padding:.7rem;border-bottom:1px solid var(--border);text-align:' +
-              (index < 2 ? 'left' : 'right');
-            header.appendChild(cell);
-          });
-
-          var body = table.createTBody();
-
-          function addCell(row, text, align) {
-            var cell = row.insertCell();
-            cell.textContent = text;
-            cell.style.cssText =
-              'padding:.7rem;border-bottom:1px solid var(--border);text-align:' + align;
-            return cell;
-          }
-
-          function amount(value) {
-            return Number.isFinite(value) && value >= 0
-              ? '₹' + value.toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' Cr'
-              : '—';
-          }
-
-          films.forEach(function (film, index) {
-            var row = body.insertRow();
-            addCell(row, '#' + (index + 1), 'left');
-
-            var title = addCell(row, '', 'left');
-            var link = document.createElement('a');
-            link.href = film.url;
-            link.textContent = film.title + ' (' + film.year + ')';
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-
-            link.addEventListener('click', function (event) {
-              if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-
-              var page = getFilmPageForYear(film.title, film.year);
-              if (!page) return;
-
-              event.preventDefault();
-              if (page.prediction) showFilmPageWithPredictions(page.key);
-              else showFilmPage(page.key);
-            });
-
-            title.appendChild(link);
-            addCell(row, amount(film.indiaNet), 'right');
-            addCell(row, amount(film.worldwideGross), 'right');
-          });
-
-          snapshotContent.appendChild(table);
-          paginateFilmRows(snapshotContent, Array.from(body.rows), 'Box office snapshot');
-        })
-        .catch(function (error) {
-          snapshotRequested = false;
-          snapshotStatus.textContent =
-            'Snapshot unavailable. Select another tab and return to retry.';
-          console.warn('Box office snapshot unavailable:', error);
-        });
-    }
+    
     if (!daily || !weekend || !weeklySection) {
       console.warn(
         'Box Office Results: one or more chart sections were not found.'
@@ -25702,8 +25605,8 @@ Object.keys(YR_DATA)
     var panels = [
       { name: 'Daily', element: daily },
       { name: 'Weekend', element: weekend },
-            { name: 'Weekly', element: weeklySection },
-      { name: 'Snapshot', element: snapshot }
+      { name: 'Weekly', element: weeklySection },
+      
     ];
 
     var buttons = [];
@@ -25714,9 +25617,6 @@ Object.keys(YR_DATA)
 
         panel.element.style.display = selected ? '' : 'none';
 
-        if (selected && panel.element === snapshot && !snapshotRequested) {
-          snapshotRequested = true;
-          renderSnapshot();
         }
 
         buttons[index].setAttribute(
