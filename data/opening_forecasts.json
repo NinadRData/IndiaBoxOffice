@@ -1,15 +1,45 @@
 {
   "method": "opening-v1",
   "metric": "Friday–Sunday India net, crore",
-  "historicalFilms": 104,
+  "historicalFilms": 111,
   "retrospective": {
-    "fridayFilms": 58,
+    "fridayFilms": 64,
+    "targetFilms": 64,
     "actorBaselineFilms": 0,
-    "languageBaselineFilms": 49,
-    "allBaselineMae": 48.8,
+    "languageBaselineFilms": 55,
+    "allBaselineMae": 47.55,
     "matchedFilms": 0,
     "baselineMae": null,
     "candidateMae": null
+  },
+  "retrospectiveByReleaseDay": {
+    "Wednesday": {
+      "targetFilms": 7,
+      "actorBaselineFilms": 0,
+      "languageBaselineFilms": 5,
+      "allBaselineMae": 30.59,
+      "matchedFilms": 0,
+      "baselineMae": null,
+      "candidateMae": null
+    },
+    "Thursday": {
+      "targetFilms": 40,
+      "actorBaselineFilms": 5,
+      "languageBaselineFilms": 28,
+      "allBaselineMae": 38.25,
+      "matchedFilms": 4,
+      "baselineMae": 79.32,
+      "candidateMae": 78.24
+    },
+    "Friday": {
+      "targetFilms": 64,
+      "actorBaselineFilms": 0,
+      "languageBaselineFilms": 55,
+      "allBaselineMae": 47.55,
+      "matchedFilms": 0,
+      "baselineMae": null,
+      "candidateMae": null
+    }
   },
   "prospective": {
     "7": {
@@ -40,6 +70,104 @@
       "bookings": {
         "n": 0,
         "approved": false
+      }
+    }
+  },
+  "prospectiveByReleaseDay": {
+    "Wednesday": {
+      "7": {
+        "metadata": {
+          "n": 0,
+          "approved": false
+        },
+        "bookings": {
+          "n": 0,
+          "approved": false
+        }
+      },
+      "3": {
+        "metadata": {
+          "n": 0,
+          "approved": false
+        },
+        "bookings": {
+          "n": 0,
+          "approved": false
+        }
+      },
+      "1": {
+        "metadata": {
+          "n": 0,
+          "approved": false
+        },
+        "bookings": {
+          "n": 0,
+          "approved": false
+        }
+      }
+    },
+    "Thursday": {
+      "7": {
+        "metadata": {
+          "n": 0,
+          "approved": false
+        },
+        "bookings": {
+          "n": 0,
+          "approved": false
+        }
+      },
+      "3": {
+        "metadata": {
+          "n": 0,
+          "approved": false
+        },
+        "bookings": {
+          "n": 0,
+          "approved": false
+        }
+      },
+      "1": {
+        "metadata": {
+          "n": 0,
+          "approved": false
+        },
+        "bookings": {
+          "n": 0,
+          "approved": false
+        }
+      }
+    },
+    "Friday": {
+      "7": {
+        "metadata": {
+          "n": 0,
+          "approved": false
+        },
+        "bookings": {
+          "n": 0,
+          "approved": false
+        }
+      },
+      "3": {
+        "metadata": {
+          "n": 0,
+          "approved": false
+        },
+        "bookings": {
+          "n": 0,
+          "approved": false
+        }
+      },
+      "1": {
+        "metadata": {
+          "n": 0,
+          "approved": false
+        },
+        "bookings": {
+          "n": 0,
+          "approved": false
+        }
       }
     }
   },
