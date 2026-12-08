@@ -25307,6 +25307,159 @@ Object.keys(YR_DATA)
     });
 })();
 </script>
+  (function () {
+  'use strict';
+
+  function make(tag, className, content) {
+    var element = document.createElement(tag);
+    if (className) element.className = className;
+    if (content != null) element.textContent = content;
+    return element;
+  }
+
+  window.renderHomeResultsTable = function (host, label, headings, rows, emptyMessage) {
+    var frame = make('div', 'home-results-table');
+    host.appendChild(frame);
+
+    if (!rows.length) {
+      frame.appendChild(make('p', 'home-results-empty', emptyMessage));
+      return;
+    }
+
+    var table = make('table');
+    table.setAttribute('aria-label', label);
+    var head = table.createTHead().insertRow();
+    headings.forEach(function (heading) {
+      var cell = make('th', '', heading);
+      cell.scope = 'col';
+      head.appendChild(cell);
+    });
+
+    var body = table.createTBody();
+    rows.forEach(function (entry, index) {
+      var row = body.insertRow();
+      row.insertCell().textContent = String(index + 1);
+
+      var route = typeof getFilmRowKey === 'function'
+        ? getFilmRowKey(entry.film.title, entry.film.year)
+        : '';
+      var link = make('a', '', entry.film.title);
+      link.href = route ? '#/film/' + encodeURIComponent(route) : entry.film.url;
+      if (!route) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      row.insertCell().appendChild(link);
+
+      entry.values.forEach(function (value) {
+        row.insertCell().textContent = value;
+      });
+    });
+
+    frame.appendChild(table);
+    paginateFilmRows(host, Array.from(body.rows), label);
+  };
+
+  var yearSelect = document.getElementById('tg-year-filter');
+
+  function refreshGrossersYears() {
+    if (!yearSelect) return;
+
+    var selected = yearSelect.value;
+    var films = FILMS.concat(typeof TG_OW_DATA === 'undefined' ? [] : TG_OW_DATA);
+    var years = Array.from(new Set(films.map(function (film) {
+      return Number(film.y);
+    }).filter(function (year) {
+      return Number.isInteger(year) && year >= 1888;
+    }))).sort(function (a, b) { return b - a; });
+
+    yearSelect.replaceChildren(new Option('All years', 'all'));
+    years.forEach(function (year) {
+      yearSelect.appendChild(new Option(String(year), String(year)));
+    });
+    yearSelect.value = years.includes(Number(selected)) ? selected : 'all';
+  }
+
+  refreshGrossersYears();
+  document.addEventListener('opening-weekend-data-ready', refreshGrossersYears);
+
+  var footfallYear = document.getElementById('ff-year-filter');
+  var footfallFilters = document.getElementById('ff-filter-panel');
+
+  if (footfallYear && footfallFilters && footfallFilters.contains(footfallYear)) {
+    var field = footfallYear.parentElement;
+    var label = make('label', '', 'Release year');
+    label.htmlFor = footfallYear.id;
+    field.replaceChildren(label, footfallYear);
+    field.classList.add('ranking-year-field');
+    footfallFilters.parentNode.insertBefore(field, footfallFilters);
+  }
+
+  var artwork = {
+    'page-footfalls': [{ title: 'Sholay', year: 1975 }],
+    'page-tracking': [{ title: 'Baahubali 2: The Conclusion', year: 2017 }],
+    'page-compare': [{ title: 'Pathaan', year: 2023 }, { title: 'Jawan', year: 2023 }],
+    'page-records': [{ title: 'RRR', year: 2022 }],
+    'page-topgrossers': [{ title: 'Dangal', year: 2016 }]
+  };
+
+  function setArtwork(hero, films) {
+    var signature = films.map(function (film) {
+      return film.title + '|' + film.year;
+    }).join(';');
+
+    if (!signature || hero.dataset.artwork === signature) return;
+    hero.dataset.artwork = signature;
+    hero.classList.add('has-section-artwork');
+
+    var backdrop = hero.querySelector('.section-artwork');
+    if (!backdrop) {
+      backdrop = make('div', 'section-artwork');
+      backdrop.setAttribute('aria-hidden', 'true');
+      hero.prepend(backdrop);
+    }
+    backdrop.replaceChildren();
+
+    films.forEach(function (film) {
+      var pane = make('div');
+      backdrop.appendChild(pane);
+      tmdbSearch(film.title, film.year, function (result) {
+        var url = result && (result.backdrop || result.poster);
+        if (pane.isConnected &&
+            /^https:\/\/image\.tmdb\.org\/t\/p\/[A-Za-z0-9_./-]+$/.test(url || '')) {
+          pane.style.backgroundImage = 'url("' + url + '")';
+        }
+      });
+    });
+  }
+
+  window.setTrackingArtwork = function (films) {
+    var id = 'page-tracking';
+    var hero = document.querySelector('#' + id + ' > .page-hero');
+    if (!hero || typeof tmdbSearch !== 'function') return;
+
+    var picks = films.filter(function (film) { return film && film.title; });
+    setArtwork(hero, picks.length ? picks.slice(0, 2) : artwork[id]);
+  };
+
+  var observer = typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var hero = entry.target;
+        if (!hero.dataset.artwork) setArtwork(hero, artwork[hero.parentElement.id]);
+        observer.unobserve(hero);
+      });
+    })
+    : null;
+
+  Object.keys(artwork).forEach(function (id) {
+    var hero = document.querySelector('#' + id + ' > .page-hero');
+    if (!hero || typeof tmdbSearch !== 'function') return;
+    if (observer) observer.observe(hero);
+    else setArtwork(hero, artwork[id]);
+  });
+})();
 <script src="daily-source.js?v=2" defer></script>
 <script src="tracker.js?v=6" defer></script>
 <script src="daily-page-sync.js?v=5" defer></script>
