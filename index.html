@@ -2866,12 +2866,19 @@ body.light #page-main .home-topten .pcard-amt { color: rgba(255,255,255,.56) !im
     <button type="button" onclick="openPeopleType('director')">Directors</button>
   </div>
 </li>
-    <li><a onclick="showPage('tracking')" id="nav-tracking" style="color:var(--gold);opacity:.75" onmouseover="this.style.opacity=1" onmouseout="if(!this.classList.contains('active'))this.style.opacity=.75">Tracking </a></li>
     <li><a onclick="showPage('records')" id="nav-records" style="color:var(--gold);opacity:.75" onmouseover="this.style.opacity=1" onmouseout="if(!this.classList.contains('active'))this.style.opacity=.75">Records</a></li>
     <li><a onclick="showPage('predictions')" id="nav-predictions" style="color:var(--green);opacity:.75" onmouseover="this.style.opacity=1" onmouseout="if(!this.classList.contains('active'))this.style.opacity=.75">Schedule</a></li>
-    <li><a onclick="showPage('compare')" id="nav-compare" style="color:#f472b6;opacity:.75" onmouseover="this.style.opacity=1" onmouseout="if(!this.classList.contains('active'))this.style.opacity=.75">Compare</a></li>
-    <li><a onclick="showPage('action')" id="nav-action" style="color:#fb923c;opacity:.75" onmouseover="this.style.opacity=1" onmouseout="if(!this.classList.contains('active'))this.style.opacity=.75">Analysis</a></li>
-    <li><a onclick="showPage('lookup')" id="nav-lookup" style="color:#34d399;opacity:.75;font-weight:800" onmouseover="this.style.opacity=1" onmouseout="if(!this.classList.contains('active'))this.style.opacity=.75">Lookup</a></li>
+    <li>
+      <details id="tools-nav">
+        <summary>Tools <span aria-hidden="true">⌄</span></summary>
+        <div id="tools-nav-menu"
+             onclick="if (event.target.closest('a')) this.parentElement.open = false;">
+          <a href="#/compare" id="nav-compare">Compare</a>
+          <a href="#/tracking" id="nav-tracking">Tracking</a>
+          <a href="#/analysis" id="nav-action">Analysis</a>
+        </div>
+      </details>
+    </li>    <li><a onclick="showPage('lookup')" id="nav-lookup" style="color:#34d399;opacity:.75;font-weight:800" onmouseover="this.style.opacity=1" onmouseout="if(!this.classList.contains('active'))this.style.opacity=.75">Lookup</a></li>
   </ul>
   <button id="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode"
     style="display:flex;align-items:center;gap:6px;font-family:'Barlow',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:1px;padding:5px 12px;border-radius:20px;border:0.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);cursor:pointer;transition:all .2s;margin-right:.5rem">
@@ -27676,5 +27683,57 @@ body.light #page-compare > .page-hero .page-hero-inner * {
   });
 })();
 </script>
+<style>
+#tools-nav {
+  position: relative;
+}
+
+#tools-nav summary {
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+  color: var(--text-dim);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+#tools-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+#tools-nav[open] summary,
+#tools-nav:has(a.active) summary {
+  color: var(--text);
+}
+
+#tools-nav-menu {
+  position: absolute;
+  top: calc(100% + .6rem);
+  right: 0;
+  z-index: 100;
+  min-width: 9rem;
+  padding: .35rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: 0 10px 24px #0004;
+}
+
+#site-nav #tools-nav-menu a {
+  display: block;
+  padding: .6rem .75rem;
+  border-radius: 4px;
+  color: var(--text);
+  font-size: .82rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#site-nav #tools-nav-menu a:is(:hover, :focus-visible, .active) {
+  background: var(--bg3);
+}
+</style>
 </body>
 </html>
