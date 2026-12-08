@@ -509,6 +509,8 @@ var receptionFeed = results[6];
 
         var stageTotal = total(data.rows, 0, stageDay);
         var latestTotal = total(data.rows, 0, n);
+        var recentDays = Math.min(3, n - stageDay);
+        var targetRecent = total(data.rows, n - recentDays, n);
 
         if (
           !language ||
@@ -545,11 +547,12 @@ var receptionFeed = results[6];
           if (!peer) return;
 
           var pb = bounds(peer);
-          var peerDay = pb[stage];
+                    var peerDay = pb[stage];
+          var peerThroughDay = peerDay + n - stageDay;
 
           if (
-            peer.rows.length < peerDay ||
-            peer.rows[peerDay - 1].day !== peerDay ||
+            peer.rows.length < peerThroughDay ||
+            peer.rows[peerThroughDay - 1].day !== peerThroughDay ||
             peer.rows[0].indiaNet <= 0
           ) {
             return;
@@ -567,6 +570,8 @@ var receptionFeed = results[6];
             peerDay
           );
 
+                    var peerToDate = total(peer.rows, 0, peerThroughDay);
+
           var lastPeer = Date.parse(
             peer.rows[peer.rows.length - 1].date +
             'T00:00:00Z'
@@ -583,7 +588,7 @@ var receptionFeed = results[6];
             refs.length !== 1 ||
             peerOpening <= 0 ||
             peerStage <= 0 ||
-            refs[0] < peerStage
+                       refs[0] < peerToDate
           ) {
             return;
           }
@@ -694,6 +699,21 @@ var receptionFeed = results[6];
             'Thu', 'Fri', 'Sat'
           ];
 
+                  var pace = latestTotal / peerToDate;
+
+          if (recentDays > 0) {
+            var peerRecent = total(
+              peer.rows,
+              peerThroughDay - recentDays,
+              peerThroughDay
+            );
+
+            if (peerRecent > 0) {
+              var recentPace = targetRecent / peerRecent;
+              pace = 0.75 * pace + 0.25 * recentPace;
+            }
+          }
+
           candidates.push({
             title: other.title,
             year: other.year,
@@ -701,9 +721,7 @@ var receptionFeed = results[6];
             genresChecked: genresChecked,
             holidaysChecked: holidaysChecked,
             firstWeekend: peerOpening,
-            estimate: Math.max(
-              latestTotal,
-              stageTotal * refs[0] / peerStage
+                       estimate: latestTotal + (refs[0] - peerToDate) * pace,
             ),
             distance: distance
           });
@@ -1092,10 +1110,10 @@ var receptionFeed = results[6];
                   'adds no penalty. Regional holidays use language ' +
                   'as a proxy and dates may change. '
                 : 'Genre and holiday matching is off. ') +
-              'The estimate uses the latest completed ' +
-              'stage and is at least the reported daily sum. Source ' +
-              'totals can be revised; factors are not calibrated ' +
-              'probabilities.'
+                           'The stage sets the comparison point. Each new daily report ' +
+              'updates the banked total and the estimate of what is left to earn, ' +
+              'using the comparisons’ remaining collections and recent pace. ' +
+              'Source totals can be revised.'
             : 'Uses three older same-language films, matched by ' +
               'first-week size (within 5×) and day-seven hold; projected using ' +
               'their reported totals through the same day. Source ' +
