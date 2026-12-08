@@ -2688,6 +2688,158 @@ body.light #page-main .home-topten .pcard-amt { color: rgba(255,255,255,.56) !im
     margin-left: 2rem;
   }
 }
+  /* Home results tables */
+.home-results-table,
+#weekend-results {
+  overflow-x: auto;
+  background: #161f25 !important;
+  border: 1px solid #293640 !important;
+  border-radius: 8px !important;
+}
+
+.home-results-table table,
+#weekend-results table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  background: transparent !important;
+}
+
+.home-results-table :is(th, td),
+#weekend-results :is(th, td) {
+  padding: .75rem 1rem !important;
+  border-bottom: 1px solid #26343b !important;
+  font-size: .82rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.home-results-table th,
+#weekend-results th {
+  font-size: .65rem !important;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #8f9ca4 !important;
+}
+
+.home-results-table :is(th, td):nth-child(-n + 2),
+#weekend-results :is(th, td):nth-child(-n + 2) {
+  text-align: left;
+}
+
+.home-results-table td:nth-child(2),
+#weekend-results td:nth-child(2) {
+  width: 40%;
+  min-width: 160px !important;
+  white-space: normal;
+}
+
+.home-results-table td {
+  color: #c7d0d4;
+}
+
+.home-results-table td:first-child,
+.home-results-table td:nth-child(3) {
+  color: #facc15;
+  font-weight: 700;
+}
+
+.home-results-table a {
+  color: #f1f5f9;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-results-table a:hover,
+.home-results-table a:focus-visible {
+  text-decoration: underline;
+}
+
+#weekend-results td:nth-child(2) > div > :is(img, span) {
+  display: none;
+}
+
+.home-results-empty {
+  margin: 0;
+  padding: 1rem;
+  color: #a5afb6;
+}
+
+/* Clash and release-year controls */
+.ranking-year-field,
+#cmp-panel-clash > label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  color: var(--text-dim);
+  font-size: .8rem;
+}
+
+#cmp-panel-clash > label {
+  display: block;
+  margin-bottom: .4rem;
+}
+
+#clashSelect,
+.ranking-year-field select {
+  min-height: 42px;
+  padding: .55rem .8rem !important;
+  background: var(--bg2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 7px !important;
+  font: inherit;
+}
+
+#clashSelect {
+  width: min(100%, 620px);
+  font-size: .9rem;
+  margin-bottom: .8rem;
+}
+
+#clashSelect:focus-visible,
+.ranking-year-field select:focus-visible {
+  outline: 2px solid var(--gold) !important;
+  outline-offset: 2px;
+}
+
+#clash-empty {
+  padding: .85rem 0;
+  color: var(--text-dim);
+}
+
+/* Section artwork */
+.page-hero.has-section-artwork {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.section-artwork {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.section-artwork > div {
+  flex: 1;
+  background-size: cover;
+  background-position: center 35%;
+}
+
+.section-artwork::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(5, 8, 12, .92), rgba(5, 8, 12, .45));
+}
+
+.has-section-artwork .page-hero-inner {
+  position: relative;
+  z-index: 1;
+}
 </style>
 </head>
 <body>
