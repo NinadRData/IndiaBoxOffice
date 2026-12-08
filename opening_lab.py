@@ -239,7 +239,23 @@ def build_history(today):
     )
 
 
-def booking_totals(today):
+FUTURE_SHOW_GROSS = re.compile(
+    r"\+\s*₹\s*([\d,]+(?:\.\d+)?)\s*(Cr|L|K)?"
+    r"(?:\s*\[\s*\+\s*₹\s*([\d,]+(?:\.\d+)?)\s*(Cr|L|K)?\s*\])?"
+    r"\s+over the next (\d+) days?\b",
+    re.I,
+)
+
+
+def booking_crores(raw, unit):
+    unit = (unit or "").lower()
+    amount = parse_crore_amount(raw, unit if unit in ("cr", "l") else "Cr")
+    return None if amount is None else amount / {
+        "k": 10_000, "": 10_000_000
+    }.get(unit, 1)
+
+
+def booking_totals(today, released_bookings=None):
     try:
         soup = BeautifulSoup(fetch(ADVANCE_URL), "html.parser")
     except (OSError, ValueError) as error:
@@ -272,6 +288,28 @@ def booking_totals(today):
             countdown = DAYS_TO_RELEASE.search(content)
             label = RELEASE_LABEL.search(content)
             values = WITHOUT_BLOCKS.findall(content)
+
+            if (
+                released_bookings is not None and not countdown and label
+                and re.search(r"\b(?:Day \d+ in cinemas|Run ended)\b", content, re.I)
+            ):
+                future = FUTURE_SHOW_GROSS.search(content)
+                if future:
+                    raw, unit, clean_raw, clean_unit, window_days = future.groups()
+                    gross = booking_crores(
+                        clean_raw or raw,
+                        clean_unit if clean_raw else unit,
+                    )
+                    if positive(gross) and int(window_days) > 0:
+                        released_bookings[parsed.path] = {
+                            "title": title,
+                            "grossCr": gross,
+                            "windowDays": int(window_days),
+                            "source": HOST + parsed.path,
+                            "withoutBlocks": bool(clean_raw),
+                        }
+                break
+
             if not countdown or not label or len(values) != 1:
                 continue
 
@@ -306,7 +344,8 @@ def booking_totals(today):
 
 def publish_advance_bookings():
     now = datetime.now(INDIA)
-    results = booking_totals(now.date())
+    released_bookings = {}
+    results = booking_totals(now.date(), released_bookings)
     if results is None:
         raise RuntimeError("Sacnilk advance bookings could not be refreshed")
 
@@ -314,6 +353,11 @@ def publish_advance_bookings():
     save("advance_bookings.json", {
         "updatedAt": now.isoformat(timespec="seconds"),
         "films": films,
+        "inRelease": sorted(
+            released_bookings.values(),
+            key=lambda row: row["grossCr"],
+            reverse=True,
+        ),
     })
     print(f"Published advance bookings for {len(films)} upcoming films.")
 
