@@ -250,8 +250,19 @@ def render_report(ledger, actuals):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forecast record | India Box Office</title>
 <style>
-  body {{ background: #10171b; color: #edf1f3; font: 16px system-ui;
-    max-width: 1100px; margin: auto; padding: 2rem 1rem; }}
+  body {{
+    background: #10171b
+      linear-gradient(180deg, rgba(16,23,27,.45), #10171b 28rem)
+      top center / 100% 32rem no-repeat;
+    background-image:
+      linear-gradient(180deg, rgba(16,23,27,.55), #10171b 28rem),
+      url('https://image.tmdb.org/t/p/original/jjsoczqMGkSZJANJEqhFUeZFwDX.jpg');
+    background-size: 100% 32rem, auto 32rem;
+    background-position: top center;
+    background-repeat: no-repeat;
+    color: #edf1f3; font: 16px system-ui;
+    max-width: 1100px; margin: auto; padding: 2rem 1rem;
+  }}
   a {{ color: #facc15; }}
   .table {{ overflow-x: auto; }}
   table {{ border-collapse: collapse; width: 100%; }}
