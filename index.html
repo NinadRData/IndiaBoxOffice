@@ -5500,15 +5500,8 @@ function paginateFilmRows(container, rows, label) {
 }
 
 function openHomeWeekendTable() {
-  var select = document.getElementById('weekend-date');
-  if (select && select.selectedIndex > 0) {
-    select.selectedIndex = 0;
-    select.dispatchEvent(new Event('change'));
-  }
-
-   showPage('data-weekend');
+  showPage('data-weekend');
 }
-
 (function () {
   var meta = document.getElementById('weekend-meta');
   var results = document.getElementById('weekend-results');
@@ -20022,22 +20015,7 @@ function changeYrPage(direction) {
 var curYr = currentBoxOfficeYear();
 
 function showHomeYearTable() {
-  var year = currentBoxOfficeYear();
-  var tabs = Array.from(document.querySelectorAll('#yr-tabs .lf'));
-  var currentTab = tabs.find(function (tab) {
-    return tab.textContent.trim() === year;
-  });
-
-  if (currentTab) {
-    setYrTab(year, currentTab);
-  } else {
-    curYr = year;
-    yrPage = 1;
-    tabs.forEach(function (tab) { tab.classList.remove('on'); });
-    renderYrTable();
-  }
-
-   showPage('data-yearly');
+  showPage('data-yearly');
 }
 
 (function () {
@@ -26494,7 +26472,7 @@ window.addEventListener('load', function () {
   <script src="forecast-source-dates.js?v=1" defer></script>
     <script src="auto-pages.js?v=11" defer></script>
   <script src="worldwide-sync.js?v=5" defer></script>
- <script src="daily-chart.js?v=5" defer></script>
+ <script src="daily-chart.js?v=6" defer></script>
   <script>
 (function () {
   var banner = document.createElement('div');
@@ -28039,6 +28017,55 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
     link.focus();
   });
 
+   var reportSelections = Object.create(null);
+
+  function stateFor(name) {
+    if (!reportSelections[name]) {
+      reportSelections[name] = { home: null, data: null };
+    }
+    return reportSelections[name];
+  }
+
+  function readReportSelection(name, view) {
+    if (name === 'data-yearly') return { year: curYr, page: yrPage };
+
+    if (name === 'data-daily') {
+      return view.readReportSelection ? view.readReportSelection() : null;
+    }
+
+    var select = document.getElementById('weekend-date');
+    return select && select.value ? { date: select.value } : null;
+  }
+
+  function restoreReportSelection(name, view, selection) {
+    if (name === 'data-yearly') {
+      curYr = selection ? selection.year : currentBoxOfficeYear();
+      yrPage = selection ? selection.page : 1;
+
+      document.querySelectorAll('#yr-tabs .lf').forEach(function (button) {
+        button.classList.toggle('on', button.textContent.trim() === String(curYr));
+      });
+
+      renderYrTable();
+      return;
+    }
+
+    if (name === 'data-daily') {
+      if (view.restoreReportSelection) view.restoreReportSelection(selection);
+      return;
+    }
+
+    var select = document.getElementById('weekend-date');
+    if (!select || select.disabled || !select.options.length) return;
+
+    var match = Array.from(select.options).find(function (option) {
+      return selection && option.value === selection.date;
+    });
+
+    select.value = (match || select.options[0]).value;
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
   window.mountDataPage = function (pageName) {
     closeMenus();
     document.getElementById('nav-data').classList.toggle('active', Boolean(views[pageName]));
@@ -28048,7 +28075,15 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
 
     Object.keys(homeSlots).forEach(function (name) {
       if (name === pageName) return;
-      homeSlots[name].after(document.getElementById(views[name]));
+
+      var view = document.getElementById(views[name]);
+      var slot = homeSlots[name];
+      if (!view || view.parentNode === slot.parentNode) return;
+
+      var saved = stateFor(name);
+      saved.data = readReportSelection(name, view);
+      slot.after(view);
+      restoreReportSelection(name, view, saved.home);
     });
 
     if (!views[pageName]) return;
@@ -28064,7 +28099,10 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
       view.before(homeSlots[pageName]);
     }
 
+    var saved = stateFor(pageName);
+    saved.home = readReportSelection(pageName, view);
     target.append(view);
+    restoreReportSelection(pageName, view, saved.data);
   };
 })();
 </script>
