@@ -19,25 +19,30 @@ from historical_daily import parse as parse_sacnilk_days
 
 import opening_lab
 
+
 ROOT = Path(__file__).resolve().parent
 LEDGER = ROOT / "data" / "forecast_log.json"
 ACTUALS = ROOT / "data" / "forecast_actuals.json"
 REPORT = ROOT / "forecast-record.html"
+OUTCOME_SOURCES = ROOT / "data" / "opening-outcome-sources.json"
 
 CAPTURE = r"""
 async () => {
   await Promise.all([
     window.autoFilmPagesReady,
+    window.filmCatalogReady,
     window.liveForecastReady,
     window.upcomingReceptionReady,
     window.upcomingDiscoveryReady
   ]);
 
-  if (typeof window.getLiveForecastRecords !== 'function' ||
+  if (!window.FilmCatalog?.current ||
+      typeof window.getLiveForecastRecords !== 'function' ||
       typeof window.getUpcomingAutoPrediction !== 'function' ||
       !Array.isArray(window.UPCOMING)) {
     throw new Error('Forecast scripts did not initialize');
   }
+
 
   const today = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Kolkata',
@@ -140,6 +145,10 @@ def add_forecasts(ledger, records, version):
     stamp = now.isoformat(timespec="seconds")
     today_india = now.astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat()
     known = {entry["id"] for entry in ledger}
+    recorded_live_days = {
+        (row["actualKey"], row.get("lastReportedDay")) for row in ledger
+        if row.get("kind") == "live"
+    }
     added = 0
 
     for row in records:
@@ -154,6 +163,12 @@ def add_forecasts(ledger, records, version):
 
         actual_key = row["kind"] + "|" + row["filmKey"]
         forecast_id = actual_key + "|" + row["stage"]
+        if row["kind"] == "live":
+            day = row.get("lastReportedDay")
+            if type(day) is not int or day < 1 or (actual_key, day) in recorded_live_days:
+                continue
+            forecast_id = actual_key + "|day " + str(day)
+            recorded_live_days.add((actual_key, day))
         if forecast_id in known:
             continue
 
@@ -198,10 +213,12 @@ def verified_actual(row, actuals):
     return value
 
 
+
 def render_report(ledger, actuals):
     escape = lambda value: html.escape(str(value), quote=True)
     groups = defaultdict(list)
     rows = []
+    pending = defaultdict(int)
 
     for row in reversed(ledger):
         actual = verified_actual(row, actuals)
@@ -210,10 +227,11 @@ def render_report(ledger, actuals):
         groups[group]
 
         if actual is not None:
-            groups[group].append(error)
+            groups[group].append((error, row["low"] <= actual <= row["high"]))
             source = actuals[row["actualKey"]]["source"]
             actual_cell = f'<a href="{escape(source)}">{actual:,.2f}</a>'
         else:
+            pending[group] += 1
             actual_cell = "Pending"
 
         error_cell = "—" if error is None else f"{error:+,.2f}"
@@ -234,14 +252,16 @@ def render_report(ledger, actuals):
         )
 
     summary = []
-    for (kind, stage), errors in sorted(groups.items()):
-        mae = (
-            f"{sum(abs(error) for error in errors) / len(errors):,.2f}"
-            if errors else "—"
-        )
+    for (kind, stage), outcomes in sorted(groups.items()):
+        count = len(outcomes)
+        mae = f"{sum(abs(error) for error, _ in outcomes) / count:,.2f}" if count else "—"
+        bias = f"{sum(error for error, _ in outcomes) / count:+,.2f}" if count else "—"
+        covered = sum(inside for _, inside in outcomes)
+        coverage = f"{covered} of {count}" if count else "—"
         summary.append(
             f"<tr><td>{escape(kind)} · {escape(stage)}</td>"
-            f"<td>{len(errors)}</td><td>{mae}</td></tr>"
+            f"<td>{count}</td><td>{pending[(kind, stage)]}</td>"
+            f"<td>{mae}</td><td>{bias}</td><td>{coverage}</td></tr>"
         )
 
     return f"""<!doctype html>
@@ -276,13 +296,14 @@ def render_report(ledger, actuals):
 <h1>Forecast record</h1>
 <p>All figures are India net in ₹ crore. Upcoming forecasts predict opening
 weekend collections. Live forecasts predict lifetime collections.</p>
-<p>Each row keeps the first recorded forecast for its release date or live stage.
-Pending actuals are excluded from the error summary. A positive error means
-the forecast midpoint was too high.</p>
+<p>Each row keeps the first saved forecast for an upcoming release or a reported
+live day. A positive midpoint error means the estimate was high. Range coverage
+counts scored outcomes between the saved low and high estimates.</p>
 <h2>Accuracy by forecast and stage</h2>
 <div class="table"><table>
-<thead><tr><th>Forecast</th><th>Scored</th><th>Mean absolute error</th></tr></thead>
-<tbody>{''.join(summary) or '<tr><td colspan="3">No forecasts recorded yet.</td></tr>'}</tbody>
+<thead><tr><th>Forecast</th><th>Scored</th><th>Pending</th><th>Mean absolute error</th>
+<th>Mean bias</th><th>Inside range</th></tr></thead>
+<tbody>{''.join(summary) or '<tr><td colspan="6">No forecasts recorded yet.</td></tr>'}</tbody>
 </table></div>
 <h2>Saved forecasts</h2>
 <div class="table"><table>
@@ -325,14 +346,23 @@ def collect_actuals(ledger, actuals):
     discovery = load(ROOT / "data" / "discovered.json", {})
     discovered_urls = defaultdict(set)
 
+    archive = load(OUTCOME_SOURCES, {})
     for film in discovery.get("films", []):
         url = film.get("url", "")
         title = film.get("title", "")
         language = film.get("language") or ""
         release = film.get("release") or ""
-        if title and language and release and SACNILK_MOVIE_URL.fullmatch(url):
-            identity = (title_key(title), language.lower(), release)
-            discovered_urls[identity].add(url)
+        if title and language and re.fullmatch(r"\d{4}-\d{2}-\d{2}", release) and SACNILK_MOVIE_URL.fullmatch(url):
+            archive.setdefault(url, {
+                "title": title,
+                "language": language,
+                "release": release,
+            })
+    save(OUTCOME_SOURCES, json.dumps(archive, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+
+    for url, film in archive.items():
+        identity = (title_key(film["title"]), film["language"].lower(), film["release"])
+        discovered_urls[identity].add(url)
 
     # Use the earliest saved forecast for each outcome. All live stages of
     # the same film share one lifetime actual.
