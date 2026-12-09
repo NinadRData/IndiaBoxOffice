@@ -1,0 +1,236 @@
+(function () {
+  'use strict';
+
+  var movieUrl = /^https:\/\/www\.sacnilk\.com\/movie\/[A-Za-z0-9_-]+$/;
+  var aliases = {
+    '2026:ramayana': 'ramayanapart1',
+    '2026:dhurandhar2therevenge': 'dhurandhar2',
+    '2026:bhoothbangla': 'bhootbhangla',
+    '2026:drishyam3theconclusion': 'drishyamtheconclusion',
+    '2025:kantaraalegendchapter1': 'kantarachapter1',
+    '2025:mahavatarnarsimha': 'mahavtarnarsimha',
+    '2023:gadar2thekathacontinues': 'gadar2'
+  };
+
+  function identity(title, year) {
+    var name = String(title || '').normalize('NFKD').toLowerCase()
+      .replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+    return Number(year) + ':' + (aliases[Number(year) + ':' + name] || name);
+  }
+
+  function group(map, key, value) {
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push(value);
+  }
+
+  function validMoney(value) {
+    return Number.isFinite(value) && value >= 0;
+  }
+
+  function firstWeekend(days, release) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(release || '')) return null;
+    var date = Date.parse(release + 'T00:00:00Z');
+    if (!Number.isFinite(date)) return null;
+    var weekday = new Date(date).getUTCDay();
+    if (weekday === 0 || weekday === 6) return null;
+    var offset = 5 - weekday;
+    var total = 0;
+    for (var i = offset; i < offset + 3; i++) {
+      var day = new Date(date + i * 86400000).toISOString().slice(0, 10);
+      var matches = days.filter(function (row) { return row && row.date === day; });
+      if (matches.length !== 1 || matches[0].day !== i + 1 || !validMoney(matches[0].indiaNet)) return null;
+      total += matches[0].indiaNet;
+    }
+    return Math.round(total * 100) / 100;
+  }
+
+  function build(masters, pages, inputs, overrides) {
+    var sources = new Map();
+    var reports = [];
+    var data = inputs || {};
+    [
+      ['snapshot', data.snapshot], ['tracker', data.tracker],
+      ['discovery', data.discovery], ['history', data.history]
+    ].forEach(function (input) {
+      var kind = input[0];
+      var doc = input[1];
+      var seen = new Set();
+      if (!doc || !Array.isArray(doc.films)) return;
+      doc.films.forEach(function (film) {
+        if (!film || !movieUrl.test(film.url || '') || !film.title || !Number.isInteger(film.year)) return;
+        var key = identity(film.title, film.year);
+        if (!sources.has(film.url)) sources.set(film.url, { key: key, row: film, fields: {} });
+        var source = sources.get(film.url);
+        if (seen.has(film.url) || source.key !== key ||
+            (source.release && film.release && source.release !== film.release)) source.conflict = true;
+        seen.add(film.url);
+        if (film.release) source.release = film.release;
+        if (film.language && film.language !== '—') source.language = film.language;
+        if (kind === 'history') {
+          source.history = film;
+          return;
+        }
+        var time = Date.parse((kind === 'tracker' ? doc.snapshotUpdatedAt
+          : kind === 'discovery' ? film.fetchedAt || doc.updatedAt : doc.updatedAt) || '');
+        if (!Number.isFinite(time)) return;
+        ['indiaNet', 'worldwideGross', 'overseasGross', 'budget'].forEach(function (field) {
+          var amount = film[field];
+          if (!validMoney(amount) || (/^(budget|overseasGross)$/.test(field) &&
+              (amount <= 0 || film[field + 'Source'] !== film.url))) return;
+          var old = source.fields[field];
+          if (!old || time > old.time) source.fields[field] = { value: amount, time: time, url: film.url };
+          else if (time === old.time && old.value !== amount) {
+            source.fields[field] = { value: null, time: time, url: film.url };
+          }
+        });
+      });
+    });
+
+    var sourceKeys = new Map();
+    sources.forEach(function (source, url) {
+      group(sourceKeys, source.key, url);
+      if (source.conflict) reports.push('Conflicting source identity for ' + source.row.title);
+    });
+    var daily = new Map((data.daily || []).map(function (entry) {
+      return [entry.film.url, entry.film];
+    }));
+    var groups = new Map();
+    var byObject = new WeakMap();
+    var records = new Map();
+    var byTitle = new Map();
+    var byId = new Map();
+    var manual = overrides && overrides.films || {};
+
+    masters.forEach(function (row) { if (row && row.n) group(groups, identity(row.n, row.y), { master: row }); });
+    Array.from(new Set(pages)).forEach(function (row) {
+      if (row && row.title) group(groups, identity(row.title, row.year), { page: row });
+    });
+
+    function create(key, master, page, suffix) {
+      var row = master || page;
+      var title = row.n || row.title;
+      var year = Number(row.y || row.year);
+      var urls = Array.from(new Set([master, page].filter(Boolean).flatMap(function (item) {
+        return [item.sacnilkUrl, item.sourceUrl].filter(function (url) { return movieUrl.test(url || ''); });
+      })));
+      var possible = sourceKeys.get(key) || [];
+      var url = urls.length === 1 ? urls[0] : !urls.length && !suffix && possible.length === 1 ? possible[0] : null;
+      var feed = url && sources.get(url);
+      if (urls.length > 1 || (!url && possible.length > 1) ||
+          (feed && (feed.conflict || feed.key !== key ||
+            (page && /^\d{4}-\d{2}-\d{2}$/.test(page.release || '') && feed.release && page.release !== feed.release)))) {
+        reports.push('Unresolved source match for ' + title + ' (' + year + ')');
+        feed = null;
+        url = null;
+      }
+
+      // Title IDs for records without a verified URL keep the existing archive accessible.
+      var id = url ? 'sacnilk:' + url.split('/').pop() + ':' + year : 'title:' + key;
+      if (suffix) id += ':' + suffix;
+      var change = manual[id] || {};
+      var details = change.details || {};
+      var corrections = change.collections || {};
+      var fields = feed && feed.fields || {};
+      var actuals = page && page.prediction && page.prediction.actuals || {};
+      var dated = feed && (daily.get(url) || feed.history);
+      var release = details.release || (page && page.release) || (feed && feed.release) || null;
+
+      function choose(field, options) {
+        var value = [corrections[field]].concat(options).find(validMoney);
+        return value === undefined ? null : value;
+      }
+
+      var indiaNet = choose('indiaNet', [fields.indiaNet?.value, master?.india, page?.india, actuals.running_total]);
+      var worldwideGross = choose('worldwideGross', [
+        fields.worldwideGross?.value, master?.ww, page?.ww, actuals.running_ww
+      ]);
+      if (worldwideGross !== null && indiaNet !== null && worldwideGross < indiaNet) {
+        reports.push('Worldwide gross below India net for ' + title + ' (' + year + ')');
+        worldwideGross = null;
+      }
+
+      var record = {
+        id: id, title: details.title || title, year: year, release: release, sourceUrl: url,
+        language: details.language || [master?.l, page?.lang, feed?.language].find(function (x) { return x && x !== '—'; }) || null,
+        director: details.director || [page?.director, master?.director].find(function (x) { return x && x !== '—'; }) || null,
+        cast: Array.isArray(details.cast) ? details.cast :
+          Array.isArray(page?.cast) && page.cast.length ? page.cast :
+          (master?.actors || []).map(function (name) { return { name: name }; }),
+        synopsis: details.synopsis || page?.synopsis || null,
+        indiaNet: indiaNet, worldwideGross: worldwideGross,
+        overseasGross: choose('overseasGross', [fields.overseasGross?.value, page?.overseasGross]),
+        openingWeekend: choose('openingWeekend', [
+          firstWeekend(dated?.days || [], release), master?.ow, page?.ow, actuals.ow
+        ]),
+        budget: choose('budget', [master?.budget, page?.budget, fields.budget?.value]),
+        footfalls: choose('footfalls', [master?.ff, page?.ff]),
+        dailyIndiaNet: dated?.days || [], daily: page?.daily || [],
+        worldwideCumulative: page?.wwCum || [],
+        master: master, page: page, sources: fields, manual: change
+      };
+      records.set(id, record);
+      if (!suffix) byTitle.set(key, record);
+      byId.set(id, record);
+      if (master) byObject.set(master, record);
+      if (page) byObject.set(page, record);
+    }
+
+    groups.forEach(function (entries, key) {
+      var master = entries.filter(function (row) { return row.master; });
+      var page = entries.filter(function (row) { return row.page; });
+      var left = master[0]?.master;
+      var right = page[0]?.page;
+      var a = String(left?.l || '').toLowerCase();
+      var b = String(right?.lang || '').toLowerCase();
+      var links = new Set([left, right].filter(Boolean).flatMap(function (row) {
+        return [row.sacnilkUrl, row.sourceUrl].filter(function (url) { return movieUrl.test(url || ''); });
+      }));
+      if (master.length <= 1 && page.length <= 1 && links.size <= 1 &&
+          (!a || !b || a === '—' || b === '—' || a === b)) {
+        create(key, left, right);
+      } else {
+        reports.push('Multiple local records for ' + (left?.n || right?.title));
+        entries.forEach(function (entry, index) {
+          create(key, entry.master, entry.page, entry.page?.key || String(index + 1));
+        });
+      }
+    });
+
+    return {
+      records: records, reports: reports, byObject: byObject, byId: byId,
+      find: function (title, year) { return byTitle.get(identity(title, year)) || null; }
+    };
+  }
+
+  function apply(catalog) {
+    catalog.records.forEach(function (record) {
+      [record.master, record.page].filter(Boolean).forEach(function (row) {
+        row.india = record.indiaNet;
+        row.ww = record.worldwideGross;
+        row.ow = record.openingWeekend;
+        row.ff = record.footfalls;
+        row.budget = record.budget;
+        if (record.sourceUrl && !row.sourceUrl) row.sourceUrl = record.sourceUrl;
+        if (row === record.page) {
+          row.director = record.director || row.director;
+          if (record.manual.details?.release) row.release = record.release;
+          if (record.language) row.lang = record.language;
+          row.cast = record.cast;
+          row.overseasGross = record.overseasGross;
+          if (record.synopsis) row.synopsis = record.synopsis;
+          var actual = row.prediction?.actuals;
+          if (actual) {
+            actual.running_total = record.indiaNet;
+            actual.running_ww = record.worldwideGross;
+            actual.ow = record.openingWeekend;
+          }
+        } else {
+          if (record.language) row.l = record.language;
+          if (record.director) row.director = record.director;
+        }
+      });
+    });
+  }
+
+  window.FilmCatalog = { identity: identity, build: build, apply: apply, current: null };
+})();
