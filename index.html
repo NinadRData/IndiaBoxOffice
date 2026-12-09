@@ -18729,19 +18729,10 @@ renderSimilarMoviesHTML(page) +
     '</div>' +
     '<footer style="font-size:.6rem;color:rgba(255,255,255,.15);text-align:center;padding:2rem;border-top:0.5px solid rgba(255,255,255,.05);margin-top:2rem">Box Office India · All figures approximate · Data through April 2026</footer>';
 
-   document.body.appendChild(div);
-  loadSimilarMoviePosters(div);
-
-    '</div>' +
-    '<footer style="font-size:.6rem;color:rgba(255,255,255,.15);text-align:center;padding:2rem;border-top:0.5px solid rgba(255,255,255,.05);margin-top:2rem">Box Office India · All figures approximate · Data through April 2026</footer>';
-
-   document.body.appendChild(div);
+     document.body.appendChild(div);
   mountFilmPagePresentation(div, page);
   loadSimilarMoviePosters(div);
   mountFilmLanguageBreakdown(div, page);
-  window._lastPage = document.querySelector('.page.active');
-   rememberFilmRoute(key);
-  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   window._lastPage = document.querySelector('.page.active');
    rememberFilmRoute(key);
   document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
