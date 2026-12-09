@@ -283,7 +283,7 @@ def main():
 
                 known_urls.add(url)
 
-        except (OSError, ValueError, TypeError, AttributeError) as error:
+    except (OSError, ValueError, TypeError, AttributeError) as error:
         print("Could not read snapshot candidates:", str(error))
             # Find older films that already have an unambiguous title and year
     # in the site's existing film data.
@@ -297,7 +297,7 @@ def main():
 
             candidates = []
 
-                     for film in totals_data.get("films", []):
+            for film in totals_data.get("films", []):
                 if not isinstance(film, dict):
                     continue
 
