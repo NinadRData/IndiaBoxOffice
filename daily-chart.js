@@ -254,6 +254,28 @@
         languageLabel.hidden = !(releases.size || versions.size);
       }
 
+            var drawCalendar = window.makeBoxOfficeCalendar(select, dateLabel, 1, function (date) {
+        var language = languageSelect.value;
+
+        return films.flatMap(function (record) {
+          var film = record.film;
+          if (language.indexOf('release:') === 0 &&
+              releaseLanguage(film) !== language.slice(8)) return [];
+
+          var report = film.days.find(function (day) {
+            return day && day.date === date;
+          });
+          var amount = netFor(report, language);
+
+          return amount === null ? [] : [{
+            key: film.url,
+            title: film.title,
+            amount: amount,
+            complete: true
+          }];
+        });
+      });
+
       function render() {
         var selected = select.value;
         var language = languageSelect.value;
@@ -328,9 +350,16 @@
           });
         });
 
-        entries.sort(function (a, b) {
+               entries.sort(function (a, b) {
           return b.daily - a.daily;
         });
+
+        drawCalendar();
+        window.setDataBackdrop('daily', entries.filter(function (entry) {
+          return entry.daily > 0;
+        }).slice(0, 3).map(function (entry) {
+          return entry.film;
+        }));
 
         detail.textContent =
           displayDate(selected) +
