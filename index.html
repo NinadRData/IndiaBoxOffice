@@ -2842,6 +2842,429 @@ body.light #page-main .home-topten .pcard-amt { color: rgba(255,255,255,.56) !im
 }
 </style>
 <link rel="stylesheet" href="site-ui.css?v=1">
+<style>
+.data-calendar-original { display: none !important; }
+.data-calendar { margin: .8rem 0 1rem; }
+
+.data-calendar-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: .65rem;
+}
+
+.data-calendar-toolbar :is(button, input) {
+  padding: .45rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--bg2);
+  font: inherit;
+  font-size: .8rem;
+}
+
+.data-calendar-toolbar button { cursor: pointer; }
+.data-calendar-toolbar button:disabled { opacity: .45; cursor: default; }
+
+.data-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(7.5rem, 1fr));
+  gap: .55rem;
+  overflow-x: auto;
+  padding: .15rem .15rem .5rem;
+  scroll-snap-type: x proximity;
+}
+
+.data-calendar-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
+  min-height: 8rem;
+  padding: .7rem .45rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg2);
+  color: var(--text);
+  text-align: center;
+  font: inherit;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.data-calendar-card:not(:disabled):hover { border-color: #7a9c86; }
+
+.data-calendar-card[aria-pressed="true"] {
+  border-color: #57a875;
+  background: #10261a;
+  color: #f4faf6;
+}
+
+body.light .data-calendar-card[aria-pressed="true"] {
+  border-color: #398356;
+  background: #e2f1e6;
+  color: #163521;
+}
+
+.data-calendar-card:disabled { opacity: .48; cursor: default; }
+
+.data-calendar :is(button, input):focus-visible,
+#yearly-data-view #yr-tabs .lf:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.data-calendar-day, .data-calendar-leader, .data-calendar-hint {
+  color: var(--text-dim);
+  font-size: .76rem;
+}
+
+.data-calendar-card[aria-pressed="true"] :is(.data-calendar-day, .data-calendar-leader) {
+  color: inherit;
+  opacity: .82;
+}
+
+.data-calendar-date { font-size: .86rem; font-weight: 700; }
+.data-calendar-card strong { margin-top: .2rem; font-size: 1.05rem; }
+.data-calendar-hint { margin-top: .28rem; }
+.data-calendar-leader { line-height: 1.25; overflow-wrap: anywhere; }
+.data-calendar-card .period-up { color: #71c795; font-size: .79rem; }
+.data-calendar-card .period-down { color: #ef8f82; font-size: .79rem; }
+body.light .data-calendar-card .period-up { color: #166534; }
+body.light .data-calendar-card .period-down { color: #a12b22; }
+
+.data-page > header { position: relative; isolation: isolate; overflow: hidden; }
+.data-page > header h1 { position: relative; z-index: 2; }
+
+.data-page > header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, #10171bec, #10171b54);
+  pointer-events: none;
+}
+
+.data-art-frame {
+  position: absolute;
+  inset: 0;
+  background-position: center 34%;
+  background-size: cover;
+  opacity: 0;
+  transition: opacity 850ms ease;
+  pointer-events: none;
+}
+
+.data-art-frame.active-frame { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .data-art-frame { transition: none; }
+}
+
+#yearly-data-view #yr-tabs { gap: .55rem !important; }
+
+#yearly-data-view #yr-tabs .lf {
+  min-width: 4.25rem;
+  min-height: 2.75rem;
+  padding: .55rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg2);
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+
+#yearly-data-view #yr-tabs .lf.on {
+  background: #edc661;
+  border-color: #edc661;
+  color: #241b0a;
+}
+</style>
+
+<script>
+(function () {
+  var dayMs = 86400000;
+
+  function shift(day, offset) {
+    return new Date(Date.parse(day + 'T12:00:00Z') + offset * dayMs)
+      .toISOString().slice(0, 10);
+  }
+
+  function friday(day) {
+    var weekday = new Date(day + 'T12:00:00Z').getUTCDay();
+    return shift(day, -((weekday + 2) % 7));
+  }
+
+  function dateText(day, options) {
+    return new Date(day + 'T12:00:00Z').toLocaleDateString(
+      'en-IN', Object.assign({ timeZone: 'UTC' }, options)
+    );
+  }
+
+  function element(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function comparePeriods(current, previous) {
+    var earlier = new Map(previous.filter(function (row) {
+      return row.complete;
+    }).map(function (row) { return [row.key, row.amount]; }));
+    var before = 0;
+    var after = 0;
+
+    current.forEach(function (row) {
+      if (!row.complete || !earlier.has(row.key)) return;
+      before += earlier.get(row.key);
+      after += row.amount;
+    });
+
+    return before > 0 ? Math.round((after / before - 1) * 1000) / 10 : null;
+  }
+
+  window.makeBoxOfficeCalendar = function (select, anchor, step, readRows) {
+    var dates = Array.from(select.options, function (option) {
+      return option.value;
+    }).filter(function (day) {
+      return /^\d{4}-\d{2}-\d{2}$/.test(day);
+    }).sort();
+
+    if (!dates.length) return function () {};
+
+    var available = new Set(dates);
+    var first = dates[0];
+    var last = dates[dates.length - 1];
+    var weekend = step === 7;
+    var firstStart = weekend ? first : friday(first);
+    var lastStart = weekend ? shift(last, -42) : friday(last);
+    if (lastStart < firstStart) lastStart = firstStart;
+
+    var calendar = element('section', 'data-calendar');
+    calendar.setAttribute('aria-label', weekend ? 'Choose a weekend' : 'Choose a report date');
+
+    var toolbar = element('div', 'data-calendar-toolbar');
+    var previous = element('button', '', '← Earlier');
+    var next = element('button', '', 'Later →');
+    previous.type = next.type = 'button';
+
+    var jump = element('input');
+    jump.type = 'date';
+    jump.min = first;
+    jump.max = weekend ? shift(last, 6) : last;
+    jump.setAttribute('aria-label', 'Jump to a date');
+    toolbar.append(previous, jump, next);
+
+    var cards = element('div', 'data-calendar-grid');
+    var hint = element('p', 'data-calendar-hint', weekend
+      ? 'Reported India net. Changes use films with complete figures for both weekends.'
+      : 'Reported India net. Changes use films with figures on both days.');
+
+    calendar.append(toolbar, cards, hint);
+    anchor.before(calendar);
+    select.classList.add('data-calendar-original');
+    anchor.classList.add('data-calendar-original');
+
+    var start = lastStart;
+
+    function draw(keepWindow) {
+      if (!keepWindow && (select.value < start || select.value > shift(start, 6 * step))) {
+        start = weekend ? shift(select.value, -42) : friday(select.value);
+      }
+
+      start = [firstStart, start, lastStart].sort()[1];
+      previous.disabled = start <= firstStart;
+      next.disabled = start >= lastStart;
+
+      var focused = document.activeElement;
+      var focusedDay = cards.contains(focused) ? focused.dataset.date : '';
+
+      cards.replaceChildren();
+      var summaries = new Map();
+
+      function summary(day) {
+        if (!summaries.has(day)) {
+          summaries.set(day, available.has(day) ? readRows(day) : []);
+        }
+        return summaries.get(day);
+      }
+
+      for (var i = 0; i < 7; i++) {
+        var day = shift(start, i * step);
+        var rows = summary(day);
+        var card = element('button', 'data-calendar-card');
+        card.type = 'button';
+        card.dataset.date = day;
+        card.setAttribute('aria-pressed', String(day === select.value));
+        card.disabled = !available.has(day);
+
+        var label = weekend
+          ? dateText(day, { day: 'numeric', month: 'short' }) + ' – ' +
+            dateText(shift(day, 2), { day: 'numeric', month: 'short' })
+          : dateText(day, { day: 'numeric', month: 'short' });
+
+        card.append(
+          element('span', 'data-calendar-day',
+            weekend ? 'Fri–Sun' : dateText(day, { weekday: 'short' })),
+          element('span', 'data-calendar-date', label)
+        );
+
+        if (rows.length) {
+          var total = rows.reduce(function (sum, row) { return sum + row.amount; }, 0);
+          var leader = rows.reduce(function (top, row) {
+            return row.amount > top.amount ? row : top;
+          });
+          var change = comparePeriods(rows, summary(shift(day, -step)));
+
+          card.append(element('strong', '', '₹' +
+            total.toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' Cr'));
+
+          if (change != null) {
+            card.append(element('span', change < 0 ? 'period-down' : 'period-up',
+              (change > 0 ? '+' : '') + change + '%'));
+          }
+
+          card.append(element('span', 'data-calendar-leader', leader.title));
+        } else {
+          card.append(element('strong', '', '—'));
+        }
+
+        card.addEventListener('click', function (event) {
+          select.value = event.currentTarget.dataset.date;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+
+        cards.append(card);
+        if (day === focusedDay && !card.disabled) card.focus({ preventScroll: true });
+      }
+    }
+
+    previous.addEventListener('click', function () {
+      start = shift(start, -7 * step);
+      draw(true);
+    });
+
+    next.addEventListener('click', function () {
+      start = shift(start, 7 * step);
+      draw(true);
+    });
+
+    jump.addEventListener('change', function () {
+      if (!jump.value || !jump.checkValidity()) return;
+      var day = weekend ? friday(jump.value) : jump.value;
+      start = weekend ? shift(day, -42) : friday(day);
+
+      if (available.has(day)) {
+        select.value = day;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+
+      draw(true);
+    });
+
+    return function () { draw(false); };
+  };
+
+  var artwork = Object.create(null);
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function paint(state, url) {
+    if (!url || url === state.shown) return;
+    state.shown = url;
+    var header = state.page.querySelector('header');
+
+    if (!state.frames) {
+      state.frames = [element('span', 'data-art-frame'), element('span', 'data-art-frame')];
+      state.frames.forEach(function (frame) {
+        frame.setAttribute('aria-hidden', 'true');
+        header.prepend(frame);
+      });
+    }
+
+    var next = state.frame === 0 ? 1 : 0;
+    state.frames[next].style.backgroundImage = 'url("' + url + '")';
+    state.frames[next].classList.add('active-frame');
+    if (state.frame != null) state.frames[state.frame].classList.remove('active-frame');
+    state.frame = next;
+  }
+
+  function showArtwork(kind, rotate) {
+    var state = artwork[kind];
+    var page = document.getElementById('page-data-' + kind);
+    if (!state || !page || !page.classList.contains('active') || document.hidden) return;
+
+    state.page = page;
+
+    if (!state.urls && !state.loading && typeof tmdbSearch === 'function') {
+      state.loading = true;
+
+      Promise.all(state.films.map(function (film) {
+        return new Promise(function (resolve) {
+          tmdbSearch(film.title, film.year, function (result) {
+            var url = result && (result.backdrop || result.poster);
+            if (!/^https:\/\/image\.tmdb\.org\/t\/p\/[A-Za-z0-9_./-]+$/.test(url || '')) {
+              resolve(null);
+              return;
+            }
+
+            var image = new Image();
+            image.onload = function () { resolve(url); };
+            image.onerror = function () { resolve(null); };
+            image.src = url;
+          });
+        });
+      })).then(function (urls) {
+        if (artwork[kind] !== state) return;
+        state.urls = Array.from(new Set(urls.filter(Boolean)));
+        showArtwork(kind, false);
+      });
+    }
+
+    if (!state.urls || !state.urls.length) return;
+
+    if (rotate && !reduceMotion.matches && state.urls.length > 1) {
+      state.position = (state.position + 1) % state.urls.length;
+    }
+
+    paint(state, state.urls[state.position]);
+  }
+
+  window.setDataBackdrop = function (kind, films) {
+    var picks = films.filter(function (film) { return film && film.title; }).slice(0, 3);
+    var signature = picks.map(function (film) { return film.title + '|' + film.year; }).join(';');
+    var previous = artwork[kind];
+    if (previous && previous.signature === signature) return;
+
+    var frames = previous && previous.frames;
+    if (frames) frames.forEach(function (frame) { frame.classList.remove('active-frame'); });
+
+    artwork[kind] = { films: picks, signature: signature, position: 0, frames: frames };
+    showArtwork(kind, false);
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var kinds = ['daily', 'weekend', 'yearly'];
+    var observer = new MutationObserver(function () {
+      kinds.forEach(function (kind) { showArtwork(kind, false); });
+    });
+
+    kinds.forEach(function (kind) {
+      var page = document.getElementById('page-data-' + kind);
+      if (page) observer.observe(page, { attributes: true, attributeFilter: ['class'] });
+      showArtwork(kind, false);
+    });
+
+    window.setInterval(function () {
+      kinds.forEach(function (kind) { showArtwork(kind, true); });
+    }, 8500);
+  });
+})();
+</script>
 </head>
 <body>
 
