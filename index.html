@@ -3260,11 +3260,14 @@ body.light .data-calendar-card .period-down { color: #a12b22; }
     });
 
     window.setInterval(function () {
-      kinds.forEach(function (kind) { showArtwork(kind, true); });
+            kinds.forEach(function (kind) { showArtwork(kind, true); });
     }, 8500);
   });
 })();
 </script>
+<link rel="stylesheet" href="site-foundation.css?v=1">
+<script src="film-catalog.js?v=1"></script>
+<script src="film-page-ui.js?v=1"></script>
 </head>
 <body>
 
@@ -5898,12 +5901,15 @@ function openHomeWeekendTable() {
               onclick="changeYrPage(-1)">← Previous</button>
       <span id="yr-page-status" aria-live="polite"
             style="display:inline-block;padding:0 .75rem"></span>
-      <button type="button" class="lf" id="yr-next"
+           <button type="button" class="lf" id="yr-next"
               onclick="changeYrPage(1)">Next →</button>
     </nav>
     <div style="font-size:.65rem;color:rgba(255,255,255,.2);padding:.75rem 8px 2rem;border-top:0.5px solid rgba(255,255,255,.06);margin-top:4px">* Figures are approximate. India Net = domestic theatrical nett. Worldwide includes overseas gross.</div>
    </section>
-  <footer>Box Office India · All figures approximate · Data through April 2026</footer>
+  <details class="data-health"><summary>Data updates and checks</summary>
+    <div id="catalog-health" role="status">Checking feeds…</div>
+  </details>
+  <footer>Box Office India · Collection figures are estimates</footer>
 </div>
 
 <!-- ═══════════ PAGE: TOP GROSSERS ═══════════ -->
@@ -18000,6 +18006,7 @@ renderSimilarMoviesHTML(p) +
     '<footer style="font-size:.6rem;color:rgba(255,255,255,.15);text-align:center;padding:2rem;border-top:0.5px solid rgba(255,255,255,.05);margin-top:1rem">Box Office India · Predictions are model estimates only · Data through April 2026</footer>';
 
     document.body.appendChild(div);
+  mountFilmPagePresentation(div, p);
   loadSimilarMoviePosters(div);
   mountFilmLanguageBreakdown(div, p);
   document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
@@ -18405,7 +18412,17 @@ renderSimilarMoviesHTML(page) +
 
    document.body.appendChild(div);
   loadSimilarMoviePosters(div);
+
+    '</div>' +
+    '<footer style="font-size:.6rem;color:rgba(255,255,255,.15);text-align:center;padding:2rem;border-top:0.5px solid rgba(255,255,255,.05);margin-top:2rem">Box Office India · All figures approximate · Data through April 2026</footer>';
+
+   document.body.appendChild(div);
+  mountFilmPagePresentation(div, page);
+  loadSimilarMoviePosters(div);
   mountFilmLanguageBreakdown(div, page);
+  window._lastPage = document.querySelector('.page.active');
+   rememberFilmRoute(key);
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   window._lastPage = document.querySelector('.page.active');
    rememberFilmRoute(key);
   document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
@@ -25994,236 +26011,10 @@ window.addEventListener('load', function () {
   }
 });
 </script>
-  <script>
-(function () {
-  function normalizedName(value) {
-    return String(value || '')
-      .toLowerCase()
-      .normalize('NFKD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]/g, '');
-  }
-
-function key(name, year) {
-  var normalized = normalizedName(name);
-
-  // Verified alternate names in the website and Sacnilk feed.
-  var aliases = {
-  '2026:ramayanapart1': 'ramayana',
-  '2026:dhurandhar2therevenge': 'dhurandhar2',
-  '2026:drishyam3theconclusion': 'drishyamtheconclusion',
-  '2025:kantaraalegendchapter1': 'kantarachapter1',
-  '2025:mahavatarnarsimha': 'mahavtarnarsimha',
-  '2026:bhoothbangla': 'bhootbhangla'
-};
-
-  var fullKey = String(year) + ':' + normalized;
-  return aliases[fullKey]
-    ? String(year) + ':' + aliases[fullKey]
-    : fullKey;
-}
-
-  function applyFigures(target, source) {
-    if (Number.isFinite(source.indiaNet)) {
-      target.india = source.indiaNet;
-    }
-    if (Number.isFinite(source.worldwideGross)) {
-      target.ww = source.worldwideGross;
-    }
-  }
-
-   Promise.all([
-    fetch('data/sacnilk.json', { cache: 'no-cache' })
-      .then(function (response) {
-        if (!response.ok) throw new Error('Snapshot unavailable');
-        return response.json();
-      }),
-    fetch('data/discovered.json', { cache: 'no-cache' })
-      .then(function (response) {
-        return response.ok ? response.json() : null;
-      })
-      .catch(function () {
-        return null;
-      })
-  ]).then(function (results) {
-      var data = results[0];
-      var discovery = results[1];
-      if (!Array.isArray(data.films) || !Array.isArray(FILMS)) return;
-
-      var snapshotTime = Date.parse(data.updatedAt || '');
-      var discoveryByUrl = Object.create(null);
-
-      if (discovery && Array.isArray(discovery.films)) {
-        discovery.films.forEach(function (film) {
-          if (!film || typeof film.url !== 'string') return;
-
-          if (Object.prototype.hasOwnProperty.call(discoveryByUrl, film.url)) {
-            discoveryByUrl[film.url] = null;
-          } else {
-            discoveryByUrl[film.url] = film;
-          }
-        });
-      }
-
-      data.films = data.films.map(function (film) {
-        if (!film) return film;
-        var newer = discoveryByUrl[film.url];
-
-        if (!newer || newer.year !== film.year ||
-            !Number.isFinite(snapshotTime) ||
-            !(Date.parse(newer.fetchedAt || '') > snapshotTime) ||
-            !Number.isFinite(newer.worldwideGross) ||
-            newer.worldwideGross <= 0) {
-          return film;
-        }
-
-        return Object.assign({}, film, {
-          worldwideGross: newer.worldwideGross,
-          indiaNet: Number.isFinite(newer.indiaNet) && newer.indiaNet >= 0
-            ? newer.indiaNet
-            : film.indiaNet
-        });
-      });
-
-      var sourceByKey = {};
-      var sourceCounts = {};
-      var databaseCounts = {};
-
-      data.films.forEach(function (film) {
-        if ((!Number.isInteger(film.year) || film.year < 2025) ||
-            typeof film.title !== 'string' ||
-            !Number.isFinite(film.indiaNet)) return;
-
-        var k = key(film.title, film.year);
-        sourceCounts[k] = (sourceCounts[k] || 0) + 1;
-        sourceByKey[k] = film;
-      });
-
-      FILMS.forEach(function (film) {
-        if (!film || !film.n ||
-            (!Number.isInteger(film.y) || film.y < 2025)) return;
-
-        var k = key(film.n, film.y);
-        databaseCounts[k] = (databaseCounts[k] || 0) + 1;
-      });
-
-      var matched = {};
-
-      FILMS.forEach(function (film) {
-        if (!film || !film.n) return;
-
-        var k = key(film.n, film.y);
-        if (sourceCounts[k] !== 1 || databaseCounts[k] !== 1) return;
-
-        applyFigures(film, sourceByKey[k]);
-        matched[k] = sourceByKey[k];
-      });
-      // Add feed films that are not already in the film database.
-      data.films.forEach(function (film) {
-        if ((!Number.isInteger(film.year) || film.year < 2025) ||
-            typeof film.title !== 'string' ||
-            !Number.isFinite(film.indiaNet)) return;
-
-        var k = key(film.title, film.year);
-
-        // Skip duplicates or ambiguous exact matches.
-        if (sourceCounts[k] !== 1 || databaseCounts[k]) return;
-
-        var incomingName = normalizedName(film.title);
-
-        // A longer or shorter version of an existing title may be the
-        // same film. Skip it until an alias can be checked.
-        var possibleDuplicate = FILMS.some(function (existing) {
-          if (!existing || existing.y !== film.year || !existing.n) {
-            return false;
-          }
-
-          var existingName = normalizedName(existing.n);
-          return incomingName.length >= 5 &&
-            existingName.length >= 5 &&
-            (incomingName.indexOf(existingName) === 0 ||
-             existingName.indexOf(incomingName) === 0);
-        });
-
-        if (possibleDuplicate) {
-          console.warn('Possible duplicate; not added:', film.title);
-          return;
-        }
-
-        FILMS.push({
-          n: film.title,
-          y: film.year,
-          l: '—',
-          india: film.indiaNet,
-          ww: Number.isFinite(film.worldwideGross)
-            ? film.worldwideGross
-            : null,
-          ow: null,
-          studio: null,
-          sourceUrl: film.url
-        });
-
-        databaseCounts[k] = 1;
-        matched[k] = film;
-      });
-      if (typeof YR_DATA !== 'undefined') {
-Object.keys(YR_DATA)
-  .filter(function (year) {
-    return Number(year) >= 2025;
-  })
-  .forEach(function (year) {
-    var rows = YR_DATA[String(year)] || [];
-          rows.forEach(function (film) {
-            var source = matched[key(film.n, year)];
-            if (source) applyFigures(film, source);
-          });
-        });
-      }
-
-      if (typeof FILM_PAGES !== 'undefined') {
-        Object.keys(FILM_PAGES).forEach(function (pageKey) {
-          var page = FILM_PAGES[pageKey];
-          if (!page || !page.title || !page.year) return;
-
-          var source = matched[key(page.title, page.year)];
-          if (!source) return;
-
-          applyFigures(page, source);
-
-          if (page.prediction && page.prediction.actuals) {
-            page.prediction.actuals.running_total = source.indiaNet;
-            if (Number.isFinite(source.worldwideGross)) {
-              page.prediction.actuals.running_ww = source.worldwideGross;
-            }
-          }
-        });
-      }
-
-    if (typeof renderAction === 'function') {
-  renderAction();
-}
-      if (typeof renderTG === 'function') {
-  renderTG();
-}
-           _lookupPool = null;
-      renderYrTable();
-      document.dispatchEvent(new Event('opening-weekend-data-ready'));
-      console.log(
-        'Sacnilk database sync:',
-        Object.keys(matched).length,
-        'films matched; snapshot fetched',
-        data.updatedAt
-      );
-    })
-    .catch(function (error) {
-      console.warn('Sacnilk database sync unavailable:', error);
-    });
-})();
-</script>
-</script>
 <script>
   (function () {
   'use strict';
+
 
   function make(tag, className, content) {
     var element = document.createElement(tag);
@@ -26383,16 +26174,16 @@ Object.keys(YR_DATA)
     if (!hero || typeof tmdbSearch !== 'function') return;
     if (observer) observer.observe(hero);
     else setArtwork(hero, artwork[id]);
-  });
+   });
 })();
 </script>
 <script src="daily-source.js?v=3" defer></script>
 <script src="tracker.js?v=7" defer></script>
-<script src="daily-page-sync.js?v=5" defer></script>
+<script src="daily-page-sync.js?v=6" defer></script>
 <script src="sourced-history-conflicts.js?v=1" defer></script>
   <script src="forecast-source-dates.js?v=1" defer></script>
     <script src="auto-pages.js?v=11" defer></script>
-  <script src="worldwide-sync.js?v=4" defer></script>
+  <script src="worldwide-sync.js?v=5" defer></script>
  <script src="daily-chart.js?v=5" defer></script>
   <script>
 (function () {
@@ -27225,556 +27016,8 @@ body.light #page-topgrossers #tg-china-note {
   color:#40535b !important;
 }
 </style>
-<script>
-(function () {
-  'use strict';
 
-  var aliases = {
-    '2026:ramayana':'ramayanapart1',
-    '2026:bhoothbangla':'bhootbhangla',
-    '2026:dhurandhar2therevenge':'dhurandhar2',
-    '2026:drishyam3theconclusion':'drishyamtheconclusion',
-    '2025:kantaraalegendchapter1':'kantarachapter1',
-    '2025:mahavatarnarsimha':'mahavtarnarsimha'
-  };
-
-  var documents = null;
-
-  function identity(title, year) {
-    var name = String(title || '')
-      .toLowerCase()
-      .normalize('NFKD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]/g, '');
-
-    var key = String(year) + ':' + name;
-
-    return String(year) + ':' + (aliases[key] || name);
-  }
-
-  function parseDate(value) {
-    if (
-      typeof value !== 'string' ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(value)
-    ) return null;
-
-    var date = new Date(value + 'T00:00:00Z');
-
-    return (
-      Number.isFinite(date.getTime()) &&
-      date.toISOString().slice(0, 10) === value
-    ) ? date : null;
-  }
-
-  function opening(film) {
-    if (!film || !Array.isArray(film.days)) return null;
-
-    var dayOne = film.days.filter(function (day) {
-      return day && day.day === 1;
-    });
-
-    if (dayOne.length !== 1) return null;
-
-    var release = parseDate(dayOne[0].date);
-
-    if (
-      !release ||
-      (film.release && film.release !== dayOne[0].date)
-    ) return null;
-
-    var weekday = release.getUTCDay();
-
-    // Saturday and Sunday belong to the weekend that began
-    // on the preceding Friday. Earlier releases use the next Friday.
-    var offset = weekday === 6
-      ? -1
-      : weekday === 0
-        ? -2
-        : 5 - weekday;
-
-    var start = new Date(
-      release.getTime() + offset * 86400000
-    );
-
-    var dates = [0, 1, 2].map(function (index) {
-      return new Date(
-        start.getTime() + index * 86400000
-      ).toISOString().slice(0, 10);
-    });
-
-    var sum = 0;
-
-    for (var i = 0; i < dates.length; i++) {
-      var matches = film.days.filter(function (day) {
-        return day && day.date === dates[i];
-      });
-
-      // Do not calculate with a missing or duplicate date.
-      if (matches.length !== 1) return null;
-
-      var row = matches[0];
-
-      var expectedDay = Math.round(
-        (parseDate(row.date) - release) / 86400000
-      ) + 1;
-
-      if (
-        !Number.isInteger(row.day) ||
-        row.day !== expectedDay ||
-        !Number.isFinite(row.indiaNet) ||
-        row.indiaNet < 0
-      ) return null;
-
-      sum += row.indiaNet;
-    }
-
-    return Math.round(sum * 100) / 100;
-  }
-
-  function sync() {
-    if (
-      !documents ||
-      typeof FILMS === 'undefined' ||
-      !Array.isArray(FILMS) ||
-      typeof FILM_PAGES === 'undefined'
-    ) return;
-
-    var byUrl = Object.create(null);
-
-    documents.forEach(function (doc) {
-      if (!doc || !Array.isArray(doc.films)) return;
-
-      doc.films.forEach(function (film) {
-        if (
-          !film ||
-          typeof film.title !== 'string' ||
-          !Number.isInteger(film.year) ||
-          !/^https:\/\/www\.sacnilk\.com\/movie\/[A-Za-z0-9_-]+$/.test(
-            film.url || ''
-          )
-        ) return;
-
-        var time = Date.parse(
-          film.fetchedAt || doc.updatedAt || ''
-        );
-
-        if (!Number.isFinite(time)) return;
-
-        if (!byUrl[film.url] || time > byUrl[film.url].time) {
-          byUrl[film.url] = {
-            film:film,
-            time:time
-          };
-        }
-      });
-    });
-
-    var records = Object.keys(byUrl).map(function (url) {
-      return byUrl[url].film;
-    });
-
-    var counts = Object.create(null);
-
-    records.forEach(function (film) {
-      var key = identity(film.title, film.year);
-      counts[key] = (counts[key] || 0) + 1;
-    });
-
-    var pages = Object.keys(FILM_PAGES)
-      .map(function (key) {
-        return FILM_PAGES[key];
-      })
-      .filter(function (page, index, all) {
-        return page && all.indexOf(page) === index;
-      });
-
-    var changedPages = [];
-    var changed = 0;
-
-    records.forEach(function (film) {
-      var key = identity(film.title, film.year);
-      var value = opening(film);
-
-      if (counts[key] !== 1 || value == null) return;
-
-      var master = FILMS.filter(function (item) {
-        return (
-          item &&
-          item.y === film.year &&
-          identity(item.n, item.y) === key
-        );
-      });
-
-      var matched = pages.filter(function (page) {
-        return (
-          page.year === film.year &&
-          identity(page.title, page.year) === key
-        );
-      });
-
-      // Do not guess when more than one entry matches.
-      if (master.length > 1 || matched.length > 1) return;
-
-      function compatible(item) {
-        var url = item && (item.sacnilkUrl || item.sourceUrl);
-        return !url || url === film.url;
-      }
-
-      if (
-        (master[0] && !compatible(master[0])) ||
-        (matched[0] && !compatible(matched[0]))
-      ) return;
-
-      if (master[0] && master[0].ow !== value) {
-        master[0].ow = value;
-        changed++;
-      }
-
-      if (matched[0]) {
-        var page = matched[0];
-        var pageChanged = page.ow !== value;
-
-        if (pageChanged) {
-          page.ow = value;
-          changed++;
-        }
-
-        var actuals = page.prediction && page.prediction.actuals;
-
-        if (actuals && actuals.ow !== value) {
-          actuals.ow = value;
-          pageChanged = true;
-          changed++;
-        }
-
-        if (pageChanged) changedPages.push(page);
-      }
-    });
-
-    if (!changed) return;
-
-      if (typeof renderYrTable === 'function') renderYrTable();
-    if (typeof renderTG === 'function') renderTG();
-    renderOWRecords();
-
-    changedPages.forEach(function (page) {
-      var root = document.getElementById('page-film-' + page.key);
-
-      if (!root || !root.classList.contains('active')) return;
-
-      var scroll = window.scrollY;
-
-      if (
-        page.prediction &&
-        typeof showFilmPageWithPredictions === 'function'
-      ) {
-        showFilmPageWithPredictions(page.key);
-      } else if (typeof showFilmPage === 'function') {
-        showFilmPage(page.key);
-      }
-
-      window.scrollTo(0, scroll);
-    });
-  }
-
-  function load(path) {
-    return fetch(path, {cache:'no-cache'})
-      .then(function (response) {
-        if (!response.ok) throw new Error(path);
-        return response.json();
-      })
-      .catch(function () {
-        return null;
-      });
-  }
-
-  document.addEventListener(
-    'opening-weekend-data-ready',
-    sync
-  );
-
-  Promise.all([
-    load('data/tracker.json'),
-    load('data/discovered.json')
-  ]).then(function (result) {
-    documents = result;
-    sync();
-  });
-})();
-</script>
-  <script>
-(function () {
-  'use strict';
-
-  var docs = null;
-
-  var aliases = {
-    '2026:ramayana':'ramayanapart1',
-    '2026:bhoothbangla':'bhootbhangla',
-    '2026:dhurandhar2therevenge':'dhurandhar2',
-    '2026:drishyam3theconclusion':'drishyamtheconclusion',
-    '2025:kantaraalegendchapter1':'kantarachapter1',
-    '2025:mahavatarnarsimha':'mahavtarnarsimha'
-  };
-
-  function identity(title, year) {
-    var name = String(title || '')
-      .toLowerCase()
-      .normalize('NFKD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]/g, '');
-
-    var key = String(year) + ':' + name;
-
-    return String(year) + ':' + (aliases[key] || name);
-  }
-
-  function sync() {
-    if (
-      !docs ||
-      typeof FILMS === 'undefined' ||
-      !Array.isArray(FILMS) ||
-      typeof FILM_PAGES === 'undefined'
-    ) return;
-
-    var sources = Object.create(null);
-
-    docs.forEach(function (doc, index) {
-      if (!doc || !Array.isArray(doc.films)) return;
-
-      doc.films.forEach(function (film) {
-        if (
-          !film ||
-          typeof film.title !== 'string' ||
-          !Number.isInteger(film.year) ||
-          film.year < 2025 ||
-          !/^https:\/\/www\.sacnilk\.com\/movie\/[A-Za-z0-9_-]+$/.test(
-            film.url || ''
-          )
-        ) return;
-
-        /*
-         * Tracker totals are copied from the snapshot.
-         * Use the snapshot timestamp for those figures.
-         */
-        var stamp = index === 1
-          ? doc.snapshotUpdatedAt
-          : (film.fetchedAt || doc.updatedAt);
-
-        var time = Date.parse(stamp || '');
-
-        if (!Number.isFinite(time)) return;
-
-        var record = sources[film.url];
-
-        if (!record) {
-          record = {
-            title:film.title,
-            year:film.year,
-            url:film.url,
-            fields:Object.create(null)
-          };
-
-          sources[film.url] = record;
-        }
-
-        if (
-          record.year !== film.year ||
-          identity(record.title, record.year) !==
-            identity(film.title, film.year)
-        ) {
-          record.conflict = true;
-          return;
-        }
-
-        ['indiaNet', 'worldwideGross'].forEach(function (field) {
-          var value = film[field];
-
-          if (!Number.isFinite(value) || value < 0) return;
-
-          if (
-            !record.fields[field] ||
-            time > record.fields[field].time
-          ) {
-            record.fields[field] = {
-              value:value,
-              time:time
-            };
-          }
-        });
-      });
-    });
-
-    var records = Object.keys(sources)
-      .map(function (url) {
-        return sources[url];
-      })
-      .filter(function (film) {
-        return !film.conflict;
-      });
-
-    var counts = Object.create(null);
-
-    records.forEach(function (film) {
-      var key = identity(film.title, film.year);
-      counts[key] = (counts[key] || 0) + 1;
-    });
-
-    var pages = Object.keys(FILM_PAGES)
-      .map(function (key) {
-        return FILM_PAGES[key];
-      })
-      .filter(function (page, index, all) {
-        return (
-          page &&
-          page.key &&
-          page.title &&
-          all.indexOf(page) === index
-        );
-      });
-
-    var changed = 0;
-    var changedPages = [];
-
-    records.forEach(function (film) {
-      var key = identity(film.title, film.year);
-
-      if (counts[key] !== 1) return;
-
-      var masters = FILMS.filter(function (item) {
-        return (
-          item &&
-          item.y === film.year &&
-          identity(item.n, item.y) === key
-        );
-      });
-
-      var matches = pages.filter(function (page) {
-        return (
-          page.year === film.year &&
-          identity(page.title, page.year) === key
-        );
-      });
-
-      // Avoid changing an ambiguous match.
-      if (masters.length > 1 || matches.length > 1) return;
-
-      function compatible(item) {
-        var url = item && (
-          item.sacnilkUrl || item.sourceUrl
-        );
-
-        return !url || url === film.url;
-      }
-
-      if (
-        (masters[0] && !compatible(masters[0])) ||
-        (matches[0] && !compatible(matches[0]))
-      ) return;
-
-      var master = masters[0];
-      var page = matches[0];
-      var pageChanged = false;
-
-      [
-        ['indiaNet', 'india'],
-        ['worldwideGross', 'ww']
-      ].forEach(function (pair) {
-        var field = film.fields[pair[0]];
-
-        if (!field) return;
-
-        if (master && master[pair[1]] !== field.value) {
-          master[pair[1]] = field.value;
-          changed++;
-        }
-
-        if (page && page[pair[1]] !== field.value) {
-          page[pair[1]] = field.value;
-          pageChanged = true;
-          changed++;
-        }
-
-        var actuals = page &&
-          page.prediction &&
-          page.prediction.actuals;
-
-        var actualKey = pair[0] === 'indiaNet'
-          ? 'running_total'
-          : 'running_ww';
-
-        if (actuals && actuals[actualKey] !== field.value) {
-          actuals[actualKey] = field.value;
-          pageChanged = true;
-          changed++;
-        }
-      });
-
-      if (pageChanged) changedPages.push(page);
-    });
-
-    if (!changed) return;
-
-    if (typeof _lookupPool !== 'undefined') {
-      _lookupPool = null;
-    }
-
-    if (typeof renderYrTable === 'function') renderYrTable();
-    if (typeof renderTG === 'function') renderTG();
-    if (typeof renderAction === 'function') renderAction();
-    if (typeof renderTraj === 'function') renderTraj();
-
-       renderPeopleGrossRecords();
-
-    // Refresh a film page if the visitor already has it open.
-    changedPages.forEach(function (page) {
-      var root = document.getElementById(
-        'page-film-' + page.key
-      );
-
-      if (!root || !root.classList.contains('active')) return;
-
-      var scroll = window.scrollY;
-
-      if (
-        page.prediction &&
-        typeof showFilmPageWithPredictions === 'function'
-      ) {
-        showFilmPageWithPredictions(page.key);
-      } else if (typeof showFilmPage === 'function') {
-        showFilmPage(page.key);
-      }
-
-      window.scrollTo(0, scroll);
-    });
-  }
-
-  function load(path) {
-    return fetch(path, {cache:'no-cache'})
-      .then(function (response) {
-        if (!response.ok) throw new Error(path);
-        return response.json();
-      })
-      .catch(function () {
-        return null;
-      });
-  }
-
-  document.addEventListener(
-    'opening-weekend-data-ready',
-    sync
-  );
-
-  Promise.all([
-    load('data/sacnilk.json'),
-    load('data/tracker.json'),
-    load('data/discovered.json')
-  ]).then(function (result) {
-    docs = result;
-    sync();
-  });
-})();
-</script>
+  <script src="catalog-site.js?v=1" defer></script>
 <script src="experimental-live.js?v=15" defer></script>
 <style>
 :root {
