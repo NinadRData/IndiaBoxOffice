@@ -477,6 +477,26 @@
         paginateFilmRows(table, filmRows, 'Daily box office');
       }
 
+            section.readReportSelection = function () {
+        return { date: select.value, language: languageSelect.value };
+      };
+
+      section.restoreReportSelection = function (selection) {
+        var date = Array.from(select.options).find(function (option) {
+          return selection && option.value === selection.date;
+        });
+
+        select.value = (date || select.options[0]).value;
+        refreshLanguages();
+
+        var language = Array.from(languageSelect.options).find(function (option) {
+          return selection && option.value === selection.language;
+        });
+        languageSelect.value = language ? language.value : '';
+
+        render();
+      };
+
       select.addEventListener('change', function () {
         refreshLanguages();
         render();
