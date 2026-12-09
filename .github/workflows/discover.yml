@@ -2,11 +2,12 @@ name: Discover new films
 
 on:
   schedule:
-    - cron: '0 22 * * *'
+    - cron: '0 10,22 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
 
 concurrency:
   group: film-discovery
