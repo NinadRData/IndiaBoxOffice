@@ -1,0 +1,38 @@
+name: Audit box office feeds
+
+on:
+  schedule:
+    - cron: '47 2,8,14,20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feed-health
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check source freshness and coverage
+        run: python feed_health.py
+      - name: Publish status
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/feed-health.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update box office feed health'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Flag feed warnings
+        run: python feed_health.py --check
