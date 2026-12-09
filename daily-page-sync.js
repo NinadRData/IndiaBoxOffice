@@ -170,12 +170,12 @@
         if (!response.ok) throw new Error(path);
         return response.json();
       })
-      .catch(function () {
+            .catch(function () {
         return null;
       });
   }
 
-    Promise.all([
+    window.filmDailySyncReady = Promise.all([
     window.loadDailyFeeds(),
     load('data/historical.json')
   ])
