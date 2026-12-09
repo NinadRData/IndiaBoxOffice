@@ -197,9 +197,12 @@ def parse(html, source):
         "year": source["year"],
         "url": source["url"],
         "release": release,
+        "language": source.get("language"),
         "days": result,
         "fetchedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
     }
+
+
 
 
 def main():
@@ -219,6 +222,23 @@ def main():
         # Begin with the manually verified seed films.
     sources = list(SOURCES)
     known_urls = {film["url"] for film in sources}
+    seed_path = ROOT / "data" / "historical-seeds.json"
+    if seed_path.exists():
+        entries = json.loads(seed_path.read_text(encoding="utf-8"))["films"]
+        for film in entries:
+            if (
+                not isinstance(film, dict)
+                or type(film.get("year")) is not int
+                or not 1888 <= film["year"] <= dt.date.today().year
+                or not isinstance(film.get("title"), str)
+                or not film["title"].strip()
+                or not isinstance(film.get("url"), str)
+                or not re.fullmatch(r"https://www\.sacnilk\.com/movie/[A-Za-z0-9_-]+", film["url"])
+            ):
+                raise ValueError("Invalid verified historical seed")
+            if film["url"] not in known_urls:
+                known_urls.add(film["url"])
+                sources.append(film)
 
     # Discover 2025 films from the existing box-office snapshot.
     snapshot_path = ROOT / "data" / "sacnilk.json"
@@ -263,23 +283,21 @@ def main():
 
                 known_urls.add(url)
 
-    except (OSError, ValueError, TypeError, AttributeError) as error:
+        except (OSError, ValueError, TypeError, AttributeError) as error:
         print("Could not read snapshot candidates:", str(error))
             # Find older films that already have an unambiguous title and year
     # in the site's existing film data.
     totals_path = ROOT / "data" / "historical_totals.json"
-    index_path = ROOT / "index.html"
 
     try:
-        if totals_path.exists() and index_path.exists():
+        if totals_path.exists():
             totals_data = json.loads(
                 totals_path.read_text(encoding="utf-8")
             )
 
-            index_text = index_path.read_text(encoding="utf-8")
             candidates = []
 
-            for film in totals_data.get("films", []):
+                     for film in totals_data.get("films", []):
                 if not isinstance(film, dict):
                     continue
 
@@ -290,7 +308,7 @@ def main():
                 if (
                     not isinstance(title, str)
                     or not title.strip()
-                    or not isinstance(year, int)
+                    or type(year) is not int
                     or not 2021 <= year <= 2024
                     or not isinstance(url, str)
                     or not re.fullmatch(
@@ -300,19 +318,6 @@ def main():
                     or url in known_urls
                     or url in saved
                 ):
-                    continue
-
-                # Match a title followed by its year in the same
-                # simple film object. Skip uncertain or duplicate matches.
-                pattern = (
-                    r"\btitle\s*:\s*([\"'])"
-                    + re.escape(title)
-                    + r"\1[^{}]{0,200}\byear\s*:\s*"
-                    + str(year)
-                    + r"\b"
-                )
-
-                if len(re.findall(pattern, index_text, re.I)) != 1:
                     continue
 
                 candidates.append({
@@ -338,7 +343,7 @@ def main():
                     known_urls.add(film["url"])
 
             print(
-                "Older database matches queued:",
+                "Verified reference films queued:",
                 min(5, len(candidates)),
             )
 
