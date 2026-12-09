@@ -6165,11 +6165,29 @@ function openHomeWeekendTable() {
   <button class="rec-tab" onclick="setRecSection('daily',this)">Daily Records</button>
     </div>
 
-      <label class="records-field" id="rec-actor-search-field">
-      Find an actor
-      <input id="rec-actor-search" type="search" placeholder="Search actors…"
-        oninput="renderFFRecords(); renderBORecords();">
-    </label>
+         <div class="records-field" id="rec-actor-search-field">
+      <label>
+        Find an actor
+        <input id="rec-actor-search" type="search" placeholder="Search actors…"
+          oninput="renderFFRecords(); renderBORecords();">
+      </label>
+
+      <label>
+        Actor industry
+        <select id="rec-actor-industry" onchange="renderFFRecords(); renderBORecords();">
+          <option value="">All industries</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Tamil">Tamil</option>
+          <option value="Telugu">Telugu</option>
+          <option value="Malayalam">Malayalam</option>
+          <option value="Kannada">Kannada</option>
+          <option value="Bengali">Bengali</option>
+          <option value="Marathi">Marathi</option>
+          <option value="Bhojpuri">Bhojpuri</option>
+          <option value="unclassified">Unclassified</option>
+        </select>
+      </label>
+    </div>
 
     <!-- FOOTFALLS SECTION -->
     <div id="rec-sec-footfalls">
@@ -21350,8 +21368,7 @@ function renderFranchiseRecords(){
     }
     return '<div style="border-bottom:0.5px solid rgba(255,255,255,.04)">' +
       '<div class="rec-row" onclick="toggleFranchise(\''+d.name.replace(/'/g,"\\'")+'\');" style="cursor:pointer;border-bottom:none;padding-right:8px">' +
-        '<span class="rec-rank'+(isTop?' t3':'')+'">&#35;'+(i+1)+'</span>' +
-        '<span class="rec-name">'+d.name+'</span>' +
+        '<span class="rec-rank'+(isTop?' t3':'')+'">&#35;'+(d.rank || i+1)+'</span>' +        '<span class="rec-name">'+d.name+'</span>' +
         '<div class="rec-bar-wrap"><div class="rec-bar-bg"><div class="rec-bar-fill" style="width:'+pct+'%;background:'+(isTop?'linear-gradient(90deg,#b38600,var(--gold))':'linear-gradient(90deg,#4d3800,#8a6500)')+'"><span class="rec-bar-lbl">₹'+d.total+' Cr · '+d.count+' film'+(d.count!==1?'s':'')+'</span></div></div></div>' +
         '<span class="rec-count">₹'+d.total+'</span>' +
         '<span style="font-size:.72rem;color:rgba(255,255,255,.3);margin-left:10px;min-width:60px;text-align:right">avg ₹'+avg+'</span>' +   // ★ Average column
@@ -21366,29 +21383,121 @@ var FF_EXCLUDE = {
   '1cr':['Sanjay Dutt','Rana Daggubati','Sunil Dutt','Jackie Shroff','R. Madhavan'],
   '2cr':['Anil Kapoor','Sunil Dutt','Jackie Shroff','Fahadh Faasil','Sanjay Dutt','Rana Daggubati','R. Madhavan'],
   '3cr':['Sanjay Dutt','Rana Daggubati','R. Madhavan','Anil Kapoor','Sunil Dutt','Jackie Shroff'],
-  '4cr':['Sanjay Dutt','Manoj Kumar','Rana Daggubati','Sunil Dutt','Allu Arjun','Rajendra Kumar','Jackie Shroff','R. Madhavan']
+  '4cr':['Sanjay Dutt','Manoj Kumar','Rana Daggubati','Sunil Dutt','Rajendra Kumar','Jackie Shroff','R. Madhavan']
 };
-function recordActorQuery() {
-  var input = document.getElementById('rec-actor-search');
-  return input ? input.value.trim().toLowerCase() : '';
+var milestoneActorsByIndustry = {
+  Hindi: [
+    'Aamir Khan', 'Abhishek Bachchan', 'Ajay Devgn', 'Akshay Kumar',
+    'Amitabh Bachchan', 'Anil Kapoor', 'Anupam Kher', 'Arun Govil',
+    'Ashok Kumar', 'Ayushmann Khurrana', 'Dev Anand', 'Dharmendra',
+    'Dilip Kumar', 'Emraan Hashmi', 'Feroz Khan', 'Govinda',
+    'Hrithik Roshan', 'Irrfan Khan', 'Jackie Shroff', 'Jeetendra',
+    'John Abraham', 'Kamal Haasan', 'Kartik Aaryan', 'Kishore Kumar',
+    'Kumar Gaurav', 'Manoj Kumar', 'Mithun Chakraborty',
+    'Naseeruddin Shah', 'Nawazuddin Siddiqui', 'Pankaj Kapur',
+    'Pankaj Tripathi', 'Paresh Rawal', 'R. Madhavan', 'Raaj Kumar',
+    'Raj Babbar', 'Raj Kapoor', 'Rajendra Kumar', 'Rajesh Khanna',
+    'Rajkummar Rao', 'Ranbir Kapoor', 'Ranveer Singh', 'Ravi Kishan',
+    'Rishi Kapoor', 'Riteish Deshmukh', 'Saif Ali Khan', 'Salman Khan',
+    'Sanjay Dutt', 'Sanjeev Kumar', 'Shahid Kapoor', 'Shah Rukh Khan',
+    'Shammi Kapoor', 'Sharman Joshi', 'Shashi Kapoor', 'Shatrughan Sinha',
+    'Sonu Sood', 'Sridevi', 'Suniel Shetty', 'Sunil Dutt', 'Sunny Deol',
+    'Sushant Singh Rajput', 'Tiger Shroff', 'Varun Dhawan',
+    'Vicky Kaushal', 'Vidya Balan', 'Vinod Khanna', 'Vivek Oberoi', 'Ahaan Pandey'
+  ],
+  Tamil: [
+    'Aadhi Pinisetty', 'Abbas', 'Ajith Kumar', 'Arjun Das', 'Arjun Sarja',
+    'Arvind Swamy', 'Bhagyaraj', 'Delhi Ganesh', 'Fahadh Faasil',
+    'Jayam Ravi', 'Ravi Mohan', 'Kamal Haasan', 'Karthi',
+    'Keerthy Suresh', 'M.G. Ramachandran', 'Meena', 'Nagesh', 'Nassar',
+    'Nithya Menen', 'Prabhu Deva', 'Prakash Raj', 'Prasanna',
+    'R. Madhavan', 'Raghuvaran', 'Rajinikanth', 'Ramya Krishnan',
+    'S. J. Suryah', 'Sai Pallavi', 'Samantha Ruth Prabhu',
+    'Samuthirakani', 'Santhanam', 'Sarath Babu', 'Simran',
+    'Sivaji Ganesan', 'Sridevi', 'Suriya', 'Trisha', 'Vadivelu',
+    'Vijay', 'Vijay Sethupathi', 'Vikram', 'Vivek', 'Yogi Babu'
+  ],
+  Telugu: [
+    'Aadhi Pinisetty', 'Akkineni Nageswara Rao', 'Allu Arjun',
+    'Amala Akkineni', 'Anjali Devi', 'Bhoomika Chawla', 'Brahmanandam',
+    'Chiranjeevi', 'Jagapathi Babu', 'Jaya Prada', 'Jayasudha',
+    'Kaikala Satyanarayana', 'Kamal Haasan', 'Keerthy Suresh',
+    'Kongara Jaggaiah', 'Kota Srinivasa Rao', 'Krishna', 'Mahesh Babu',
+    'Meena', 'Mohan Babu', 'N. T. Rama Rao', 'N. T. Rama Rao Jr.',
+    'Nagarjuna', 'Nagarjuna Akkineni', 'Nandamuri Balakrishna',
+    'Nithya Menen', 'Pawan Kalyan', 'Pooja Hegde', 'Prabhas',
+    'Prakash Raj', 'Rajasekhar', 'Rakul Preet Singh', 'Ram Charan',
+    'Rana Daggubati', 'Ramya Krishnan', 'Ravi Teja', 'Sai Pallavi',
+    'Samantha Ruth Prabhu', 'Sarath Babu', 'Sonu Sood', 'Soundarya',
+    'Sridevi', 'Sunil', 'Tanikella Bharani', 'Tarun', 'Teja Sajja',
+    'Uday Kiran', 'Vanisri', 'Venkatesh Daggubati', 'Vijayashanti'
+  ],
+  Malayalam: [
+    'Fahadh Faasil', 'Kamal Haasan', 'Manju Warrier', 'Meena',
+    'Mohanlal', 'Nithya Menen', 'Prithviraj Sukumaran', 'Urvashi',
+    'Suresh Gopi'
+  ],
+  Kannada: [
+    'Arjun Sarja', 'Prakash Raj', 'Rishab Shetty', 'Saroja Devi B.',
+    'Shiva Rajkumar', 'Soundarya', 'Yash'
+  ],
+  Bengali: ['Biswajit', 'Mala Sinha', 'Mithun Chakraborty', 'Pradeep Kumar'],
+  Marathi: ['Riteish Deshmukh', 'Smita Patil', 'V. Shantaram'],
+  Bhojpuri: ['Ravi Kishan']
+};
+
+function actorIndustryKey(name) {
+  return String(name || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
-function searchMilestoneActors(rows, query) {
-  return rows.map(function (row, index) {
+var milestoneActorIndustries = new Map();
+
+Object.keys(milestoneActorsByIndustry).forEach(function (industry) {
+  milestoneActorsByIndustry[industry].forEach(function (name) {
+    var key = actorIndustryKey(name);
+    if (!milestoneActorIndustries.has(key)) {
+      milestoneActorIndustries.set(key, new Set());
+    }
+    milestoneActorIndustries.get(key).add(industry);
+  });
+});
+
+function recordActorFilters() {
+  var search = document.getElementById('rec-actor-search');
+  var select = document.getElementById('rec-actor-industry');
+  var query = search ? search.value.trim().toLowerCase() : '';
+  var industry = select ? select.value : '';
+
+  return {
+    query: query,
+    industry: industry,
+    active: Boolean(query || industry)
+  };
+}
+
+function filterMilestoneActors(rows, filters) {
+  return rows.filter(function (row) {
+    if (!filters.industry) return true;
+
+    var industries = milestoneActorIndustries.get(actorIndustryKey(row.name));
+    return filters.industry === 'unclassified'
+      ? !industries
+      : Boolean(industries && industries.has(filters.industry));
+  }).map(function (row, index) {
     return Object.assign({}, row, { rank: index + 1 });
   }).filter(function (row) {
-    return row.name.toLowerCase().includes(query);
+    return row.name.toLowerCase().includes(filters.query);
   });
 }
-
 function renderFFRecords(){
   var data = getFFMilestones(curFFTab);
-  var query = recordActorQuery();
+  var filters = recordActorFilters();
   var cutoff = FF_CUTOFFS[curFFTab];
   var excludes = FF_EXCLUDE[curFFTab] || [];
 
-  if (query) {
-    data = searchMilestoneActors(data, query);
+  if (filters.active) {
+    data = filterMilestoneActors(data, filters);
   } else {
     data = data.filter(function (row) { return !excludes.includes(row.name); });
     var idx = data.findIndex(function (row) { return row.name === cutoff; });
@@ -21396,10 +21505,16 @@ function renderFFRecords(){
   }
   var lblMap={'1cr':'10M+ tickets','2cr':'20M+ tickets','3cr':'30M+ tickets','4cr':'40M+ tickets'};
   document.getElementById('rec-chart-lbl').textContent='Films with '+lblMap[curFFTab]+' · By Actor ('+data.length+' actors)';
-  var maxCount=data.length?data[0].count:1;
-  document.getElementById('rec-chart').innerHTML=data.map(function(d,i){
-    var pct=Math.round(d.count/maxCount*100);
-    var isTop=i<3;
+   var chart = document.getElementById('rec-chart');
+  if (!data.length) {
+    chart.innerHTML = '<p class="ff-note">No actors match these filters at this threshold.</p>';
+    return;
+  }
+
+  var maxCount = data[0].count;
+  chart.innerHTML = data.map(function(d,i){
+    var pct = Math.round(d.count / maxCount * 100);
+    var isTop = (d.rank || i + 1) <= 3;
     var isOpen=openFFActor===d.name;
     var filmHtml='';
     if(isOpen&&d.films.length){
@@ -21425,13 +21540,27 @@ function renderFFRecords(){
 
 function renderBORecords(){
   var data = getBOMilestones(curBOTab);
-  var query = recordActorQuery();
-  if (query) data = searchMilestoneActors(data, query);
-  document.getElementById('bo-chart-lbl').textContent='Films ₹'+curBOTab+' Cr+ Worldwide · By Actor ('+data.length+' actors)';
-  var maxCount=data.length?data[0].count:1;
-  document.getElementById('bo-chart').innerHTML=(query ? data : data.slice(0, 10)).map(function(d,i){
-    var pct=Math.round(d.count/maxCount*100);
-    var isTop=i<3;
+  var filters = recordActorFilters();
+  if (filters.active) data = filterMilestoneActors(data, filters);
+
+  document.getElementById('bo-chart-lbl').textContent =
+    'Films ₹' + curBOTab + ' Cr+ Worldwide · By Actor (' + data.length + ' actors)';
+
+  var chart = document.getElementById('bo-chart');
+  var strikeChart = document.getElementById('bo-strike');
+
+  if (!data.length) {
+    chart.innerHTML = '<p class="ff-note">No actors match these filters at this threshold.</p>';
+    strikeChart.replaceChildren();
+    return;
+  }
+
+  var visible = filters.active ? data : data.slice(0, 10);
+  var maxCount = data[0].count;
+
+  chart.innerHTML = visible.map(function(d,i){
+    var pct = Math.round(d.count / maxCount * 100);
+    var isTop = (d.rank || i + 1) <= 3;
     var isOpen=openBOActor===d.name;
     var filmHtml='';
     if(isOpen&&d.films.length){
@@ -21455,8 +21584,7 @@ function renderBORecords(){
   }).join('');
 
   // Strike rate
-  var strikeData=(query ? data : data.slice(0, 10)).map(function(d){
-    var total=d.count+d.sub;
+  var strikeData = visible.map(function(d){    var total=d.count+d.sub;
     return {name:d.name,hits:d.count,total:total,rate:total?Math.round(d.count/total*100):0};
   }).sort(function(a,b){return b.rate-a.rate;});
   document.getElementById('bo-strike').innerHTML=strikeData.map(function(d,i){
