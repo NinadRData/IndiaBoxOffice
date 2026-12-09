@@ -3265,9 +3265,328 @@ body.light .data-calendar-card .period-down { color: #a12b22; }
   });
 })();
 </script>
-<link rel="stylesheet" href="site-foundation.css?v=1">
+<style>
+:root {
+  --site-surface: var(--bg2);
+  --site-line: var(--border);
+  --site-ink: var(--text);
+  --site-quiet: var(--text-dim);
+  --site-accent: #efd17a;
+  --site-radius: .65rem;
+}
+body.light { --site-accent: #785017; }
+
+.film-hero {
+  isolation: isolate;
+  display: flex !important;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: clamp(.85rem, 5vw, 3rem);
+  min-height: clamp(16rem, 36vw, 31rem) !important;
+}
+.film-hero-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  width: min(100%, 50rem);
+  color: #fff;
+}
+.film-hero h1 {
+  margin: .6rem 0 .35rem;
+  color: #fff;
+  font: 800 clamp(2.5rem, 8vw, 5rem)/.95 'Barlow Condensed', sans-serif;
+  overflow-wrap: anywhere;
+}
+.film-hero-facts, .film-hero-credits {
+  color: #e1e6e9;
+  font-size: .88rem;
+  margin: .5rem 0;
+}
+.film-hero a { color: #f5dda1; }
+.film-hero-cast, .film-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .75rem;
+  margin-top: .65rem;
+  font-size: .84rem;
+}
+.film-hero-poster {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  flex: 0 0 clamp(6rem, 20vw, 13rem);
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 1px solid #ffffff38;
+  border-radius: .5rem;
+  background: #1e282f;
+  color: #d5e0e8;
+  font-weight: 700;
+  text-align: center;
+}
+.film-hero-poster img { width: 100%; height: 100%; object-fit: cover; }
+.film-hero button.film-action, .film-page-modern button.film-action {
+  min-height: 2.35rem;
+  padding: .35rem .7rem;
+  border: 1px solid #ffffff55;
+  border-radius: .4rem;
+  background: #17212ad9;
+  color: #fff;
+  font: 600 .84rem 'Barlow', sans-serif;
+  cursor: pointer;
+}
+.film-stat-strip, .film-franchise {
+  width: min(100% - 2rem, 62rem);
+  margin: 1rem auto 0;
+}
+.film-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-radius: var(--site-radius);
+  background: var(--site-line);
+  border: 1px solid var(--site-line);
+}
+.film-stat-strip > div {
+  padding: .8rem;
+  background: var(--site-surface);
+}
+.film-stat-strip dt { color: var(--site-quiet); font-size: .78rem; }
+.film-stat-strip dd {
+  margin: .25rem 0 0;
+  color: var(--site-ink);
+  font-size: clamp(.95rem, 2.6vw, 1.23rem);
+  font-weight: 700;
+}
+.film-franchise h2 { font-size: 1rem; margin-bottom: .55rem; }
+.film-franchise a { color: var(--site-accent); margin: 0 .8rem .45rem 0; display: inline-block; }
+.film-table-scroll { overflow-x: auto; }
+.film-table-scroll > div { min-width: 37rem; }
+.film-table-scroll > div:first-child > div {
+  color: var(--site-quiet) !important;
+  font-size: .7rem !important;
+  letter-spacing: .035em !important;
+}
+.film-page-modern :is(.film-action, a, .film-table-scroll):focus-visible,
+.data-health summary:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
+}
+.data-health {
+  width: min(100% - 2rem, 66rem);
+  margin: 1.5rem auto;
+  padding: .9rem 1rem;
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-radius);
+  background: var(--site-surface);
+  color: var(--site-ink);
+}
+.data-health summary { cursor: pointer; font-weight: 700; }
+.data-health p, .data-health ul { color: var(--site-quiet); margin: .55rem 0; }
+.data-health li { margin-left: 1.3rem; margin-bottom: .3rem; }
+@media (max-width: 560px) {
+  .film-hero { padding: 4.4rem 1rem 1.2rem !important; flex-wrap: wrap; }
+  .film-hero-poster { position: absolute; right: 1rem; bottom: 1rem; opacity: .18; height: 80%; }
+  .film-hero-copy { width: 100%; }
+  .film-page-modern [data-film-forecast-body] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 1rem !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-page-modern *, .data-health * { scroll-behavior: auto !important; }
+}
+
+/* A shared control surface for the site's existing data and comparison views. */
+:where(#page-records, #page-compare, #page-tracking, #page-topgrossers,
+  #page-footfalls, #page-predictions, .data-page) :is(.rec-tab, button.lf, .traj-ui-tab) {
+  min-height: 2.2rem;
+  border-color: var(--site-line);
+  font-weight: 650;
+}
+
+:where(#page-records, #page-compare, #page-tracking, #page-topgrossers,
+  #page-footfalls, #page-predictions, .data-page)
+  :is(.rec-tab, button.lf, .traj-ui-tab, input, select):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
+  :is(.rec-tab, button.lf, .traj-ui-tab):not(.on):not([aria-pressed="true"]) {
+  color: var(--site-ink);
+}</style>
+
 <script src="film-catalog.js?v=1"></script>
-<script src="film-page-ui.js?v=1"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  function node(tag, name, text) {
+    var el = document.createElement(tag);
+    if (name) el.className = name;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function link(text, href) {
+    var a = node('a', '', text);
+    a.href = href;
+    return a;
+  }
+
+  function action(text, handler) {
+    var button = node('button', 'film-action', text);
+    button.type = 'button';
+    button.addEventListener('click', handler);
+    return button;
+  }
+
+  function rupees(value) {
+    return Number.isFinite(value)
+      ? '₹' + value.toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' Cr' : '—';
+  }
+
+  function releaseLabel(release) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(release || '')) return null;
+    var date = new Date(release + 'T00:00:00Z');
+    return Number.isFinite(date.getTime()) ? date.toLocaleDateString('en-IN', {
+      timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric'
+    }) : null;
+  }
+
+  window.mountFilmPagePresentation = function (root, page) {
+    var hero = root.firstElementChild;
+    var stats = hero && hero.nextElementSibling;
+    if (!stats || hero.classList.contains('film-hero')) return;
+    var data = FilmCatalog.current?.find(page.title, page.year);
+    var record = data || {};
+    var oldCopy = hero.lastElementChild;
+    var back = oldCopy.querySelector('button');
+    var copy = node('div', 'film-hero-copy');
+    var poster = node('div', 'film-hero-poster', page.title);
+    hero.classList.add('film-hero');
+    root.classList.add('film-page-modern');
+
+    var label = releaseLabel(record.release || page.release);
+    var language = record.language || page.lang;
+    var runtime = Number.parseInt(page.runtime, 10);
+    var facts = [language && language !== '—' ? language : '',
+      label || page.year, runtime > 0 ? runtime + ' min' : ''].filter(Boolean);
+    if (back) {
+      back.className = 'film-action';
+      copy.append(back);
+    }
+    copy.append(node('h1', '', record.title || page.title), node('p', 'film-hero-facts', facts.join(' · ')));
+
+    var credits = node('p', 'film-hero-credits');
+    var director = record.director || page.director;
+    if (director && director !== '—') {
+      credits.append('Directed by ', link(director, '#/directors/' + encodeURIComponent(director)));
+      copy.append(credits);
+    }
+
+    var cast = (record.cast || page.cast || []).map(function (person) { return person && person.name; })
+      .filter(Boolean).slice(0, 6);
+    if (cast.length) {
+      var chips = node('div', 'film-hero-cast');
+      cast.forEach(function (name) {
+        var actress = ACTRESS_LIST.includes(name) &&
+          !['Ahaan Panday', 'Sanjay Dutt', 'Vicky Kaushal', 'Rana Daggubati'].includes(name);
+        chips.append(link(name, '#/' + (actress ? 'actresses' : 'actors') + '/' + encodeURIComponent(name)));
+      });
+      copy.append(chips);
+    }
+
+    var actions = node('div', 'film-hero-actions');
+    actions.append(action('Compare film', function () {
+      showPage('compare');
+      document.querySelectorAll('#cmp-mode-tabs .rec-tab')[1]?.click();
+      selectFilmCmpMulti(record.master || {
+        n: page.title, y: page.year, l: language, india: page.india, ww: page.ww,
+        ow: page.ow, ff: page.ff, budget: page.budget, lb: page.lb
+      });
+    }));
+
+    if (page.daily?.length || page.wwCum?.length) {
+      actions.append(action('Track its run', function () {
+        trajSel = [page.key];
+        showPage('tracking');
+      }));
+    }
+    if (record.sourceUrl) actions.append(link('Sacnilk ↗', record.sourceUrl));
+    copy.append(actions);
+
+    oldCopy.replaceWith(copy);
+    hero.append(poster);
+
+    var budget = record.budget ?? page.budget;
+    var india = data ? record.indiaNet : page.india;
+    var worldwide = data ? record.worldwideGross : page.ww;
+    var opening = data ? record.openingWeekend : page.ow;
+    var ratio = budget > 0 && worldwide > 0 ? (worldwide / budget).toFixed(2) + '×' : '—';
+    var legs = opening > 0 && india > 0 ? (india / opening).toFixed(2) + '×' : '—';
+    var summary = node('dl', 'film-stat-strip');
+    [
+      ['India net', rupees(india)], ['Worldwide gross', rupees(worldwide)],
+      ['Opening weekend', rupees(opening)], ['India net / opening', legs],
+      ['Budget', rupees(budget)], ['Worldwide / budget', ratio],
+      ['Overseas gross', rupees(data ? record.overseasGross : page.overseasGross)],
+      ['Footfalls', Number.isFinite(record.footfalls ?? page.ff) ? (record.footfalls ?? page.ff) + 'M' : '—'],
+      ['Letterboxd', Number.isFinite(page.lb) ? page.lb + '/5' : '—'],
+      ['Streaming', page.ott || '—']
+    ].forEach(function (item) {
+      var box = node('div');
+      box.append(node('dt', '', item[0]), node('dd', '', item[1]));
+      summary.append(box);
+    });
+    stats.replaceWith(summary);
+
+    var group = (typeof FRANCHISES === 'undefined' ? [] : FRANCHISES).find(function (entry) {
+      return entry.films.some(function (film) {
+        return FilmCatalog.identity(film.n, film.y) === FilmCatalog.identity(page.title, page.year);
+      });
+    });
+    if (group) {
+      var shelf = node('section', 'film-franchise');
+      shelf.append(node('h2', '', group.name + ' films'));
+      group.films.forEach(function (film) {
+        if (FilmCatalog.identity(film.n, film.y) !== FilmCatalog.identity(page.title, page.year)) {
+          shelf.append(link(film.n + ' · ' + film.y, filmTitleHref(film.n, film.y)));
+        }
+      });
+      summary.after(shelf);
+    }
+
+    root.querySelectorAll('[id^="viewDaily_"], [id^="viewWeekend_"]').forEach(function (table) {
+      table.classList.add('film-table-scroll');
+      table.tabIndex = 0;
+      table.setAttribute('role', 'region');
+      table.setAttribute('aria-label', table.id.startsWith('viewDaily_') ? 'Daily India net' : 'Weekend India net');
+    });
+
+    tmdbSearch(page.title, page.year, function (image) {
+      if (!root.isConnected || !image) return;
+      var tmdbImage = /^https:\/\/image\.tmdb\.org\/t\/p\/[A-Za-z0-9_./-]+$/;
+      if (tmdbImage.test(image.poster || '')) {
+        var posterImage = node('img');
+        posterImage.alt = page.title + ' poster';
+        posterImage.addEventListener('load', function () { poster.replaceChildren(posterImage); });
+        posterImage.src = image.poster;
+      }
+      if (tmdbImage.test(image.backdrop || '')) {
+        hero.style.backgroundImage = 'linear-gradient(90deg,#11171cf7,#11171c48),url("' + image.backdrop + '")';
+        hero.style.backgroundSize = 'cover';
+        hero.style.backgroundPosition = 'center 24%';
+      }
+    });
+  };
+})();</script>
 </head>
 <body>
 
