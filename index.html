@@ -5510,6 +5510,26 @@ function openHomeWeekendTable() {
         });
       }
 
+           var drawWeekendCalendar = window.makeBoxOfficeCalendar(
+        select,
+        document.querySelector('label[for="weekend-date"]') || select,
+        7,
+        function (start) {
+          var end = iso(add(utcDate(start), 2));
+
+          return Object.keys(films).flatMap(function (url) {
+            var report = periodTotal(daysByFilm[url], start, end);
+
+            return report.count ? [{
+              key: url,
+              title: films[url].title,
+              amount: report.total,
+              complete: report.count === 3
+            }] : [];
+          });
+        }
+      );
+
       function renderWeekend(start) {
       var friday = utcDate(start);
       var end = iso(add(friday, 2));
@@ -5559,6 +5579,13 @@ function openHomeWeekendTable() {
         return b.weekend - a.weekend ||
           a.film.title.localeCompare(b.film.title);
       });
+
+          drawWeekendCalendar();
+      window.setDataBackdrop('weekend', rows.filter(function (row) {
+        return row.weekend > 0;
+      }).slice(0, 3).map(function (row) {
+        return row.film;
+      }));
 
       if (start === latestFriday) renderHomeWeekend(rows, start, end);
 
@@ -19800,7 +19827,21 @@ function renderYrTable() {
   var table = document.getElementById('yr-table');
   if (!table) return;
 
-   var allFilms = getYearFilms(curYr);
+     var allFilms = getYearFilms(curYr);
+
+  var seen = new Set();
+  var leaders = allFilms.filter(function (film) {
+    var gross = Number(film.ww);
+    var key = catalogKey(film.n, Number(curYr));
+    if (!Number.isFinite(gross) || gross <= 0 || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, 3).map(function (film) {
+    return { title: film.n, year: Number(curYr) };
+  });
+
+  window.setDataBackdrop('yearly', leaders);
+
   var pageCount = Math.max(1, Math.ceil(allFilms.length / YR_PAGE_SIZE));
   yrPage = Math.max(1, Math.min(yrPage, pageCount));
 
@@ -26224,7 +26265,7 @@ Object.keys(YR_DATA)
   <script src="forecast-source-dates.js?v=1" defer></script>
     <script src="auto-pages.js?v=11" defer></script>
   <script src="worldwide-sync.js?v=4" defer></script>
- <script src="daily-chart.js?v=4" defer></script>
+ <script src="daily-chart.js?v=5" defer></script>
   <script>
 (function () {
   var banner = document.createElement('div');
