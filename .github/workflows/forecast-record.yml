@@ -37,11 +37,12 @@ jobs:
 
       - name: Publish the forecast record
         run: |
-          git add data/forecast_log.json data/forecast_actuals.json forecast-record.html
+          git add data/forecast_log.json data/forecast_actuals.json data/opening-outcome-sources.json forecast-record.html
           git add data/opening_history.json data/opening_snapshots.json data/opening_forecasts.json
           if git diff --cached --quiet; then
             exit 0
           fi
+
 
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
