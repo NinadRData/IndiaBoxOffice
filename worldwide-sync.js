@@ -238,21 +238,24 @@
       window.worldwideOpeningRecords = openingRecords;
     document.dispatchEvent(new Event('worldwide-opening-records-ready'));
 
-    if (changed && typeof renderTraj === 'function') {
+       if (changed && typeof renderTraj === 'function') {
       renderTraj();
     }
   }
+
+  window.syncFilmWorldwide = sync;
 
   document.addEventListener(
     'opening-weekend-data-ready',
     sync
   );
 
-  fetch('data/worldwide.json', {cache:'no-cache'})
+  window.worldwideFilmSyncReady = fetch('data/worldwide.json', {cache:'no-cache'})
     .then(function (response) {
       if (!response.ok) {
         throw new Error('Worldwide data unavailable');
       }
+
 
       return response.json();
     })
