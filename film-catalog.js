@@ -66,14 +66,15 @@
         seen.add(film.url);
         if (film.release) source.release = film.release;
         if (film.language && film.language !== '—') source.language = film.language;
-        if (kind === 'history') {
-          source.history = film;
-          return;
-        }
+                if (kind === 'history') source.history = film;
         var time = Date.parse((kind === 'tracker' ? doc.snapshotUpdatedAt
-          : kind === 'discovery' ? film.fetchedAt || doc.updatedAt : doc.updatedAt) || '');
+          : (kind === 'discovery' || kind === 'history') ? film.fetchedAt || doc.updatedAt : doc.updatedAt) || '');
         if (!Number.isFinite(time)) return;
-        ['indiaNet', 'worldwideGross', 'overseasGross', 'budget'].forEach(function (field) {
+
+        var fields = kind === 'history'
+          ? ['budget']
+          : ['indiaNet', 'worldwideGross', 'overseasGross', 'budget'];
+        fields.forEach(function (field) {
           var amount = film[field];
           if (!validMoney(amount) || (/^(budget|overseasGross)$/.test(field) &&
               (amount <= 0 || film[field + 'Source'] !== film.url))) return;
