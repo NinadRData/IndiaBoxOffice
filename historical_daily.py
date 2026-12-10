@@ -194,7 +194,7 @@ def parse(html, source):
     if not result or result[0]["day"] != 1:
         raise ValueError("Missing day 1")
 
-       budget = extract_reported_amount(html, r"(?:Production\s+)?Budget")
+    budget = extract_reported_amount(html, r"(?:Production\s+)?Budget")
 
     return {
         "title": source["title"],
