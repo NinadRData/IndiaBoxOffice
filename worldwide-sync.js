@@ -80,7 +80,7 @@
           title: film.title,
           year: film.year,
           value: opening[0].worldwideGross,
-          detail: 'Sacnilk Day 1 report',
+          detail: 'Reported Day 1 worldwide gross',
           source: opening[0].reportUrl
         });
       }
