@@ -1301,6 +1301,8 @@ body.light #page-topgrossers #tg-ow-list > div > div:nth-child(n+3) {
   margin-top: 1.2rem;
 }
 
+#schedule-feature-controls[hidden] { display: none; }
+
 .schedule-action {
   padding: .55rem .9rem;
   border-radius: 999px;
@@ -5420,7 +5422,7 @@ var YR_DATA = {
     <a href="https://www.sacnilk.com/advance-booking-live">View booking tracker ↗</a>  </div>
   <div id="home-booking-list"></div>
 </section>
-<script src="advance-bookings.js?v=2" defer></script>
+<script src="advance-bookings.js?v=3" defer></script>
 <!-- WEEKEND BOX OFFICE: India net, Friday–Sunday -->
 <section id="weekend-box-office" style="padding:1.75rem 2rem 0">
   <h2 style="font-size:1rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5rem">
@@ -6703,9 +6705,14 @@ function openHomeWeekendTable() {
       <div class="schedule-feature-meta" id="schedule-feature-meta">
         Release dates and tracking information
       </div>
-      <div class="schedule-actions">
+           <div class="schedule-actions">
         <button class="schedule-action" onclick="showPage('tracking')">Tracking &amp; forecast →</button>
         <button class="schedule-action" onclick="document.getElementById('schedule-list').scrollIntoView({behavior:'smooth'})">Full schedule ↓</button>
+      </div>
+      <div class="schedule-actions" id="schedule-feature-controls" hidden>
+        <button type="button" class="schedule-action" onclick="moveScheduleFeature(-1)">Previous film</button>
+        <button type="button" class="schedule-action" id="schedule-feature-play" onclick="toggleScheduleFeature()">Pause</button>
+        <button type="button" class="schedule-action" onclick="moveScheduleFeature(1)">Next film</button>
       </div>
     </div>
   </section>
@@ -19078,8 +19085,17 @@ document.addEventListener('DOMContentLoaded', function () {
     var link = document.getElementById('nav-' + section);
     if (!link || !link.closest('#site-nav')) return;
 
-    link.href = '#/' + siteSectionRoutes[section];
+       link.href = '#/' + siteSectionRoutes[section];
     link.removeAttribute('onclick');
+
+    if (section === 'predictions') {
+      link.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (window.location.hash !== link.hash || !scheduleFeatureIsOpen()) return;
+        event.preventDefault();
+        renderPreds(true);
+      });
+    }
   });
 
     restoreSiteFromUrl();
@@ -19127,7 +19143,10 @@ function showPage(p, fromHistory) {
   setTimeout(loadAllPosters, 100);
 
   if (p === 'tracking') renderTraj();
-  if (p === 'pastfilms') renderPastFilms();}
+  if (p === 'pastfilms') renderPastFilms();
+  if (p === 'predictions') renderPreds(true);
+  else clearInterval(scheduleFeatureTimer);
+}
 
 // ═══════════════════════════════════════
 // THIS WEEK AT THE BOX OFFICE
@@ -23090,7 +23109,122 @@ function getUpcomingAutoPrediction(film) {
 
   return items;
 }
-function renderPreds() {
+var scheduleFeature = { key: null, slides: [], index: 0, paused: false };
+var scheduleFeatureTimer;
+
+function scheduleFeatureIsOpen() {
+  return document.getElementById('page-predictions').classList.contains('active');
+}
+
+function paintScheduleFeature() {
+  var slide = scheduleFeature.slides[scheduleFeature.index];
+  var hero = document.getElementById('schedule-feature');
+  var title = document.getElementById('schedule-feature-title');
+  var meta = document.getElementById('schedule-feature-meta');
+  var controls = document.getElementById('schedule-feature-controls');
+
+  hero.style.backgroundImage = slide ? 'url("' + slide.image + '")' : '';
+  title.textContent = slide ? slide.film.n : 'Upcoming Releases';
+  meta.textContent = slide
+    ? slide.dateInfo.groupLabel + ' · ' + (slide.film.l || 'Language TBA')
+    : 'Release dates and tracking information';
+
+  controls.hidden = scheduleFeature.slides.length < 2;
+  document.getElementById('schedule-feature-play').textContent =
+    scheduleFeature.paused ? 'Play' : 'Pause';
+}
+
+function moveScheduleFeature(step) {
+  var count = scheduleFeature.slides.length;
+  if (count < 2) return;
+  scheduleFeature.index = (scheduleFeature.index + step + count) % count;
+  paintScheduleFeature();
+}
+
+function startScheduleFeatureTimer() {
+  clearInterval(scheduleFeatureTimer);
+  if (scheduleFeature.paused || scheduleFeature.slides.length < 2 ||
+      !scheduleFeatureIsOpen()) return;
+
+  scheduleFeatureTimer = setInterval(function () {
+    if (!document.hidden && scheduleFeatureIsOpen()) moveScheduleFeature(1);
+  }, 7000);
+}
+
+function toggleScheduleFeature() {
+  scheduleFeature.paused = !scheduleFeature.paused;
+  paintScheduleFeature();
+  startScheduleFeatureTimer();
+}
+
+function scheduleFeatureImage(film) {
+  return new Promise(function (resolve) {
+    tmdbSearch(film.n, film.y, function (result) {
+      var urls = result ? [result.backdrop, result.poster] : [];
+
+      function tryNextImage() {
+        var url = urls.shift();
+        if (!url && !urls.length) return resolve(null);
+        if (!/^https:\/\/image\.tmdb\.org\/t\/p\/[A-Za-z0-9_./-]+$/.test(url || '')) {
+          return tryNextImage();
+        }
+
+        var image = new Image();
+        image.onload = function () { resolve(url); };
+        image.onerror = tryNextImage;
+        image.src = url;
+      }
+
+      tryNextImage();
+    });
+  });
+}
+
+function updateScheduleFeature(films, restart) {
+  if (!scheduleFeatureIsOpen()) return;
+
+  var candidates = films.filter(function (item) { return item.dateInfo; });
+  var key = JSON.stringify(candidates.map(function (item) {
+    return [item.film.n, item.film.y, item.film.l, item.dateInfo.groupKey,
+      item.dateInfo.groupLabel];
+  }));
+  var paused = restart || scheduleFeature.key === null
+    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    : scheduleFeature.paused;
+
+  if (key === scheduleFeature.key) {
+    if (restart) {
+      scheduleFeature.index = 0;
+      scheduleFeature.paused = paused;
+      paintScheduleFeature();
+      startScheduleFeatureTimer();
+    }
+    return;
+  }
+
+  var state = { key: key, slides: [], index: 0, paused: paused };
+  scheduleFeature = state;
+  paintScheduleFeature();
+  startScheduleFeatureTimer();
+
+  (async function () {
+    for (var first = 0; first < candidates.length && state.slides.length < 5; first += 5) {
+      var results = await Promise.all(candidates.slice(first, first + 5).map(async function (item) {
+        var image = await scheduleFeatureImage(item.film);
+        return image ? { film: item.film, dateInfo: item.dateInfo, image: image } : null;
+      }));
+
+      if (state !== scheduleFeature) return;
+      state.slides = state.slides.concat(results.filter(Boolean)).slice(0, 5);
+      if (scheduleFeatureIsOpen()) {
+        paintScheduleFeature();
+        startScheduleFeatureTimer();
+      }
+    }
+  })();
+}
+
+function renderPreds(restartFeature) {
   var grid = document.getElementById('pred-grid');
   var monthSelect = document.getElementById('schedule-month');
   var feature = document.getElementById('schedule-feature');
@@ -23180,14 +23314,13 @@ function renderPreds() {
     });
   }
 
-  function normalizeTitle(value) {
-    return String(value || '').toLowerCase()
-      .replace(/&/g, 'and')
-      .replace(/[^a-z0-9]/g, '');
-  }
-
-  var now = new Date();
-  now.setHours(0, 0, 0, 0);
+   var indiaDay = new Date().toLocaleDateString('sv-SE', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).split('-').map(Number);
+  var now = new Date(indiaDay[0], indiaDay[1] - 1, indiaDay[2]);
   var currentMonthKey = now.getFullYear() + '-' +
     String(now.getMonth() + 1).padStart(2, '0');
 
@@ -23232,30 +23365,7 @@ function renderPreds() {
     return item.dateInfo && item.dateInfo.monthKey === selectedMonth;
   });
 
-  var featured = films.find(function (item) {
-    return item.dateInfo;
-  }) || films[0];
-
-  var featureTitle = document.getElementById('schedule-feature-title');
-  var featureMeta = document.getElementById('schedule-feature-meta');
-
-  if (featured) {
-    var featuredFilm = featured.film;
-    var featuredKey = normalizeTitle(featuredFilm.n);
-
-    featureTitle.textContent = featuredFilm.n;
-    featureMeta.textContent =
-      (featured.dateInfo ? featured.dateInfo.groupLabel : 'Release date to be announced') +
-      ' · ' + (featuredFilm.l || 'Language TBA');
-
-    feature.dataset.filmKey = featuredKey;
-
-    tmdbSearch(featuredFilm.n, featuredFilm.y, function (result) {
-      if (feature.dataset.filmKey !== featuredKey || !result) return;
-      var backdrop = result.backdrop || result.poster;
-      if (backdrop) feature.style.backgroundImage = 'url("' + backdrop + '")';
-    });
-  }
+    updateScheduleFeature(films, restartFeature);
 
   if (!visible.length) {
     grid.innerHTML = '<div class="schedule-empty">No upcoming releases listed for this month.</div>';
@@ -26533,8 +26643,8 @@ window.addEventListener('load', function () {
 <script src="daily-page-sync.js?v=6" defer></script>
 <script src="sourced-history-conflicts.js?v=1" defer></script>
   <script src="forecast-source-dates.js?v=1" defer></script>
-    <script src="auto-pages.js?v=11" defer></script>
-  <script src="worldwide-sync.js?v=5" defer></script>
+    <script src="auto-pages.js?v=12" defer></script>
+  <script src="worldwide-sync.js?v=6" defer></script>
  <script src="daily-chart.js?v=6" defer></script>
   <script>
 (function () {
