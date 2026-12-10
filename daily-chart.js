@@ -1,13 +1,12 @@
 (function () {
-  var live = document.getElementById('live-tracker-section');
-  if (!live) return;
+  var weekend = document.getElementById('weekend-box-office');
+  if (!weekend) return;
 
   var section = document.createElement('section');
   section.id = 'daily-box-office';
   section.style.cssText = 'padding:1.75rem 2rem 0';
 
-  live.parentNode.insertBefore(section, live);
-
+  weekend.before(section);
   function node(tag, text, style) {
     var element = document.createElement(tag);
     if (text != null) element.textContent = text;
