@@ -26578,8 +26578,10 @@ window.addEventListener('load', function () {
       }
       row.insertCell().appendChild(link);
 
-      entry.values.forEach(function (value) {
-        row.insertCell().textContent = value;
+            entry.values.forEach(function (value) {
+        var cell = row.insertCell();
+        if (value instanceof Node) cell.append(value);
+        else cell.textContent = value;
       });
     });
 
