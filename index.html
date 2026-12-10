@@ -18437,8 +18437,55 @@ function mountFilmLanguageBreakdown(root, page) {
     console.warn('Film language splits unavailable:', error);
   });
 }
-function showFilmPage(key) {
-  var page = null;
+function buildFilmWeeklyTimeline(page) {
+  var record = FilmCatalog.current?.find(page.title, page.year);
+  var release = record?.release || page.release;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(release || '')) return [];
+
+  var start = Date.parse(release + 'T00:00:00Z');
+  if (!Number.isFinite(start)) return [];
+
+  var archived = record?.dailyIndiaNet || [];
+  var days = archived.length ? archived : page.daily || [];
+  var weeks = [];
+  var total = 0;
+  var count = 0;
+
+  for (var index = 0; index < days.length; index++) {
+    var row = days[index];
+    if (!row || row.bucket || row.day === 'Grouped') break;
+
+    var date = new Date(start + index * 86400000);
+    var iso = date.toISOString().slice(0, 10);
+    var amount = archived.length ? row.indiaNet : row.gross;
+    if (!Number.isFinite(amount) || amount < 0) break;
+
+    if (archived.length) {
+      if (row.date !== iso || row.day !== index + 1) break;
+    } else {
+      var month = date.toLocaleDateString('en-US', {month:'short', timeZone:'UTC'});
+      var day = date.getUTCDate();
+      var weekday = date.toLocaleDateString('en-US', {weekday:'short', timeZone:'UTC'});
+      var labels = [iso, day + ' ' + month, month + ' ' + day, weekday + ' ' + month + ' ' + day];
+      if (!labels.includes(row.date)) break;
+    }
+
+    total += amount;
+    count++;
+    if (date.getUTCDay() === 4 && index !== 0) {
+      weeks.push({label:'Week ' + (weeks.length + 1), val:Math.round(total * 100) / 100});
+      total = 0;
+      count = 0;
+    }
+  }
+
+  if (count) {
+    weeks.push({label:'Week ' + (weeks.length + 1) + ' (partial)', val:Math.round(total * 100) / 100});
+  }
+  return weeks;
+}
+
+function showFilmPage(key) {  var page = null;
   Object.keys(FILM_PAGES).forEach(function(k){ if(FILM_PAGES[k].key===key) page=FILM_PAGES[k]; });
   if(!page) return;
   // Accept older film-page formats without changing the saved data.
@@ -18453,6 +18500,8 @@ function showFilmPage(key) {
     if (typeof item === 'number') return {label:'Week ' + (index + 1), val:item};
     return Object.assign({}, item, {val:item && item.val != null ? item.val : item && item.value});
   }).filter(function (item) { return item.val != null && Number.isFinite(Number(item.val)); });
+  if (!page.timeline.length) page.timeline = buildFilmWeeklyTimeline(page);
+
   page.overseas = Array.isArray(originalPage.overseas) ? originalPage.overseas.slice() :
     (originalPage.overseas && typeof originalPage.overseas === 'object' ? Object.keys(originalPage.overseas).map(function (market) {
       return {market:market, val:originalPage.overseas[market]};
@@ -19511,8 +19560,16 @@ function loadHomeHeroSimilarityGroups() {
 
   homeHeroSimilarityLoading = true;
 
+   var candidateIds = new Set();
   var candidates = getTopGrossers().filter(function (film) {
-    return Number(film.ww) >= 220;
+    if (!(Number(film.ww) >= 220)) return false;
+
+    var id = FilmCatalog.identity(film.n, film.y);
+    if (id === '2022:kgfchapter2') id = '2022:kgf2';
+    if (candidateIds.has(id)) return false;
+
+    candidateIds.add(id);
+    return true;
   }).slice(0, 75);
 
   if (!candidates.length) {
@@ -19523,10 +19580,13 @@ function loadHomeHeroSimilarityGroups() {
 
   var remaining = candidates.length;
   var enrichedFilms = [];
+  var tmdbIds = new Set();
 
   candidates.forEach(function (film) {
     tmdbSearch(film.n, film.y, function (result) {
-      if (result && result.genres && result.genres.length) {
+      if (result && result.genres && result.genres.length &&
+          (!result.id || !tmdbIds.has(result.id))) {
+        if (result.id) tmdbIds.add(result.id);
         enrichedFilms.push({
           n: film.n,
           y: film.y,
