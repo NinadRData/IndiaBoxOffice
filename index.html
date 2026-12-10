@@ -3523,9 +3523,9 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
     }));
 
     if (page.daily?.length || page.wwCum?.length) {
-      actions.append(action('Track its run', function () {
-        trajSel = [page.key];
+           actions.append(action('Track its run', function () {
         showPage('tracking');
+        trackWithSuggestedPeers(page.key);
       }));
     }
        copy.append(actions);
@@ -6257,6 +6257,9 @@ function openHomeWeekendTable() {
         <button class="lf" onclick="setTGFilter('era','2010s',this)">2010s</button>
       </div>
     </div>
+       <button type="button" class="lf" onclick="clearTopGrossersFilters()" style="margin-bottom:.75rem">
+      Clear filters
+    </button>
     <details class="compact-disclosure">
       <summary>Box office summary</summary>
       <div id="tg-stats" class="stat-grid"></div>
@@ -6366,8 +6369,10 @@ function openHomeWeekendTable() {
         style="width:100%;background:rgba(255,255,255,.05);border:0.5px solid rgba(79,195,247,.25);border-radius:4px;color:#fff !important;font-family:'Barlow',sans-serif;font-size:.85rem;padding:.55rem 2.5rem .55rem 2.75rem;outline:none;box-sizing:border-box;caret-color:#fff;-webkit-text-fill-color:#fff">
       <span style="position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:rgba(79,195,247,.5);font-size:.9rem;pointer-events:none">⌕</span>
     </div>
-    <details id="ff-filter-panel" class="compact-disclosure">
-      <summary>Filters · Language, Decade, Year, Actor</summary>      <div style="margin-bottom:.85rem">
+    <button type="button" class="lf" onclick="clearFootfallsFilters()" style="margin-bottom:.75rem">
+      Clear filters
+    </button>
+    <details id="ff-filter-panel" class="compact-disclosure">      <summary>Filters · Language, Decade, Year, Actor</summary>      <div style="margin-bottom:.85rem">
         <div style="font-size:.57rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:.5rem">Language</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap" id="ff-lang-filters"></div>
       </div>
@@ -7018,7 +7023,11 @@ function openHomeWeekendTable() {
     </div>
   </div>
 
-  <div id="traj-content" style="max-width:1100px;margin:0 auto">
+   <div id="traj-content" style="max-width:1100px;margin:0 auto">
+    <section id="traj-auto-panel" class="compact-disclosure" hidden>
+      <h2 style="font-size:1rem;margin:0 0 .6rem">Suggested comparisons</h2>
+      <div id="traj-auto-picks" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </section>
     <details id="traj-period-panel" class="compact-disclosure">
       <summary>Compare past releases from a similar time of year</summary>
 
@@ -18886,11 +18895,29 @@ function restoreFilmFromUrl() {
 }
 
 function restoreSiteFromUrl() {
-  if (!restoreFilmFromUrl()) restoreSectionFromUrl();
+  if (!restoreFilmFromUrl()) {
+    restoreSectionFromUrl();
+    return;
+  }
+
+  var hash = window.location.hash;
+  requestAnimationFrame(function () {
+    if (window.location.hash === hash &&
+        document.querySelector('.page.active[id^="page-film-"]')) {
+      window.scrollTo({top: 0, behavior: 'instant'});
+    }
+  });
 }
 
 window.addEventListener('popstate', restoreSiteFromUrl);
 
+window.addEventListener('pageshow', function (event) {
+  if (!event.persisted || !window.location.hash.startsWith('#/film/')) return;
+  document.querySelectorAll('.page[id^="page-film-"]').forEach(function (page) {
+    page.remove();
+  });
+  restoreSiteFromUrl();
+});
 function setBOView(view, uid) {
   var daily   = document.getElementById('viewDaily_'+uid);
   var weekend = document.getElementById('viewWeekend_'+uid);
@@ -19154,7 +19181,9 @@ function showPage(p, fromHistory) {
   }
 
   document.querySelectorAll('.page').forEach(function (element) {
-    element.classList.remove('active');
+    if (element === page) return;
+    if (element.id.startsWith('page-film-')) element.remove();
+    else element.classList.remove('active');
   });
   page.classList.add('active');
 
@@ -20535,8 +20564,35 @@ var TG_OW_DATA = [
 
 ];
 
-function setTGFilter(type, val, btn){
-  if(type==='lang') tgLang=val; else tgEra=val;
+function clearRankingButtonGroups(ids, rgb, color) {
+  ids.forEach(function (id) {
+    document.querySelectorAll('#' + id + ' .lf').forEach(function (button, index) {
+      button.style.background = index === 0 ? 'rgba(' + rgb + ',.12)' : '';
+      button.style.borderColor = index === 0 ? 'rgba(' + rgb + ',.3)' : '';
+      button.style.color = index === 0 ? color : '';
+    });
+  });
+}
+
+function clearTopGrossersFilters() {
+  document.getElementById('tg-search').value = '';
+  document.getElementById('tg-year-filter').value = 'all';
+  tgLang = tgEra = 'all';
+  clearRankingButtonGroups(['tg-lang-filters', 'tg-era-filters'], '249,115,22', 'var(--orange)');
+  setTGListTab('ww', document.getElementById('tgtab-ww'));
+  setTGChinaMode('with');
+}
+
+function clearFootfallsFilters() {
+  document.getElementById('ff-search').value = '';
+  document.getElementById('ff-year-filter').value = 'all';
+  ffLang = ffDecade = ffActor = ffYear = 'all';
+  ffPage = 1;
+  clearRankingButtonGroups(['ff-lang-filters', 'ff-decade-filters', 'ff-actor-filters'], '79,195,247', 'var(--blue)');
+  renderFF();
+}
+
+function setTGFilter(type, val, btn){  if(type==='lang') tgLang=val; else tgEra=val;
   var groupId = type==='lang'?'tg-lang-filters':'tg-era-filters';
   document.querySelectorAll('#'+groupId+' .lf').forEach(function(b){b.style.background='';b.style.borderColor='';b.style.color='';});
   btn.style.background='rgba(249,115,22,.12)';btn.style.borderColor='rgba(249,115,22,.3)';btn.style.color='var(--orange)';
@@ -25405,15 +25461,159 @@ function renderTrajDaily(items, maxDay) {
   tableHost.innerHTML = html;
 }
 
-function renderTraj() {
-  var chipHost = document.getElementById('traj-chips');
+function trajComparisonProfiles(films) {
+  var identity = FilmCatalog.identity;
+  var masters = new Map(FILMS.map(function (film) {
+    return [identity(film.n, film.y), film];
+  }));
+  var scheduled = new Map(PREDS.map(function (film) {
+    return [identity(film.title, String(film.date || '').slice(0, 4)), film];
+  }));
+  var verifiedWomenLed = new Set([
+    '2026:eetha', '2024:crew', '2022:gangubaikathiawadi', '2018:raazi'
+  ]);
+
+  function normalize(value) {
+    return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
+  var actresses = new Set(
+    typeof ACTRESS_LIST === 'undefined' ? [] : ACTRESS_LIST.map(normalize)
+  );
+
+  var today = new Date().toLocaleDateString('sv-SE', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  });
+
+  var profiles = new Map();
+  films.forEach(function (film) {
+    var id = identity(film.title, film.year);
+    var record = FilmCatalog.current?.find(film.title, film.year);
+    var master = record?.master || masters.get(id);
+    var plan = scheduled.get(id);
+    var cast = (record?.cast || film.cast || [])[0];
+
+    var lead = normalize(master?.actors?.[0] || plan?.actor ||
+      (typeof cast === 'string' ? cast : cast?.name || cast?.actor));
+    var director = [record?.director, film.director, master?.director, plan?.director]
+      .map(normalize).find(function (name) { return name && name !== 'tba'; }) || '';
+    var language = [record?.language, film.lang, film.language, master?.l, plan?.lang]
+      .map(normalize).find(Boolean);
+
+    var release = record?.release || film.release;
+    var date = Date.parse(release + 'T00:00:00Z');
+    if (!language || !Number.isFinite(date) || release > today) return;
+
+    var points = trajSeries(film, 'india');
+    if (!points.length) return;
+
+    var verified = verifiedWomenLed.has(id) || master?.femaleLed === true;
+    var womenLed = verified || (master?.femaleLed !== false && actresses.has(lead));
+    var previous = profiles.get(id);
+    if (!previous || points.length > previous.days) {
+      profiles.set(id, {
+        id: id, film: film, date: date, language: language, lead: lead,
+        director: director, verified: verified, womenLed: womenLed,
+        opening: points[0].v, days: points.length
+      });
+    }
+  });
+
+  return Array.from(profiles.values()).sort(function (a, b) {
+    return b.date - a.date || a.film.title.localeCompare(b.film.title);
+  });
+}
+
+function trajComparisonPeers(anchor, profiles) {
+  return profiles.filter(function (candidate) {
+    return candidate.date < anchor.date && candidate.language === anchor.language;
+  }).map(function (candidate) {
+    var sameLead = anchor.lead && anchor.lead === candidate.lead;
+    var sameDirector = anchor.director && anchor.director === candidate.director;
+    if (anchor.womenLed ? !candidate.womenLed : !sameLead && !sameDirector) return null;
+
+    var score = (sameLead ? 16 : 0) + (sameDirector ? 5 : 0);
+    if (anchor.verified && candidate.verified) score += 30;
+    if (anchor.opening > 0 && candidate.opening > 0) {
+      score += 3 * Math.min(anchor.opening, candidate.opening) /
+        Math.max(anchor.opening, candidate.opening);
+    }
+    score += 2 / (1 + (anchor.date - candidate.date) / (365.25 * 86400000));
+    return {film: candidate.film, score: score};
+  }).filter(Boolean).sort(function (a, b) {
+    return b.score - a.score || a.film.title.localeCompare(b.film.title);
+  }).slice(0, 3).map(function (match) { return match.film; });
+}
+
+function selectTrajComparison(films) {
+  trajSel = films.map(function (film) { return film.key; });
+  trajDailyWeek = 1;
+  document.getElementById('traj-search').value = '';
+  setTrajMetric('india', document.querySelector('#traj-metric .lf'));
+}
+
+function trackWithSuggestedPeers(key) {
+  var films = trajPool();
+  var film = films.find(function (item) { return item.key === key; });
+  if (!film) return;
+
+  var profiles = trajComparisonProfiles(films);
+  var anchor = profiles.find(function (item) { return item.film.key === key; });
+  if (anchor) {
+    selectTrajComparison([film].concat(trajComparisonPeers(anchor, profiles)));
+  } else {
+    trajSel = [key];
+    trajDailyWeek = 1;
+    renderTraj();
+  }
+}
+
+function renderTrajSuggestions(films) {
+  var panel = document.getElementById('traj-auto-panel');
+  var host = document.getElementById('traj-auto-picks');
+  if (!panel || !host || !panel.closest('.page.active')) return;
+
+  var profiles = trajComparisonProfiles(films);
+  var groups = [];
+  for (var anchor of profiles) {
+    var peers = trajComparisonPeers(anchor, profiles);
+    if (!peers.length) continue;
+    groups.push([anchor.film].concat(peers));
+    if (groups.length === 8) break;
+  }
+
+  var signature = JSON.stringify(groups.map(function (group) {
+    return group.map(function (film) { return [film.key, film.title]; });
+  }));
+  if (host.dataset.signature === signature) return;
+  host.dataset.signature = signature;
+  host.replaceChildren();
+  panel.hidden = !groups.length;
+
+  groups.forEach(function (group) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'lf';
+    button.textContent = group[0].title + ' vs ' + group.slice(1).map(function (film) {
+      return film.title;
+    }).join(', ');
+    button.addEventListener('click', function () { selectTrajComparison(group); });
+    host.append(button);
+  });
+}
+
+function renderTraj() {  var chipHost = document.getElementById('traj-chips');
   var empty = document.getElementById('traj-empty');
   var wrap = document.getElementById('traj-wrap');
 
 if (!chipHost || !empty || !wrap) return;
   if (!Array.isArray(trajSel)) trajSel = [];
-initTrajPeriodSelect();
+  initTrajPeriodSelect();
   var films = trajPool();
+  renderTrajSuggestions(films);
   var searchInput = document.getElementById('traj-search');
   var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
     var visibleFilms = query ? films.filter(function (film) {
