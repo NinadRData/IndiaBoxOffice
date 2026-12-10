@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-09T18:13:21.512397+00:00",
-  "snapshotUpdatedAt": "2026-12-09T18:13:19.297492+00:00",
+  "updatedAt": "2026-12-10T20:00:09.652810+00:00",
+  "snapshotUpdatedAt": "2026-12-10T20:00:05.473903+00:00",
   "films": [
     {
       "title": "Ramayana",
       "url": "https://www.sacnilk.com/movie/ramayana_part_1_2026",
       "year": 2026,
-      "indiaNet": 1080.2,
-      "worldwideGross": 1923.58,
+      "indiaNet": 1082.15,
+      "worldwideGross": 1926.62,
       "days": [
         {
           "date": "2026-11-05",
@@ -427,6 +427,917 @@
             "Malayalam": 0.25,
             "Tamil": 0.22,
             "Telugu": 0.03
+          }
+        },
+        {
+          "date": "2026-12-10",
+          "day": 36,
+          "indiaNet": 1.95,
+          "indiaNetByLanguage": {
+            "Hindi": 1.35,
+            "Kannada": 0.18,
+            "Malayalam": 0.2,
+            "Tamil": 0.2,
+            "Telugu": 0.02
+          }
+        }
+      ]
+    },
+    {
+      "title": "Jailer 2",
+      "url": "https://www.sacnilk.com/movie/Jailer_2_2026",
+      "year": 2026,
+      "indiaNet": 475.78,
+      "worldwideGross": 836.36,
+      "days": [
+        {
+          "date": "2026-10-15",
+          "day": 1,
+          "indiaNet": 59.7,
+          "indiaNetByLanguage": {
+            "Tamil": 43.35,
+            "Telugu": 12.5,
+            "Hindi": 3.5,
+            "Kannada": 0.35
+          }
+        },
+        {
+          "date": "2026-10-16",
+          "day": 2,
+          "indiaNet": 37.1,
+          "indiaNetByLanguage": {
+            "Tamil": 26.6,
+            "Telugu": 7.25,
+            "Hindi": 2.9,
+            "Kannada": 0.35
+          }
+        },
+        {
+          "date": "2026-10-17",
+          "day": 3,
+          "indiaNet": 47.25,
+          "indiaNetByLanguage": {
+            "Tamil": 33.8,
+            "Telugu": 8.5,
+            "Hindi": 4.5,
+            "Kannada": 0.45
+          }
+        },
+        {
+          "date": "2026-10-18",
+          "day": 4,
+          "indiaNet": 55.85,
+          "indiaNetByLanguage": {
+            "Tamil": 39.95,
+            "Telugu": 9.5,
+            "Hindi": 5.75,
+            "Kannada": 0.65
+          }
+        },
+        {
+          "date": "2026-10-19",
+          "day": 5,
+          "indiaNet": 42.35,
+          "indiaNetByLanguage": {
+            "Tamil": 31.4,
+            "Telugu": 7.15,
+            "Hindi": 3.35,
+            "Kannada": 0.45
+          }
+        },
+        {
+          "date": "2026-10-20",
+          "day": 6,
+          "indiaNet": 46.8,
+          "indiaNetByLanguage": {
+            "Tamil": 32.1,
+            "Telugu": 8.85,
+            "Hindi": 5.25,
+            "Kannada": 0.6
+          }
+        },
+        {
+          "date": "2026-10-21",
+          "day": 7,
+          "indiaNet": 28.15,
+          "indiaNetByLanguage": {
+            "Tamil": 18.5,
+            "Telugu": 6.0,
+            "Hindi": 3.0,
+            "Kannada": 0.65
+          }
+        },
+        {
+          "date": "2026-10-22",
+          "day": 8,
+          "indiaNet": 17.15,
+          "indiaNetByLanguage": {
+            "Tamil": 10.75,
+            "Telugu": 3.6,
+            "Hindi": 2.4,
+            "Kannada": 0.4
+          }
+        },
+        {
+          "date": "2026-10-23",
+          "day": 9,
+          "indiaNet": 14.5,
+          "indiaNetByLanguage": {
+            "Tamil": 9.35,
+            "Telugu": 3.0,
+            "Hindi": 1.75,
+            "Kannada": 0.4
+          }
+        },
+        {
+          "date": "2026-10-24",
+          "day": 10,
+          "indiaNet": 24.15,
+          "indiaNetByLanguage": {
+            "Tamil": 16.15,
+            "Telugu": 4.4,
+            "Hindi": 3.0,
+            "Kannada": 0.6
+          }
+        },
+        {
+          "date": "2026-10-25",
+          "day": 11,
+          "indiaNet": 25.7,
+          "indiaNetByLanguage": {
+            "Tamil": 17.35,
+            "Telugu": 4.5,
+            "Hindi": 3.15,
+            "Kannada": 0.7
+          }
+        },
+        {
+          "date": "2026-10-26",
+          "day": 12,
+          "indiaNet": 9.45,
+          "indiaNetByLanguage": {
+            "Tamil": 5.65,
+            "Telugu": 2.0,
+            "Hindi": 1.4,
+            "Kannada": 0.4
+          }
+        },
+        {
+          "date": "2026-10-27",
+          "day": 13,
+          "indiaNet": 8.3,
+          "indiaNetByLanguage": {
+            "Tamil": 5.0,
+            "Telugu": 1.55,
+            "Hindi": 1.5,
+            "Kannada": 0.25
+          }
+        },
+        {
+          "date": "2026-10-28",
+          "day": 14,
+          "indiaNet": 7.2,
+          "indiaNetByLanguage": {
+            "Tamil": 4.25,
+            "Telugu": 1.5,
+            "Hindi": 1.25,
+            "Kannada": 0.2
+          }
+        },
+        {
+          "date": "2026-10-29",
+          "day": 15,
+          "indiaNet": 6.25,
+          "indiaNetByLanguage": {
+            "Tamil": 3.55,
+            "Telugu": 1.4,
+            "Hindi": 1.1,
+            "Kannada": 0.2
+          }
+        },
+        {
+          "date": "2026-10-30",
+          "day": 16,
+          "indiaNet": 5.5,
+          "indiaNetByLanguage": {
+            "Tamil": 3.75,
+            "Telugu": 0.55,
+            "Hindi": 1.0,
+            "Kannada": 0.2
+          }
+        },
+        {
+          "date": "2026-10-31",
+          "day": 17,
+          "indiaNet": 9.7,
+          "indiaNetByLanguage": {
+            "Tamil": 7.0,
+            "Telugu": 0.9,
+            "Hindi": 1.5,
+            "Kannada": 0.3
+          }
+        },
+        {
+          "date": "2026-11-01",
+          "day": 18,
+          "indiaNet": 11.2,
+          "indiaNetByLanguage": {
+            "Tamil": 8.0,
+            "Telugu": 1.0,
+            "Hindi": 1.75,
+            "Kannada": 0.45
+          }
+        },
+        {
+          "date": "2026-11-02",
+          "day": 19,
+          "indiaNet": 3.4,
+          "indiaNetByLanguage": {
+            "Tamil": 2.2,
+            "Telugu": 0.43,
+            "Hindi": 0.6,
+            "Kannada": 0.17
+          }
+        },
+        {
+          "date": "2026-11-03",
+          "day": 20,
+          "indiaNet": 3.35,
+          "indiaNetByLanguage": {
+            "Tamil": 1.93,
+            "Telugu": 0.45,
+            "Hindi": 0.8,
+            "Kannada": 0.17
+          }
+        },
+        {
+          "date": "2026-11-04",
+          "day": 21,
+          "indiaNet": 3.0,
+          "indiaNetByLanguage": {
+            "Tamil": 1.8,
+            "Telugu": 0.4,
+            "Hindi": 0.65,
+            "Kannada": 0.15
+          }
+        },
+        {
+          "date": "2026-11-05",
+          "day": 22,
+          "indiaNet": 1.6,
+          "indiaNetByLanguage": {
+            "Tamil": 1.3,
+            "Telugu": 0.22,
+            "Hindi": 0.05,
+            "Kannada": 0.03
+          }
+        },
+        {
+          "date": "2026-11-06",
+          "day": 23,
+          "indiaNet": 0.6,
+          "indiaNetByLanguage": {
+            "Tamil": 0.45,
+            "Telugu": 0.09,
+            "Hindi": 0.05,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-07",
+          "day": 24,
+          "indiaNet": 1.0,
+          "indiaNetByLanguage": {
+            "Tamil": 0.74,
+            "Telugu": 0.13,
+            "Hindi": 0.1,
+            "Kannada": 0.03
+          }
+        },
+        {
+          "date": "2026-11-08",
+          "day": 25,
+          "indiaNet": 1.15,
+          "indiaNetByLanguage": {
+            "Tamil": 0.9,
+            "Telugu": 0.12,
+            "Hindi": 0.1,
+            "Kannada": 0.03
+          }
+        },
+        {
+          "date": "2026-11-09",
+          "day": 26,
+          "indiaNet": 1.25,
+          "indiaNetByLanguage": {
+            "Tamil": 0.95,
+            "Telugu": 0.1,
+            "Hindi": 0.17,
+            "Kannada": 0.03
+          }
+        },
+        {
+          "date": "2026-11-10",
+          "day": 27,
+          "indiaNet": 0.88,
+          "indiaNetByLanguage": {
+            "Tamil": 0.6,
+            "Telugu": 0.08,
+            "Hindi": 0.17,
+            "Kannada": 0.03
+          }
+        },
+        {
+          "date": "2026-11-11",
+          "day": 28,
+          "indiaNet": 0.52,
+          "indiaNetByLanguage": {
+            "Tamil": 0.3,
+            "Telugu": 0.05,
+            "Hindi": 0.15,
+            "Kannada": 0.02
+          }
+        },
+        {
+          "date": "2026-11-12",
+          "day": 29,
+          "indiaNet": 0.35,
+          "indiaNetByLanguage": {
+            "Tamil": 0.16,
+            "Telugu": 0.03,
+            "Hindi": 0.15,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-13",
+          "day": 30,
+          "indiaNet": 0.31,
+          "indiaNetByLanguage": {
+            "Tamil": 0.16,
+            "Telugu": 0.01,
+            "Hindi": 0.13,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-14",
+          "day": 31,
+          "indiaNet": 0.38,
+          "indiaNetByLanguage": {
+            "Tamil": 0.23,
+            "Telugu": 0.01,
+            "Hindi": 0.13,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-15",
+          "day": 32,
+          "indiaNet": 0.39,
+          "indiaNetByLanguage": {
+            "Tamil": 0.25,
+            "Telugu": 0.01,
+            "Hindi": 0.12,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-16",
+          "day": 33,
+          "indiaNet": 0.13,
+          "indiaNetByLanguage": {
+            "Tamil": 0.07,
+            "Telugu": 0.01,
+            "Hindi": 0.04,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-17",
+          "day": 34,
+          "indiaNet": 0.18,
+          "indiaNetByLanguage": {
+            "Tamil": 0.08,
+            "Telugu": 0.01,
+            "Hindi": 0.08,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "day": 35,
+          "indiaNet": 0.16,
+          "indiaNetByLanguage": {
+            "Tamil": 0.07,
+            "Telugu": 0.01,
+            "Hindi": 0.07,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "day": 36,
+          "indiaNet": 0.16,
+          "indiaNetByLanguage": {
+            "Tamil": 0.07,
+            "Telugu": 0.01,
+            "Hindi": 0.07,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "day": 37,
+          "indiaNet": 0.06,
+          "indiaNetByLanguage": {
+            "Tamil": 0.02,
+            "Telugu": 0.01,
+            "Hindi": 0.03
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "day": 38,
+          "indiaNet": 0.1,
+          "indiaNetByLanguage": {
+            "Tamil": 0.03,
+            "Telugu": 0.01,
+            "Hindi": 0.05,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-22",
+          "day": 39,
+          "indiaNet": 0.11,
+          "indiaNetByLanguage": {
+            "Tamil": 0.04,
+            "Telugu": 0.01,
+            "Hindi": 0.05,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-23",
+          "day": 40,
+          "indiaNet": 0.06,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01,
+            "Telugu": 0.01,
+            "Hindi": 0.03,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "day": 41,
+          "indiaNet": 0.06,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01,
+            "Hindi": 0.04,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "day": 42,
+          "indiaNet": 0.05,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01,
+            "Hindi": 0.03,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "day": 43,
+          "indiaNet": 0.05,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01,
+            "Hindi": 0.03,
+            "Kannada": 0.01
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "day": 44,
+          "indiaNet": 0.01,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01
+          }
+        },
+        {
+          "date": "2026-11-28",
+          "day": 45,
+          "indiaNet": 0.02,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01,
+            "Hindi": 0.01
+          }
+        },
+        {
+          "date": "2026-11-29",
+          "day": 46,
+          "indiaNet": 0.03,
+          "indiaNetByLanguage": {
+            "Tamil": 0.02,
+            "Hindi": 0.01
+          }
+        },
+        {
+          "date": "2026-11-30",
+          "day": 47,
+          "indiaNet": 0.01,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01
+          }
+        },
+        {
+          "date": "2026-12-01",
+          "day": 48,
+          "indiaNet": 0.02,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01,
+            "Hindi": 0.01
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "day": 49,
+          "indiaNet": 0.01,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "day": 50,
+          "indiaNet": 0.01,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "day": 51,
+          "indiaNet": 0.01,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "day": 52,
+          "indiaNet": 0.01,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01
+          }
+        },
+        {
+          "date": "2026-12-06",
+          "day": 53,
+          "indiaNet": 0.01,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01
+          }
+        },
+        {
+          "date": "2026-12-07",
+          "day": 54,
+          "indiaNet": 0.01,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01
+          }
+        },
+        {
+          "date": "2026-12-08",
+          "day": 55,
+          "indiaNet": 0.01,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01
+          }
+        },
+        {
+          "date": "2026-12-09",
+          "day": 56,
+          "indiaNet": 0.01,
+          "indiaNetByLanguage": {
+            "Tamil": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "title": "Scene",
+      "url": "https://www.sacnilk.com/movie/Scene_2026",
+      "year": 2026,
+      "indiaNet": 155.47,
+      "worldwideGross": 270.13,
+      "days": [
+        {
+          "date": "2026-11-06",
+          "day": 1,
+          "indiaNet": 19.15,
+          "indiaNetByLanguage": {
+            "Tamil": 16.15,
+            "Telugu": 3.0
+          }
+        },
+        {
+          "date": "2026-11-07",
+          "day": 2,
+          "indiaNet": 20.35,
+          "indiaNetByLanguage": {
+            "Tamil": 16.5,
+            "Telugu": 3.85
+          }
+        },
+        {
+          "date": "2026-11-08",
+          "day": 3,
+          "indiaNet": 23.65,
+          "indiaNetByLanguage": {
+            "Tamil": 19.5,
+            "Telugu": 4.15
+          }
+        },
+        {
+          "date": "2026-11-09",
+          "day": 4,
+          "indiaNet": 21.4,
+          "indiaNetByLanguage": {
+            "Tamil": 17.9,
+            "Telugu": 3.5
+          }
+        },
+        {
+          "date": "2026-11-10",
+          "day": 5,
+          "indiaNet": 12.85,
+          "indiaNetByLanguage": {
+            "Tamil": 10.35,
+            "Telugu": 2.5
+          }
+        },
+        {
+          "date": "2026-11-11",
+          "day": 6,
+          "indiaNet": 8.05,
+          "indiaNetByLanguage": {
+            "Tamil": 6.15,
+            "Telugu": 1.9
+          }
+        },
+        {
+          "date": "2026-11-12",
+          "day": 7,
+          "indiaNet": 6.25,
+          "indiaNetByLanguage": {
+            "Tamil": 4.65,
+            "Telugu": 1.6
+          }
+        },
+        {
+          "date": "2026-11-13",
+          "day": 8,
+          "indiaNet": 6.0,
+          "indiaNetByLanguage": {
+            "Tamil": 4.4,
+            "Telugu": 1.6
+          }
+        },
+        {
+          "date": "2026-11-14",
+          "day": 9,
+          "indiaNet": 9.5,
+          "indiaNetByLanguage": {
+            "Tamil": 7.25,
+            "Telugu": 2.25
+          }
+        },
+        {
+          "date": "2026-11-15",
+          "day": 10,
+          "indiaNet": 9.3,
+          "indiaNetByLanguage": {
+            "Tamil": 7.1,
+            "Telugu": 2.2
+          }
+        },
+        {
+          "date": "2026-11-16",
+          "day": 11,
+          "indiaNet": 3.0,
+          "indiaNetByLanguage": {
+            "Tamil": 2.15,
+            "Telugu": 0.85
+          }
+        },
+        {
+          "date": "2026-11-17",
+          "day": 12,
+          "indiaNet": 2.9,
+          "indiaNetByLanguage": {
+            "Tamil": 2.05,
+            "Telugu": 0.85
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "day": 13,
+          "indiaNet": 2.65,
+          "indiaNetByLanguage": {
+            "Tamil": 1.85,
+            "Telugu": 0.8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "day": 14,
+          "indiaNet": 1.9,
+          "indiaNetByLanguage": {
+            "Tamil": 1.4,
+            "Telugu": 0.5
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "day": 15,
+          "indiaNet": 0.77,
+          "indiaNetByLanguage": {
+            "Tamil": 0.62,
+            "Telugu": 0.15
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "day": 16,
+          "indiaNet": 1.35,
+          "indiaNetByLanguage": {
+            "Tamil": 1.1,
+            "Telugu": 0.25
+          }
+        },
+        {
+          "date": "2026-11-22",
+          "day": 17,
+          "indiaNet": 1.58,
+          "indiaNetByLanguage": {
+            "Tamil": 1.28,
+            "Telugu": 0.3
+          }
+        },
+        {
+          "date": "2026-11-23",
+          "day": 18,
+          "indiaNet": 0.57,
+          "indiaNetByLanguage": {
+            "Tamil": 0.42,
+            "Telugu": 0.15
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "day": 19,
+          "indiaNet": 0.48,
+          "indiaNetByLanguage": {
+            "Tamil": 0.33,
+            "Telugu": 0.15
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "day": 20,
+          "indiaNet": 0.45,
+          "indiaNetByLanguage": {
+            "Tamil": 0.32,
+            "Telugu": 0.13
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "day": 21,
+          "indiaNet": 0.52,
+          "indiaNetByLanguage": {
+            "Tamil": 0.37,
+            "Telugu": 0.15
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "day": 22,
+          "indiaNet": 0.38,
+          "indiaNetByLanguage": {
+            "Tamil": 0.37,
+            "Telugu": 0.01
+          }
+        },
+        {
+          "date": "2026-11-28",
+          "day": 23,
+          "indiaNet": 0.68,
+          "indiaNetByLanguage": {
+            "Tamil": 0.64,
+            "Telugu": 0.04
+          }
+        },
+        {
+          "date": "2026-11-29",
+          "day": 24,
+          "indiaNet": 0.73,
+          "indiaNetByLanguage": {
+            "Tamil": 0.68,
+            "Telugu": 0.05
+          }
+        },
+        {
+          "date": "2026-11-30",
+          "day": 25,
+          "indiaNet": 0.2,
+          "indiaNetByLanguage": {
+            "Tamil": 0.18,
+            "Telugu": 0.02
+          }
+        },
+        {
+          "date": "2026-12-01",
+          "day": 26,
+          "indiaNet": 0.16,
+          "indiaNetByLanguage": {
+            "Tamil": 0.15,
+            "Telugu": 0.01
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "day": 27,
+          "indiaNet": 0.15,
+          "indiaNetByLanguage": {
+            "Tamil": 0.14,
+            "Telugu": 0.01
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "day": 28,
+          "indiaNet": 0.18,
+          "indiaNetByLanguage": {
+            "Tamil": 0.17,
+            "Telugu": 0.01
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "day": 29,
+          "indiaNet": 0.04,
+          "indiaNetByLanguage": {
+            "Tamil": 0.04
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "day": 30,
+          "indiaNet": 0.08,
+          "indiaNetByLanguage": {
+            "Tamil": 0.07,
+            "Telugu": 0.01
+          }
+        },
+        {
+          "date": "2026-12-06",
+          "day": 31,
+          "indiaNet": 0.09,
+          "indiaNetByLanguage": {
+            "Tamil": 0.08,
+            "Telugu": 0.01
+          }
+        },
+        {
+          "date": "2026-12-07",
+          "day": 32,
+          "indiaNet": 0.03,
+          "indiaNetByLanguage": {
+            "Tamil": 0.02,
+            "Telugu": 0.01
+          }
+        },
+        {
+          "date": "2026-12-08",
+          "day": 33,
+          "indiaNet": 0.03,
+          "indiaNetByLanguage": {
+            "Tamil": 0.02,
+            "Telugu": 0.01
+          }
+        },
+        {
+          "date": "2026-12-09",
+          "day": 34,
+          "indiaNet": 0.03,
+          "indiaNetByLanguage": {
+            "Tamil": 0.02,
+            "Telugu": 0.01
           }
         }
       ]
