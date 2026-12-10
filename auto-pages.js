@@ -344,18 +344,12 @@
 
     var note = el(
       'p',
-      'Sacnilk estimates · Last checked: ' + checked +
-      ' · Missing details are shown as —. ',
+            'Reported estimates · Last checked: ' + checked +
+      ' · Missing details are shown as —.',
       'font-size:.72rem;color:#929fa6;margin:1rem 0'
     );
 
-    var source = el('a', 'View source', 'color:#facc15');
-    source.href = film.sourceUrl;
-    source.target = '_blank';
-    source.rel = 'noopener noreferrer';
-    note.append(source);
-
-    content.append(note);
+       content.append(note);
     page.append(content);
 
     document.body.append(page);
@@ -531,7 +525,7 @@
       var footer = root.querySelector('footer');
       if (footer) {
         footer.textContent =
-          'Box Office India · Sacnilk estimates · Last checked: ' +
+                   'Box Office India · Reported estimates · Last checked: ' +
           (page.fetchedAt
             ? new Date(page.fetchedAt).toLocaleString()
             : 'unknown');
