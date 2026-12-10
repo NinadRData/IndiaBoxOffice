@@ -2843,8 +2843,9 @@ body.light #page-main .home-topten .pcard-amt { color: rgba(255,255,255,.56) !im
 </style>
 <link rel="stylesheet" href="site-ui.css?v=1">
 <style>
-.data-calendar-original { display: none !important; }
-.data-calendar { margin: .8rem 0 1rem; }
+.data-page .data-calendar-original { display: none !important; }
+.data-calendar { display: none; margin: .8rem 0 1rem; }
+.data-page .data-calendar { display: block; }
 
 .data-calendar-toolbar {
   display: flex;
@@ -3303,6 +3304,11 @@ body.light { --site-accent: #785017; }
   margin: .5rem 0;
 }
 .film-hero a { color: #f5dda1; }
+.film-hero .film-hero-credits a { color: inherit; text-decoration: none; }
+.film-hero .film-hero-credits a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .film-hero-cast, .film-hero-actions {
   display: flex;
   align-items: center;
@@ -3494,8 +3500,9 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
     var cast = (record.cast || page.cast || []).map(function (person) { return person && person.name; })
       .filter(Boolean).slice(0, 6);
     if (cast.length) {
-      var chips = node('div', 'film-hero-cast');
-      cast.forEach(function (name) {
+           var chips = node('p', 'film-hero-credits', 'Starring ');
+      cast.forEach(function (name, index) {
+        if (index) chips.append(', ');
         var actress = ACTRESS_LIST.includes(name) &&
           !['Ahaan Panday', 'Sanjay Dutt', 'Vicky Kaushal', 'Rana Daggubati'].includes(name);
         chips.append(link(name, '#/' + (actress ? 'actresses' : 'actors') + '/' + encodeURIComponent(name)));
@@ -3519,8 +3526,7 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
         showPage('tracking');
       }));
     }
-    if (record.sourceUrl) actions.append(link('Sacnilk ↗', record.sourceUrl));
-    copy.append(actions);
+       copy.append(actions);
 
     oldCopy.replaceWith(copy);
     hero.append(poster);
@@ -5411,8 +5417,7 @@ var YR_DATA = {
       <h2 id="home-booking-title">Advance bookings in India</h2>
       <p id="home-booking-status" role="status">Loading advance bookings…</p>
     </div>
-    <a href="https://www.sacnilk.com/advance-booking-live">Sacnilk tracker ↗</a>
-  </div>
+    <a href="https://www.sacnilk.com/advance-booking-live">View booking tracker ↗</a>  </div>
   <div id="home-booking-list"></div>
 </section>
 <script src="advance-bookings.js?v=2" defer></script>
@@ -18420,7 +18425,7 @@ function mountFilmLanguageBreakdown(root, page) {
       });
     });
 
-    render(table('Sacnilk India net · days with a reported split', Array.from(totals.values())));
+    render(table('India net · days with a reported language split', Array.from(totals.values())));
   }).catch(function (error) {
     console.warn('Film language splits unavailable:', error);
   });
@@ -19552,9 +19557,42 @@ function getHomeHeroSlides() {
   var starPattern =
     /Shah Rukh Khan|Salman Khan|Prabhas|N\. T\. Rama Rao Jr\.|Allu Arjun|Rajinikanth|Ranbir Kapoor|Mahesh Babu/i;
 
-  var upcoming = UPCOMING.filter(function (film) {
-    return starPattern.test(film.note || '');
-  }).slice(0, 3).map(function (film) {
+    var today = getHomeBiggiesToday();
+  var upcoming = UPCOMING.map(function (film) {
+    var cast = [film.note, film.actor].concat(
+      Array.isArray(film.actors) ? film.actors : []
+    ).join(' ');
+    if (!starPattern.test(cast)) return null;
+
+    var date = film.date;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date || '')) {
+      var confirmed = new Date(date + 'T00:00:00Z');
+      if (Number.isFinite(confirmed.getTime()) &&
+          confirmed.toISOString().slice(0, 10) === date) {
+        return { film: film, date: date };
+      }
+    }
+
+    var scheduled = getHomeScheduleDate(film);
+    if (!scheduled) return null;
+
+    var lastDay = scheduled.lastDate || scheduled.date;
+    if (!Number.isFinite(lastDay.getTime())) return null;
+
+    return {
+      film: film,
+      date: [
+        lastDay.getFullYear(),
+        String(lastDay.getMonth() + 1).padStart(2, '0'),
+        String(lastDay.getDate()).padStart(2, '0')
+      ].join('-')
+    };
+  }).filter(function (item) {
+    return item && item.date >= today;
+  }).sort(function (a, b) {
+    return a.date.localeCompare(b.date);
+  }).slice(0, 3).map(function (item) {
+    var film = item.film;
     return {
       n: film.n,
       y: film.y,
@@ -19753,12 +19791,35 @@ function toggleHomeHeroAutoplay() {
   }
 }
 
+function getHomeBiggiesToday() {
+  return new Date().toLocaleDateString('sv-SE', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  });
+}
+
 renderHomeHero();
 
 homeHeroTimer = setInterval(function () {
   if (!homeHeroPaused) moveHomeHero(1);
 }, 7500);
 
+var homeBiggiesDay = getHomeBiggiesToday();
+
+function refreshHomeBiggiesAfterMidnight() {
+  var today = getHomeBiggiesToday();
+  if (today === homeBiggiesDay) return;
+  homeBiggiesDay = today;
+  if (homeHeroIndex === 2) setHomeHero(2);
+}
+
+setInterval(refreshHomeBiggiesAfterMidnight, 60000);
+
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden) refreshHomeBiggiesAfterMidnight();
+});
 
 // Live tracker
 renderLiveTracker();
@@ -19804,16 +19865,18 @@ function getHomeScheduleDate(film) {
 
   if (!monthYear) return null;
 
-  var firstDate = new Date(monthYear[1] + ' 1, ' + monthYear[3]);
+   var firstDate = new Date(monthYear[1] + ' 1, ' + monthYear[3]);
   var shortDate = firstDate.toLocaleDateString('en-US', { month: 'short' });
+  var finalMonth = firstDate;
 
   if (monthYear[2]) {
-    var secondDate = new Date(monthYear[2] + ' 1, ' + monthYear[3]);
-    shortDate += '–' + secondDate.toLocaleDateString('en-US', { month: 'short' });
+    finalMonth = new Date(monthYear[2] + ' 1, ' + monthYear[3]);
+    shortDate += '–' + finalMonth.toLocaleDateString('en-US', { month: 'short' });
   }
 
   return {
     date: firstDate,
+    lastDate: new Date(finalMonth.getFullYear(), finalMonth.getMonth() + 1, 0),
     day: 'Date to be confirmed',
     short: shortDate + ' ' + monthYear[3]
   };
@@ -27594,8 +27657,7 @@ body.light #page-topgrossers #tg-china-note {
 
       var rows = datedWorldwideLeaders(feeds, data[0], cutoff);
       if (!rows.length) {
-        status.textContent = 'No dated Sacnilk worldwide figures are available through ' + cutoff + '.';
-        return;
+        status.textContent = 'No dated worldwide figures are available through ' + cutoff + '.';        return;
       }
 
       status.textContent = rows.length + ' films with a dated report through ' + cutoff +
