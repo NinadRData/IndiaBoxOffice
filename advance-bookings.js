@@ -58,7 +58,7 @@
         ? 'Reported gross'
         : 'Excludes blocked seats';
 
-      var source = make('a', 'booking-source', 'Sacnilk details ↗');
+      var source = make('a', 'booking-source', 'Booking details ↗');
       source.href = film.source;
 
       card.append(
