@@ -24,57 +24,40 @@
       validSource.test(film.source);
   }
 
-  function renderGroup(label, films, released) {
+   function renderGroup(label, films, released) {
     var group = make('section', 'booking-group');
-    if (released) group.setAttribute('data-released', '');
-
-    var heading = make('h3', '', label);
-    group.append(heading);
+    group.append(make('h3', '', label));
     list.append(group);
 
-    if (!films.length) {
-      group.append(make('p', 'booking-detail', 'No bookings reported in this group.'));
-      return;
-    }
-
-    var grid = make('div', 'booking-grid');
-    group.append(grid);
-
-    var cards = films.map(function (film) {
-      var card = make('article', 'booking-card');
-      var title = make('a', 'booking-title', film.title);
-      var year = film.releaseDate ? Number(film.releaseDate.slice(0, 4)) : null;
-      title.href = typeof filmTitleHref === 'function'
-        ? filmTitleHref(film.title, year)
-        : film.source;
-
+    var rows = films.slice().sort(function (a, b) {
+      return b.grossCr - a.grossCr;
+    }).map(function (film) {
       var period = released
         ? 'Next ' + film.windowDays + (film.windowDays === 1 ? ' day' : ' days')
-        : 'Releases ' + new Date(film.releaseDate + 'T12:00:00Z').toLocaleDateString(
+        : new Date(film.releaseDate + 'T12:00:00Z').toLocaleDateString(
             'en-IN', { timeZone: 'UTC', day: 'numeric', month: 'short' }
           );
-
       var metric = released && !film.withoutBlocks
         ? 'Reported gross'
         : 'Excludes blocked seats';
-
-      var source = make('a', 'booking-source', 'Booking details ↗');
+      var source = make('a', 'booking-source', 'Details ↗');
       source.href = film.source;
 
-      card.append(
-        title,
-        make('div', 'booking-value', money(film.grossCr)),
-        make('p', 'booking-detail', period + ' · ' + metric),
-        source
-      );
-
-      grid.append(card);
-      return card;
+      return {
+        film: {
+          title: film.title,
+          year: Number((film.releaseDate || '').slice(0, 4)),
+          url: film.source
+        },
+        values: [money(film.grossCr), period, metric, source]
+      };
     });
 
-    if (typeof paginateFilmRows === 'function') {
-      paginateFilmRows(group, cards, label + ' advance bookings');
-    }
+    window.renderHomeResultsTable(
+      group, label + ' advance bookings',
+      ['#', 'Film', 'Advance gross', released ? 'Booking window' : 'Release', 'Basis', 'Details'],
+      rows, 'No bookings reported in this group.'
+    );
   }
 
   fetch('data/advance_bookings.json', { cache: 'no-cache' })
