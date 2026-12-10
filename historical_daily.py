@@ -10,6 +10,8 @@ import tempfile
 import time
 import urllib.request
 
+from discover import extract_reported_amount
+
 ROOT = pathlib.Path(__file__).resolve().parent
 HOST = "https://www.sacnilk.com"
 
@@ -192,6 +194,8 @@ def parse(html, source):
     if not result or result[0]["day"] != 1:
         raise ValueError("Missing day 1")
 
+       budget = extract_reported_amount(html, r"(?:Production\s+)?Budget")
+
     return {
         "title": source["title"],
         "year": source["year"],
@@ -199,6 +203,8 @@ def parse(html, source):
         "release": release,
         "language": source.get("language"),
         "days": result,
+        "budget": budget,
+        "budgetSource": source["url"] if budget is not None else None,
         "fetchedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
     }
 
