@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-09T23:43:53+00:00",
+  "checkedAt": "2026-12-10T17:19:24+00:00",
   "feeds": [
     {
       "file": "sacnilk.json",
@@ -22,7 +22,7 @@
       "label": "Film discovery",
       "rows": 36,
       "maxAgeHours": 40,
-      "updatedAt": "2026-12-09T21:03:18.052698+00:00",
+      "updatedAt": "2026-12-10T00:42:23.061617+00:00",
       "warnings": []
     },
     {
@@ -30,7 +30,7 @@
       "label": "Worldwide tracking",
       "rows": 127,
       "maxAgeHours": 40,
-      "updatedAt": "2026-12-09T21:05:54.011716+00:00",
+      "updatedAt": "2026-12-10T00:44:14.719864+00:00",
       "warnings": []
     },
     {
@@ -44,9 +44,9 @@
     {
       "file": "advance_bookings.json",
       "label": "Advance bookings",
-      "rows": 10,
+      "rows": 1,
       "maxAgeHours": 24,
-      "updatedAt": "2026-12-09T18:08:09+05:30",
+      "updatedAt": "2026-12-10T09:32:48+05:30",
       "warnings": []
     }
   ]
