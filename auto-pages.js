@@ -439,31 +439,7 @@
       ? page.overseas
       : [];
 
-    // Group India net into release-to-Thursday, then Friday–Thursday weeks.
-    page.timeline = [];
-    var weekTotal = 0;
-
-    page.daily.forEach(function (day, index) {
-      weekTotal += day.gross;
-
-      var date = new Date(
-        release.getTime() + index * 86400000
-      );
-
-      if (
-        date.getUTCDay() === 4 ||
-        index === page.daily.length - 1
-      ) {
-        page.timeline.push({
-          label:
-            'Week ' + (page.timeline.length + 1) +
-            (date.getUTCDay() === 4 ? '' : ' (so far)'),
-          val: Math.round(weekTotal * 100) / 100
-        });
-
-        weekTotal = 0;
-      }
-    });
+       page.timeline = buildFilmWeeklyTimeline(page);
 
     // Use known worldwide figures for the comparison chart.
     page.comparable = FILMS
