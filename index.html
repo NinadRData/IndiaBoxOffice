@@ -3429,7 +3429,7 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
   color: var(--site-ink);
 }</style>
 
-<script src="film-catalog.js?v=2"></script>
+<script src="film-catalog.js?v=3"></script>
 
 <script>
 (function () {
@@ -7226,10 +7226,15 @@ function clearLookup() {
 }
 
 function catalogKey(title, year) {
-  var name = String(title || '').trim().toLowerCase();
-  if (Number(year) === 2023 && name === 'gadar 2: the katha continues') {
-    name = 'gadar 2';
-  }
+  var preferred = FilmCatalog.partOneTitle(title, year);
+  var name = String(preferred || title || '').trim().toLowerCase();
+  var id = FilmCatalog.identity(title, year);
+
+  if (id === '2021:pushpatherise') name = 'pushpa: the rise';
+  if (id === '2022:ponniyinselvani') name = 'ponniyin selvan i';
+  if (id === '2023:ponniyinselvanii') name = 'ponniyin selvan ii';
+  if (Number(year) === 2023 && name === 'gadar 2: the katha continues') name = 'gadar 2';
+
   return name + '|' + year;
 }
 
@@ -7485,7 +7490,13 @@ function renderPastFilms() {
 
 document.addEventListener('opening-weekend-data-ready', renderPastFilms);
 
-function getCatalogFilm(key) {  var film = getLookupPool().find(function (entry) {
+function getCatalogFilm(key) {
+  var separator = key.lastIndexOf('|');
+  if (separator !== -1) {
+    key = catalogKey(key.slice(0, separator), key.slice(separator + 1));
+  }
+
+  var film = getLookupPool().find(function (entry) {
     return entry.key === key;
   });
   if (!film) return null;
@@ -27806,7 +27817,7 @@ body.light #page-topgrossers #tg-china-note {
 }
 </style>
 
-  <script src="catalog-site.js?v=1" defer></script>
+  <script src="catalog-site.js?v=2" defer></script>
 <script src="experimental-live.js?v=15" defer></script>
 <style>
 :root {
