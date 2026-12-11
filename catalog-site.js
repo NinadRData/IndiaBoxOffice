@@ -81,8 +81,11 @@
       catch (error) { console.warn('Could not refresh ' + render.name + ':', error); }
     });
 
-    var active = document.querySelector('.page.active[id^="page-film-"]');
-    if (active) {
+    if (document.getElementById('page-action')?.classList.contains('active')) {
+      renderAction();
+    }
+
+    var active = document.querySelector('.page.active[id^="page-film-"]');    if (active) {
       var page = Object.values(FILM_PAGES).find(function (item) {
         return item && active.id === 'page-film-' + item.key;
       });
@@ -187,7 +190,8 @@
   ]).then(function (results) {
     var live = results[0] || [];
     var snapshot = results[1];
-    var archive = results[2];
+        var archive = results[2];
+    window.dailyRecordsArchive = archive?.films || [];
     var overrides = results[3];
     var health = results[4];
     var addedKeys = new Set(FILMS.filter(function (film) { return film && film.n; })
