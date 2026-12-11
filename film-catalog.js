@@ -190,8 +190,14 @@
         if (!Number.isFinite(time)) return;
 
         var fields = kind === 'history'
-          ? ['budget']
+          ? ['budget', 'worldwideGross']
           : ['indiaNet', 'worldwideGross', 'overseasGross', 'budget'];
+
+        if (kind === 'history' && film.worldwideGrossSource !== film.url) {
+          fields = fields.filter(function (field) {
+            return field !== 'worldwideGross';
+          });
+        }
         fields.forEach(function (field) {
           var amount = film[field];
           if (!validMoney(amount) || (/^(budget|overseasGross)$/.test(field) &&
