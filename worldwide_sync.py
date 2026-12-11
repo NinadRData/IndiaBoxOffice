@@ -51,9 +51,8 @@ class ReportLinks(html.parser.HTMLParser):
         super().__init__()
 
         self.pattern = re.compile(
-            r"^/quicknews/"
-            + re.escape(slug)
-            + r"_Box_Office_Collection_Day_(\d+)$",
+            r"^/quicknews/" + re.escape(slug) +
+            r"(?:_Box_Office_Collection_Day_(\d+)|_Day_(\d+)_Box_Office_Collection)$",
             re.I,
         )
 
@@ -67,7 +66,7 @@ class ReportLinks(html.parser.HTMLParser):
         match = self.pattern.fullmatch(path)
 
         if match:
-            day = int(match.group(1))
+            day = int(match.group(1) or match.group(2))
 
             if 1 <= day <= 180:
                 self.links[day] = HOST + path
@@ -139,8 +138,19 @@ def extract_worldwide(html, day, *, allow_prose=True):
         }
         return next(iter(amounts)) if len(amounts) == 1 else None
 
-    if not allow_prose:
+       if not allow_prose:
         return None
+
+    if day == 1:
+        legacy = re.findall(
+            r"\b1\s+Day\s+Worldwide\s+Collection\s*[:·]?\s*"
+            r"₹\s*([\d,]+(?:\.\d+)?)\s*(crores?|cr|lakhs?|l)\b",
+            " ".join(text.parts),
+            re.I,
+        )
+        amounts = {parse_crore_amount(raw, unit) for raw, unit in legacy}
+        if amounts:
+            return next(iter(amounts)) if len(amounts) == 1 else None
 
     parser = WorldwideParagraph()
     parser.feed(html)
@@ -325,8 +335,7 @@ def main():
             or not isinstance(title, str)
             or not title.strip()
             or not isinstance(year, int)
-            or not 1888 <= year < TODAY.year
-        ):
+            or not 1888 <= year <= TODAY.year        ):
             continue
 
         record = saved.get(url, {})
@@ -442,6 +451,11 @@ def main():
                 else:
                     current.update(point)
 
+                if 1 in reported_days:
+            parser.links.setdefault(
+                1, HOST + f"/quicknews/{slug}_Day_1_Box_Office_Collection"
+            )
+
         available = sorted(set(parser.links) & reported_days)
 
         if not available:
@@ -524,8 +538,8 @@ def main():
 
         try:
             next_report = re.sub(
-                r"_Day_\d+$", f"_Day_{day + 1}", report, flags=re.I
-            )
+                r"_Day_\d+(?=$|_Box_Office_Collection$)",
+                f"_Day_{day + 1}", report, flags=re.I            )
             amount = None
 
             for source_url, allow_prose in ((report, True), (next_report, False)):
