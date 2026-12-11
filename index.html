@@ -3957,8 +3957,8 @@ var FILMS = [
 {n:'Radhe Shyam',y:2022,l:'Telugu',director:'Radha Krishna Kumar',actors:['Prabhas'],studio:null,india:123.2,ww:149.5,ow:90,ff:null,lb:null,budget:350},
 {n:'Annaatthe',y:2021,l:'Tamil',director:'Siva',actors:['Rajinikanth'],studio:null,india:106.77,ww:172,ow:52.85,ff:null,lb:null,budget:180},
 {n:'Darbar',y:2020,l:'Tamil',director:'A. R. Murugadoss',actors:['Rajinikanth'],studio:null,india:149.6,ww:247.8,ow:56.2,ff:null,lb:null,budget:200},
-{n:'Pushpa: The Rise',y:2021,l:'Telugu',director:'Sukumar',actors:['Allu Arjun'],studio:'Mythri Movie Makers',india:267.55,ww:350.1,ow:110.5,ff:25,lb:null,budget:170},
-{n:'Mana ShankaraVaraprasad Garu',y:2026,l:'Telugu',director:'Anil Ravipudi',actors:['Chiranjeevi'],studio:'TBA',india:218,ww:301,ow:56,ff:12.5,lb:null,budget:200},
+{n:'Pushpa: The Rise',y:2021,l:'Telugu',director:'Sukumar',actors:['Allu Arjun','Rashmika Mandanna','Fahadh Faasil'],studio:'Mythri Movie Makers',india:267.55,ww:350.1,ow:110.5,ff:25,lb:null,budget:170},
+  {n:'Mana ShankaraVaraprasad Garu',y:2026,l:'Telugu',director:'Anil Ravipudi',actors:['Chiranjeevi'],studio:'TBA',india:218,ww:301,ow:56,ff:12.5,lb:null,budget:200},
 {n:'O Romeo',y:2026,l:'Hindi',director:'Vishal Bhardwaj',actors:[],studio:'TBA',india:60,ww:93,ow:28,ff:null,lb:null,budget:70},
 {n:'Hindi Medium',y:2017,l:'Hindi',director:'Saket Chaudhary',actors:[],studio:null,india:69.59,ww:322.4,ow:12.56,ff:null,lb:null,budget:23},
 {n:'Raees',y:2017,l:'Hindi',director:'Rahul Dholakia',actors:['Shah Rukh Khan'],studio:'Red Chillies Entertainment',india:137.51,ww:281.44,ow:46.5,ff:null,lb:null,budget:91},
@@ -4832,8 +4832,8 @@ var ACTOR_SUPP = {
 // ── FF MILESTONES: thresholds in millions ──
 var FF_THRESHOLDS = {'1cr':10,'2cr':20,'3cr':30,'4cr':40};
 var BO_THRESHOLDS = {'200':200,'300':300,'500':500};
-var BO_EXCLUDE = {'300':['Fahadh Faasil'],'500':[]};
-var BO_SKIP = {'200':[{actor:'R. Madhavan',film:'Dhurandhar'},{actor:'R. Madhavan',film:'Dhurandhar 2'},{actor:'Ranveer Singh',film:'Singham Again'}],'300':[{actor:'R. Madhavan',film:'Dhurandhar'},{actor:'R. Madhavan',film:'Dhurandhar 2'},{actor:'Ranveer Singh',film:'Singham Again'}],'500':[{actor:'R. Madhavan',film:'Dhurandhar'},{actor:'R. Madhavan',film:'Dhurandhar 2'},{actor:'Ranveer Singh',film:'Singham Again'}]};
+var BO_EXCLUDE = {'300':[],'500':[]};
+  ar BO_SKIP = {'200':[{actor:'R. Madhavan',film:'Dhurandhar'},{actor:'R. Madhavan',film:'Dhurandhar 2'},{actor:'Ranveer Singh',film:'Singham Again'}],'300':[{actor:'R. Madhavan',film:'Dhurandhar'},{actor:'R. Madhavan',film:'Dhurandhar 2'},{actor:'Ranveer Singh',film:'Singham Again'}],'500':[{actor:'R. Madhavan',film:'Dhurandhar'},{actor:'R. Madhavan',film:'Dhurandhar 2'},{actor:'Ranveer Singh',film:'Singham Again'}]};
 
 // Derive FF milestone counts dynamically
 function getFFMilestones(threshold) {
@@ -4844,7 +4844,9 @@ function getFFMilestones(threshold) {
   var seenByActor = {};
 
   function creditActor(a, filmKey, filmObj) {
-    if (ACTRESS_LIST.indexOf(a) >= 0) return;
+    a = recordCreditName(a);
+    if (isRecordActress(a) || !countsAsActingCredit(filmObj, a)) return;
+    filmKey = catalogKey(filmObj.n, filmObj.y);
     if (!seenByActor[a]) seenByActor[a] = {};
     if (seenByActor[a][filmKey]) return; // already counted
     seenByActor[a][filmKey] = true;
@@ -4911,8 +4913,9 @@ function getBOMilestones(threshold) {
   var seenByActor = {};
 
   function creditActor(a, key, filmObj, qualifies) {
-    if (ACTRESS_LIST.indexOf(a) >= 0) return;
-    // Check BO_SKIP
+    a = recordCreditName(a);
+    if (isRecordActress(a) || !countsAsActingCredit(filmObj, a)) return;
+    key = catalogKey(filmObj.n, filmObj.y);    // Check BO_SKIP
     var skips = BO_SKIP[threshold] || [];
     for (var si = 0; si < skips.length; si++) {
       if (skips[si].actor === a && filmObj.n === skips[si].film) return;
@@ -4975,8 +4978,9 @@ function getOWMilestones(threshold, decade) {
   function creditActor(a, key, filmObj, qualifies) {
     var year = Number(filmObj.y);
     if (decade && !(year >= decade && year < decade + 10)) return;
-    if (ACTRESS_LIST.indexOf(a) >= 0) return;
-    if (!seenByActor[a]) seenByActor[a] = {};
+    a = recordCreditName(a);
+    if (isRecordActress(a) || !countsAsActingCredit(filmObj, a)) return;
+    key = catalogKey(filmObj.n, filmObj.y);    if (!seenByActor[a]) seenByActor[a] = {};
     if (seenByActor[a][key]) return;
     seenByActor[a][key] = true;
     if (qualifies) {
@@ -5027,18 +5031,13 @@ function getActorFilms(actor) {
       !Array.isArray(film.actors)
     ) return;
 
-    var hasActor = film.actors.some(function (name) {
-      return typeof name === 'string' && name.trim() === actor;
+       var hasActor = film.actors.some(function (name) {
+      return typeof name === 'string' && recordCreditName(name) === recordCreditName(actor);
     });
 
-    if (!hasActor) return;
+    if (!hasActor || !countsAsActingCredit(film, actor)) return;
 
-    // Match the title-and-year approach used by the site's
-    // supplementary filmography merge.
-    var key = String(film.n)
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, '') + '|' + film.y;
-
+    var key = catalogKey(film.n, film.y);
     var row = {
       n: film.n,
       y: film.y,
@@ -21575,6 +21574,60 @@ function peopleGrossDirectorNames(value) {
   }).filter(Boolean);
 }
 
+function recordCreditName(name) {
+  var aliases = {
+    trisha: 'Trisha',
+    trishakrishnan: 'Trisha',
+    vikramkennedy: 'Vikram',
+    chiyaanvikram: 'Vikram',
+    nagarjuna: 'Nagarjuna Akkineni',
+    akkineninagarjuna: 'Nagarjuna Akkineni',
+    venkatesh: 'Venkatesh Daggubati'
+  };
+
+  return aliases[actorIndustryKey(name)] || String(name || '').trim();
+}
+
+function countsAsActingCredit(film, name) {
+  var title = film.n || film.title;
+  var year = Number(film.y || film.year);
+  var person = actorIndustryKey(recordCreditName(name));
+
+  var excluded = {
+    '2023:jawan': ['sanjaydutt', 'deepikapadukone'],
+    '2022:vikram': ['suriya'],
+    '2025:coolie': ['aamirkhan'],
+    '2023:jailer': ['mohanlal', 'shivarajkumar']
+  };
+
+  if ((excluded[FilmCatalog.identity(title, year)] || []).includes(person)) return false;
+
+  var page = FilmCatalog.current?.find(title, year)?.page;
+  var credits = (Array.isArray(film.cast) ? film.cast : [])
+    .concat(Array.isArray(page?.cast) ? page.cast : []);
+
+  return !credits.some(function (credit) {
+    var credited = credit && (credit.name || credit.actor);
+    if (!credited || actorIndustryKey(recordCreditName(credited)) !== person) return false;
+
+    return /\b(?:cameo|special appearance|guest appearance)\b/i.test(
+      [credit.roleType, credit.role, credit.character].join(' ')
+    );
+  });
+}
+
+function isRecordActress(name) {
+  var key = actorIndustryKey(recordCreditName(name));
+  if (['ahaanpanday', 'sanjaydutt', 'vickykaushal', 'ranadaggubati'].includes(key)) return false;
+
+  var names = typeof ACTRESS_LIST === 'undefined' ? [] : ACTRESS_LIST;
+  var profiles = typeof ACTRESS_DATA === 'undefined' ? [] : Object.keys(ACTRESS_DATA);
+
+  return key === 'trisha' || names.concat(profiles).some(function (entry) {
+    return actorIndustryKey(recordCreditName(entry)) === key;
+  });
+}
+
 function getPeopleGrossFilms() {
   var releases = new Map();
 
@@ -21603,8 +21656,10 @@ function getPeopleGrossFilms() {
       release.amounts[metric] = amount;
     });
 
-    (Array.isArray(film.actors) ? film.actors : []).forEach(function (name) {
-      if (typeof name === 'string' && name.trim()) release.cast.add(name.trim());
+       (Array.isArray(film.actors) ? film.actors : []).forEach(function (name) {
+      if (typeof name === 'string' && name.trim() && countsAsActingCredit(film, name)) {
+        release.cast.add(recordCreditName(name));
+      }
     });
 
     peopleGrossDirectorNames(film.director).forEach(function (name) {
@@ -21651,38 +21706,48 @@ function renderPeopleGrossRecords() {
   var releases = getPeopleGrossFilms();
   var years = new Set();
   var languages = new Set();
-  releases.forEach(function (release) {
+    releases.forEach(function (release) {
     years.add(String(release.year));
-    release.languages.forEach(function (name) { languages.add(name); });
+    if (role === 'director') {
+      release.languages.forEach(function (name) { languages.add(name); });
+    } else {
+      release.cast.forEach(function (name) {
+        if ((role === 'actress') !== isRecordActress(name)) return;
+        languages.add(primaryActorIndustry(name));
+      });
+    }
   });
+
   fillPeopleGrossFilter(yearSelect, 'All years', Array.from(years).sort(function (a, b) { return b - a; }));
-  fillPeopleGrossFilter(languageSelect, 'All languages', Array.from(languages).sort(function (a, b) {
-    return a.localeCompare(b);
-  }));
+  fillPeopleGrossFilter(languageSelect, role === 'director' ? 'All film languages' : 'All industries',
+    Array.from(languages).sort(function (a, b) { return a.localeCompare(b); }));
+
+  languageSelect.setAttribute('aria-label', role === 'director' ? 'Film language' : 'Primary industry');
+
+  var unclassified = Array.from(languageSelect.options).find(function (option) {
+    return option.value === 'unclassified';
+  });
+  if (unclassified) unclassified.textContent = 'Unclassified';
 
   var year = Number(yearSelect.value);
   var language = languageSelect.value;
-  var actresses = new Set(ACTRESS_LIST.concat(Object.keys(ACTRESS_DATA)).map(function (name) {
-    return name.trim().toLowerCase();
-  }));
-  ['ahaan panday', 'sanjay dutt', 'vicky kaushal', 'rana daggubati'].forEach(function (name) {
-    actresses.delete(name);
-  });
+
 
   var totals = new Map();
   releases.forEach(function (release) {
     var amount = release.amounts[metric];
     if (amount == null || release.conflicts.has(metric)) return;
     if (year && release.year !== year) return;
-    if (language && !release.languages.has(language)) return;
-
+    if (role === 'director' && language && !release.languages.has(language)) return;
     var credits = role === 'director' ? release.directors : release.cast;
     var counted = new Set();
     credits.forEach(function (name) {
       var key = name.toLowerCase();
       if (counted.has(key)) return;
-      if (role === 'actor' && actresses.has(key)) return;
-      if (role === 'actress' && !actresses.has(key)) return;
+           if (role !== 'director') {
+        if ((role === 'actress') !== isRecordActress(name)) return;
+        if (language && primaryActorIndustry(name) !== language) return;
+      }
 
       counted.add(key);
       if (!totals.has(key)) totals.set(key, { name: name, total: 0, films: [] });
@@ -21942,13 +22007,33 @@ var milestoneActorIndustries = new Map();
 
 Object.keys(milestoneActorsByIndustry).forEach(function (industry) {
   milestoneActorsByIndustry[industry].forEach(function (name) {
-    var key = actorIndustryKey(name);
-    if (!milestoneActorIndustries.has(key)) {
-      milestoneActorIndustries.set(key, new Set());
-    }
-    milestoneActorIndustries.get(key).add(industry);
+    var key = actorIndustryKey(recordCreditName(name));
+    if (!milestoneActorIndustries.has(key)) milestoneActorIndustries.set(key, industry);
   });
 });
+
+Object.entries({
+  'Kamal Haasan': 'Tamil',
+  'Prakash Raj': 'Tamil',
+  'Fahadh Faasil': 'Malayalam',
+  'R. Madhavan': 'Tamil',
+  'Ravi Kishan': 'Bhojpuri',
+  'Aadhi Pinisetty': 'Telugu',
+  'Nithya Menen': 'Malayalam',
+  'Sai Pallavi': 'Telugu',
+  'Samantha Ruth Prabhu': 'Telugu',
+  'Ramya Krishnan': 'Telugu',
+  'Dhanush': 'Tamil',
+  'Sivakarthikeyan': 'Tamil',
+  'Puneeth Rajkumar': 'Kannada',
+  'Trisha': 'Tamil'
+}).forEach(function (entry) {
+  milestoneActorIndustries.set(actorIndustryKey(recordCreditName(entry[0])), entry[1]);
+});
+
+function primaryActorIndustry(name) {
+  return milestoneActorIndustries.get(actorIndustryKey(recordCreditName(name))) || 'unclassified';
+}
 
 function recordActorFilters() {
   var search = document.getElementById('rec-actor-search');
@@ -21967,10 +22052,7 @@ function filterMilestoneActors(rows, filters) {
   return rows.filter(function (row) {
     if (!filters.industry) return true;
 
-    var industries = milestoneActorIndustries.get(actorIndustryKey(row.name));
-    return filters.industry === 'unclassified'
-      ? !industries
-      : Boolean(industries && industries.has(filters.industry));
+        return primaryActorIndustry(row.name) === filters.industry;
   }).map(function (row, index) {
     return Object.assign({}, row, { rank: index + 1 });
   }).filter(function (row) {
