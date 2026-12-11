@@ -22752,11 +22752,8 @@ function renderDailyRecords() {
   if (yearSelect) {
     var years = {};
 
-    dailyFilms.forEach(function (film) {
-      var year = film && Number(film.year);
-  var film = FILM_PAGES[key];
-      var year = film && Number(film.year);
-
+      dailyFilms.forEach(function (film) {
+      var year = Number(film.year);
       if (
         Number.isInteger(year) &&
         year >= 1888 &&
