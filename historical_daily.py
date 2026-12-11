@@ -11,7 +11,7 @@ import time
 import urllib.request
 
 from discover import extract_reported_amount
-
+from worldwide_sync import extract_worldwide
 ROOT = pathlib.Path(__file__).resolve().parent
 HOST = "https://www.sacnilk.com"
 
@@ -195,6 +195,15 @@ def parse(html, source):
         raise ValueError("Missing day 1")
 
     budget = extract_reported_amount(html, r"(?:Production\s+)?Budget")
+    last_day = result[-1]["day"]
+    last_date = dt.date.fromisoformat(result[-1]["date"])
+    worldwide = None
+
+    if (dt.date.today() - last_date).days >= 60:
+        worldwide = extract_worldwide(html, last_day, allow_prose=False)
+        india_so_far = sum(row["indiaNet"] for row in result)
+        if worldwide is not None and worldwide + 0.01 < india_so_far:
+            worldwide = None
 
     return {
         "title": source["title"],
@@ -205,6 +214,10 @@ def parse(html, source):
         "days": result,
         "budget": budget,
         "budgetSource": source["url"] if budget is not None else None,
+        "worldwideGross": worldwide,
+        "worldwideGrossDay": last_day if worldwide is not None else None,
+        "worldwideGrossSource": source["url"] if worldwide is not None else None,
+        "worldwideChecked": True,
         "fetchedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
     }
 
@@ -438,11 +451,20 @@ def main():
 
     print("Historical candidates:", len(sources))
 
+        backfill = sorted(
+        (film for url, film in saved.items()
+         if url not in known_urls and not film.get("worldwideChecked")),
+        key=lambda film: film["url"],
+    )
+    if backfill:
+        offset = dt.date.today().toordinal() * 8 % len(backfill)
+        sources.extend((backfill[offset:] + backfill[:offset])[:8])
+
     for source in sources:
         previous = saved.get(source["url"])
 
-        # Recheck existing historical films roughly every 30 days.
-        if previous:
+        # The first metadata check bypasses the normal monthly wait.
+        if previous and previous.get("worldwideChecked"):
             try:
                 last = dt.datetime.fromisoformat(
                     previous.get("fetchedAt", "").replace("Z", "+00:00")
