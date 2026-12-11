@@ -7578,20 +7578,23 @@ function getCatalogFilm(key) {
   });
   if (masterMatches.length > 1) return null;
 
-  var hasFigures = [film.ww, film.india, film.ow, film.ff, film.budget]
-    .some(function (value) {
-      return Number.isFinite(value) && value > 0;
-    });
-
-  var isOlderMasterFilm = masterMatches.length === 1 && Number(film.y) < pastFilmsCurrentYear;
-  return hasFigures || isOlderMasterFilm ? film : null;
+   return film.n && Number.isInteger(Number(film.y)) && Number(film.y) > 0
+    ? film
+    : null;
                              }
 
 function showCatalogFilmPage(key) {
   var film = getCatalogFilm(key);
-  if (!film) return false;
+   if (!film) return false;
 
-  var routeKey = 'catalog:' + key;
+  var fullPage = getFilmPageForYear(film.n, Number(film.y));
+  if (fullPage?.key) {
+    if (fullPage.prediction) showFilmPageWithPredictions(fullPage.key);
+    else showFilmPage(fullPage.key);
+    return true;
+  }
+
+  var routeKey = 'catalog:' + film.key;
   var previous = document.getElementById('page-film-catalog');
   if (previous && previous.classList.contains('active') &&
       previous.dataset.filmKey === routeKey) {
@@ -7631,8 +7634,10 @@ function showCatalogFilmPage(key) {
   page.innerHTML =
     '<main style="max-width:920px;margin:auto;padding:6rem 1.25rem 3rem;color:var(--text)">' +
       '<button type="button" style="cursor:pointer;padding:.4rem .75rem;border:1px solid var(--border);border-radius:5px;background:var(--bg2);color:var(--text)">← Back</button>' +
+      '<img class="catalog-film-poster" hidden alt="" width="120" height="180" ' +
+        'style="object-fit:cover;border-radius:8px;margin-top:1rem">' +
       '<h1 style="margin:1rem 0 .25rem;font-family:Barlow Condensed,sans-serif;font-size:clamp(2.25rem,7vw,4rem);line-height:1">' +
-        escape(film.n) + '</h1>' +
+  escape(film.n) + '</h1>' +
       '<p style="color:var(--dim)">' + escape([film.y, film.l].filter(Boolean).join(' · ')) + '</p>' +
       (credits.length ? '<p>' + escape(credits.join(' · ')) + '</p>' : '') +
            '<h2 style="margin:1.75rem 0 .75rem">Box office</h2>' +
@@ -7645,6 +7650,15 @@ function showCatalogFilmPage(key) {
   page.querySelector('button').addEventListener('click', closeFilmRoute);
   if (previous) previous.remove();
   document.body.appendChild(page);
+
+  var poster = page.querySelector('.catalog-film-poster');
+  tmdbSearch(film.n, Number(film.y), function (result) {
+    if (!poster.isConnected || !/^https:\/\/image\.tmdb\.org\/t\/p\//.test(result?.poster || '')) return;
+    poster.src = result.poster;
+    poster.hidden = false;
+  });
+
+  rememberFilmRoute(routeKey);
 
   rememberFilmRoute(routeKey);
   document.querySelectorAll('.page.active, .nav-links a.active').forEach(function (element) {
@@ -7718,7 +7732,9 @@ function renderLookupResults(q) {
 }
 
 function openLookupResult(f) {
-  var route = getFilmRowKey(f.n, f.y);
+   var route = getFilmRowKey(f.n, f.y);
+  if (route.startsWith('catalog:') && showCatalogFilmPage(route.slice(8))) return;
+
   var fp = route && route.indexOf('lookup:') !== 0
     ? Object.values(FILM_PAGES).find(function (page) {
         return page && page.key === route;
@@ -17731,7 +17747,9 @@ function getFilmRowKey(title, year) {
     return page.key;
   }
 
-  return 'lookup:' + JSON.stringify([title, year]);
+  return getCatalogFilm(key)
+    ? 'catalog:' + key
+    : 'lookup:' + JSON.stringify([title, year]);
 }
 
 function filmTitleHref(title, year) {
