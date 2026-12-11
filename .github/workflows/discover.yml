@@ -10,7 +10,7 @@ permissions:
 
 
 concurrency:
-  group: film-discovery
+  group: box-office-update
   cancel-in-progress: false
 
 jobs:
@@ -33,7 +33,9 @@ jobs:
         run: python build_forecast_holidays.py
         continue-on-error: true
 
-      - run: python discover.py
+      - name: Refresh discovered films on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: python discover.py
       - name: Collect historical reference totals
         run: python historical_totals.py
         continue-on-error: true
