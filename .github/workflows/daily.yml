@@ -25,13 +25,24 @@ jobs:
 
       - run: python update.py
       - run: python tracker.py
-      
+
+      - name: Refresh discovered films
+        id: discovery
+        run: python discover.py
+
       - name: Save updated snapshot
+        if: ${{ !cancelled() && (success() || steps.discovery.outcome == 'failure') }}
+        env:
+          DISCOVERY_OUTCOME: ${{ steps.discovery.outcome }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/sacnilk.json data/tracker.json
+          if [ "$DISCOVERY_OUTCOME" = success ]; then
+            git add data/discovered.json
+          fi
           if ! git diff --cached --quiet; then
-            git commit -m 'Update daily box office snapshot'
+            git commit -m 'Update daily box office feeds'
+            git pull --rebase
             git push
           fi
