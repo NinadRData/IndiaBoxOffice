@@ -22412,6 +22412,136 @@ function dailyRecWeekendGroups(rows) {
     rowDay === previousDate.getDate();
 }
 
+function getDailyRecordFilms() {
+  var films = new Map();
+
+  Object.values(FILM_PAGES).forEach(function (film) {
+    if (!film?.title || !film.daily?.length) return;
+    var key = FilmCatalog.identity(film.title, film.year);
+    if (!films.has(key) || films.get(key).daily.length < film.daily.length) {
+      films.set(key, film);
+    }
+  });
+
+  var archive = window.dailyRecordsArchive || [];
+  var counts = new Map();
+
+  archive.forEach(function (record) {
+    var key = FilmCatalog.identity(record.title, record.year);
+    counts.set(key, (counts.get(key) || 0) + 1);
+  });
+
+  archive.forEach(function (record) {
+    var key = FilmCatalog.identity(record.title, record.year);
+    if (counts.get(key) !== 1) return;
+
+    var previous = films.get(key);
+    var source = previous?.sourceUrl || previous?.sacnilkUrl;
+    if (source && source !== record.url) return;
+
+    var release = Date.parse(record.release + 'T00:00:00Z');
+    if (!Number.isFinite(release) || !Array.isArray(record.days)) return;
+
+    var daily = record.days.filter(function (row) {
+      return row && Number.isInteger(row.day) && row.day > 0 &&
+        /^\d{4}-\d{2}-\d{2}$/.test(row.date || '') &&
+        Date.parse(row.date + 'T00:00:00Z') === release + (row.day - 1) * 86400000 &&
+        Number.isFinite(row.indiaNet) && row.indiaNet >= 0;
+    }).sort(function (a, b) {
+      return a.day - b.day;
+    }).map(function (row) {
+      return {
+        date: row.date,
+        gross: row.indiaNet,
+        day: new Date(row.date + 'T00:00:00Z').toLocaleDateString('en-US', {
+          weekday: 'short', timeZone: 'UTC'
+        })
+      };
+    });
+
+    if (!daily.length || daily[0].date !== record.release) return;
+    if (!previous || daily.length >= previous.daily.length || previous.release !== record.release) {
+      films.set(key, {
+        title: record.title,
+        year: record.year,
+        release: record.release,
+        lang: record.language || previous?.lang || previous?.language,
+        india: previous?.india,
+        daily: daily
+      });
+    }
+  });
+
+  return Array.from(films.values());
+}
+
+function dailyDropFromCalendar(film, metric) {
+  var release = Date.parse(film.release + 'T00:00:00Z');
+  if (!Number.isFinite(release)) return null;
+
+  var dayMs = 86400000;
+  var opening = new Date(release);
+  var weekdays = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var months = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  var dates = new Map();
+
+  (film.daily || []).forEach(function (row) {
+    if (!row || row.bucket || isFilmPreviewRow(row, film) ||
+        row.gross == null || row.gross === '') return;
+
+    var gross = Number(row.gross);
+    if (!Number.isFinite(gross) || gross < 0) return;
+
+    var label = String(row.date || '').trim();
+    var day = /^\d{4}-\d{2}-\d{2}$/.test(label)
+      ? Date.parse(label + 'T00:00:00Z') : NaN;
+
+    if (!Number.isFinite(day)) {
+      label = label.replace(/^(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)[, ]+/i, '');
+      var parts = /^(?:(\d{1,2})\s+([a-z]{3,9})|([a-z]{3,9})\s+(\d{1,2}))(?:,?\s+(\d{4}))?$/i.exec(label);
+      if (!parts) return;
+
+      var month = months.indexOf((parts[2] || parts[3]).slice(0, 3).toLowerCase());
+      var number = Number(parts[1] || parts[4]);
+      var year = parts[5] ? Number(parts[5]) : opening.getUTCFullYear() +
+        (month < opening.getUTCMonth() && opening.getUTCMonth() - month > 6 ? 1 : 0);
+
+      day = Date.UTC(year, month, number);
+      if (month < 0 || new Date(day).getUTCDate() !== number) return;
+    }
+
+    if (day < release || weekdays[new Date(day).getUTCDay()] !== row.day) return;
+    dates.set(day, dates.has(day) ? null : gross);
+  });
+
+  var before;
+  var after;
+  var detail;
+
+  if (metric === 'weekendDrop') {
+    var friday = release + ((5 - opening.getUTCDay() + 7) % 7) * dayMs;
+    var totals = [0, 7].map(function (offset) {
+      var days = [0, 1, 2].map(function (i) {
+        return dates.get(friday + (offset + i) * dayMs);
+      });
+      return days.every(Number.isFinite)
+        ? days.reduce(function (sum, value) { return sum + value; }, 0)
+        : null;
+    });
+    before = totals[0];
+    after = totals[1];
+    detail = 'Weekend 1 → Weekend 2';
+  } else {
+    var monday = release + (((1 - opening.getUTCDay() + 7) % 7) || 7) * dayMs;
+    before = dates.get(monday - dayMs);
+    after = dates.get(monday);
+    detail = 'First Sunday → first Monday';
+  }
+
+  if (!(before > 0) || !Number.isFinite(after) || after >= before) return null;
+  return {value: (after / before - 1) * 100, detail: detail};
+}
+
 function getDailyRecValue(film, metric) {
   var rows = (film.daily || []).filter(function (row) {
     return row &&
@@ -22423,14 +22553,7 @@ function getDailyRecValue(film, metric) {
 
   if (!rows.length) return null;
 
-  var weekends = dailyRecWeekendGroups(rows);
-  var mondays = [];
-
-  rows.forEach(function (row, index) {
-    if (row.day === 'Mon') {
-      mondays.push({ row: row, index: index });
-    }
-  });
+   var weekends = dailyRecWeekendGroups(rows);
 
  if (metric === 'openingDay') {
   var previewRows = rows.filter(function (row) {
@@ -22507,50 +22630,8 @@ if (weekdayMatch) {
     : null;
 }
 
-   if (metric === 'weekendDrop') {
-    if (weekends.length < 2) return null;
-
-    var firstWeekend = weekends[0];
-    var secondWeekend = weekends[1];
-
-    // Require consecutive complete Friday–Sunday weekends.
-    if (
-      secondWeekend.start - firstWeekend.start !== 7 ||
-      firstWeekend.total <= 0
-    ) return null;
-
-    var change =
-      ((secondWeekend.total - firstWeekend.total) /
-        firstWeekend.total) * 100;
-
-    return change < 0
-      ? { value: change, detail: 'Weekend 1 → Weekend 2' }
-      : null;
-  }
-
-   if (metric === 'mondayDrop') {
-    var firstMonday = mondays[0];
-    if (!firstMonday || firstMonday.index === 0) return null;
-
-    var mondayIndex = firstMonday.index;
-    var sunday = rows[mondayIndex - 1];
-
-    if (!sunday || sunday.day !== 'Sun') return null;
-
-    var sundayGross = Number(sunday.gross);
-    var mondayGross = Number(firstMonday.row.gross);
-
-    if (sundayGross <= 0) return null;
-
-    var change = ((mondayGross - sundayGross) / sundayGross) * 100;
-
-    return change < 0
-      ? {
-          value: change,
-          detail: 'First Sunday ₹' + sundayGross.toFixed(2) +
-            ' → first Monday ₹' + mondayGross.toFixed(2) + ' Cr'
-        }
-      : null;
+    if (metric === 'weekendDrop' || metric === 'mondayDrop') {
+    return dailyDropFromCalendar(film, metric);
   }
 
   return null;
@@ -22563,7 +22644,29 @@ function renderDailyRecords() {
   var yearSelect = document.getElementById('daily-rec-year');
   var selectedYear = yearSelect ? yearSelect.value : 'all';
   var selectedDecade = dailyRecDecade || null;
+  var dailyFilms = getDailyRecordFilms();
+  var masterById = new Map(FILMS.map(function (film) {
+    return [FilmCatalog.identity(film.n, film.y), film];
+  }));
 
+  var languageSelect = document.getElementById('daily-rec-language');
+  var previousLanguage = languageSelect.value;
+  var languages = Array.from(new Set(
+    FILMS.map(function (film) { return film.l; })
+      .concat(dailyFilms.map(function (film) { return film.lang || film.language; }))
+      .filter(function (language) { return language && language !== '—'; })
+  )).sort();
+
+  languageSelect.replaceChildren(new Option('All languages', 'all'));
+  languages.forEach(function (language) {
+    languageSelect.add(new Option(language, language));
+  });
+  languageSelect.value = languages.includes(previousLanguage) ? previousLanguage : 'all';
+
+  var minimumLabel = document.getElementById('daily-rec-net-label');
+  minimumLabel.hidden = dailyRecMetric !== 'weekendDrop';
+  var minimumNet = minimumLabel.hidden ? 0 :
+    Number(document.getElementById('daily-rec-net').value);
   function inPeriod(year) {
     return selectedDecade === null ||
       (Number(year) >= selectedDecade && Number(year) < selectedDecade + 10);
@@ -22571,8 +22674,9 @@ function renderDailyRecords() {
   if (yearSelect) {
     var years = {};
 
-    Object.keys(FILM_PAGES).forEach(function (key) {
-      var film = FILM_PAGES[key];
+    dailyFilms.forEach(function (film) {
+      var year = film && Number(film.year);
+  var film = FILM_PAGES[key];
       var year = film && Number(film.year);
 
       if (
@@ -22630,17 +22734,26 @@ function renderDailyRecords() {
 bestThirdWeekendDrop: 'Best 3rd Weekend Drop vs 2nd',
   };
 
-   var data = [];
-  var films = isWorldwideOpening
-    ? (worldwideRows || [])
-    : Object.keys(FILM_PAGES).map(function (key) { return FILM_PAGES[key]; });
+     var data = [];
+  var films = isWorldwideOpening ? (worldwideRows || []) : dailyFilms;
 
   films.forEach(function (film) {
-        if (
+    if (
       !film ||
       !inPeriod(film.year) ||
       (selectedYear !== 'all' && Number(film.year) !== Number(selectedYear))
     ) return;
+
+    var id = FilmCatalog.identity(film.title, film.year);
+    var master = masterById.get(id);
+    var catalog = FilmCatalog.current?.find(film.title, film.year);
+    var language = [catalog?.language, film.lang, film.language, master?.l]
+      .find(function (name) { return name && name !== '—'; });
+
+    if (languageSelect.value !== 'all' && language !== languageSelect.value) return;
+
+    var indiaNet = catalog?.indiaNet ?? master?.india ?? film.india;
+    if (minimumNet && (!Number.isFinite(indiaNet) || indiaNet < minimumNet)) return;
 
     var result = isWorldwideOpening ? film : getDailyRecValue(film, dailyRecMetric);
     if (!result || !isFinite(result.value)) return;
