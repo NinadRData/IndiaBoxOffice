@@ -8,7 +8,45 @@ F<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--gold:#F5C518;--blue:#4fc3f7;--purple:#c084fc;--green:#22c55e;--orange:#f97316;--bg:#0a0a0a;--bg2:#111;--bg3:#161616;--border:rgba(255,255,255,0.08);--dim:rgba(255,255,255,0.55);--text:#fff;--text-dim:rgba(255,255,255,0.55);--text-muted:rgba(255,255,255,0.25);--nav-bg:rgba(0,0,0,0.92)}
+
+.daily-rec-toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:end;
+  gap:.7rem;
+  margin-bottom:1rem;
+}
+
+.daily-rec-toolbar label {
+  display:grid;
+  gap:.3rem;
+  flex:1 1 8rem;
+  min-width:0;
+  color:var(--text-dim);
+  font-size:.78rem;
+}
+
+.daily-rec-toolbar label[hidden] { display:none; }
+.daily-rec-toolbar .daily-rec-search-field { flex:2 1 13rem; }
+
+.daily-rec-toolbar input,
+.daily-rec-toolbar select {
+  width:100%;
+  min-height:38px;
+  padding:.42rem .55rem;
+  border:1px solid var(--border);
+  border-radius:6px;
+  background:var(--bg2);
+  color:var(--text);
+  font:inherit;
+}
+
+.daily-rec-toolbar input:focus-visible,
+.daily-rec-toolbar select:focus-visible {
+  outline:2px solid var(--blue);
+  outline-offset:2px;
+}
+  :root{--gold:#F5C518;--blue:#4fc3f7;--purple:#c084fc;--green:#22c55e;--orange:#f97316;--bg:#0a0a0a;--bg2:#111;--bg3:#161616;--border:rgba(255,255,255,0.08);--dim:rgba(255,255,255,0.55);--text:#fff;--text-dim:rgba(255,255,255,0.55);--text-muted:rgba(255,255,255,0.25);--nav-bg:rgba(0,0,0,0.92)}
 body.light{--bg:#f0f0f0;--bg2:#e4e4e4;--bg3:#d8d8d8;--border:rgba(0,0,0,0.1);--dim:rgba(0,0,0,0.6);--text:#111;--text-dim:rgba(0,0,0,0.6);--text-muted:rgba(0,0,0,0.35);--nav-bg:rgba(240,240,240,0.95)}
 body.light{background:var(--bg);color:var(--text)}
 body.light #site-nav{background:var(--nav-bg);border-bottom:1px solid var(--border)}
@@ -6646,26 +6684,35 @@ function openHomeWeekendTable() {
       aria-pressed="false" onclick="setDailyRecDecade(2010)">2010s</button>
     <button type="button" class="rec-tab" data-daily-rec-decade="2020"
       aria-pressed="false" onclick="setDailyRecDecade(2020)">2020s</button>
-  </div>    <label for="daily-rec-year" style="display:block;color:#d4dce0;margin-bottom:.75rem">
-    Release year
-    <select
-      id="daily-rec-year"
-      onchange="renderDailyRecords()"
-      style="margin-left:.5rem;background:#1e1e2e;border:1px solid rgba(255,255,255,.25);border-radius:4px;color:#fff;padding:.45rem .6rem;font:inherit"
-    >
-      <option value="all">All years</option>
-    </select>
-  </label>
-  <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:.75rem">
+   </div>
+
+  <div class="daily-rec-toolbar">
+    <label class="daily-rec-search-field" for="daily-rec-search">
+      Search films
+      <input id="daily-rec-search" type="search" placeholder="Title or title and year"
+             oninput="searchDailyRecords()">
+    </label>
+    <label for="daily-rec-year">
+      Release year
+      <select id="daily-rec-year" onchange="renderDailyRecords()">
+        <option value="all">All years</option>
+      </select>
+    </label>
     <label for="daily-rec-language">
       Release language
-      <select id="daily-rec-language" class="lf" onchange="renderDailyRecords()">
+      <select id="daily-rec-language" onchange="renderDailyRecords()">
         <option value="all">All languages</option>
+      </select>
+    </label>
+    <label for="daily-rec-weekday">
+      Weekday record
+      <select id="daily-rec-weekday" onchange="setDailyRecWeekday(this.value)">
+        <option value="">Choose a weekday…</option>
       </select>
     </label>
     <label for="daily-rec-net" id="daily-rec-net-label" hidden>
       Lifetime India net
-      <select id="daily-rec-net" class="lf" onchange="renderDailyRecords()">
+      <select id="daily-rec-net" onchange="renderDailyRecords()">
         <option value="0">No minimum</option>
         <option value="50">₹50 Cr+</option>
         <option value="100">₹100 Cr+</option>
@@ -6682,11 +6729,7 @@ function openHomeWeekendTable() {
     <button class="lf" onclick="setDailyRecMetric('bestSecondWeekendDrop',this)">Best 2nd Weekend Drop</button>
 <button class="lf" onclick="setDailyRecMetric('bestThirdWeekendDrop',this)">Best 3rd Weekend Drop</button>
 
-    <select id="daily-rec-weekday"
-      onchange="setDailyRecWeekday(this.value)"
-      style="background:#1e1e2e;border:0.5px solid rgba(255,255,255,.2);border-radius:4px;color:#fff;padding:.45rem .6rem;font:inherit">
-      <option value="">Choose a weekday…</option>
-    </select>
+  
 
     <button class="lf" onclick="setDailyRecMetric('weekendDrop',this)">Worst 1st Weekend Drop</button>
     <button class="lf" onclick="setDailyRecMetric('mondayDrop',this)">Worst 1st Monday Drop</button>
@@ -6700,13 +6743,7 @@ function openHomeWeekendTable() {
             aria-pressed="false" onclick="setDailyRecScope('english')">English Films</button>
   </div>
 
-  <label for="daily-rec-search" style="display:block;margin-bottom:.75rem">
-    Search films
-    <input id="daily-rec-search" class="lf" type="search"
-           placeholder="Title or title and year"
-           oninput="renderDailyRecords()"
-           style="box-sizing:border-box;width:min(100%,24rem);margin:.35rem 0 0;display:block">
-  </label>
+ 
 
   <div id="daily-rec-label" role="status" style="font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-bottom:1rem"></div>  <div id="daily-rec-chart"></div>
 
@@ -19251,6 +19288,7 @@ function showPage(p, fromHistory) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   setTimeout(loadAllPosters, 100);
 
+  if (p === 'records') renderDailyRecords();
   if (p === 'tracking') renderTraj();
   if (p === 'pastfilms') renderPastFilms();
   if (p === 'predictions') renderPreds(true);
@@ -22465,6 +22503,8 @@ function dailyRecWeekendGroups(rows) {
     rowDay === previousDate.getDate();
 }
 
+var dailyRecWeekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
 function getDailyRecordFilms() {
   var films = new Map();
 
@@ -22506,9 +22546,7 @@ function getDailyRecordFilms() {
       return {
         date: row.date,
         gross: row.indiaNet,
-        day: new Date(row.date + 'T00:00:00Z').toLocaleDateString('en-US', {
-          weekday: 'short', timeZone: 'UTC'
-        })
+               day: dailyRecWeekdays[new Date(release + (row.day - 1) * 86400000).getUTCDay()]
       };
     });
 
@@ -22690,7 +22728,13 @@ if (weekdayMatch) {
   return null;
 }
 
+var dailyRecordView = null;
+
 function renderDailyRecords() {
+  var panel = document.querySelector('#page-records.active #rec-sec-daily');
+  if (!panel || panel.style.display === 'none') return;
+
+  dailyRecordView = null;
   initDailyRecWeekdaySelect();
   var isWorldwideOpening = dailyRecMetric === 'openingDayWorldwide';
   var verifiedOpeners = [
@@ -22900,10 +22944,18 @@ var isDrop =
     return difference || a.title.localeCompare(b.title) || Number(a.year) - Number(b.year);
   });
 
-  data.forEach(function (item, index) {
+   data.forEach(function (item, index) {
     item.rank = index + 1;
   });
 
+  dailyRecordView = {data, label, selectedDecade, isDrop, isBestHold};
+  searchDailyRecords();
+}
+
+function searchDailyRecords() {
+  if (!dailyRecordView) return;
+
+  var {data, label, selectedDecade, isDrop, isBestHold} = dailyRecordView;
   var search = document.getElementById('daily-rec-search');
   var words = search.value.toLowerCase().match(/[a-z0-9]+/g) || [];
   var matches = words.length ? data.filter(function (item) {
