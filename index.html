@@ -6692,8 +6692,23 @@ function openHomeWeekendTable() {
     <button class="lf" onclick="setDailyRecMetric('mondayDrop',this)">Worst 1st Monday Drop</button>
   </div>
 
-  <div id="daily-rec-label" style="font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1rem"></div>
-  <div id="daily-rec-chart"></div>
+  <div role="group" aria-label="Film group"
+       style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.75rem">
+    <button type="button" class="rec-tab on" data-daily-rec-scope="indian"
+            aria-pressed="true" onclick="setDailyRecScope('indian')">Indian Films</button>
+    <button type="button" class="rec-tab" data-daily-rec-scope="english"
+            aria-pressed="false" onclick="setDailyRecScope('english')">English Films</button>
+  </div>
+
+  <label for="daily-rec-search" style="display:block;margin-bottom:.75rem">
+    Search films
+    <input id="daily-rec-search" class="lf" type="search"
+           placeholder="Title or title and year"
+           oninput="renderDailyRecords()"
+           style="box-sizing:border-box;width:min(100%,24rem);margin:.35rem 0 0;display:block">
+  </label>
+
+  <div id="daily-rec-label" role="status" style="font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-bottom:1rem"></div>  <div id="daily-rec-chart"></div>
 
   <div class="ff-note" style="margin-top:1rem">
     Weekends use Friday–Sunday totals. Monday drops compare Monday with the preceding Sunday. Only complete daily rows are included.
@@ -20820,8 +20835,9 @@ function applyFilters(arr, cap){
     listIndia.map(function(f){ return tgIndiaRow(f, f._rank, maxIndia); }).join('');
 
   // ── OW list ──
-  var owPool = FILMS.filter(function(f){ return f.ow != null; })
-    .map(function(f){
+  var owPool = FILMS.filter(function(f) {
+    return f.ow != null && !isEnglishRecordFilm(f.n, f.y, f.l);
+  })    .map(function(f){
       return {
         n: f.n,
         y: f.y,
@@ -22264,6 +22280,39 @@ document.addEventListener('opening-weekend-data-ready', renderOWRecords);
 
 var dailyRecMetric = 'openingDay';
 var dailyRecDecade = 0;
+var dailyRecScope = 'indian';
+
+function isEnglishRecordFilm(title, year, language) {
+  var original = String(language || '').trim().toLowerCase();
+  if (['english', 'hollywood', 'en'].includes(original)) return true;
+
+  return new Set([
+    '2009:avatar',
+    '2022:avatar2',
+    '2022:avatarthewayofwater',
+    '2025:avatar3',
+    '2025:avatarfireandash',
+    '2019:avengersendgame'
+  ]).has(FilmCatalog.identity(title, year));
+}
+
+function setDailyRecScope(scope) {
+  dailyRecScope = scope;
+
+  document.querySelectorAll('[data-daily-rec-scope]').forEach(function (button) {
+    var active = button.dataset.dailyRecScope === scope;
+    button.classList.toggle('on', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+
+  var languageSelect = document.getElementById('daily-rec-language');
+  if (languageSelect) {
+    languageSelect.value = 'all';
+    languageSelect.disabled = scope === 'english';
+  }
+
+  renderDailyRecords();
+}
 
 function setDailyRecDecade(decade) {
   dailyRecDecade = decade;
@@ -22640,8 +22689,31 @@ if (weekdayMatch) {
 function renderDailyRecords() {
   initDailyRecWeekdaySelect();
   var isWorldwideOpening = dailyRecMetric === 'openingDayWorldwide';
-  var worldwideRows = window.worldwideOpeningRecords;
-  var yearSelect = document.getElementById('daily-rec-year');
+  var verifiedOpeners = [
+    {
+      title: 'Dhurandhar 2: The Revenge', year: 2026, language: 'Hindi',
+      value: 226.60, detail: 'Reported Day 1 worldwide gross · includes previews',
+      source: 'https://www.sacnilk.com/quicknews/Dhurandhar_2_2026_Box_Office_Collection_Day_1?article_id=444043138.0'
+    },
+    {
+      title: 'RRR', year: 2022, language: 'Telugu',
+      value: 223.00, detail: 'Reported Day 1 worldwide gross',
+      source: 'https://www.sacnilk.com/quicknews/RRR_2020_Day_1_Box_Office_Collection'
+    },
+    {
+      title: 'KGF Chapter 2', year: 2022, language: 'Kannada',
+      value: 159.00, detail: 'Reported Day 1 worldwide gross',
+      source: 'https://www.sacnilk.com/quicknews/KGF_Chapter_2_2020_Day_1_Box_Office_Collection'
+    }
+  ];
+
+  var worldwideByFilm = new Map();
+  (window.worldwideOpeningRecords || []).concat(verifiedOpeners).forEach(function (row) {
+    var id = FilmCatalog.identity(row.title, row.year);
+    if (id === '2022:kgfchapter2') id = '2022:kgf2';
+    worldwideByFilm.set(id, row);
+  });
+  var worldwideRows = Array.from(worldwideByFilm.values());  var yearSelect = document.getElementById('daily-rec-year');
   var selectedYear = yearSelect ? yearSelect.value : 'all';
   var selectedDecade = dailyRecDecade || null;
   var dailyFilms = getDailyRecordFilms();
@@ -22654,8 +22726,10 @@ function renderDailyRecords() {
   var languages = Array.from(new Set(
     FILMS.map(function (film) { return film.l; })
       .concat(dailyFilms.map(function (film) { return film.lang || film.language; }))
-      .filter(function (language) { return language && language !== '—'; })
-  )).sort();
+      .filter(function (language) {
+        return language && language !== '—' &&
+          !isEnglishRecordFilm('', 0, language);
+      })  )).sort();
 
   languageSelect.replaceChildren(new Option('All languages', 'all'));
   languages.forEach(function (language) {
@@ -22755,6 +22829,11 @@ bestThirdWeekendDrop: 'Best 3rd Weekend Drop vs 2nd',
     var indiaNet = catalog?.indiaNet ?? master?.india ?? film.india;
     if (minimumNet && (!Number.isFinite(indiaNet) || indiaNet < minimumNet)) return;
 
+       var recordLanguage = FilmCatalog.current?.find(film.title, film.year)?.language ||
+      film.language || film.lang;
+    var isEnglish = isEnglishRecordFilm(film.title, film.year, recordLanguage);
+    if (isEnglish !== (dailyRecScope === 'english')) return;
+
     var result = isWorldwideOpening ? film : getDailyRecValue(film, dailyRecMetric);
     if (!result || !isFinite(result.value)) return;
 
@@ -22815,26 +22894,50 @@ var isDrop =
   dailyRecMetric === 'weekendDrop' ||
   dailyRecMetric === 'mondayDrop';
 
-data.sort(function (a, b) {
-  if (isBestHold) return b.value - a.value;
-  return isDrop ? a.value - b.value : b.value - a.value;
-});
+  data.sort(function (a, b) {
+    var difference = isDrop && !isBestHold ? a.value - b.value : b.value - a.value;
+    return difference || a.title.localeCompare(b.title) || Number(a.year) - Number(b.year);
+  });
+
+  data.forEach(function (item, index) {
+    item.rank = index + 1;
+  });
+
+  var search = document.getElementById('daily-rec-search');
+  var words = search.value.toLowerCase().match(/[a-z0-9]+/g) || [];
+  var matches = words.length ? data.filter(function (item) {
+    var titleAndYear = (item.title + ' ' + item.year).toLowerCase();
+    return words.every(function (word) { return titleAndYear.includes(word); });
+  }) : data;
+  var visible = matches.slice(0, 75);
+
+  document.getElementById('daily-rec-label').textContent =
+    label + (selectedDecade !== null ? ' · ' + selectedDecade + 's' : '') +
+    (words.length
+      ? ' · ' + matches.length + ' matches'
+      : ' · Showing ' + visible.length + ' of ' + data.length + ' ranked films');
+
+  if (!visible.length) {
+    document.getElementById('daily-rec-chart').innerHTML =
+      '<div class="empty-state">No ranked film matches this search and the current filters.</div>';
+    return;
+  }
 
   var maxValue = Math.max.apply(null, data.map(function (item) {
     return Math.abs(item.value);
   })) || 1;
 var color = isBestHold ? '#4ade80' : isDrop ? '#f87171' : '#4fc3f7';
   
-  document.getElementById('daily-rec-chart').innerHTML = data.map(function (item, index) {
-    var pct = Math.round(Math.sqrt(Math.abs(item.value) / maxValue) * 100);
+document.getElementById('daily-rec-chart').innerHTML = visible.map(function (item) {
+  var pct = Math.round(Math.sqrt(Math.abs(item.value) / maxValue) * 100);
     var valueLabel = isDrop
       ? item.value.toFixed(1) + '%'
       : '₹' + item.value.toFixed(2) + ' Cr';
 
     return '<div style="display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:.55rem 8px;border-bottom:0.5px solid rgba(255,255,255,.05)">' +
       '<span style="font-size:.75rem;font-weight:800;color:' +
-        (index < 3 ? 'var(--gold)' : 'rgba(255,255,255,.35)') +
-        ';text-align:right">#' + (index + 1) + '</span>' +
+               (item.rank <= 3 ? 'var(--gold)' : 'rgba(255,255,255,.35)') +
+        ';text-align:right">#' + item.rank + '</span>' +
       '<div style="min-width:0">' +
         '<div style="font-size:.78rem;color:rgba(255,255,255,.88)">' +
           dailyRecEscape(item.title) +
@@ -23900,7 +24003,8 @@ function renderAction(){
     }
   });
 
-  var list = getActionFilms().filter(function(f){
+   var list = getActionFilms().filter(function(f){
+    if (isEnglishRecordFilm(f.n, f.y, f.l)) return false;
     if(actLang!=='all' && f.l!==actLang) return false;
     if(actEra!=='all' && era(f.y)!==actEra) return false;
     return true;
