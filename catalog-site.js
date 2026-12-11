@@ -105,8 +105,12 @@
       if (film && film.url) totals.set(film.url, totals.has(film.url) ? null : film);
     });
 
-    var pages = Object.values(FILM_PAGES);
+       var pages = Object.values(FILM_PAGES);
     var sources = archive?.films || [];
+    var dateFormat = new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric', month: 'short', timeZone: 'UTC'
+    });
+    var weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     var keyCounts = new Map();
     sources.forEach(function (film) {
       if (!film || !film.title) return;
@@ -147,8 +151,8 @@
             !Number.isFinite(row.indiaNet) || row.indiaNet < 0) break;
         total += row.indiaNet;
         daily.push({
-          date: date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }),
-          day: date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }),
+                    date: dateFormat.format(date),
+          day: weekdays[date.getUTCDay()],
           gross: row.indiaNet, total: Math.round(total * 100) / 100,
           chgDay: money(row.indiaNet, daily[i - 1]?.gross),
           chgWeek: money(row.indiaNet, daily[i - 7]?.gross)
