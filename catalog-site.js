@@ -229,7 +229,14 @@
     FilmCatalog.reconcilePartOne(
       FILMS, Object.values(FILM_PAGES), [live[1], snapshot, live[0], archive]
     );
-    registerHistory(archive, results[8]);
+      registerHistory(archive, results[8]);
+
+    if (typeof window.applyFilmSourceCredits === 'function') {
+      new Set(Object.values(FILM_PAGES)).forEach(function (page) {
+        if (page?.sourceUrl) window.applyFilmSourceCredits(page);
+      });
+    }
+
     if (typeof window.syncFilmWorldwide === 'function') window.syncFilmWorldwide();
 
     var catalog = FilmCatalog.build(FILMS, Object.values(FILM_PAGES), {
