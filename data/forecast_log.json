@@ -1621,5 +1621,28 @@
     "actualKey": "live|https://www.sacnilk.com/movie/Train_2026|2026",
     "recordedAt": "2026-12-09T22:30:52+00:00",
     "modelCommit": "7d8f47257b08f99b7ce9ba1aae4fb4b90f3186fe"
+  },
+  {
+    "kind": "live",
+    "filmKey": "https://www.sacnilk.com/movie/ramayana_part_1_2026|2026",
+    "title": "Ramayana: Part 1",
+    "language": "hindi",
+    "stage": "Daily-data fallback",
+    "stageDate": "2026-12-10",
+    "lastReportedDate": "2026-12-10",
+    "lastReportedDay": 36,
+    "banked": 1082.1500000000005,
+    "low": 1094.028267668251,
+    "mid": 1098.5965567850458,
+    "high": 1145.477077165355,
+    "comparisons": [
+      "Dhurandhar (2025)",
+      "Gadar 2 (2023)",
+      "Saiyaara (2025)"
+    ],
+    "id": "live|https://www.sacnilk.com/movie/ramayana_part_1_2026|2026|day 36",
+    "actualKey": "live|https://www.sacnilk.com/movie/ramayana_part_1_2026|2026",
+    "recordedAt": "2026-12-11T00:16:36+00:00",
+    "modelCommit": "de4427ef14e3507f7d75ff78fc8437c892e394b3"
   }
 ]
