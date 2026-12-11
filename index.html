@@ -25003,15 +25003,39 @@ function buildDirectorFilmographiesFromEntries() {
   });
 }
 
-buildDirectorFilmographiesFromEntries();
+function refreshDirectorFilmographies() {
+  buildDirectorFilmographiesFromEntries();
 
-// Populate director dropdown
-var dirSel = document.getElementById('directorSelect');
-Object.keys(DIRECTOR_DATA).sort().forEach(function (director) {
-  var option = document.createElement('option');
-  option.value = director;
-  option.textContent = director;
-  dirSel.appendChild(option);
+  var select = document.getElementById('directorSelect');
+  var selected = select.value;
+  var directors = Object.keys(DIRECTOR_DATA).sort();
+  var placeholder = select.querySelector('option[value=""]');
+  select.replaceChildren(placeholder || new Option('Choose a director…', ''));
+
+  directors.forEach(function (director) {
+    select.add(new Option(director, director));
+  });
+
+  if (directors.includes(selected)) select.value = selected;
+}
+
+refreshDirectorFilmographies();
+
+document.addEventListener('film-catalog-ready', function () {
+  refreshDirectorFilmographies();
+
+  if (document.getElementById('page-actors').classList.contains('active') && currentActor) {
+    renderActor();
+  }
+
+  if (document.getElementById('page-actresses').classList.contains('active')) {
+    if (curCelebTab === 'director' && document.getElementById('directorSelect').value) {
+      renderDirector();
+    }
+    if (curCelebTab === 'actress' && document.getElementById('actressSelect').value) {
+      renderActress();
+    }
+  }
 });
   
   
