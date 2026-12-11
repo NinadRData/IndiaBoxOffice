@@ -286,6 +286,10 @@ def booking_totals(today, released_bookings=None):
 
             content = card.get_text(" ", strip=True)
             countdown = DAYS_TO_RELEASE.search(content)
+            opening_today = (
+                released_bookings is not None
+                and bool(re.search(r"\bReleases today\b", content, re.I))
+            )
             label = RELEASE_LABEL.search(content)
             values = WITHOUT_BLOCKS.findall(content)
 
@@ -294,26 +298,29 @@ def booking_totals(today, released_bookings=None):
                 and re.search(r"\b(?:Day \d+ in cinemas|Run ended)\b", content, re.I)
             ):
                 future = FUTURE_SHOW_GROSS.search(content)
-                if future:
-                    raw, unit, clean_raw, clean_unit, window_days = future.groups()
-                    gross = booking_crores(
-                        clean_raw or raw,
-                        clean_unit if clean_raw else unit,
-                    )
-                    if positive(gross) and int(window_days) > 0:
-                        released_bookings[parsed.path] = {
-                            "title": title,
-                            "grossCr": gross,
-                            "windowDays": int(window_days),
-                            "source": HOST + parsed.path,
-                            "withoutBlocks": bool(clean_raw),
-                        }
+                if not future:
+                    continue
+
+                raw, unit, clean_raw, clean_unit, window_days = future.groups()
+                gross = booking_crores(
+                    clean_raw or raw,
+                    clean_unit if clean_raw else unit,
+                )
+                if positive(gross) and int(window_days) > 0:
+                    released_bookings[parsed.path] = {
+                        "title": title,
+                        "grossCr": gross,
+                        "windowDays": int(window_days),
+                        "source": HOST + parsed.path,
+                        "withoutBlocks": bool(clean_raw),
+                    }
                 break
 
-            if not countdown or not label or len(values) != 1:
+            if not (countdown or opening_today) or not label or len(values) != 1:
                 continue
 
-            released = today + timedelta(days=int(countdown.group(1)))
+            days_until_release = 0 if opening_today else int(countdown.group(1))
+            released = today + timedelta(days=days_until_release)
             if released.strftime("%a %d %b").lower() != (
                 f"{label[1]} {int(label[2]):02d} {label[3]}".lower()
             ):
@@ -326,7 +333,7 @@ def booking_totals(today, released_bookings=None):
                 continue
             gross = amount / {"k": 10_000, "": 10_000_000}.get(unit, 1)
 
-            if positive(gross) and released > today:
+            if positive(gross) and (released > today or opening_today):
                 results[(key(title), released.isoformat())][parsed.path] = {
                     "title": title,
                     "releaseDate": released.isoformat(),
