@@ -1,7 +1,7 @@
 {
   "source": "TMDB",
   "scale": "0-10",
-  "updatedAt": "2026-12-10T00:42:30Z",
+  "updatedAt": "2026-12-11T03:09:29Z",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/PK_2014",
@@ -480,6 +480,118 @@
         }
       ],
       "runtime": 160
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Raazi",
+      "year": 2018,
+      "title": "Raazi",
+      "release": "2018-05-11",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 7.278,
+          "voteCount": 216,
+          "tmdbId": 491629,
+          "collectionId": null,
+          "director": "Meghna Gulzar",
+          "directorId": 113667,
+          "actors": [
+            {
+              "name": "Alia Bhatt",
+              "id": 1108120
+            },
+            {
+              "name": "Vicky Kaushal",
+              "id": 1469935
+            },
+            {
+              "name": "Rajit Kapoor",
+              "id": 226769
+            },
+            {
+              "name": "Shishir Sharma",
+              "id": 239728
+            },
+            {
+              "name": "Ashwath Bhatt",
+              "id": 1278968
+            },
+            {
+              "name": "Jaideep Ahlawat",
+              "id": 973402
+            },
+            {
+              "name": "Soni Razdan",
+              "id": 6520
+            },
+            {
+              "name": "Arif Zakaria",
+              "id": 53375
+            },
+            {
+              "name": "Amruta Khanvilkar",
+              "id": 1003953
+            },
+            {
+              "name": "Kanwaljit Singh",
+              "id": 77241
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 7.278,
+      "voteCount": 216,
+      "tmdbId": 491629,
+      "collectionId": null,
+      "director": "Meghna Gulzar",
+      "directorId": 113667,
+      "actors": [
+        {
+          "name": "Alia Bhatt",
+          "id": 1108120
+        },
+        {
+          "name": "Vicky Kaushal",
+          "id": 1469935
+        },
+        {
+          "name": "Rajit Kapoor",
+          "id": 226769
+        },
+        {
+          "name": "Shishir Sharma",
+          "id": 239728
+        },
+        {
+          "name": "Ashwath Bhatt",
+          "id": 1278968
+        },
+        {
+          "name": "Jaideep Ahlawat",
+          "id": 973402
+        },
+        {
+          "name": "Soni Razdan",
+          "id": 6520
+        },
+        {
+          "name": "Arif Zakaria",
+          "id": 53375
+        },
+        {
+          "name": "Amruta Khanvilkar",
+          "id": 1003953
+        },
+        {
+          "name": "Kanwaljit Singh",
+          "id": 77241
+        }
+      ],
+      "runtime": 138
     },
     {
       "url": "https://www.sacnilk.com/movie/Sanju",
@@ -2373,6 +2485,118 @@
         }
       ],
       "runtime": 164
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Gangubai_Kathiawadi_2020",
+      "year": 2022,
+      "title": "Gangubai Kathiawadi",
+      "release": "2022-02-25",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 7.437,
+          "voteCount": 207,
+          "tmdbId": 664332,
+          "collectionId": null,
+          "director": "Sanjay Leela Bhansali",
+          "directorId": 42804,
+          "actors": [
+            {
+              "name": "Alia Bhatt",
+              "id": 1108120
+            },
+            {
+              "name": "Ajay Devgn",
+              "id": 42803
+            },
+            {
+              "name": "Shantanu Maheshwari",
+              "id": 1255248
+            },
+            {
+              "name": "Indira Tiwari",
+              "id": 2780006
+            },
+            {
+              "name": "Seema Pahwa",
+              "id": 1276863
+            },
+            {
+              "name": "Vijay Raaz",
+              "id": 6500
+            },
+            {
+              "name": "Jim Sarbh",
+              "id": 1744502
+            },
+            {
+              "name": "Chhaya Kadam",
+              "id": 1550351
+            },
+            {
+              "name": "Anmol Kajani",
+              "id": 3446295
+            },
+            {
+              "name": "Rahul Vohra",
+              "id": 1108337
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 7.437,
+      "voteCount": 207,
+      "tmdbId": 664332,
+      "collectionId": null,
+      "director": "Sanjay Leela Bhansali",
+      "directorId": 42804,
+      "actors": [
+        {
+          "name": "Alia Bhatt",
+          "id": 1108120
+        },
+        {
+          "name": "Ajay Devgn",
+          "id": 42803
+        },
+        {
+          "name": "Shantanu Maheshwari",
+          "id": 1255248
+        },
+        {
+          "name": "Indira Tiwari",
+          "id": 2780006
+        },
+        {
+          "name": "Seema Pahwa",
+          "id": 1276863
+        },
+        {
+          "name": "Vijay Raaz",
+          "id": 6500
+        },
+        {
+          "name": "Jim Sarbh",
+          "id": 1744502
+        },
+        {
+          "name": "Chhaya Kadam",
+          "id": 1550351
+        },
+        {
+          "name": "Anmol Kajani",
+          "id": 3446295
+        },
+        {
+          "name": "Rahul Vohra",
+          "id": 1108337
+        }
+      ],
+      "runtime": 157
     },
     {
       "url": "https://www.sacnilk.com/movie/Chiru_153_2022",
@@ -7826,6 +8050,118 @@
       "runtime": 158
     },
     {
+      "url": "https://www.sacnilk.com/movie/The_Crew_2023",
+      "year": 2024,
+      "title": "Crew",
+      "release": "2024-03-29",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 6.669,
+          "voteCount": 86,
+          "tmdbId": 1045931,
+          "collectionId": null,
+          "director": "Rajesh Krishnan",
+          "directorId": 1739727,
+          "actors": [
+            {
+              "name": "Tabu",
+              "id": 55062
+            },
+            {
+              "name": "Kareena Kapoor Khan",
+              "id": 37233
+            },
+            {
+              "name": "Kriti Sanon",
+              "id": 1285028
+            },
+            {
+              "name": "Diljit Dosanjh",
+              "id": 928221
+            },
+            {
+              "name": "Rajesh Sharma",
+              "id": 648087
+            },
+            {
+              "name": "Trupti Khamkar",
+              "id": 2335733
+            },
+            {
+              "name": "Kapil Sharma",
+              "id": 1513214
+            },
+            {
+              "name": "Saswata Chatterjee",
+              "id": 1093644
+            },
+            {
+              "name": "Kulbhushan Kharbanda",
+              "id": 53377
+            },
+            {
+              "name": "Myra Singh",
+              "id": 2297891
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 6.669,
+      "voteCount": 86,
+      "tmdbId": 1045931,
+      "collectionId": null,
+      "director": "Rajesh Krishnan",
+      "directorId": 1739727,
+      "actors": [
+        {
+          "name": "Tabu",
+          "id": 55062
+        },
+        {
+          "name": "Kareena Kapoor Khan",
+          "id": 37233
+        },
+        {
+          "name": "Kriti Sanon",
+          "id": 1285028
+        },
+        {
+          "name": "Diljit Dosanjh",
+          "id": 928221
+        },
+        {
+          "name": "Rajesh Sharma",
+          "id": 648087
+        },
+        {
+          "name": "Trupti Khamkar",
+          "id": 2335733
+        },
+        {
+          "name": "Kapil Sharma",
+          "id": 1513214
+        },
+        {
+          "name": "Saswata Chatterjee",
+          "id": 1093644
+        },
+        {
+          "name": "Kulbhushan Kharbanda",
+          "id": 53377
+        },
+        {
+          "name": "Myra Singh",
+          "id": 2297891
+        }
+      ],
+      "runtime": 124
+    },
+    {
       "url": "https://www.sacnilk.com/movie/NTR_30_2022",
       "year": 2024,
       "title": "Devara - Part 1",
@@ -10344,6 +10680,118 @@
       "runtime": 161
     },
     {
+      "url": "https://www.sacnilk.com/movie/Baaghi_4_2025",
+      "year": 2025,
+      "title": "Baaghi 4",
+      "release": "2025-09-05",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 3.4,
+          "voteCount": 27,
+          "tmdbId": 758923,
+          "collectionId": 506940,
+          "director": "A. Harsha",
+          "directorId": 1343127,
+          "actors": [
+            {
+              "name": "Tiger Shroff",
+              "id": 1338512
+            },
+            {
+              "name": "Sanjay Dutt",
+              "id": 85881
+            },
+            {
+              "name": "Harnaaz Kaur Sandhu",
+              "id": 3637362
+            },
+            {
+              "name": "Sonam Bajwa",
+              "id": 1210757
+            },
+            {
+              "name": "Shreyas Talpade",
+              "id": 53974
+            },
+            {
+              "name": "Saurabh Sachdeva",
+              "id": 2353414
+            },
+            {
+              "name": "Upendra Limaye",
+              "id": 142335
+            },
+            {
+              "name": "Sheeba",
+              "id": 1009247
+            },
+            {
+              "name": "Mahesh Thakur",
+              "id": 946248
+            },
+            {
+              "name": "Sudesh Lehri",
+              "id": 140667
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 3.4,
+      "voteCount": 27,
+      "tmdbId": 758923,
+      "collectionId": 506940,
+      "director": "A. Harsha",
+      "directorId": 1343127,
+      "actors": [
+        {
+          "name": "Tiger Shroff",
+          "id": 1338512
+        },
+        {
+          "name": "Sanjay Dutt",
+          "id": 85881
+        },
+        {
+          "name": "Harnaaz Kaur Sandhu",
+          "id": 3637362
+        },
+        {
+          "name": "Sonam Bajwa",
+          "id": 1210757
+        },
+        {
+          "name": "Shreyas Talpade",
+          "id": 53974
+        },
+        {
+          "name": "Saurabh Sachdeva",
+          "id": 2353414
+        },
+        {
+          "name": "Upendra Limaye",
+          "id": 142335
+        },
+        {
+          "name": "Sheeba",
+          "id": 1009247
+        },
+        {
+          "name": "Mahesh Thakur",
+          "id": 946248
+        },
+        {
+          "name": "Sudesh Lehri",
+          "id": 140667
+        }
+      ],
+      "runtime": 156
+    },
+    {
       "url": "https://www.sacnilk.com/movie/Chaava_2024",
       "year": 2025,
       "title": "Chhaava",
@@ -10836,6 +11284,342 @@
       "runtime": 214
     },
     {
+      "url": "https://www.sacnilk.com/movie/Good_Bad_Ugly_2025",
+      "year": 2025,
+      "title": "Good Bad Ugly",
+      "release": "2025-04-10",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 5.653,
+          "voteCount": 36,
+          "tmdbId": 1259024,
+          "collectionId": null,
+          "director": "Adhik Ravichandran",
+          "directorId": 1482695,
+          "actors": [
+            {
+              "name": "Ajith Kumar",
+              "id": 148360
+            },
+            {
+              "name": "Trisha Krishnan",
+              "id": 116925
+            },
+            {
+              "name": "Arjun Das",
+              "id": 2483439
+            },
+            {
+              "name": "Sunil Varma",
+              "id": 213428
+            },
+            {
+              "name": "Prabhu",
+              "id": 85722
+            },
+            {
+              "name": "Prasanna",
+              "id": 223160
+            },
+            {
+              "name": "Jackie Shroff",
+              "id": 86014
+            },
+            {
+              "name": "Karthikeya Dev",
+              "id": 4444704
+            },
+            {
+              "name": "Priya Prakash Varrier",
+              "id": 1979435
+            },
+            {
+              "name": "Simran",
+              "id": 141705
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 5.653,
+      "voteCount": 36,
+      "tmdbId": 1259024,
+      "collectionId": null,
+      "director": "Adhik Ravichandran",
+      "directorId": 1482695,
+      "actors": [
+        {
+          "name": "Ajith Kumar",
+          "id": 148360
+        },
+        {
+          "name": "Trisha Krishnan",
+          "id": 116925
+        },
+        {
+          "name": "Arjun Das",
+          "id": 2483439
+        },
+        {
+          "name": "Sunil Varma",
+          "id": 213428
+        },
+        {
+          "name": "Prabhu",
+          "id": 85722
+        },
+        {
+          "name": "Prasanna",
+          "id": 223160
+        },
+        {
+          "name": "Jackie Shroff",
+          "id": 86014
+        },
+        {
+          "name": "Karthikeya Dev",
+          "id": 4444704
+        },
+        {
+          "name": "Priya Prakash Varrier",
+          "id": 1979435
+        },
+        {
+          "name": "Simran",
+          "id": 141705
+        }
+      ],
+      "runtime": 139
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Housefull_5_2024",
+      "year": 2025,
+      "title": "Housefull 5",
+      "release": "2025-06-06",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 5.1,
+          "voteCount": 52,
+          "tmdbId": 1146210,
+          "collectionId": 142015,
+          "director": "Tarun Mansukhani",
+          "directorId": 146975,
+          "actors": [
+            {
+              "name": "Akshay Kumar",
+              "id": 35070
+            },
+            {
+              "name": "Abhishek Bachchan",
+              "id": 35793
+            },
+            {
+              "name": "Riteish Deshmukh",
+              "id": 84957
+            },
+            {
+              "name": "Jacqueline Fernandez",
+              "id": 95505
+            },
+            {
+              "name": "Sonam Bajwa",
+              "id": 1210757
+            },
+            {
+              "name": "Nargis Fakhri",
+              "id": 932503
+            },
+            {
+              "name": "Nana Patekar",
+              "id": 84956
+            },
+            {
+              "name": "Sanjay Dutt",
+              "id": 85881
+            },
+            {
+              "name": "Jackie Shroff",
+              "id": 86014
+            },
+            {
+              "name": "Fardeen Khan",
+              "id": 35069
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 5.1,
+      "voteCount": 52,
+      "tmdbId": 1146210,
+      "collectionId": 142015,
+      "director": "Tarun Mansukhani",
+      "directorId": 146975,
+      "actors": [
+        {
+          "name": "Akshay Kumar",
+          "id": 35070
+        },
+        {
+          "name": "Abhishek Bachchan",
+          "id": 35793
+        },
+        {
+          "name": "Riteish Deshmukh",
+          "id": 84957
+        },
+        {
+          "name": "Jacqueline Fernandez",
+          "id": 95505
+        },
+        {
+          "name": "Sonam Bajwa",
+          "id": 1210757
+        },
+        {
+          "name": "Nargis Fakhri",
+          "id": 932503
+        },
+        {
+          "name": "Nana Patekar",
+          "id": 84956
+        },
+        {
+          "name": "Sanjay Dutt",
+          "id": 85881
+        },
+        {
+          "name": "Jackie Shroff",
+          "id": 86014
+        },
+        {
+          "name": "Fardeen Khan",
+          "id": 35069
+        }
+      ],
+      "runtime": 163
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Jaat_2025",
+      "year": 2025,
+      "title": "Jaat",
+      "release": "2025-04-10",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 6.338,
+          "voteCount": 37,
+          "tmdbId": 1306845,
+          "collectionId": null,
+          "director": "Gopichand Malineni",
+          "directorId": 146938,
+          "actors": [
+            {
+              "name": "Sunny Deol",
+              "id": 86302
+            },
+            {
+              "name": "Randeep Hooda",
+              "id": 6519
+            },
+            {
+              "name": "Saiyami Kher",
+              "id": 1641086
+            },
+            {
+              "name": "Regena Cassandrra",
+              "id": 1166967
+            },
+            {
+              "name": "Vineet Kumar Singh",
+              "id": 1427894
+            },
+            {
+              "name": "Ramya Krishnan",
+              "id": 141701
+            },
+            {
+              "name": "Jagapati Babu",
+              "id": 465273
+            },
+            {
+              "name": "Vinay Varma",
+              "id": 2182295
+            },
+            {
+              "name": "Zarina Wahab",
+              "id": 94567
+            },
+            {
+              "name": "Upendra Limaye",
+              "id": 142335
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 6.338,
+      "voteCount": 37,
+      "tmdbId": 1306845,
+      "collectionId": null,
+      "director": "Gopichand Malineni",
+      "directorId": 146938,
+      "actors": [
+        {
+          "name": "Sunny Deol",
+          "id": 86302
+        },
+        {
+          "name": "Randeep Hooda",
+          "id": 6519
+        },
+        {
+          "name": "Saiyami Kher",
+          "id": 1641086
+        },
+        {
+          "name": "Regena Cassandrra",
+          "id": 1166967
+        },
+        {
+          "name": "Vineet Kumar Singh",
+          "id": 1427894
+        },
+        {
+          "name": "Ramya Krishnan",
+          "id": 141701
+        },
+        {
+          "name": "Jagapati Babu",
+          "id": 465273
+        },
+        {
+          "name": "Vinay Varma",
+          "id": 2182295
+        },
+        {
+          "name": "Zarina Wahab",
+          "id": 94567
+        },
+        {
+          "name": "Upendra Limaye",
+          "id": 142335
+        }
+      ],
+      "runtime": 153
+    },
+    {
       "url": "https://www.sacnilk.com/movie/Kantara_2_2024",
       "year": 2025,
       "title": "Kantara: A Legend Chapter-1",
@@ -11193,6 +11977,118 @@
       "actors": []
     },
     {
+      "url": "https://www.sacnilk.com/movie/Mirai_2025",
+      "year": 2025,
+      "title": "Mirai",
+      "release": "2025-09-12",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 5.768,
+          "voteCount": 28,
+          "tmdbId": 1222479,
+          "collectionId": null,
+          "director": "Karthik Ghattamaneni",
+          "directorId": 1471076,
+          "actors": [
+            {
+              "name": "Teja Sajja",
+              "id": 2527498
+            },
+            {
+              "name": "Manchu Manoj",
+              "id": 1013090
+            },
+            {
+              "name": "Ritika Nayak",
+              "id": 3523721
+            },
+            {
+              "name": "Raj Zutshi",
+              "id": 76790
+            },
+            {
+              "name": "Rana Daggubati",
+              "id": 215910
+            },
+            {
+              "name": "Shriya Saran",
+              "id": 145628
+            },
+            {
+              "name": "Jayaram",
+              "id": 141704
+            },
+            {
+              "name": "Jagapati Babu",
+              "id": 465273
+            },
+            {
+              "name": "Pawan Chopra",
+              "id": 1556437
+            },
+            {
+              "name": "Getup Srinu",
+              "id": 2120686
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 5.768,
+      "voteCount": 28,
+      "tmdbId": 1222479,
+      "collectionId": null,
+      "director": "Karthik Ghattamaneni",
+      "directorId": 1471076,
+      "actors": [
+        {
+          "name": "Teja Sajja",
+          "id": 2527498
+        },
+        {
+          "name": "Manchu Manoj",
+          "id": 1013090
+        },
+        {
+          "name": "Ritika Nayak",
+          "id": 3523721
+        },
+        {
+          "name": "Raj Zutshi",
+          "id": 76790
+        },
+        {
+          "name": "Rana Daggubati",
+          "id": 215910
+        },
+        {
+          "name": "Shriya Saran",
+          "id": 145628
+        },
+        {
+          "name": "Jayaram",
+          "id": 141704
+        },
+        {
+          "name": "Jagapati Babu",
+          "id": 465273
+        },
+        {
+          "name": "Pawan Chopra",
+          "id": 1556437
+        },
+        {
+          "name": "Getup Srinu",
+          "id": 2120686
+        }
+      ],
+      "runtime": 166
+    },
+    {
       "url": "https://www.sacnilk.com/movie/Saiyaara_2025",
       "year": 2025,
       "title": "Saiyaara",
@@ -11519,6 +12415,230 @@
         }
       ],
       "runtime": 144
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Sitaare_Zameen_Par_2025",
+      "year": 2025,
+      "title": "Sitaare Zameen Par",
+      "release": "2025-06-20",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 6.892,
+          "voteCount": 65,
+          "tmdbId": 1190511,
+          "collectionId": null,
+          "director": "R. S. Prasanna",
+          "directorId": 1276562,
+          "actors": [
+            {
+              "name": "Aamir Khan",
+              "id": 52763
+            },
+            {
+              "name": "Genelia D'Souza",
+              "id": 87358
+            },
+            {
+              "name": "Dolly Ahluwalia",
+              "id": 85877
+            },
+            {
+              "name": "Brijendra Kala",
+              "id": 230440
+            },
+            {
+              "name": "Happy Ranajit",
+              "id": 3538310
+            },
+            {
+              "name": "Deepraj Rana",
+              "id": 1246538
+            },
+            {
+              "name": "Gopi Krishna Varma",
+              "id": 5417689
+            },
+            {
+              "name": "Gurpal Singh",
+              "id": 86027
+            },
+            {
+              "name": "Aroush Datta",
+              "id": 5417686
+            },
+            {
+              "name": "Samvit Desai",
+              "id": 5417690
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 6.892,
+      "voteCount": 65,
+      "tmdbId": 1190511,
+      "collectionId": null,
+      "director": "R. S. Prasanna",
+      "directorId": 1276562,
+      "actors": [
+        {
+          "name": "Aamir Khan",
+          "id": 52763
+        },
+        {
+          "name": "Genelia D'Souza",
+          "id": 87358
+        },
+        {
+          "name": "Dolly Ahluwalia",
+          "id": 85877
+        },
+        {
+          "name": "Brijendra Kala",
+          "id": 230440
+        },
+        {
+          "name": "Happy Ranajit",
+          "id": 3538310
+        },
+        {
+          "name": "Deepraj Rana",
+          "id": 1246538
+        },
+        {
+          "name": "Gopi Krishna Varma",
+          "id": 5417689
+        },
+        {
+          "name": "Gurpal Singh",
+          "id": 86027
+        },
+        {
+          "name": "Aroush Datta",
+          "id": 5417686
+        },
+        {
+          "name": "Samvit Desai",
+          "id": 5417690
+        }
+      ],
+      "runtime": 155
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Sky_Force_2024",
+      "year": 2025,
+      "title": "Sky Force",
+      "release": "2025-01-24",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 6.529,
+          "voteCount": 51,
+          "tmdbId": 1143407,
+          "collectionId": null,
+          "director": "Sandeep Kewlani",
+          "directorId": 3462463,
+          "actors": [
+            {
+              "name": "Veer Pahariya",
+              "id": 4301687
+            },
+            {
+              "name": "Akshay Kumar",
+              "id": 35070
+            },
+            {
+              "name": "Nimrat Kaur",
+              "id": 1077932
+            },
+            {
+              "name": "Sara Ali Khan",
+              "id": 1848952
+            },
+            {
+              "name": "Sharad Kelkar",
+              "id": 1139872
+            },
+            {
+              "name": "Mohit Chauhan",
+              "id": 4248619
+            },
+            {
+              "name": "Manish Chaudhary",
+              "id": 1040951
+            },
+            {
+              "name": "Naisha Khanna",
+              "id": 1769812
+            },
+            {
+              "name": "Soham Majumdar",
+              "id": 2340292
+            },
+            {
+              "name": "Varun Badola",
+              "id": 122498
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 6.529,
+      "voteCount": 51,
+      "tmdbId": 1143407,
+      "collectionId": null,
+      "director": "Sandeep Kewlani",
+      "directorId": 3462463,
+      "actors": [
+        {
+          "name": "Veer Pahariya",
+          "id": 4301687
+        },
+        {
+          "name": "Akshay Kumar",
+          "id": 35070
+        },
+        {
+          "name": "Nimrat Kaur",
+          "id": 1077932
+        },
+        {
+          "name": "Sara Ali Khan",
+          "id": 1848952
+        },
+        {
+          "name": "Sharad Kelkar",
+          "id": 1139872
+        },
+        {
+          "name": "Mohit Chauhan",
+          "id": 4248619
+        },
+        {
+          "name": "Manish Chaudhary",
+          "id": 1040951
+        },
+        {
+          "name": "Naisha Khanna",
+          "id": 1769812
+        },
+        {
+          "name": "Soham Majumdar",
+          "id": 2340292
+        },
+        {
+          "name": "Varun Badola",
+          "id": 122498
+        }
+      ],
+      "runtime": 125
     },
     {
       "url": "https://www.sacnilk.com/movie/OG_2024",
@@ -12070,9 +13190,45 @@
               "id": 3040155
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1825111,
+          "collectionId": null,
+          "director": "Mahesh Limaye",
+          "directorId": 1431944,
+          "actors": [
+            {
+              "name": "Ashok Saraf",
+              "id": 559476
+            },
+            {
+              "name": "Sankarshan Karhade",
+              "id": 4293415
+            },
+            {
+              "name": "Nivedita Joshi Saraf",
+              "id": 1563545
+            },
+            {
+              "name": "Sakhi Gokhale",
+              "id": 2545947
+            },
+            {
+              "name": "Shrirang Godbole",
+              "id": 1662173
+            },
+            {
+              "name": "Vaidehi Parshurami",
+              "id": 3040155
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -12426,10 +13582,62 @@
               "id": 1196109
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 9.333,
+          "voteCount": 3,
+          "tmdbId": 1322273,
+          "collectionId": null,
+          "director": "Pavan Sadineni",
+          "directorId": 1651660,
+          "actors": [
+            {
+              "name": "Dulquer Salmaan",
+              "id": 1115225
+            },
+            {
+              "name": "Satvika Veeravalli",
+              "id": 5219530
+            },
+            {
+              "name": "Shruti Haasan",
+              "id": 85883
+            },
+            {
+              "name": "Ruhani Sharma",
+              "id": 1913620
+            },
+            {
+              "name": "Swasika",
+              "id": 1174161
+            },
+            {
+              "name": "Murali Sharma",
+              "id": 85588
+            },
+            {
+              "name": "Gautham Vasudev Menon",
+              "id": 120953
+            },
+            {
+              "name": "Nassar",
+              "id": 130111
+            },
+            {
+              "name": "Praveen",
+              "id": 1638475
+            },
+            {
+              "name": "Rajkumar Kasireddy",
+              "id": 1196109
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
       "score": 9.333,
       "voteCount": 3,
       "tmdbId": 1322273,
@@ -12686,9 +13894,45 @@
               "id": 1053452
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1713050,
+          "collectionId": null,
+          "director": "Muralikanth Devasoth",
+          "directorId": 5886861,
+          "actors": [
+            {
+              "name": "Nithiin",
+              "id": 1001828
+            },
+            {
+              "name": "Aafiya Sayed",
+              "id": 6025447
+            },
+            {
+              "name": "Sai Kumar",
+              "id": 146148
+            },
+            {
+              "name": "Harsha Vardhan",
+              "id": 215912
+            },
+            {
+              "name": "Raichal Rabecca Philip",
+              "id": 3458667
+            },
+            {
+              "name": "Nithin Prasanna",
+              "id": 1053452
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -12796,9 +14040,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -13127,10 +14382,62 @@
               "id": 585387
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 7.0,
+          "voteCount": 1,
+          "tmdbId": 1533928,
+          "collectionId": 1707799,
+          "director": "Amal Neerad",
+          "directorId": 587720,
+          "actors": [
+            {
+              "name": "Naslen",
+              "id": 3037048
+            },
+            {
+              "name": "Kunchacko Boban",
+              "id": 997494
+            },
+            {
+              "name": "Soubin Shahir",
+              "id": 1470729
+            },
+            {
+              "name": "Sreenath Bhasi",
+              "id": 1135717
+            },
+            {
+              "name": "Sharafudheen",
+              "id": 1473469
+            },
+            {
+              "name": "Chandu Salimkumar",
+              "id": 3891285
+            },
+            {
+              "name": "Shine Tom Chacko",
+              "id": 1296632
+            },
+            {
+              "name": "Nadhiya",
+              "id": 237986
+            },
+            {
+              "name": "Rajisha Vijayan",
+              "id": 1649677
+            },
+            {
+              "name": "Jyothirmayi",
+              "id": 585387
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
       "score": 7.0,
       "voteCount": 1,
       "tmdbId": 1533928,
@@ -13331,9 +14638,33 @@
               "id": 1906653
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1450342,
+          "collectionId": null,
+          "director": "Sampath Nandi",
+          "directorId": 1139361,
+          "actors": [
+            {
+              "name": "Sharwanand",
+              "id": 588007
+            },
+            {
+              "name": "Anupama Parameswaran",
+              "id": 1470724
+            },
+            {
+              "name": "Dimple Hayathi",
+              "id": 1906653
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -13675,12 +15006,64 @@
               "id": 1158785
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 5.3,
+          "voteCount": 3,
+          "tmdbId": 1733518,
+          "collectionId": 1826640,
+          "director": "Rejin S Babu",
+          "directorId": 3684390,
+          "actors": [
+            {
+              "name": "Dileesh Pothan",
+              "id": 1574334
+            },
+            {
+              "name": "Vineeth Radhakrishnan",
+              "id": 544988
+            },
+            {
+              "name": "Sagar Surya",
+              "id": 3037049
+            },
+            {
+              "name": "Revathy Sharma",
+              "id": 3564142
+            },
+            {
+              "name": "Aditi Balan",
+              "id": 1922502
+            },
+            {
+              "name": "Madhupal",
+              "id": 591115
+            },
+            {
+              "name": "Lenaa",
+              "id": 1061909
+            },
+            {
+              "name": "Mokksha",
+              "id": 3428938
+            },
+            {
+              "name": "Merin Philip",
+              "id": 2664003
+            },
+            {
+              "name": "Raghunath Paleri",
+              "id": 1158785
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
-      "score": 4.0,
-      "voteCount": 2,
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 5.3,
+      "voteCount": 3,
       "tmdbId": 1733518,
       "collectionId": 1826640,
       "director": "Rejin S Babu",
@@ -14023,9 +15406,57 @@
               "id": 1179742
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1735403,
+          "collectionId": null,
+          "director": "Srinivasa Raju",
+          "directorId": 1342974,
+          "actors": [
+            {
+              "name": "Ganesh",
+              "id": 141837
+            },
+            {
+              "name": "Devika Bhat",
+              "id": 6361910
+            },
+            {
+              "name": "Malvika Sharma",
+              "id": 2052174
+            },
+            {
+              "name": "Ramkumar",
+              "id": 3540909
+            },
+            {
+              "name": "Rangayana Raghu",
+              "id": 1141473
+            },
+            {
+              "name": "Lakshmi",
+              "id": 86015
+            },
+            {
+              "name": "Achyuth Kumar",
+              "id": 1333834
+            },
+            {
+              "name": "Sadhu Kokila",
+              "id": 1298330
+            },
+            {
+              "name": "Avinash",
+              "id": 1179742
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -14391,10 +15822,62 @@
               "id": 1470726
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 4.833,
+          "voteCount": 3,
+          "tmdbId": 1179380,
+          "collectionId": null,
+          "director": "Abhijith Joseph",
+          "directorId": 3211806,
+          "actors": [
+            {
+              "name": "Sandeep Pradeep",
+              "id": 3510835
+            },
+            {
+              "name": "Anuraj OB",
+              "id": 3426235
+            },
+            {
+              "name": "Riyaa Jithu",
+              "id": 4741980
+            },
+            {
+              "name": "Mukesh",
+              "id": 82733
+            },
+            {
+              "name": "Miya George",
+              "id": 1189245
+            },
+            {
+              "name": "Midhun Venugopal",
+              "id": 3389496
+            },
+            {
+              "name": "Althaf Salim",
+              "id": 1855736
+            },
+            {
+              "name": "Alphonse Puthren",
+              "id": 1171340
+            },
+            {
+              "name": "Shiva Hariharan",
+              "id": 3389564
+            },
+            {
+              "name": "Shabareesh Varma",
+              "id": 1470726
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
       "score": 4.833,
       "voteCount": 3,
       "tmdbId": 1179380,
@@ -14517,9 +16000,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -14877,10 +16371,62 @@
               "id": 4107238
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 6.0,
+          "voteCount": 1,
+          "tmdbId": 1489396,
+          "collectionId": null,
+          "director": "Laxman Utekar",
+          "directorId": 1118108,
+          "actors": [
+            {
+              "name": "Shraddha Kapoor",
+              "id": 130991
+            },
+            {
+              "name": "Randeep Hooda",
+              "id": 6519
+            },
+            {
+              "name": "Mohammed Zeeshan Ayyub",
+              "id": 1307516
+            },
+            {
+              "name": "Siddharth Jadhav",
+              "id": 1046748
+            },
+            {
+              "name": "Anant Joshi",
+              "id": 2039294
+            },
+            {
+              "name": "Ulka Gupta",
+              "id": 1841321
+            },
+            {
+              "name": "Devika Daftardar",
+              "id": 1661855
+            },
+            {
+              "name": "Ishtiyak Khan",
+              "id": 86244
+            },
+            {
+              "name": "Nilesh Divekar",
+              "id": 3917410
+            },
+            {
+              "name": "Akshara Singh",
+              "id": 4107238
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
       "score": 6.0,
       "voteCount": 1,
       "tmdbId": 1489396,
@@ -15249,12 +16795,64 @@
               "id": 3392618
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 7.0,
+          "voteCount": 1,
+          "tmdbId": 1505644,
+          "collectionId": 1804812,
+          "director": "Tharun Bhascker",
+          "directorId": 1673599,
+          "actors": [
+            {
+              "name": "Vishwak Sen",
+              "id": 1893251
+            },
+            {
+              "name": "Abhinav Gomatam",
+              "id": 1378575
+            },
+            {
+              "name": "Venkatesh Kakumanu",
+              "id": 1611383
+            },
+            {
+              "name": "Maganti Srinath",
+              "id": 2480544
+            },
+            {
+              "name": "Anisha Ambrose",
+              "id": 1223430
+            },
+            {
+              "name": "Shivathmika",
+              "id": 1657814
+            },
+            {
+              "name": "Priyadarshini Ram",
+              "id": 6072527
+            },
+            {
+              "name": "Karuna Kumar",
+              "id": 2558326
+            },
+            {
+              "name": "Mahesh Chintala",
+              "id": 6566985
+            },
+            {
+              "name": "Jeevan Kumar",
+              "id": 3392618
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": null,
-      "score": null,
-      "voteCount": null,
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 7.0,
+      "voteCount": 1,
       "tmdbId": 1505644,
       "collectionId": 1804812,
       "director": "Tharun Bhascker",
@@ -15621,10 +17219,62 @@
               "id": 4355257
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 7.0,
+          "voteCount": 1,
+          "tmdbId": 1510775,
+          "collectionId": null,
+          "director": "Aditya Datt",
+          "directorId": 1424261,
+          "actors": [
+            {
+              "name": "Emraan Hashmi",
+              "id": 85969
+            },
+            {
+              "name": "Genelia D'Souza",
+              "id": 87358
+            },
+            {
+              "name": "Aparshakti Khurana",
+              "id": 1756890
+            },
+            {
+              "name": "Abhishek Singh",
+              "id": 1461359
+            },
+            {
+              "name": "Snehill Dixit Mehra",
+              "id": 2979492
+            },
+            {
+              "name": "Inayat Verma",
+              "id": 2821357
+            },
+            {
+              "name": "Avneet Kaur",
+              "id": 1261264
+            },
+            {
+              "name": "Resh Lamba",
+              "id": 3278538
+            },
+            {
+              "name": "Sagar Tugnait",
+              "id": 6201772
+            },
+            {
+              "name": "Treesha Thosar",
+              "id": 4355257
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
       "score": 7.0,
       "voteCount": 1,
       "tmdbId": 1510775,
@@ -15993,10 +17643,62 @@
               "id": 1755587
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 7.0,
+          "voteCount": 2,
+          "tmdbId": 1704200,
+          "collectionId": null,
+          "director": "Vishnu Revikumar",
+          "directorId": 6248135,
+          "actors": [
+            {
+              "name": "Kunchacko Boban",
+              "id": 997494
+            },
+            {
+              "name": "Suraj Venjaramoodu",
+              "id": 930731
+            },
+            {
+              "name": "Jagadish",
+              "id": 111669
+            },
+            {
+              "name": "Hakkim Shajahan",
+              "id": 2298643
+            },
+            {
+              "name": "Suhasini Maniratnam",
+              "id": 584464
+            },
+            {
+              "name": "Vinay Forrt",
+              "id": 1160633
+            },
+            {
+              "name": "Anu Sithara",
+              "id": 1679826
+            },
+            {
+              "name": "Kavya Ramachandran",
+              "id": 4802438
+            },
+            {
+              "name": "Archana Padmini",
+              "id": 2921082
+            },
+            {
+              "name": "Srikant Murali",
+              "id": 1755587
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
       "score": 7.0,
       "voteCount": 2,
       "tmdbId": 1704200,
@@ -16481,10 +18183,54 @@
               "id": 6405025
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 7.0,
+          "voteCount": 1,
+          "tmdbId": 1655020,
+          "collectionId": null,
+          "director": "Madhumita",
+          "directorId": 1172251,
+          "actors": [
+            {
+              "name": "Arjun Das",
+              "id": 2483439
+            },
+            {
+              "name": "Sanchana Natarajan",
+              "id": 2126568
+            },
+            {
+              "name": "Srishti",
+              "id": 6575756
+            },
+            {
+              "name": "Zaara Vineet",
+              "id": 3269293
+            },
+            {
+              "name": "Anupama Kumar",
+              "id": 1026839
+            },
+            {
+              "name": "Archana Chandhoke",
+              "id": 1222860
+            },
+            {
+              "name": "Badava Gopi",
+              "id": 1326604
+            },
+            {
+              "name": "Niirav Sudharson",
+              "id": 6405025
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
       "score": 7.0,
       "voteCount": 1,
       "tmdbId": 1655020,
@@ -16725,9 +18471,41 @@
               "id": 2176503
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1698932,
+          "collectionId": null,
+          "director": "Haris Imtiyaz Khan",
+          "directorId": 6226708,
+          "actors": [
+            {
+              "name": "Jackie Shroff",
+              "id": 86014
+            },
+            {
+              "name": "Sharad Kelkar",
+              "id": 1139872
+            },
+            {
+              "name": "Neha Sargam",
+              "id": 4835689
+            },
+            {
+              "name": "Veerendra Saxena",
+              "id": 86024
+            },
+            {
+              "name": "Shaji Choudhary",
+              "id": 2176503
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -16981,9 +18759,45 @@
               "id": 6640423
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1823596,
+          "collectionId": null,
+          "director": "Prashant Deshaval",
+          "directorId": 6640429,
+          "actors": [
+            {
+              "name": "Bhatt Bhushan",
+              "id": 6640415
+            },
+            {
+              "name": "Bhavin Mehta",
+              "id": 6640416
+            },
+            {
+              "name": "Sagar Panchal",
+              "id": 6640418
+            },
+            {
+              "name": "Akash Pandya",
+              "id": 6640419
+            },
+            {
+              "name": "Rj Saloni",
+              "id": 6640421
+            },
+            {
+              "name": "Mayur Soneji",
+              "id": 6640423
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -17265,9 +19079,49 @@
               "id": 6689814
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1837212,
+          "collectionId": null,
+          "director": "Vijay Swamy",
+          "directorId": 6689817,
+          "actors": [
+            {
+              "name": "Chikkanna",
+              "id": 1689602
+            },
+            {
+              "name": "Dharmanna Kadur",
+              "id": 2252711
+            },
+            {
+              "name": "Manu",
+              "id": 5591528
+            },
+            {
+              "name": "Mithra",
+              "id": 2071782
+            },
+            {
+              "name": "Kuri Prathap",
+              "id": 2009563
+            },
+            {
+              "name": "Tara",
+              "id": 1115876
+            },
+            {
+              "name": "Vandhitha",
+              "id": 6689814
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -17379,9 +19233,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -17710,11 +19575,63 @@
               "id": 1353425
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 7.8,
+          "voteCount": 3,
+          "tmdbId": 1503283,
+          "collectionId": null,
+          "director": "Santhosh Kumar",
+          "directorId": 5875894,
+          "actors": [
+            {
+              "name": "Manikandan",
+              "id": 1721513
+            },
+            {
+              "name": "Vagai Chandrasekar",
+              "id": 583943
+            },
+            {
+              "name": "Divya Sripada",
+              "id": 2827518
+            },
+            {
+              "name": "Unnimaya Prasad",
+              "id": 2180490
+            },
+            {
+              "name": "A. Venkatesh",
+              "id": 584471
+            },
+            {
+              "name": "R. K. Vijaimurugan",
+              "id": 1328271
+            },
+            {
+              "name": "Shanmugam Muthusamy",
+              "id": 1811508
+            },
+            {
+              "name": "Sabumon Abdusamad",
+              "id": 1382642
+            },
+            {
+              "name": "Jenson Dhivakar",
+              "id": 2668204
+            },
+            {
+              "name": "Lallu Prasath",
+              "id": 1353425
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
-      "score": 7.833,
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 7.8,
       "voteCount": 3,
       "tmdbId": 1503283,
       "collectionId": null,
@@ -17836,9 +19753,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -18167,12 +20095,64 @@
               "id": 5201983
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 7.857,
+          "voteCount": 7,
+          "tmdbId": 1384528,
+          "collectionId": null,
+          "director": "Rajkumar Periasamy",
+          "directorId": 1670825,
+          "actors": [
+            {
+              "name": "Dhanush",
+              "id": 550165
+            },
+            {
+              "name": "Mammootty",
+              "id": 124111
+            },
+            {
+              "name": "Sai Pallavi",
+              "id": 1473119
+            },
+            {
+              "name": "Sreeleela",
+              "id": 2476557
+            },
+            {
+              "name": "Indrans",
+              "id": 1061913
+            },
+            {
+              "name": "Naseeruddin Shah",
+              "id": 6497
+            },
+            {
+              "name": "Renu Desai",
+              "id": 1339560
+            },
+            {
+              "name": "Sanjay Swaroop",
+              "id": 1338658
+            },
+            {
+              "name": "Prasanna Ramkumar",
+              "id": 4068715
+            },
+            {
+              "name": "Saravana Kumar",
+              "id": 5201983
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
-      "score": 8.2,
-      "voteCount": 6,
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 7.857,
+      "voteCount": 7,
       "tmdbId": 1384528,
       "collectionId": null,
       "director": "Rajkumar Periasamy",
@@ -18651,9 +20631,61 @@
               "id": 6100286
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1555984,
+          "collectionId": null,
+          "director": "Aamir Pallikkal",
+          "directorId": 3229040,
+          "actors": [
+            {
+              "name": "Joemon Jyothir",
+              "id": 3721857
+            },
+            {
+              "name": "Saiju Kurup",
+              "id": 591117
+            },
+            {
+              "name": "Rajesh Madhavan",
+              "id": 3041802
+            },
+            {
+              "name": "Anusree Nair",
+              "id": 1115745
+            },
+            {
+              "name": "Safwan",
+              "id": 3882185
+            },
+            {
+              "name": "Junaiz",
+              "id": 4333836
+            },
+            {
+              "name": "Hanan Shaah",
+              "id": 5549653
+            },
+            {
+              "name": "Aswin Vijayan",
+              "id": 3905447
+            },
+            {
+              "name": "Tiss Thomas",
+              "id": 6208583
+            },
+            {
+              "name": "Innocent Sonnet",
+              "id": 6100286
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -19023,10 +21055,62 @@
               "id": 5125701
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 8.0,
+          "voteCount": 3,
+          "tmdbId": 1374689,
+          "collectionId": null,
+          "director": "Vinod Kapri",
+          "directorId": 1501859,
+          "actors": [
+            {
+              "name": "Padam Singh",
+              "id": 4427530
+            },
+            {
+              "name": "Hira Devi Mishra",
+              "id": 1676097
+            },
+            {
+              "name": "Subhash Chandra",
+              "id": 2244750
+            },
+            {
+              "name": "Shubham Chaudhary",
+              "id": 2712084
+            },
+            {
+              "name": "Sadab Khan",
+              "id": 5125699
+            },
+            {
+              "name": "Sadab Khan",
+              "id": 5125700
+            },
+            {
+              "name": "Alok Verma",
+              "id": 3773439
+            },
+            {
+              "name": "Jaya Shah",
+              "id": 2367563
+            },
+            {
+              "name": "Gopa Nayal",
+              "id": 5123213
+            },
+            {
+              "name": "Deewan Kanwal",
+              "id": 5125701
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
       "score": 8.0,
       "voteCount": 3,
       "tmdbId": 1374689,
@@ -19149,9 +21233,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -19384,10 +21479,46 @@
               "id": 6695698
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 10.0,
+          "voteCount": 1,
+          "tmdbId": 1441306,
+          "collectionId": null,
+          "director": "Sayantan Ghosal",
+          "directorId": 2284098,
+          "actors": [
+            {
+              "name": "Sabyasachi Chowdhury",
+              "id": 3685709
+            },
+            {
+              "name": "Payel De",
+              "id": 2982307
+            },
+            {
+              "name": "Saheb Chatterjee",
+              "id": 2398762
+            },
+            {
+              "name": "Monalisa Chatterjee",
+              "id": 2732322
+            },
+            {
+              "name": "Firdausi Basu",
+              "id": 6578673
+            },
+            {
+              "name": "Lopamudra Sinha",
+              "id": 6695698
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
       "score": 10.0,
       "voteCount": 1,
       "tmdbId": 1441306,
@@ -19692,10 +21823,54 @@
               "id": 5671716
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 8.0,
+          "voteCount": 1,
+          "tmdbId": 1540824,
+          "collectionId": null,
+          "director": "Praveen S Vijaay",
+          "directorId": 3542208,
+          "actors": [
+            {
+              "name": "Keerthy Suresh",
+              "id": 1295762
+            },
+            {
+              "name": "Mysskin",
+              "id": 560039
+            },
+            {
+              "name": "Charukesh",
+              "id": 6378829
+            },
+            {
+              "name": "Balasaravanan",
+              "id": 1006024
+            },
+            {
+              "name": "Shilpa Manjunath",
+              "id": 1744061
+            },
+            {
+              "name": "Sundarrajan",
+              "id": 581075
+            },
+            {
+              "name": "Thangapandiyan",
+              "id": 2036689
+            },
+            {
+              "name": "Uma Ramachandran",
+              "id": 5671716
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
       "score": 8.0,
       "voteCount": 1,
       "tmdbId": 1540824,
@@ -20056,12 +22231,64 @@
               "id": 1336123
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 7.575,
+          "voteCount": 40,
+          "tmdbId": 1402181,
+          "collectionId": null,
+          "director": "Jithu Madhavan",
+          "directorId": 3550698,
+          "actors": [
+            {
+              "name": "Suriya",
+              "id": 85720
+            },
+            {
+              "name": "Nazriya Nazim",
+              "id": 1171339
+            },
+            {
+              "name": "Naslen",
+              "id": 3037048
+            },
+            {
+              "name": "Anandaraj",
+              "id": 581072
+            },
+            {
+              "name": "Suresh Mathiyalagan",
+              "id": 4547585
+            },
+            {
+              "name": "Lal",
+              "id": 182174
+            },
+            {
+              "name": "Raj Priyan",
+              "id": 6307483
+            },
+            {
+              "name": "Thilagavathi",
+              "id": 6616686
+            },
+            {
+              "name": "Rajalakshmi",
+              "id": 6625548
+            },
+            {
+              "name": "Gajaraj",
+              "id": 1336123
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
-      "score": 7.757,
-      "voteCount": 37,
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
+      "score": 7.575,
+      "voteCount": 40,
       "tmdbId": 1402181,
       "collectionId": null,
       "director": "Jithu Madhavan",
@@ -20182,9 +22409,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -20513,10 +22751,62 @@
               "id": 583977
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 8.0,
+          "voteCount": 1,
+          "tmdbId": 1213227,
+          "collectionId": null,
+          "director": "Mysskin",
+          "directorId": 560039,
+          "actors": [
+            {
+              "name": "Vijay Sethupathi",
+              "id": 1123766
+            },
+            {
+              "name": "Nassar",
+              "id": 130111
+            },
+            {
+              "name": "Shruti Haasan",
+              "id": 85883
+            },
+            {
+              "name": "Yugi Sethu",
+              "id": 584885
+            },
+            {
+              "name": "Narain",
+              "id": 587752
+            },
+            {
+              "name": "K. S. Ravikumar",
+              "id": 93194
+            },
+            {
+              "name": "Sampath Raj",
+              "id": 85595
+            },
+            {
+              "name": "Kalaiyarasan",
+              "id": 1413865
+            },
+            {
+              "name": "Ira Dayanand",
+              "id": 4898996
+            },
+            {
+              "name": "Ajay Rathnam",
+              "id": 583977
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
       "score": 8.0,
       "voteCount": 1,
       "tmdbId": 1213227,
@@ -21034,10 +23324,46 @@
               "id": 3853591
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 6.5,
+          "voteCount": 2,
+          "tmdbId": 1395627,
+          "collectionId": null,
+          "director": "Karthik Varma Dandu",
+          "directorId": 1665566,
+          "actors": [
+            {
+              "name": "Naga Chaitanya Akkineni",
+              "id": 237052
+            },
+            {
+              "name": "Meenakshi Chaudhary",
+              "id": 2504878
+            },
+            {
+              "name": "Sparsh Shrivastava",
+              "id": 2505976
+            },
+            {
+              "name": "Jayaram",
+              "id": 141704
+            },
+            {
+              "name": "Satya",
+              "id": 1638503
+            },
+            {
+              "name": "Baby Kiara Khanna",
+              "id": 3853591
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
       "score": 6.5,
       "voteCount": 2,
       "tmdbId": 1395627,
@@ -21390,10 +23716,62 @@
               "id": 4209008
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-11T03:09:29Z",
+          "collectedAt": "2026-12-11T03:09:29Z",
+          "score": 6.25,
+          "voteCount": 4,
+          "tmdbId": 1209723,
+          "collectionId": null,
+          "director": "Sooraj Barjatya",
+          "directorId": 110227,
+          "actors": [
+            {
+              "name": "Ayushmann Khurrana",
+              "id": 1033157
+            },
+            {
+              "name": "Sharvari",
+              "id": 2518564
+            },
+            {
+              "name": "Anupam Kher",
+              "id": 6217
+            },
+            {
+              "name": "Geeta Agrawal Sharma",
+              "id": 1197127
+            },
+            {
+              "name": "Supriya Pathak",
+              "id": 86892
+            },
+            {
+              "name": "Seema Pahwa",
+              "id": 1276863
+            },
+            {
+              "name": "Saumya Tandon",
+              "id": 150452
+            },
+            {
+              "name": "Shaad Randhawa",
+              "id": 229276
+            },
+            {
+              "name": "Swanand Kirkire",
+              "id": 1363304
+            },
+            {
+              "name": "Krrish Rao",
+              "id": 4209008
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-10T00:42:30Z",
-      "collectedAt": "2026-12-10T00:42:30Z",
+      "checkedAt": "2026-12-11T03:09:29Z",
+      "collectedAt": "2026-12-11T03:09:29Z",
       "score": 6.25,
       "voteCount": 4,
       "tmdbId": 1209723,
