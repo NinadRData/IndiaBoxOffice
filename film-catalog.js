@@ -20,7 +20,9 @@
     '2022:ps1': 'ponniyinselvani',
     '2023:ponniyinselvanpart2': 'ponniyinselvanii',
     '2023:ponniyinselvan2': 'ponniyinselvanii',
-    '2023:ps2': 'ponniyinselvanii'
+       '2023:ps2': 'ponniyinselvanii',
+    '2023:walterveeraiya': 'waltairveerayya',
+    '2023:bholashankar': 'bholaashankar'
   };
 
     var verifiedPartOne = new Map();
