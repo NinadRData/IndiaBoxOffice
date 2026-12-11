@@ -348,9 +348,15 @@
             actual.running_ww = record.worldwideGross;
             actual.ow = record.openingWeekend;
           }
-        } else {
+              } else {
           if (record.language) row.l = record.language;
           if (record.director) row.director = record.director;
+
+          var creditedNames = record.cast.map(function (credit) {
+            return typeof credit === 'string' ? credit : credit?.name;
+          }).filter(Boolean);
+
+          row.actors = Array.from(new Set((row.actors || []).concat(creditedNames)));
         }
       });
     });
