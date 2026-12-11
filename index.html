@@ -3838,8 +3838,8 @@ var FILMS = [
 {n:'Walter Veeraiya', y:2023, l:'Telugu', director:'K. S. Ravindra', actors:['Chiranjeevi'], studio:'Mythri Movie Makers', india:161.1, ww:219, ow:70, ff:11.5, lb:null},
 {n:'Ala Vaikunthapurramloo', y:2020, l:'Telugu', director:'Trivikram Srinivas', actors:['Allu Arjun'], studio:'Mythri Movie Makers', india:200.98, ww:269.35, ow:38, ff:16.3, lb:null},
 {n:'Sarileru Neekevvaru', y:2020, l:'Telugu', director:'Anil Ravipudi', actors:['Mahesh Babu'], studio:'Sri Venkateswara Creations', india:169.55, ww:221.7, ow:59, ff:null, lb:null},
-{n:'Sye Raa Narasimha Reddy', y:2019, l:'Telugu', director:'Surender Reddy', actors:['Chiranjeevi'], studio:'Excel Entertainment', india:185.1, ww:216.6, ow:46, ff:null, lb:null},
-{n:'KGF: Chapter 1', y:2018, l:'Kannada', director:'Prashanth Neel', actors:['Yash'], studio:'Hombale Films', india:185.25, ww:238, ow:57.7, ff:null, lb:null},
+{n:'Sye Raa Narasimha Reddy',y:2019,l:'Telugu',director:'Surender Reddy',actors:['Chiranjeevi','Nayanthara','Tamannaah Bhatia'],studio:'Konidela Production Company',india:188.6,ww:246.6,ow:46,ff:null,lb:null,budget:275},
+{n:'Bholaa Shankar',y:2023,l:'Telugu',director:'Meher Ramesh',actors:['Chiranjeevi','Tamannaah Bhatia','Keerthy Suresh'],studio:'AK Entertainments / Creative Commercials',india:30.63,ww:42.25,ow:26.4,ff:null,lb:null,budget:null},{n:'KGF: Chapter 1', y:2018, l:'Kannada', director:'Prashanth Neel', actors:['Yash'], studio:'Hombale Films', india:185.25, ww:238, ow:57.7, ff:null, lb:null},
 {n:'Maharaja',y:2024,l:'Tamil',director:'Nithilan Saminathan',actors:['Vijay Sethupathi','Anurag Kashyap'],studio:'The Route',india:72.43,ww:190.2,ow:22,ff:null,lb:null,budget:20},
 {n:'Nannaku Prematho',y:2016,l:'Telugu',director:'Sukumar',actors:['N. T. Rama Rao Jr.','Rakul Preet Singh'],studio:'Sri Venkateswara Cine Chitra',india:57.13,ww:88.53,ow:25.50,ff:6.0,lb:null,budget:50,os:16.85},
 {n:'Jai Lava Kusa',y:2017,l:'Telugu',director:'K. S. Ravindra',actors:['N. T. Rama Rao Jr.','Raashi Khanna','Nivetha Thomas'],studio:'N. T. R. Arts',india:63.51,ww:131.00,ow:50.00,ff:8.8,lb:null,budget:45,os:null},
@@ -7305,7 +7305,9 @@ function catalogKey(title, year) {
 
   if (id === '2025:lokahchapter1') name = 'lokah: chapter 1';
   if (id === '2024:gunturkaaram') name = 'guntur karaam';
-  if (id === '2023:salaar') name = 'salaar';
+   if (id === '2023:salaar') name = 'salaar';
+  if (id === '2023:waltairveerayya') name = 'waltair veerayya';
+  if (id === '2023:bholaashankar') name = 'bholaa shankar';
 
   return name + '|' + year;
 }
@@ -21699,8 +21701,10 @@ function countsAsActingCredit(film, name) {
     '2023:jawan': ['sanjaydutt', 'deepikapadukone'],
     '2022:vikram': ['suriya'],
     '2025:coolie': ['aamirkhan'],
-    '2023:jailer': ['mohanlal', 'shivarajkumar']
-  };
+    '2023:jailer': ['mohanlal', 'shivarajkumar'],
+    '2022:godfather': ['salmankhan'],
+    '2024:vedaa': ['shraddhakapoor'],
+    '2025:sikandar': ['shraddhakapoor']  };
 
   if ((excluded[FilmCatalog.identity(title, year)] || []).includes(person)) return false;
 
@@ -24530,8 +24534,6 @@ var ACTRESS_DATA = {
     {n:'Stree',                   y:2018, bo:250,  ff:32,    lb:3.8},
     {n:'Chhichhore',              y:2019, bo:158,  ff:8.1,   lb:3.8},
     {n:'Stree 2',                 y:2024, bo:874,  ff:32,    lb:3.0},
-    {n:'Vedaa',                   y:2024, bo:32,   ff:null,  lb:2.8},
-    {n:'Sikandar',                y:2025, bo:220,  ff:5.76,  lb:1.7},
   ],
   'Meena Kumari': [
     {n:'Baiju Bawra',             y:1952, bo:null, ff:32.5,  lb:4.0},
@@ -24836,10 +24838,8 @@ document.addEventListener('click', function (event) {
 ACTRESS_DATA['Katrina Kaif'] = ACTRESS_DATA_OVERRIDE_KATRINA;
 ACTRESS_DATA['Kareena Kapoor'] = ACTRESS_DATA_OVERRIDE_KAREENA;
   function mergeSupplementaryFilmographiesIntoFilms() {
-  function keyFor(title, year) {
-    return String(title || '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, '') + '|' + Number(year);
+   function keyFor(title, year) {
+    return FilmCatalog.identity(title, year);
   }
 
   var filmsByKey = {};
