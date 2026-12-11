@@ -13,7 +13,7 @@
     '2025:lokahchapter1chandra': 'lokahchapter1',
     '2024:gunturkaraam': 'gunturkaaram',
     '2023:salaarpart1ceasefire': 'salaar',
-    '2023:salaarceasefirepart1': 'salaar'
+        '2023:salaarceasefirepart1': 'salaar',
     '2021:pushpatherisepart1': 'pushpatherise',
     '2022:ponniyinselvanpart1': 'ponniyinselvani',
     '2022:ponniyinselvan1': 'ponniyinselvani',
