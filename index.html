@@ -6656,6 +6656,22 @@ function openHomeWeekendTable() {
       <option value="all">All years</option>
     </select>
   </label>
+  <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:.75rem">
+    <label for="daily-rec-language">
+      Release language
+      <select id="daily-rec-language" class="lf" onchange="renderDailyRecords()">
+        <option value="all">All languages</option>
+      </select>
+    </label>
+    <label for="daily-rec-net" id="daily-rec-net-label" hidden>
+      Lifetime India net
+      <select id="daily-rec-net" class="lf" onchange="renderDailyRecords()">
+        <option value="0">No minimum</option>
+        <option value="50">₹50 Cr+</option>
+        <option value="100">₹100 Cr+</option>
+      </select>
+    </label>
+  </div>
   <div id="daily-rec-controls" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem">
     <button type="button" class="lf on" onclick="setDailyRecMetric('openingDay',this)">Opening Day · India Net</button>
     <button type="button" class="lf" onclick="setDailyRecMetric('openingDayWorldwide',this)">Opening Day · Worldwide</button>
@@ -17629,9 +17645,8 @@ function getFilmPageForYear(title, year) {
   // Keep existing aliases, but only if the page has the right year.
   var candidate = getFilmPage(title);
 
-  return candidate && Number(candidate.year) === Number(year)
-    ? candidate
-    : null;
+   if (candidate && Number(candidate.year) === Number(year)) return candidate;
+  return FilmCatalog.current?.find(title, year)?.page || null;
 }
 
 function getFilmRowKey(title, year) {
@@ -23694,11 +23709,39 @@ renderPreds();
 // ACTION OW & LEGS PAGE
 // ═══════════════════════════════════════
 function getActionFilms(){
-  var minimum = Number(document.getElementById('act-minimum-net').value);
-  return FILMS.filter(function (film) {
-    return Number.isFinite(film.india) && film.india >= minimum &&
-      Number.isFinite(film.ow) && film.ow > 0;
-  }).map(function (film) {
+   var minimum = Number(document.getElementById('act-minimum-net').value);
+  var films = new Map();
+  var displayTitles = {
+    '2025:lokahchapter1': 'Lokah: Chapter 1 – Chandra',
+    '2024:gunturkaaram': 'Guntur Kaaram',
+    '2023:salaar': 'Salaar: Cease Fire - Part 1'
+  };
+
+  FILMS.forEach(function (film) {
+    var id = FilmCatalog.identity(film.n, film.y);
+    var record = FilmCatalog.current?.find(film.n, film.y);
+    var india = record?.indiaNet ?? film.india;
+    var ow = record?.openingWeekend ?? film.ow;
+    if (!Number.isFinite(india) || india < minimum ||
+        !Number.isFinite(ow) || ow <= 0) return;
+
+    var rank = (record?.sourceUrl || film.sourceUrl || film.sacnilkUrl ? 2 : 0) +
+      (Number.isFinite(film.ww) ? 1 : 0);
+    if (films.has(id) && films.get(id).rank >= rank) return;
+
+    films.set(id, {
+      rank: rank,
+      film: Object.assign({}, film, {
+        n: displayTitles[id] || film.n,
+        india: india,
+        ow: ow,
+        ww: record?.worldwideGross ?? film.ww
+      })
+    });
+  });
+
+  return Array.from(films.values()).map(function (entry) {
+    var film = entry.film;
     return {
       n: film.n,
       y: film.y,
@@ -25619,27 +25662,77 @@ function trajComparisonProfiles(films) {
   });
 }
 
+var trackingGenres = new Map();
+
+function trackingGenreTags(id) {
+  var verifiedTags = {
+    '2026:king': ['action', 'thriller'],
+    '2026:eetha': ['biography', 'period', 'drama'],
+    '2022:gangubaikathiawadi': ['biography', 'period', 'drama'],
+    '2018:raazi': ['period', 'thriller', 'drama']
+  };
+  return Array.from(new Set(
+    (trackingGenres.get(id) || []).concat(verifiedTags[id] || [])
+  ));
+}
+
+fetch('data/film_genres.json', {cache: 'no-cache'})
+  .then(function (response) { return response.ok ? response.json() : null; })
+  .then(function (data) {
+    (data?.films || []).forEach(function (film) {
+      if (film.title && Array.isArray(film.genres)) {
+        trackingGenres.set(FilmCatalog.identity(film.title, film.year), film.genres);
+      }
+    });
+    if (document.getElementById('page-tracking')?.classList.contains('active')) {
+      renderTraj();
+    }
+  }).catch(function () {});
+
 function trajComparisonPeers(anchor, profiles) {
+  var anchorId = FilmCatalog.identity(anchor.film.title, anchor.film.year);
+  var anchorGenres = trackingGenreTags(anchorId);
+  var franchises = typeof FRANCHISES === 'undefined' ? [] : FRANCHISES;
+
   return profiles.filter(function (candidate) {
     return candidate.date < anchor.date && candidate.language === anchor.language;
   }).map(function (candidate) {
+    var candidateId = FilmCatalog.identity(candidate.film.title, candidate.film.year);
+    var sequel = /^20\d\d:jailer(?:2)?$/.test(anchorId) &&
+      /^20\d\d:jailer(?:2)?$/.test(candidateId);
+
+    if (!sequel) {
+      sequel = franchises.some(function (franchise) {
+        var ids = franchise.films.map(function (film) {
+          return FilmCatalog.identity(film.n, film.y);
+        });
+        return ids.includes(anchorId) && ids.includes(candidateId);
+      });
+    }
+
     var sameLead = anchor.lead && anchor.lead === candidate.lead;
     var sameDirector = anchor.director && anchor.director === candidate.director;
-    if (anchor.womenLed ? !candidate.womenLed : !sameLead && !sameDirector) return null;
+    var candidateGenres = trackingGenreTags(candidateId);
+    var shared = anchorGenres.filter(function (genre) {
+      return !['drama', 'family'].includes(genre) && candidateGenres.includes(genre);
+    });
 
-    var score = (sameLead ? 16 : 0) + (sameDirector ? 5 : 0);
-    if (anchor.verified && candidate.verified) score += 30;
-    if (anchor.opening > 0 && candidate.opening > 0) {
-      score += 3 * Math.min(anchor.opening, candidate.opening) /
-        Math.max(anchor.opening, candidate.opening);
-    }
-    score += 2 / (1 + (anchor.date - candidate.date) / (365.25 * 86400000));
+    var largerOpening = Math.max(anchor.opening, candidate.opening);
+    var scale = largerOpening > 0
+      ? Math.min(anchor.opening, candidate.opening) / largerOpening : 0;
+    var sameContext = sameLead || sameDirector || shared.length >= 2 ||
+      (anchor.verified && candidate.verified && shared.includes('period'));
+
+    if (!sequel && (scale < 0.45 || !shared.length || !sameContext)) return null;
+
+    var score = (sequel ? 100 : 0) + (sameLead ? 10 : 0) +
+      (sameDirector ? 5 : 0) + shared.length * 3 + scale * 6;
+
     return {film: candidate.film, score: score};
   }).filter(Boolean).sort(function (a, b) {
     return b.score - a.score || a.film.title.localeCompare(b.film.title);
   }).slice(0, 3).map(function (match) { return match.film; });
 }
-
 function selectTrajComparison(films) {
   trajSel = films.map(function (film) { return film.key; });
   trajDailyWeek = 1;
