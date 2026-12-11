@@ -9,13 +9,125 @@
     '2026:drishyam3theconclusion': 'drishyamtheconclusion',
     '2025:kantaraalegendchapter1': 'kantarachapter1',
     '2025:mahavatarnarsimha': 'mahavtarnarsimha',
-    '2023:gadar2thekathacontinues': 'gadar2'
+       '2023:gadar2thekathacontinues': 'gadar2',
+    '2021:pushpatherisepart1': 'pushpatherise',
+    '2022:ponniyinselvanpart1': 'ponniyinselvani',
+    '2022:ponniyinselvan1': 'ponniyinselvani',
+    '2022:ps1': 'ponniyinselvani',
+    '2023:ponniyinselvanpart2': 'ponniyinselvanii',
+    '2023:ponniyinselvan2': 'ponniyinselvanii',
+    '2023:ps2': 'ponniyinselvanii'
   };
 
-  function identity(title, year) {
+    var verifiedPartOne = new Map();
+  var verifiedPartOneIds = new Set();
+
+  function rawTitleKey(title, year) {
     var name = String(title || '').normalize('NFKD').toLowerCase()
       .replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
-    return Number(year) + ':' + (aliases[Number(year) + ':' + name] || name);
+    return Number(year) + ':' + name;
+  }
+
+  function identity(title, year) {
+    var key = rawTitleKey(title, year);
+    var match = verifiedPartOne.get(key);
+    if (match) return rawTitleKey(match.title, year);
+    return aliases[key] ? Number(year) + ':' + aliases[key] : key;
+  }
+
+  function partOneTitle(title, year) {
+    return verifiedPartOne.get(rawTitleKey(title, year))?.title || '';
+  }
+
+  function reconcilePartOne(masters, pages, feeds) {
+    verifiedPartOne.clear();
+    verifiedPartOneIds.clear();
+
+    var sourceGroups = new Map();
+    var localGroups = new Map();
+    var removed = new Set();
+
+    function base(title, year) {
+      var stem = String(title || '').trim()
+        .replace(/(?:[\s:–—-]+|\s*\()part\s+(?:1|one)\)?\s*$/i, '');
+      return rawTitleKey(stem, year);
+    }
+
+    (feeds || []).forEach(function (feed) {
+      (feed?.films || []).forEach(function (film) {
+        if (film?.title && Number.isInteger(film.year) && movieUrl.test(film.url || '')) {
+          group(sourceGroups, base(film.title, film.year), film);
+        }
+      });
+    });
+
+    masters.forEach(function (film) {
+      if (film?.n) group(localGroups, base(film.n, film.y), {title: film.n, row: film, master: true});
+    });
+    pages.forEach(function (page) {
+      if (page?.title) group(localGroups, base(page.title, page.year), {title: page.title, row: page});
+    });
+
+    localGroups.forEach(function (references, key) {
+      var sources = sourceGroups.get(key) || [];
+      var canonical = sources[0];
+      if (!canonical || key.split(':')[1].length < 5) return;
+      if (new Set(sources.map(function (film) { return film.url; })).size !== 1) return;
+
+      var variants = new Set(sources.map(function (film) {
+        return rawTitleKey(film.title, film.year);
+      }).concat(references.map(function (entry) {
+        return rawTitleKey(entry.title, canonical.year);
+      })));
+      if (variants.size < 2) return;
+
+      var local = references.map(function (entry) { return entry.row; });
+      if (local.some(function (row) {
+        return [row.sacnilkUrl, row.sourceUrl].some(function (url) {
+          return url && url !== canonical.url;
+        });
+      })) return;
+
+      var dates = new Set(sources.concat(local).map(function (row) {
+        return row.release;
+      }).filter(function (date) { return /^\d{4}-\d{2}-\d{2}$/.test(date || ''); }));
+
+      var languages = new Set(sources.concat(local).map(function (row) {
+        return String(row.language || row.l || row.lang || '').trim().toLowerCase();
+      }).filter(function (lang) { return lang && lang !== '—'; }));
+
+      if (dates.size > 1 || languages.size > 1) return;
+
+      var canonicalKey = rawTitleKey(canonical.title, canonical.year);
+      variants.forEach(function (variant) { verifiedPartOne.set(variant, canonical); });
+      verifiedPartOneIds.add(canonicalKey);
+
+      var candidates = references.filter(function (entry) { return entry.master; });
+      if (!candidates.length) return;
+
+      var preferred = candidates.find(function (entry) {
+        return rawTitleKey(entry.title, canonical.year) === canonicalKey;
+      }) || candidates[0];
+      var master = preferred.row;
+
+      candidates.forEach(function (entry) {
+        var other = entry.row;
+        if (other === master) return;
+
+        Object.keys(other).forEach(function (field) {
+          if (master[field] == null) master[field] = other[field];
+        });
+        master.actors = Array.from(new Set([].concat(master.actors || [], other.actors || [])));
+        removed.add(other);
+      });
+
+      master.n = canonical.title;
+      master.sourceUrl = canonical.url;
+    });
+
+    for (var index = masters.length - 1; index >= 0; index--) {
+      if (removed.has(masters[index])) masters.splice(index, 1);
+    }
   }
 
   function group(map, key, value) {
@@ -178,7 +290,12 @@
 
     groups.forEach(function (entries, key) {
       var master = entries.filter(function (row) { return row.master; });
-      var page = entries.filter(function (row) { return row.page; });
+           var page = entries.filter(function (row) { return row.page; });
+
+      if (page.length > 1 && verifiedPartOneIds.has(key)) {
+        page = [page.find(function (entry) { return !entry.page.autoGenerated; }) || page[0]];
+      }
+
       var left = master[0]?.master;
       var right = page[0]?.page;
       var a = String(left?.l || '').toLowerCase();
@@ -233,5 +350,12 @@
     });
   }
 
-  window.FilmCatalog = { identity: identity, build: build, apply: apply, current: null };
+  window.FilmCatalog = {
+    identity: identity,
+    build: build,
+    apply: apply,
+    reconcilePartOne: reconcilePartOne,
+    partOneTitle: partOneTitle,
+    current: null
+  };
 })();
