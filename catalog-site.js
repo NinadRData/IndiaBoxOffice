@@ -218,6 +218,9 @@
       addedKeys.add(key);
     });
 
+    FilmCatalog.reconcilePartOne(
+      FILMS, Object.values(FILM_PAGES), [live[1], snapshot, live[0], archive]
+    );
     registerHistory(archive, results[8]);
     if (typeof window.syncFilmWorldwide === 'function') window.syncFilmWorldwide();
 
