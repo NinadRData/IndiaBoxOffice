@@ -9,6 +9,7 @@ import time
 import urllib.request
 from zoneinfo import ZoneInfo
 from tracker import parse_movie_days
+from worldwide_sync import extract_worldwide
 
 ROOT = pathlib.Path(__file__).resolve().parent
 HOST = "https://www.sacnilk.com"
@@ -58,7 +59,7 @@ def extract_reported_amount(html, field_pattern):
     ]
 
     label = re.compile(rf"(?:{field_pattern})\s*:?", re.I)
-    inline = re.compile(rf"(?:{field_pattern})\s*:\s*(.+)", re.I)
+    inline = re.compile(rf"(?:{field_pattern})\s*:?\s*(₹.+)", re.I)
     currency = re.compile(
         r"₹\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(crores?|cr|lakhs?|l)",
         re.I,
@@ -253,14 +254,29 @@ def main():
                 html,
             )
 
-            previous = cache.get(url, {})
-            if previous.get("worldwideGrossDay") != days[-1]["day"]:
-                previous = {}
-
-            if not net:
+                       if not net:
                 continue
 
+            previous = cache.get(url, {})
+            india_net = float(net.group(1).replace(",", ""))
+            latest_day = days[-1]["day"]
+
+            worldwide = extract_worldwide(html, latest_day, allow_prose=False)
+            worldwide_source = url if worldwide is not None else None
+
+            if worldwide is None and previous.get("worldwideGrossDay") == latest_day:
+                worldwide = previous.get("worldwideGross")
+                worldwide_source = previous.get("worldwideGrossSource")
+
+            if worldwide is not None and worldwide + 0.01 < india_net:
+                print("Worldwide gross below India net:", title, worldwide, india_net)
+                worldwide = None
+                worldwide_source = None
+
             budget = extract_reported_amount(html, r"(?:Production\s+)?Budget")
+            if budget is None and previous.get("budgetSource") == url:
+                budget = previous.get("budget")
+
             overseas = extract_reported_amount(html, r"Overseas(?:\s+gross)?")
             cache[url] = {
                 "title": title,
@@ -268,10 +284,10 @@ def main():
                 "language": language,
                 "url": url,
                 "release": release,
-                "indiaNet": float(net.group(1).replace(",", "")),
-                "worldwideGross": previous.get("worldwideGross"),
-                "worldwideGrossDay": previous.get("worldwideGrossDay"),
-                "worldwideGrossSource": previous.get("worldwideGrossSource"),
+                "indiaNet": india_net,
+                "worldwideGross": worldwide,
+                "worldwideGrossDay": latest_day if worldwide is not None else None,
+                "worldwideGrossSource": worldwide_source,,
                 "budget": budget,
                 "budgetSource": url if budget is not None else None,
                 "overseasGross": overseas,
