@@ -139,6 +139,78 @@ def save_atomic(path, payload):
     os.replace(temp, path)
 
 
+def collect_filmographies(films, previous, today, key):
+    saved = {
+        (row["role"], row["id"]): row
+        for row in previous
+        if isinstance(row, dict) and row.get("role") and type(row.get("id")) is int
+    }
+
+    people = {("director", 1879517): "Sandeep Reddy Vanga"}
+    for film in films:
+        person_id = film.get("directorId")
+        if type(person_id) is int and film.get("director"):
+            people.setdefault(("director", person_id), film["director"])
+
+    mohanlal = next((row for row in saved.values() if row["role"] == "actor"
+                     and row.get("name") == "Mohanlal"), None)
+    try:
+        if mohanlal:
+            people[("actor", mohanlal["id"])] = "Mohanlal"
+        else:
+            found = get_json("/find/nm0482320", {"external_source": "imdb_id"}, key)
+            matches = [row for row in found.get("person_results", [])
+                       if norm(row.get("name")) == "mohanlal" and type(row.get("id")) is int]
+            if len(matches) == 1:
+                people[("actor", matches[0]["id"])] = "Mohanlal"
+    except (OSError, ValueError) as error:
+        print("Could not resolve Mohanlal:", str(error))
+
+    cutoff = (today - dt.timedelta(days=30)).isoformat()
+    due = [item for item in people.items()
+           if saved.get(item[0], {}).get("checked", "") <= cutoff]
+    due.sort(key=lambda item: (
+        item[1] not in ("Mohanlal", "Sandeep Reddy Vanga"),
+        saved.get(item[0], {}).get("checked", ""),
+        item[1],
+    ))
+
+    for (role, person_id), name in due[:8]:
+        try:
+            response = get_json(f"/person/{person_id}/movie_credits", {}, key)
+            credits = response.get("crew" if role == "director" else "cast", [])
+            movies = {}
+            for credit in credits:
+                if role == "director" and credit.get("job") != "Director":
+                    continue
+                title = credit.get("title")
+                film_id = credit.get("id")
+                if not title or type(film_id) is not int or credit.get("video"):
+                    continue
+                try:
+                    release = dt.date.fromisoformat(credit.get("release_date") or "")
+                except ValueError:
+                    continue
+                if release > today:
+                    continue
+                movies[film_id] = {
+                    "title": title,
+                    "year": release.year,
+                    "language": credit.get("original_language"),
+                    "order": credit.get("order"),
+                    "character": credit.get("character") or "",
+                }
+            if movies:
+                saved[(role, person_id)] = {
+                    "role": role, "id": person_id, "name": name,
+                    "checked": today.isoformat(), "films": list(movies.values()),
+                }
+        except (OSError, ValueError) as error:
+            print(f"Could not refresh filmography for {name}: {error}")
+
+    return list(saved.values())
+
+
 def main():
     key = os.environ.get("TMDB_API_KEY", "").strip()
     if not key:
@@ -252,6 +324,9 @@ def main():
         "scale": "0-10",
         "updatedAt": stamp,
         "films": sorted(output, key=lambda row: (row["year"], row["title"].casefold())),
+        "filmographies": collect_filmographies(
+            output, old.get("filmographies", []), today, key
+        ),
     }
     save_atomic(OUTPUT, payload)
     print(f"Saved {len(output)} reception records; {failures} lookup failures.")
