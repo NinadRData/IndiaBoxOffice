@@ -3467,7 +3467,7 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
   color: var(--site-ink);
 }</style>
 
-<script src="film-catalog.js?v=7"></script>
+<script src="film-catalog.js?v=8"></script>
 
 <script>
 (function () {
@@ -6033,40 +6033,43 @@ function openHomeWeekendTable() {
           'display:flex;align-items:center;gap:.8rem;'
         );
 
-        /*
-         * Reuse posters already in the site's cache.
-         * Do not send additional TMDB requests.
-         */
-        var cached = null;
+               var placeholder = node(
+          'span',
+          '—',
+          'display:grid;place-items:center;width:42px;' +
+          'height:62px;border-radius:5px;flex:none;' +
+          'background:#28333b;color:#8c9aa5;'
+        );
+        movieWrap.appendChild(placeholder);
 
-        if (typeof tmdbCache !== 'undefined') {
-          cached = tmdbCache[
-            item.film.title + '|' + (item.film.year || '')
-          ];
+        function loadWeekendPoster() {
+          if (!placeholder.isConnected || typeof tmdbSearch !== 'function') return;
+
+          tmdbSearch(item.film.title, item.film.year, function (result) {
+            if (!placeholder.isConnected || !result?.poster) return;
+
+            var image = document.createElement('img');
+            image.alt = '';
+            image.loading = 'lazy';
+            image.style.cssText =
+              'width:42px;height:62px;object-fit:cover;border-radius:5px;flex:none;';
+            image.addEventListener('load', function () {
+              if (placeholder.isConnected) placeholder.replaceWith(image);
+            }, {once: true});
+            image.src = result.poster;
+            if (image.complete && image.naturalWidth > 0) placeholder.replaceWith(image);
+          });
         }
 
-        if (cached && cached.poster) {
-          var image = document.createElement('img');
-          image.src = cached.poster;
-          image.alt = '';
-          image.loading = 'lazy';
-          image.style.cssText =
-            'width:42px;height:62px;object-fit:cover;' +
-            'border-radius:5px;flex:none;';
-
-          image.onerror = function () {
-            this.style.visibility = 'hidden';
-          };
-
-          movieWrap.appendChild(image);
+        if (typeof IntersectionObserver === 'function') {
+          var observer = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+            observer.disconnect();
+            loadWeekendPoster();
+          });
+          observer.observe(placeholder);
         } else {
-          movieWrap.appendChild(node(
-            'span',
-            '—',
-            'display:grid;place-items:center;width:42px;' +
-            'height:62px;border-radius:5px;flex:none;' +
-            'background:#28333b;color:#8c9aa5;'
-          ));
+          requestAnimationFrame(loadWeekendPoster);
         }
 
         var name = node('div', null, 'min-width:0;');
@@ -28237,7 +28240,7 @@ body.light #page-topgrossers #tg-china-note {
 }
 </style>
 
-  <script src="catalog-site.js?v=6" defer></script>
+  <script src="catalog-site.js?v=7" defer></script>
 <script src="experimental-live.js?v=15" defer></script>
 <style>
 :root {
