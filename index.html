@@ -7587,87 +7587,53 @@ function getCatalogFilm(key) {
 
 function showCatalogFilmPage(key) {
   var film = getCatalogFilm(key);
-   if (!film) return false;
+  if (!film) return false;
 
+  var routeKey = 'catalog:' + film.key;
   var fullPage = getFilmPageForYear(film.n, Number(film.y));
+
   if (fullPage?.key) {
+    if (window.location.hash === '#/film/' + encodeURIComponent(routeKey)) {
+      history.replaceState(
+        Object.assign({}, history.state, {filmKey: fullPage.key}),
+        '',
+        '#/film/' + encodeURIComponent(fullPage.key)
+      );
+    }
+
     if (fullPage.prediction) showFilmPageWithPredictions(fullPage.key);
     else showFilmPage(fullPage.key);
     return true;
   }
 
-  var routeKey = 'catalog:' + film.key;
-  var previous = document.getElementById('page-film-catalog');
-  if (previous && previous.classList.contains('active') &&
-      previous.dataset.filmKey === routeKey) {
-    return true;
-  }
+  var record = FilmCatalog.current?.find(film.n, film.y);
+  var cast = record?.cast?.length ? record.cast : film.cast;
 
-  var escape = similarMovieEscape;
-  var facts = [
-    ['Worldwide gross', film.ww, '₹', ' Cr'],
-    ['India net', film.india, '₹', ' Cr'],
-    ['Opening weekend India net', film.ow, '₹', ' Cr'],
-    ['Footfalls', film.ff, '', ' million tickets'],
-    ['Budget', film.budget, '₹', ' Cr']
-  ];
-
-  var factsHtml = facts.filter(function (fact) {
-    return Number.isFinite(fact[1]) && fact[1] > 0;
-  }).map(function (fact) {
-    var amount = fact[1].toLocaleString('en-IN', { maximumFractionDigits: 2 });
-    return '<div style="padding:1rem;background:var(--bg2);border:1px solid var(--border);border-radius:8px">' +
-      '<dt style="color:var(--dim);font-size:.82rem">' + fact[0] + '</dt>' +
-      '<dd style="margin:.3rem 0 0;font-size:1.3rem;font-weight:700">' +
-      fact[2] + amount + fact[3] + '</dd></div>';
-  }).join('');
-
-  var credits = [
-    film.director ? 'Directed by ' + film.director : '',
-    (film.actors || []).filter(function (name) {
-      return typeof name === 'string' && name.trim();
-    }).join(', ')
-  ].filter(Boolean);
-
-  var page = document.createElement('div');
-  page.id = 'page-film-catalog';
-  page.className = 'page';
-  page.dataset.filmKey = routeKey;
-  page.innerHTML =
-    '<main style="max-width:920px;margin:auto;padding:6rem 1.25rem 3rem;color:var(--text)">' +
-      '<button type="button" style="cursor:pointer;padding:.4rem .75rem;border:1px solid var(--border);border-radius:5px;background:var(--bg2);color:var(--text)">← Back</button>' +
-      '<img class="catalog-film-poster" hidden alt="" width="120" height="180" ' +
-        'style="object-fit:cover;border-radius:8px;margin-top:1rem">' +
-      '<h1 style="margin:1rem 0 .25rem;font-family:Barlow Condensed,sans-serif;font-size:clamp(2.25rem,7vw,4rem);line-height:1">' +
-  escape(film.n) + '</h1>' +
-      '<p style="color:var(--dim)">' + escape([film.y, film.l].filter(Boolean).join(' · ')) + '</p>' +
-      (credits.length ? '<p>' + escape(credits.join(' · ')) + '</p>' : '') +
-           '<h2 style="margin:1.75rem 0 .75rem">Box office</h2>' +
-      (factsHtml
-        ? '<dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.75rem;margin:0">' +
-          factsHtml + '</dl>'
-        : '<p style="color:var(--text-dim)">Box-office figures have yet to be added for this film.</p>') +
-    '</main>';
-
-  page.querySelector('button').addEventListener('click', closeFilmRoute);
-  if (previous) previous.remove();
-  document.body.appendChild(page);
-
-  var poster = page.querySelector('.catalog-film-poster');
-  tmdbSearch(film.n, Number(film.y), function (result) {
-    if (!poster.isConnected || !/^https:\/\/image\.tmdb\.org\/t\/p\//.test(result?.poster || '')) return;
-    poster.src = result.poster;
-    poster.hidden = false;
+  showFilmPage(routeKey, {
+    key: routeKey,
+    title: film.n,
+    year: Number(film.y),
+    release: record?.release,
+    lang: record?.language || film.l,
+    director: record?.director || film.director,
+    cast: cast?.length ? cast : (film.actors || []).map(function (name) {
+      return {name: name};
+    }),
+    studio: similarMovieEscape(film.studio || '—'),
+    runtime: Number.parseInt(film.runtime, 10) || '—',
+    synopsis: similarMovieEscape(film.synopsis || 'Synopsis not available.'),
+    india: record?.indiaNet ?? film.india,
+    ww: record?.worldwideGross ?? film.ww,
+    ow: record?.openingWeekend ?? film.ow,
+    budget: record?.budget ?? film.budget,
+    ff: record?.footfalls ?? film.ff,
+    overseasGross: record?.overseasGross,
+    lb: film.lb,
+    ott: similarMovieEscape(film.ott || ''),
+    music: similarMovieEscape(film.music || ''),
+    daily: []
   });
 
-  rememberFilmRoute(routeKey);
-
-  rememberFilmRoute(routeKey);
-  document.querySelectorAll('.page.active, .nav-links a.active').forEach(function (element) {
-    element.classList.remove('active');
-  });
-  page.classList.add('active');
-  window.scrollTo({ top: 0 });
   return true;
 }
 function lookupSearch(q) {
@@ -18582,9 +18548,14 @@ function buildFilmWeeklyTimeline(page) {
   return weeks;
 }
 
-function showFilmPage(key) {  var page = null;
-  Object.keys(FILM_PAGES).forEach(function(k){ if(FILM_PAGES[k].key===key) page=FILM_PAGES[k]; });
-  if(!page) return;
+function showFilmPage(key, catalogPage) {
+  var page = catalogPage || Object.values(FILM_PAGES).find(function (film) {
+    return film && film.key === key;
+  });
+  if (!page) return;
+
+  var current = document.querySelector('.page.active[id^="page-film-"]');
+  if (current && current.id !== 'page-film-' + key) current.remove();
   // Accept older film-page formats without changing the saved data.
     var originalPage = page;
   page = filmPageWithCatalogMetrics(originalPage);
@@ -18632,11 +18603,11 @@ var maxTL = Math.max.apply(null, page.timeline.map(function (t) {
       '<div style="position:relative;max-width:920px;margin:0 auto;width:100%">' +
         '<div style="display:flex;align-items:center;gap:8px;margin-bottom:.75rem;flex-wrap:wrap">' +
           '<button onclick="closeFilmRoute()" style="font-family:\'Barlow\',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:3px 11px;border-radius:2px;border:0.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);cursor:pointer" onmouseover="this.style.background=\'rgba(255,255,255,.12)\'" onmouseout="this.style.background=\'rgba(255,255,255,.06)\'">← Back</button>' +
-          '<span style="font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:'+langCol+';font-weight:600">'+page.lang+'</span>' +
+          '<span style="font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:'+langCol+';font-weight:600">'+similarMovieEscape(page.lang)+'</span>' +
           '<span style="font-size:.6rem;color:rgba(255,255,255,.2)">·</span>' +
           '<span style="font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35)">'+page.year+'</span>' +
         '</div>' +
-        '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:clamp(2.8rem,7vw,4.5rem);font-weight:900;line-height:1;letter-spacing:-1px;margin-bottom:.5rem">'+page.title+'</div>' +
+        '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:clamp(2.8rem,7vw,4.5rem);font-weight:900;line-height:1;letter-spacing:-1px;margin-bottom:.5rem">'+similarMovieEscape(page.title)+'</div>' +
         '<div style="font-size:.8rem;color:rgba(255,255,255,.4);margin-bottom:1rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center">' +
           '<span>dir. '+similarMovieEscape(page.director)+'</span><span style="color:rgba(255,255,255,.15)">·</span>' +
   '<span>'+page.runtime+' min</span><span style="color:rgba(255,255,255,.15)">·</span>' +
@@ -18811,7 +18782,11 @@ var breakeven = page.budget * 2;
             wkndRows +
           '</div>' +
         '</div>';
-      })() : '') +
+            })() :
+        '<div style="grid-column:1/-1;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:1.25rem">' +
+          '<h2>Daily &amp; weekend collections</h2>' +
+          '<p style="color:var(--text-dim)">Daily collections are unavailable for this film.</p>' +
+        '</div>') +
 
       // India collection timeline
       '<div style="background:var(--bg3);border:0.5px solid rgba(255,255,255,.07);border-radius:6px;padding:1.25rem 1.5rem">' +
