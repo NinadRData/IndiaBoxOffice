@@ -17992,6 +17992,22 @@ function loadSimilarMoviePosters(root) {
   });
 }  
 
+var filmCollectionDateFormat = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC'
+});
+
+function formatFilmCollectionDate(value) {
+  var label = String(value || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(label)) return label;
+
+  var date = new Date(label + 'T00:00:00Z');
+  return Number.isFinite(date.getTime())
+    ? filmCollectionDateFormat.format(date)
+    : label;
+}
+
 function buildFilmWeekendRows(daily) {
   var weekends = [];
 
@@ -18008,9 +18024,9 @@ function buildFilmWeekendRows(daily) {
     var gross = fri.gross + (hasSat ? sat.gross : 0) + (hasSun ? sun.gross : 0);
     var previous = weekends[weekends.length - 1];
 
-    var label = String(fri.date || '').replace(/^Fri\s+/, '');
+        var label = formatFilmCollectionDate(fri.date).replace(/^Fri\s+/, '');
     if (end !== fri) {
-      label += ' – ' + String(end.date || '').replace(/^(?:Sat|Sun)\s+/, '');
+      label += ' – ' + formatFilmCollectionDate(end.date).replace(/^(?:Sat|Sun)\s+/, '');
     }
     if (!complete) label += ' (partial)';
 
@@ -18280,7 +18296,7 @@ function showFilmPageWithPredictions(key) {
 
           var dailyRows = p.daily.map(function(d){
             if(d.bucket){
-              return '<div style="padding:.5rem 1rem;font-size:.68rem;color:rgba(255,255,255,.25);font-style:italic;border-bottom:0.5px solid rgba(255,255,255,.04)">'+d.date+' — awaiting data</div>';
+              return '<div style="padding:.5rem 1rem;font-size:.68rem;color:rgba(255,255,255,.25);font-style:italic;border-bottom:0.5px solid rgba(255,255,255,.04)">'+similarMovieEscape(formatFilmCollectionDate(d.date))+' — awaiting data</div>';
             }
             var isWknd = d.day==='Sat'||d.day==='Sun'||d.day==='Fri';
             var pct = Math.round(d.gross/maxD*100);
