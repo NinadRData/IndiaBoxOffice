@@ -1,7 +1,7 @@
 (function () {
   var chart = document.getElementById('weekly-chart');
   var live = document.getElementById('live-tracker-section');
-  if (!chart || !live) return;
+  if (!chart) return;
 
   var weekly = chart.parentElement.parentElement;
 
@@ -41,9 +41,9 @@
     return new Date(value.getTime() + days * 86400000);
   }
 
-  function reset(box, title, detail) {
+   function reset(box, title, detail) {
+    if (!box) return;
     box.replaceChildren();
-
     box.append(el(
       'h2',
       title,
@@ -64,29 +64,24 @@
 
    window.loadDailyFeeds()
     .then(function (results) {
-      // Keep the shared feed objects unchanged for the other views.
-      var data = results[0]
-        ? Object.assign({}, results[0])
-        : null;
+            var tracker = results[0];
+      var discovery = results[1];
+      var stamps = [tracker, discovery].filter(function (feed) {
+        return feed && Array.isArray(feed.films) &&
+          Number.isFinite(Date.parse(feed.updatedAt));
+      }).map(function (feed) {
+        return Date.parse(feed.updatedAt);
+      });
 
-      var discovered = results[1];
+      if (!stamps.length) throw new Error('Daily feeds unavailable');
 
-      if (data) {
-        data.discoveryFeed = discovered && Array.isArray(discovered.films)
-          ? { updatedAt: discovered.updatedAt }
-          : null;
-      }
-
-      if (!data || !Array.isArray(data.films)) {
-        throw new Error('Invalid tracker');
-      }
-
-      data.films = window.resolveDailyFeeds(data, discovered)
-        .map(function (record) {
+      return {
+        updatedAt: new Date(Math.max.apply(null, stamps)).toISOString(),
+        discoveryFeed: discovery,
+        films: window.resolveDailyFeeds(tracker, discovery).map(function (record) {
           return record.film;
-        });
-
-      return data;
+        })
+      };
     })
     .then(function (data) {
       if (
@@ -127,8 +122,7 @@
 
             var updated = new Date(data.updatedAt).toLocaleString();
       var staleText = stale ? ' (may be out of date)' : '';
-      var feedText = 'Tracker saved ' + updated + staleText;
-
+      var feedText = 'Latest feed saved ' + updated + staleText;
       if (!data.discoveryFeed) {
         feedText += ' · Discovery feed unavailable';
       } else {
@@ -254,7 +248,7 @@
           b.last.indiaNet - a.last.indiaNet;
       });
 
-      window.renderHomeResultsTable(
+            if (live) window.renderHomeResultsTable(
         live,
         'Live tracker',
         ['#', 'Film', 'India net', 'Worldwide', 'Latest day net', 'Report date'],
