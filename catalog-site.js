@@ -247,9 +247,10 @@
     });
 
     FilmCatalog.reconcilePartOne(
-      FILMS, Object.values(FILM_PAGES), [live[1], snapshot, live[0], archive]
+         FILMS, Object.values(FILM_PAGES), [live[1], snapshot, live[0], archive]
     );
-      registerHistory(archive, results[8]);
+    FILMS = FilmCatalog.mergeMasterDuplicates(FILMS);
+    registerHistory(archive, results[8]);
 
     if (typeof window.applyFilmSourceCredits === 'function') {
       new Set(Object.values(FILM_PAGES)).forEach(function (page) {
