@@ -371,7 +371,72 @@
     });
   }
 
+    function mergeMasterDuplicates(masters) {
+    var groups = new Map();
+
+    masters.forEach(function (film) {
+      var key = film?.n && Number.isInteger(Number(film.y))
+        ? identity(film.n, film.y)
+        : film;
+      group(groups, key, film);
+    });
+
+    function known(value) {
+      return value != null &&
+        !['', '—', 'tba', 'tbd', 'unknown'].includes(String(value).trim().toLowerCase());
+    }
+
+    function urls(film) {
+      return [film.sourceUrl, film.sacnilkUrl].filter(function (url) {
+        return movieUrl.test(url || '');
+      });
+    }
+
+    function score(film) {
+      return (urls(film).length ? 100 : 0) +
+        ['director', 'studio', 'india', 'ww', 'ow', 'budget', 'ff']
+          .filter(function (key) { return known(film[key]); }).length +
+        Math.min(10, film.actors?.length || 0);
+    }
+
+    return Array.from(groups.values()).flatMap(function (rows) {
+      if (rows.length < 2 || !rows[0]?.n) return rows;
+
+      var languages = new Set(rows.map(function (row) {
+        return String(row.l || '').trim().toLowerCase();
+      }).filter(known));
+      var sources = new Set(rows.flatMap(urls));
+      var dates = new Set(rows.map(function (row) {
+        return row.release;
+      }).filter(known));
+      var tmdb = new Set(rows.map(function (row) {
+        return row.tmdbId;
+      }).filter(Number.isInteger));
+
+      var sameSource = sources.size === 1 && rows.every(function (row) {
+        return urls(row).length > 0;
+      });
+
+      if (sources.size > 1 || dates.size > 1 || tmdb.size > 1 ||
+          languages.size > 1 || (!sameSource && !rows.every(function (row) {
+            return known(row.l);
+          }))) return rows;
+
+      var ranked = rows.slice().sort(function (a, b) { return score(b) - score(a); });
+      var primary = ranked[0];
+      ranked.slice(1).forEach(function (row) {
+        Object.keys(row).forEach(function (key) {
+          if (!known(primary[key]) && known(row[key])) primary[key] = row[key];
+        });
+        primary.actors = Array.from(new Set((primary.actors || []).concat(row.actors || [])));
+      });
+
+      return [primary];
+    });
+  }
+
   window.FilmCatalog = {
+    mergeMasterDuplicates: mergeMasterDuplicates,
     identity: identity,
     build: build,
     apply: apply,
