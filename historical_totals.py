@@ -78,12 +78,12 @@ class Records(html.parser.HTMLParser):
         title = " ".join(" ".join(row["title"]).split())
 
         year = re.search(
-            r"\b(20\d{2})\s+(?:India net|Worldwide gross)\s+₹",
+            r"\b(20\d{2})\s+(?:India net|Worldwide gross|Hindi net)\s*₹",
             text,
         )
 
         net = re.search(
-            r"India net\s+₹\s*([\d,]+(?:\.\d+)?)\s*Cr\b",
+            r"(?:All languages|India net)\s*₹\s*([\d,]+(?:\.\d+)?)\s*Cr\b",
             text,
         )
 
@@ -367,7 +367,49 @@ def main():
         except (OSError, ValueError, UnicodeError) as error:
             print(industry, "reference list unavailable:", str(error))
             additional_labels.extend(preserve_industry(industry))
+        annual_by_url = {
+        film["url"]: film
+        for film in previous.get("annualFilms", [])
+        if isinstance(film, dict) and isinstance(film.get("url"), str)
+    }
+
+    current_year = dt.date.today().year
+    for year in range(max(2021, current_year - 5), current_year + 1):
+        annual_url = (
+            f"https://www.sacnilk.com/entertainmenttopbar/"
+            f"Bollywood_Box_Office_{year}"
+        )
+
+        try:
+            request = urllib.request.Request(
+                annual_url,
+                headers={"User-Agent": "BoxOfficeIndiaFeed/1.0"},
+            )
+            with urllib.request.urlopen(request, timeout=25) as response:
+                final_url = response.geturl().split("?", 1)[0].rstrip("/")
+                if final_url != annual_url:
+                    raise ValueError("Unexpected annual-list redirect")
+                content = response.read(10_000_001)
+
+            if len(content) > 10_000_000:
+                raise ValueError("Annual records page too large")
+
+            annual = Records(include_recent=True)
+            annual.feed(content.decode("utf-8"))
+
+            matching = [film for film in annual.films if film["year"] == year]
+            if not matching:
+                print("No supported annual records:", year)
+                continue
+
+            for film in matching:
+                annual_by_url[film["url"]] = film
+
+        except (OSError, ValueError, UnicodeError) as error:
+            print("Annual reference list unavailable:", year, str(error))
+
     output = {
+        "annualFilms": list(annual_by_url.values()),
         "industryFilms": [
             {
                 "url": film["url"],
