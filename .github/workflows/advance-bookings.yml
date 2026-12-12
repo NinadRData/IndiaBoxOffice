@@ -2,7 +2,7 @@ name: Update advance bookings
 
 on:
   schedule:
-    - cron: '5 1,7,13,19 * * *'
+    - cron: '5 1-23/2 * * *'
   workflow_dispatch:
 
 permissions:
