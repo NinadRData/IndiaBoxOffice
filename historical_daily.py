@@ -307,6 +307,7 @@ def main():
             # Find older films that already have an unambiguous title and year
     # in the site's existing film data.
     totals_path = ROOT / "data" / "historical_totals.json"
+    totals_data = {}
 
     try:
         if totals_path.exists():
@@ -449,9 +450,45 @@ def main():
     except (OSError, ValueError, TypeError, AttributeError) as error:
         print("Could not select Malayalam candidates:", str(error))
 
-    print("Historical candidates:", len(sources))
+        reference = totals_data if isinstance(totals_data, dict) else {}
+    priority = {}
 
-        backfill = sorted(
+    for film in reference.get("films", []) + reference.get("annualFilms", []):
+        if not isinstance(film, dict):
+            continue
+
+        url = film.get("url", "")
+        india_net = film.get("indiaNet")
+
+        if (
+            not isinstance(url, str)
+            or not re.fullmatch(r"https://www\.sacnilk\.com/movie/[A-Za-z0-9_-]+", url)
+            or url in known_urls
+            or saved.get(url, {}).get("worldwideChecked")
+            or not isinstance(india_net, (int, float))
+            or india_net < 100
+            or not isinstance(film.get("title"), str)
+            or not film["title"].strip()
+            or type(film.get("year")) is not int
+            or not 1888 <= film["year"] <= dt.date.today().year
+        ):
+            continue
+
+        priority[url] = film
+
+    ranked = sorted(
+        priority.values(),
+        key=lambda film: (-film["indiaNet"], film["url"]),
+    )
+    remaining = ranked[5:]
+    offset = dt.date.today().toordinal() * 5 % len(remaining) if remaining else 0
+    selected = ranked[:5] + (remaining[offset:] + remaining[:offset])[:5]
+
+    for film in selected:
+        sources.append(film)
+        known_urls.add(film["url"])
+
+    backfill = sorted(
         (film for url, film in saved.items()
          if url not in known_urls and not film.get("worldwideChecked")),
         key=lambda film: film["url"],
@@ -459,6 +496,8 @@ def main():
     if backfill:
         offset = dt.date.today().toordinal() * 8 % len(backfill)
         sources.extend((backfill[offset:] + backfill[:offset])[:8])
+
+    print("Historical candidates:", len(sources))
 
     for source in sources:
         previous = saved.get(source["url"])
