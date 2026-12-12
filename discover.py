@@ -254,7 +254,7 @@ def main():
                 html,
             )
 
-                       if not net:
+            if not net:
                 continue
 
             previous = cache.get(url, {})
@@ -287,7 +287,7 @@ def main():
                 "indiaNet": india_net,
                 "worldwideGross": worldwide,
                 "worldwideGrossDay": latest_day if worldwide is not None else None,
-                "worldwideGrossSource": worldwide_source,,
+                "worldwideGrossSource": worldwide_source,
                 "budget": budget,
                 "budgetSource": url if budget is not None else None,
                 "overseasGross": overseas,
