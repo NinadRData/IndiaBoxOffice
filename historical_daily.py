@@ -450,7 +450,7 @@ def main():
     except (OSError, ValueError, TypeError, AttributeError) as error:
         print("Could not select Malayalam candidates:", str(error))
 
-        reference = totals_data if isinstance(totals_data, dict) else {}
+    reference = totals_data if isinstance(totals_data, dict) else {}
     priority = {}
 
     for film in reference.get("films", []) + reference.get("annualFilms", []):
