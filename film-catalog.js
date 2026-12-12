@@ -22,7 +22,10 @@
     '2023:ponniyinselvan2': 'ponniyinselvanii',
        '2023:ps2': 'ponniyinselvanii',
     '2023:walterveeraiya': 'waltairveerayya',
-    '2023:bholashankar': 'bholaashankar'
+       '2023:bholashankar': 'bholaashankar',
+    '2026:ramayanariseofalegend': 'ramayanapart1',
+    '2015:baahubalithebeginning': 'baahubali',
+    '2017:baahubali2theconclusion': 'baahubali2'
   };
 
     var verifiedPartOne = new Map();
