@@ -19034,51 +19034,13 @@ function handleGlobalSearch(q) {
   q = (q || '').trim().toLowerCase();
   if (!q) { box.innerHTML = ''; box.style.display = 'none'; return; }
 
-  // ── Build unified film search pool ──
-  var filmSearchPool = [];
-  var filmNamesInPool = {};
-  FILMS.forEach(function(f) {
-    var k = f.n.toLowerCase().trim();
-    if (!filmNamesInPool[k]) { filmNamesInPool[k] = true; filmSearchPool.push(Object.assign({},f)); }
-  });
-  FF_SORTED.forEach(function(f) {
-    var k = f.n.toLowerCase().trim();
-    if (!filmNamesInPool[k]) {
-      filmNamesInPool[k] = true;
-      filmSearchPool.push({n:f.n,y:f.y,l:f.l,actors:f.actors||[],ww:null,india:null,ff:f.ff,lb:null,ow:null});
-    } else {
-      var ex = filmSearchPool.find(function(x){ return x.n.toLowerCase().trim()===k; });
-      if (ex && !ex.ff) ex.ff = f.ff;
-    }
-  });
-  Object.keys(FILM_PAGES).forEach(function(k) {
-    var p = FILM_PAGES[k];
-    if (!p.title || !p.year) return;
-    var t = p.title.toLowerCase().trim();
-    if (!filmNamesInPool[t]) {
-      filmNamesInPool[t] = true;
-      filmSearchPool.push({n:p.title,y:p.year,l:p.lang||'',actors:[],ww:p.ww||null,india:p.india||null,ff:p.ff||null,lb:p.lb||null,ow:p.ow||null});
-    } else {
-      var ex = filmSearchPool.find(function(x){ return x.n.toLowerCase().trim()===t; });
-      if (ex) {
-        if (!ex.ow    && p.ow)    ex.ow    = p.ow;
-        if (!ex.india && p.india) ex.india = p.india;
-        if (!ex.ww    && p.ww)    ex.ww    = p.ww;
-        if (!ex.ff    && p.ff)    ex.ff    = p.ff;
-        if (!ex.lb    && p.lb)    ex.lb    = p.lb;
-      }
-    }
-  });
-
-  var seen = {}, deduped = [];
-  filmSearchPool.forEach(function(f) {
-    var k = f.n.toLowerCase().trim();
-    if (!seen[k]) { seen[k] = true; deduped.push(f); }
-  });
-
-  var filmHits = deduped.filter(function(f) {
-    return f.n.toLowerCase().indexOf(q) >= 0;
-  }).slice(0, 8);
+   var words = q.match(/[\p{L}\p{N}]+/gu) || [];
+  var filmHits = words.length ? getLookupPool().filter(function (film) {
+    var label = (film.n + ' ' + film.y).toLowerCase();
+    return words.every(function (word) { return label.includes(word); });
+  }).sort(function (a, b) {
+    return Number(b.n.toLowerCase() === q) - Number(a.n.toLowerCase() === q);
+  }).slice(0, 8) : [];
 
   // ── Actor search ──
   var allActors = [];
@@ -19137,12 +19099,10 @@ function handleGlobalSearch(q) {
 
     html += filmHits.map(function(f) {
       var col  = LC[f.l] || '#888';
-      var fp   = getFilmPage(f.n);
+           var route = getFilmRowKey(f.n, f.y);
+      var fp = route && !route.startsWith('lookup:');
+      var href = similarMovieEscape(filmTitleHref(f.n, f.y));
       var legs = (f.ow && f.india) ? Math.round(f.india / f.ow * 100) / 100 : null;
-      var clickAction = fp
-        ? (fp.prediction ? 'showFilmPageWithPredictions(\'' + fp.key + '\')' : 'showFilmPage(\'' + fp.key + '\')') +
-          '; document.getElementById(\'global-search\').value=\'\'; document.getElementById(\'gs-results\').style.display=\'none\';'
-        : 'document.getElementById(\'global-search\').value=\'\'; document.getElementById(\'gs-results\').style.display=\'none\';';
 
       var hasAnyBO = f.ww || f.india || f.ow || f.ff || f.lb;
 
@@ -19174,8 +19134,8 @@ function handleGlobalSearch(q) {
         barRowHtml = '<div style="font-size:.62rem;color:rgba(255,255,255,.18);margin-top:4px">No box office data</div>';
       }
 
-      return '<div onclick="' + clickAction + '" ' +
-        'style="padding:.6rem .85rem;cursor:' + (fp ? 'pointer' : 'default') + ';transition:background .15s;border-bottom:0.5px solid rgba(255,255,255,.04)" ' +
+           return '<a href="' + href + '" ' +
+        'style="display:block;color:inherit;text-decoration:none;padding:.6rem .85rem;cursor:pointer;transition:background .15s;border-bottom:0.5px solid rgba(255,255,255,.04)" ' +
         'onmouseover="this.style.background=\'rgba(255,255,255,.035)\'" onmouseout="this.style.background=\'\'">' +
         // Title row
         '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">' +
@@ -19184,8 +19144,8 @@ function handleGlobalSearch(q) {
           '<span style="font-size:.6rem;color:rgba(255,255,255,.25)">' + f.y + '</span>' +
           (fp ? '<span style="font-size:.5rem;font-weight:700;letter-spacing:.5px;padding:1px 5px;border-radius:2px;background:rgba(245,197,24,.12);border:0.5px solid rgba(245,197,24,.3);color:var(--gold)">FULL PAGE ●</span>' : '') +
         '</div>' +
-        barRowHtml +
-      '</div>';
+               barRowHtml +
+      '</a>';
     }).join('');
   }
 
@@ -24958,8 +24918,9 @@ ACTRESS_DATA['Kareena Kapoor'] = ACTRESS_DATA_OVERRIDE_KAREENA;
   });
 }
 
+FILMS = FilmCatalog.mergeMasterDuplicates(FILMS);
 mergeSupplementaryFilmographiesIntoFilms();
-_lookupPool = null;
+  _lookupPool = null;
 renderYrTable();
 renderFF();
 
