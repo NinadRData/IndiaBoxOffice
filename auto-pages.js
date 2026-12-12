@@ -524,7 +524,63 @@
     ]).then(function (results) {
       var tracker = results[0][0];
       var data = results[0][1];
-      var reception = results[1];
+    var reception = results[1];
+
+      if (reception?.source === 'TMDB' && Array.isArray(reception.filmographies)) {
+        var byId = new Map();
+        var languages = {
+          hi: 'Hindi', te: 'Telugu', ta: 'Tamil', ml: 'Malayalam', kn: 'Kannada',
+          bn: 'Bengali', mr: 'Marathi', pa: 'Punjabi', en: 'English'
+        };
+
+        FILMS.forEach(function (film) {
+          if (!film?.n || !film.y) return;
+          var id = FilmCatalog.identity(film.n, film.y);
+          byId.set(id, byId.has(id) ? null : film);
+        });
+
+        reception.filmographies.forEach(function (profile) {
+          if (!profile?.name || !['actor', 'director'].includes(profile.role) ||
+              !Array.isArray(profile.films)) return;
+
+          profile.films.forEach(function (credit) {
+            if (typeof credit?.title !== 'string' || !credit.title.trim() ||
+                /[<>"`\\]/.test(credit.title) || !Number.isInteger(credit.year)) return;
+
+            var id = FilmCatalog.identity(credit.title, credit.year);
+            if (byId.has(id) && !byId.get(id)) return;
+
+            var film = byId.get(id);
+            if (!film) {
+              film = {
+                n: credit.title, y: credit.year, l: languages[credit.language] || '',
+                actors: [], billedActors: []
+              };
+              byId.set(id, film);
+              FILMS.push(film);
+            }
+
+            if (profile.role === 'director') {
+              var directors = peopleGrossDirectorNames(film.director);
+              if (!directors.includes(profile.name)) directors.push(profile.name);
+              film.director = directors.join(' & ');
+              return;
+            }
+
+            if (!Array.isArray(film.actors)) film.actors = [];
+            if (!film.actors.includes(profile.name)) film.actors.push(profile.name);
+
+            var firstFive = Number.isInteger(credit.order) && credit.order >= 0 && credit.order < 5;
+            var cameo = /\b(?:cameo|special appearance|guest appearance)\b/i.test(credit.character);
+            if (firstFive && !cameo && Array.isArray(film.billedActors) &&
+                film.billedActors.length < 5 && !film.billedActors.includes(profile.name)) {
+              film.billedActors.push(profile.name);
+            }
+          });
+        });
+
+        _lookupPool = null;
+      }
 
       if (reception && reception.source === 'TMDB' && Array.isArray(reception.films)) {
         reception.films.forEach(function (film) {
