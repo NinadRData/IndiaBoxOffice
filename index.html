@@ -19901,11 +19901,20 @@ function renderHomeHero() {
         }
       });
 
-      tmdbSearch(film.n, film.y, function (result) {
-        if (!result) return;
+           var ramayanaPoster = FilmCatalog.identity(film.n, film.y) === '2026:ramayanapart1'
+        ? 'https://cdn.sacnilk.com/image/movie/2026/9986.jpg?v=211'
+        : '';
 
-        var poster = result.poster || result.backdrop;
-        var backdrop = result.backdrop || result.poster;
+      if (ramayanaPoster) {
+        card.querySelector('.panel-bg').style.backgroundImage =
+          'url("' + ramayanaPoster + '")';
+      }
+
+      tmdbSearch(film.n, film.y, function (result) {
+        if (!result && !ramayanaPoster) return;
+
+        var poster = ramayanaPoster || result.poster || result.backdrop;
+        var backdrop = result?.backdrop || poster;
 
         if (poster) {
           card.querySelector('.panel-bg').style.backgroundImage =
