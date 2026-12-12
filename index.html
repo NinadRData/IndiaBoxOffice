@@ -4952,7 +4952,7 @@ function getBOMilestones(threshold) {
 
   function creditActor(a, key, filmObj, qualifies) {
     a = recordCreditName(a);
-    if (isRecordActress(a) || !countsAsActingCredit(filmObj, a)) return;
+       if (isRecordActress(a) || !countsTowardCareerGross(filmObj, a)) return;
     key = catalogKey(filmObj.n, filmObj.y);    // Check BO_SKIP
     var skips = BO_SKIP[threshold] || [];
     for (var si = 0; si < skips.length; si++) {
@@ -4975,8 +4975,7 @@ function getBOMilestones(threshold) {
     if (f.ww == null) return;
     var key = f.n.toLowerCase().trim() + '|' + f.y;
 (Array.isArray(f.actors) ? f.actors : []).forEach(function(a) {
-  creditActor(a, key, {n:f.n, y:f.y, bo:f.ww}, f.ww >= minBO);
-    });
+  creditActor(a, key, {n:f.n, y:f.y, bo:f.ww, billedActors:f.billedActors, actors:f.actors}, f.ww >= minBO);    });
   });
 
   // Pass 2: ACTOR_SUPP — films not already seen
@@ -5075,14 +5074,15 @@ function getActorFilms(actor) {
 
     if (!hasActor || !countsAsActingCredit(film, actor)) return;
 
-    var key = catalogKey(film.n, film.y);
+       var key = catalogKey(film.n, film.y);
+    var countsForGross = countsTowardCareerGross(film, actor);
     var row = {
       n: film.n,
       y: film.y,
-      bo: film.ww,
+      bo: countsForGross ? film.ww : null,
       ow: film.ow,
       ow4: film.ow4,
-      india: film.india,
+      india: countsForGross ? film.india : null,
       ff: film.ff,
       lb: film.lb
     };
@@ -7307,7 +7307,10 @@ function catalogKey(title, year) {
   if (id === '2024:gunturkaaram') name = 'guntur karaam';
    if (id === '2023:salaar') name = 'salaar';
   if (id === '2023:waltairveerayya') name = 'waltair veerayya';
-  if (id === '2023:bholaashankar') name = 'bholaa shankar';
+   if (id === '2023:bholaashankar') name = 'bholaa shankar';
+  if (id === '2026:ramayanapart1') name = 'ramayana: part 1';
+  if (id === '2015:baahubali') name = 'baahubali';
+  if (id === '2017:baahubali2') name = 'baahubali 2';
 
   return name + '|' + year;
 }
@@ -21655,10 +21658,17 @@ function setPeopleGrossMetric(metric) {
 }
 
 function peopleGrossDirectorNames(value) {
+  var aliases = {
+    armurugadoss: 'A. R. Murugadoss',
+    ssrajamouli: 'S.S. Rajamouli',
+    sandeepreddyvanga: 'Sandeep Reddy Vanga'
+  };
+
   return String(value || '').split('&').map(function (name) {
-    name = name.trim();
-    return name.toLowerCase().replace(/[^a-z]/g, '') === 'armurugadoss'
-      ? 'A. R. Murugadoss' : name;
+    name = name.trim().replace(/\s+/g, ' ');
+    var key = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!key || ['tba', 'tbd', 'unknown', 'na'].includes(key)) return '';
+    return aliases[key] || name;
   }).filter(Boolean);
 }
 
@@ -21706,6 +21716,22 @@ function countsAsActingCredit(film, name) {
   });
 }
 
+function countsTowardCareerGross(film, name) {
+  var title = film.n || film.title;
+  var year = Number(film.y || film.year);
+  var record = FilmCatalog.current?.find(title, year);
+  var source = record?.master || film;
+  var ordered = source.billedActors || record?.page?.cast || source.actors || [];
+  var wanted = actorIndustryKey(recordCreditName(name));
+
+  var billed = Array.from(new Set(ordered.map(function (credit) {
+    var person = typeof credit === 'string' ? credit : credit?.name;
+    return actorIndustryKey(recordCreditName(person));
+  }).filter(Boolean))).slice(0, 5);
+
+  return billed.includes(wanted) && countsAsActingCredit(film, name);
+}
+
 function isRecordActress(name) {
   var key = actorIndustryKey(recordCreditName(name));
   if (['ahaanpanday', 'sanjaydutt', 'vickykaushal', 'ranadaggubati'].includes(key)) return false;
@@ -21718,9 +21744,26 @@ function isRecordActress(name) {
   });
 }
 
-function getPeopleGrossFilms() {
-  var releases = new Map();
+function getPeopleGrossFilms(role) {
+  if (role === 'director') {
+    return Object.entries(DIRECTOR_DATA).flatMap(function (entry) {
+      var name = entry[0];
 
+      return entry[1].map(function (film) {
+        return {
+          title: film.n,
+          year: film.y,
+          amounts: {ww: film.bo, india: film.india},
+          conflicts: new Set(),
+          languages: new Set(film.l ? [film.l] : []),
+          directors: new Set([name]),
+          cast: new Set()
+        };
+      });
+    });
+  }
+
+  var releases = new Map();
   FILMS.forEach(function (film) {
     var year = Number(film && film.y);
     if (!film || !film.n || !Number.isInteger(year) || year < 1) return;
@@ -21747,8 +21790,8 @@ function getPeopleGrossFilms() {
     });
 
        (Array.isArray(film.actors) ? film.actors : []).forEach(function (name) {
-      if (typeof name === 'string' && name.trim() && countsAsActingCredit(film, name)) {
-        release.cast.add(recordCreditName(name));
+      if (typeof name === 'string' && name.trim() && countsTowardCareerGross(film, name)) {
+  release.cast.add(recordCreditName(name));
       }
     });
 
@@ -21793,7 +21836,7 @@ function renderPeopleGrossRecords() {
     button.setAttribute('aria-pressed', String(active));
   });
 
-  var releases = getPeopleGrossFilms();
+   var releases = getPeopleGrossFilms(role);
   var years = new Set();
   var languages = new Set();
     releases.forEach(function (release) {
@@ -24829,6 +24872,9 @@ ACTRESS_DATA['Kareena Kapoor'] = ACTRESS_DATA_OVERRIDE_KAREENA;
   var filmsByKey = {};
 
   FILMS.forEach(function (film) {
+    if (!Array.isArray(film.billedActors)) {
+      film.billedActors = Array.isArray(film.actors) ? film.actors.slice() : [];
+    }
     filmsByKey[keyFor(film.n, film.y)] = film;
   });
 
@@ -24908,11 +24954,6 @@ Object.keys(ACTRESS_DATA).sort().forEach(function(a){
 function buildDirectorFilmographiesFromEntries() {
   var groups = Object.create(null);
 
-  function directorName(value) {
-    var name = String(value || '').trim().replace(/\s+/g, ' ');
-    var key = name.toLowerCase().replace(/[^a-z0-9]/g, '');
-    return key === 'armurugadoss' ? 'A. R. Murugadoss' : name;
-  }
 
   function filmTitle(value, year) {
     var title = String(value || '').trim();
@@ -24929,24 +24970,37 @@ function buildDirectorFilmographiesFromEntries() {
   function merge(director, film, overwrite) {
     if (!film) return;
 
-    var name = directorName(director);
+      var names = peopleGrossDirectorNames(director);
+    if (names.length !== 1) {
+      names.forEach(function (name) { merge(name, film, overwrite); });
+      return;
+    }
+
+    var name = names[0];
     var year = Number(film.y);
     var title = filmTitle(film.n, year);
-    if (!name || !title || !Number.isInteger(year) || year <= 0) return;
+    if (!title || !Number.isInteger(year) || year <= 0) return;
 
     if (!groups[name]) groups[name] = Object.create(null);
-    var key = title.toLowerCase() + '|' + year;
+    var key = FilmCatalog.identity(title, year);
+    var record = FilmCatalog.current?.find(title, year);
     var row = groups[name][key];
 
     if (!row) {
       row = groups[name][key] = {
-        n: title, y: year, bo: null, ff: null, lb: null
+        n: record?.master?.n || title,
+        y: year, bo: null, india: null, l: '', ff: null, lb: null
       };
     }
 
+    var language = record?.language || film.l;
+    if (language && language !== '—') row.l = language;
+    if (record?.master?.n) row.n = record.master.n;
+
     var values = {
-      bo: film.ww != null ? film.ww : film.bo,
-      ff: film.ff,
+      bo: record?.worldwideGross ?? film.ww ?? film.bo,
+      india: record?.indiaNet ?? film.india,
+      ff: record?.footfalls ?? film.ff,
       lb: film.lb
     };
 
