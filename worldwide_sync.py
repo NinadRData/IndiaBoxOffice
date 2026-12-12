@@ -138,7 +138,7 @@ def extract_worldwide(html, day, *, allow_prose=True):
         }
         return next(iter(amounts)) if len(amounts) == 1 else None
 
-       if not allow_prose:
+    if not allow_prose:
         return None
 
     if day == 1:
@@ -451,7 +451,7 @@ def main():
                 else:
                     current.update(point)
 
-                if 1 in reported_days:
+        if 1 in reported_days:
             parser.links.setdefault(
                 1, HOST + f"/quicknews/{slug}_Day_1_Box_Office_Collection"
             )
