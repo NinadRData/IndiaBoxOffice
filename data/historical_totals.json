@@ -1,4 +1,354 @@
 {
+  "annualFilms": [
+    {
+      "title": "Sooryavanshi",
+      "year": 2021,
+      "url": "https://www.sacnilk.com/movie/Sooryavanshi_2020",
+      "indiaNet": 195.55
+    },
+    {
+      "title": "Pushpa: The Rise (Part 1)",
+      "year": 2021,
+      "url": "https://www.sacnilk.com/movie/Pushpa_2020",
+      "indiaNet": 267.55
+    },
+    {
+      "title": "83",
+      "year": 2021,
+      "url": "https://www.sacnilk.com/movie/83",
+      "indiaNet": 107.31
+    },
+    {
+      "title": "KGF Chapter 2",
+      "year": 2022,
+      "url": "https://www.sacnilk.com/movie/KGF_Chapter_2_2020",
+      "indiaNet": 859.7
+    },
+    {
+      "title": "RRR",
+      "year": 2022,
+      "url": "https://www.sacnilk.com/movie/RRR_2020",
+      "indiaNet": 782.2
+    },
+    {
+      "title": "The Kashmir Files",
+      "year": 2022,
+      "url": "https://www.sacnilk.com/movie/The_Kashmir_Files_2021",
+      "indiaNet": 252.25
+    },
+    {
+      "title": "Brahmastra Part One: Shiva",
+      "year": 2022,
+      "url": "https://www.sacnilk.com/movie/Brahmastra",
+      "indiaNet": 267.2
+    },
+    {
+      "title": "Bhool Bhulaiyaa 2",
+      "year": 2022,
+      "url": "https://www.sacnilk.com/movie/Bhool_Bhulaiyaa_2_2020",
+      "indiaNet": 184.32
+    },
+    {
+      "title": "Gangubai Kathiawadi",
+      "year": 2022,
+      "url": "https://www.sacnilk.com/movie/Gangubai_Kathiawadi_2020",
+      "indiaNet": 132.01
+    },
+    {
+      "title": "Avatar: The Way of Water",
+      "year": 2022,
+      "url": "https://www.sacnilk.com/movie/Avatar_2_2021",
+      "indiaNet": 391.4
+    },
+    {
+      "title": "Jawan",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Jawan_2023",
+      "indiaNet": 640.25
+    },
+    {
+      "title": "Gadar 2",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Gadar_2_2022",
+      "indiaNet": 525.7
+    },
+    {
+      "title": "Pathaan",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Pathan_2022",
+      "indiaNet": 543.09
+    },
+    {
+      "title": "Animal",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Animal_2022",
+      "indiaNet": 553.87
+    },
+    {
+      "title": "Tiger 3",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Tiger_3",
+      "indiaNet": 282.79
+    },
+    {
+      "title": "The Kerala Story",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/The_Kerala_Story_2023",
+      "indiaNet": 241.74
+    },
+    {
+      "title": "Dunki",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Dunki_2023",
+      "indiaNet": 227.0
+    },
+    {
+      "title": "Rocky Aur Rani Ki Prem Kahani",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Rocky_Aur_Rani_Ki_Prem_Kahani_2022",
+      "indiaNet": 153.55
+    },
+    {
+      "title": "Salaar: Cease Fire - Part 1",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Salaar_2022",
+      "indiaNet": 406.45
+    },
+    {
+      "title": "OMG 2",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Oh_My_God_2022",
+      "indiaNet": 151.16
+    },
+    {
+      "title": "Adipurush",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Adipurush_2022",
+      "indiaNet": 288.15
+    },
+    {
+      "title": "Tu Jhoothi Main Makkar",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Tu_Jhoothi_Main_Makkar_2023",
+      "indiaNet": 147.28
+    },
+    {
+      "title": "Kisi Ka Bhai Kisi Ki Jaan",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Kabhi_Eid_Kabhi_Diwali_2021",
+      "indiaNet": 110.94
+    },
+    {
+      "title": "Dream Girl 2",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Dream_Girl_2_2023",
+      "indiaNet": 106.71
+    },
+    {
+      "title": "Pushpa: The Rule - Part 2",
+      "year": 2024,
+      "url": "https://www.sacnilk.com/movie/Pushpa_The_Rule_2021",
+      "indiaNet": 1234.1
+    },
+    {
+      "title": "Stree 2",
+      "year": 2024,
+      "url": "https://www.sacnilk.com/movie/Stree_2_2024",
+      "indiaNet": 597.99
+    },
+    {
+      "title": "Kalki 2898 AD",
+      "year": 2024,
+      "url": "https://www.sacnilk.com/movie/Project_K_2024",
+      "indiaNet": 646.31
+    },
+    {
+      "title": "Bhool Bhulaiyaa 3",
+      "year": 2024,
+      "url": "https://www.sacnilk.com/movie/Bhool_Bhulaiyaa_3_2024",
+      "indiaNet": 260.11
+    },
+    {
+      "title": "Singham Again",
+      "year": 2024,
+      "url": "https://www.sacnilk.com/movie/Singham_3_2023",
+      "indiaNet": 247.86
+    },
+    {
+      "title": "Fighter",
+      "year": 2024,
+      "url": "https://www.sacnilk.com/movie/Fighter_2022",
+      "indiaNet": 212.79
+    },
+    {
+      "title": "Shaitaan",
+      "year": 2024,
+      "url": "https://www.sacnilk.com/movie/Shaitaan_2024",
+      "indiaNet": 148.21
+    },
+    {
+      "title": "Munjya",
+      "year": 2024,
+      "url": "https://www.sacnilk.com/movie/Munjya_2024",
+      "indiaNet": 102.54
+    },
+    {
+      "title": "Dhurandhar",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Dhurandhar_2025",
+      "indiaNet": 840.2
+    },
+    {
+      "title": "Chhaava",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Chaava_2024",
+      "indiaNet": 601.54
+    },
+    {
+      "title": "Saiyaara",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Saiyaara_2025",
+      "indiaNet": 329.73
+    },
+    {
+      "title": "Kantara: A Legend Chapter-1",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Kantara_2_2024",
+      "indiaNet": 622.48
+    },
+    {
+      "title": "Mahavatar Narsimha",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Mahavatar_Narsimha_2025",
+      "indiaNet": 251.3
+    },
+    {
+      "title": "Housefull 5",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Housefull_5_2024",
+      "indiaNet": 183.38
+    },
+    {
+      "title": "War 2",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/War_2_2024",
+      "indiaNet": 236.55
+    },
+    {
+      "title": "Raid 2",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Raid_2_2025",
+      "indiaNet": 173.44
+    },
+    {
+      "title": "Sitaare Zameen Par",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Sitaare_Zameen_Par_2025",
+      "indiaNet": 167.46
+    },
+    {
+      "title": "Thamma",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Thama_2025",
+      "indiaNet": 134.78
+    },
+    {
+      "title": "Jolly LLB 3",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Jolly_LLB_2024",
+      "indiaNet": 117.5
+    },
+    {
+      "title": "Sky Force",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Sky_Force_2024",
+      "indiaNet": 113.62
+    },
+    {
+      "title": "Tere Ishk Mein",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Tere_Ishk_Mein_2024",
+      "indiaNet": 116.71
+    },
+    {
+      "title": "Sikandar",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Sikandar_2025",
+      "indiaNet": 110.36
+    },
+    {
+      "title": "Dhurandhar 2: The Revenge",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Dhurandhar_2_2026",
+      "indiaNet": 1149.3
+    },
+    {
+      "title": "Ramayana",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/ramayana_part_1_2026",
+      "indiaNet": 1084.2
+    },
+    {
+      "title": "Drishyam 3: The Conclusion",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/drishyam_3_hindi_2026",
+      "indiaNet": 381.32
+    },
+    {
+      "title": "Hanuman Ansh",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Hanuman_Ansh_2026",
+      "indiaNet": 343.05
+    },
+    {
+      "title": "Border 2",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Border_2_2026",
+      "indiaNet": 329.43
+    },
+    {
+      "title": "Mirzapur The Movie",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Mirzapur_The_Movie_2026",
+      "indiaNet": 230.64
+    },
+    {
+      "title": "Bhooth Bangla",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/bhooth_bangla_2026",
+      "indiaNet": 182.36
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Spider_Man_Brand_New_Day_2026",
+      "indiaNet": 501.03
+    },
+    {
+      "title": "Dhamaal 4",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Dhamaal_4_2026",
+      "indiaNet": 167.88
+    },
+    {
+      "title": "Awarapan 2",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Awarapan_2_2026",
+      "indiaNet": 150.63
+    },
+    {
+      "title": "Toxic",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/toxic_2026",
+      "indiaNet": 250.13
+    },
+    {
+      "title": "Welcome To The Jungle (Welcome 3)",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/welcome_to_the_jungle_2026",
+      "indiaNet": 134.11
+    }
+  ],
   "industryFilms": [
     {
       "url": "https://www.sacnilk.com/movie/Bethlehem_Kudumba_Unit_2026",
@@ -597,7 +947,7 @@
     }
   ],
   "source": "https://www.sacnilk.com/box-office-records/indian-100cr-club-india-net",
-  "updatedAt": "2026-12-11T03:09:19.435564+00:00",
+  "updatedAt": "2026-12-12T03:06:59.891992+00:00",
   "metric": "India net",
   "unit": "INR crore",
   "films": [
