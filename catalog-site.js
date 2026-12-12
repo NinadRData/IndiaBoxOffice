@@ -85,7 +85,17 @@
       renderAction();
     }
 
-    var active = document.querySelector('.page.active[id^="page-film-"]');    if (active) {
+       var active = document.querySelector('.page.active[id^="page-film-"]');
+    var catalogPrefix = 'page-film-catalog:';
+
+    if (active?.id.startsWith(catalogPrefix)) {
+      var scroll = window.scrollY;
+      showCatalogFilmPage(active.id.slice(catalogPrefix.length));
+      window.scrollTo(0, scroll);
+      return;
+    }
+
+    if (active) {
       var page = Object.values(FILM_PAGES).find(function (item) {
         return item && active.id === 'page-film-' + item.key;
       });
