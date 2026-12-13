@@ -195,9 +195,30 @@ def main():
 
             parser.links.append((item["url"], item["title"]))
 
-    candidates = {}
-    for url, title in parser.links:
-        candidates[url] = title
+       booking_seeds = {}
+    booking_path = ROOT / "data" / "advance_bookings.json"
+    if booking_path.exists():
+        try:
+            booking_feed = json.loads(booking_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            print("Booking discovery seeds unavailable:", error)
+            booking_feed = {}
+
+        for film in booking_feed.get("archive", {}).values():
+            url = film.get("movieUrl")
+            title = film.get("title")
+            try:
+                release_date = dt.date.fromisoformat(film.get("releaseDate") or "")
+            except ValueError:
+                continue
+
+            if (title and 0 <= (TODAY - release_date).days <= 14
+                    and re.fullmatch(r"https://www\.sacnilk\.com/movie/[A-Za-z0-9_-]+", url or "")):
+                booking_seeds[url] = (title, release_date.isoformat())
+
+    candidates = dict(parser.links)
+    for url, (title, _) in booking_seeds.items():
+        candidates.setdefault(url, title)
 
     for url, title in candidates.items():
         try:
@@ -217,13 +238,14 @@ def main():
                 section.group(0),
             )
 
-            if "Hollywood" in tags or not (set(tags) & LANGS):
-                continue
-
-            language = next(
-                (tag for tag in tags if tag in LANGS),
-                None,
-            )
+            if "Hollywood" in tags:
+                if url not in booking_seeds or "English" not in tags:
+                    continue
+                language = "English"
+            else:
+                language = next((tag for tag in tags if tag in LANGS), None)
+                if not language:
+                    continue
 
             days = sorted(
                 parse_movie_days(html),
@@ -242,6 +264,14 @@ def main():
                 continue
 
             release = days[0]["date"]
+            if release > TODAY.isoformat():
+                continue
+
+            if url in booking_seeds and release != booking_seeds[url][1]:
+                print("Booking release date differs from box office Day 1:", title)
+                if "Hollywood" in tags:
+                    continue
+
             year = int(release[:4])
             latest = dt.date.fromisoformat(days[-1]["date"])
 
