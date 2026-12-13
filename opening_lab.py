@@ -349,7 +349,102 @@ def booking_totals(today, released_bookings=None):
     }
 
 
+def booking_detail(film):
+    source = film["source"]
+    slug = urlsplit(source).path.rsplit("/", 1)[-1].removesuffix("_Advance-Booking-Live")
+    report = f"{HOST}/quicknews/{slug}_Overall_Advance_Booking_Report"
+    detail = {"days": []}
+    reference = datetime.now(INDIA).date()
+    if film.get("releaseDate"):
+        reference = date.fromisoformat(film["releaseDate"])
+
+    for url in (source, report):
+        try:
+            soup = BeautifulSoup(fetch(url), "html.parser")
+        except (OSError, ValueError) as error:
+            print(f"Booking detail pending for {film['title']}: {error}")
+            continue
+
+        heading = soup.find("h1")
+        if not heading or not key(heading.get_text(" ", strip=True)).startswith(key(film["title"])):
+            continue
+
+        for link in soup.find_all("a", href=True):
+            movie = urljoin(HOST, link["href"])
+            label = link.get_text(" ", strip=True).casefold()
+            if MOVIE_URL.fullmatch(movie) and "box office, cast & reviews" in label:
+                detail["movieUrl"] = movie
+                break
+
+        for table in soup.find_all("table"):
+            headers = [key(th.get_text(" ", strip=True)) for th in table.select("thead th")]
+            if not headers:
+                first = table.find("tr")
+                headers = [key(th.get_text(" ", strip=True)) for th in first.find_all("th")] if first else []
+            if headers[:4] != ["day", "gross", "ticketsbooked", "shows"] or "status" not in headers:
+                continue
+
+            rows = []
+            for tr in table.find_all("tr"):
+                cells = [td.get_text(" ", strip=True) for td in tr.find_all("td", recursive=False)]
+                if len(cells) != len(headers):
+                    continue
+
+                day = re.match(r"^(Premiere|Day \d+)\b", cells[0], re.I)
+                label = RELEASE_LABEL.search(cells[0])
+                if not day or not label:
+                    continue
+
+                dates = []
+                for year in (reference.year - 1, reference.year, reference.year + 1):
+                    try:
+                        show_date = datetime.strptime(
+                            f"{label[2]} {label[3]} {year}", "%d %b %Y"
+                        ).date()
+                    except ValueError:
+                        continue
+                    if show_date.strftime("%a").casefold() == label[1].casefold():
+                        dates.append(show_date)
+                if not dates:
+                    continue
+
+                show_date = min(dates, key=lambda value: abs(value - reference))
+                if abs((show_date - reference).days) > 120:
+                    continue
+
+                amounts = [
+                    booking_crores(raw, "L" if (unit or "").lower() in {"lac", "lakh"} else unit)
+                    for raw, unit in re.findall(
+                        r"₹\s*([\d,]+(?:\.\d+)?)\s*(Cr|Lac|Lakh|L|K)?",
+                        cells[1], re.I,
+                    )
+                ]
+                if not amounts or amounts[0] is None:
+                    continue
+
+                rows.append({
+                    "date": show_date.isoformat(),
+                    "day": day[1].title(),
+                    "grossCr": amounts[0],
+                    "withoutBlocksCr": amounts[1] if len(amounts) > 1 else None,
+                    "tickets": cells[2],
+                    "shows": cells[3],
+                    "status": cells[headers.index("status")],
+                })
+
+            if rows:
+                detail["days"] = detail["days"] or rows
+                break
+
+        if detail["days"] and detail.get("movieUrl"):
+            break
+
+    return detail
+
+
 def publish_advance_bookings():
+    from concurrent.futures import ThreadPoolExecutor
+
     now = datetime.now(INDIA)
     released_bookings = {}
     results = booking_totals(now.date(), released_bookings)
@@ -357,16 +452,52 @@ def publish_advance_bookings():
         raise RuntimeError("Sacnilk advance bookings could not be refreshed")
 
     films = sorted(results.values(), key=lambda row: row["grossCr"], reverse=True)
+    in_release = sorted(released_bookings.values(), key=lambda row: row["grossCr"], reverse=True)
+    old = load("advance_bookings.json", {})
+    archive = dict(old.get("archive", {}))
+
+    def booking_id(film):
+        return urlsplit(film["source"]).path.rsplit("/", 1)[-1]
+
+    for film in [*old.get("inRelease", []), *old.get("films", [])]:
+        archive.setdefault(booking_id(film), film)
+
+    current = {booking_id(film): film for film in [*films, *in_release]}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        details = pool.map(booking_detail, current.values())
+        for (identity, film), detail in zip(current.items(), details):
+            previous = archive.get(identity, {})
+            saved = {**previous, **film}
+
+            if detail.get("movieUrl"):
+                saved["movieUrl"] = detail["movieUrl"]
+
+            if detail["days"]:
+                if not saved.get("releaseDate"):
+                    first = next((row for row in detail["days"] if row["day"] == "Day 1"), None)
+                    if first:
+                        saved["releaseDate"] = first["date"]
+
+                days = {(row["date"], row["day"]): row for row in previous.get("days", [])}
+                for row in detail["days"]:
+                    day_key = (row["date"], row["day"])
+                    earlier = days.get(day_key, {})
+                    if earlier.get("status", "").lower().startswith("final") and not row["status"].lower().startswith("final"):
+                        continue
+                    days[day_key] = row
+
+                saved["days"] = [days[day_key] for day_key in sorted(days)]
+                saved["splitUpdatedAt"] = now.isoformat(timespec="seconds")
+
+            archive[identity] = saved
+
     save("advance_bookings.json", {
         "updatedAt": now.isoformat(timespec="seconds"),
         "films": films,
-        "inRelease": sorted(
-            released_bookings.values(),
-            key=lambda row: row["grossCr"],
-            reverse=True,
-        ),
+        "inRelease": in_release,
+        "archive": archive,
     })
-    print(f"Published advance bookings for {len(films)} upcoming films.")
+    print(f"Published {len(current)} active booking pages and {len(archive)} saved pages.")
 
 
 def mix(values):
