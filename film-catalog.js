@@ -25,7 +25,9 @@
        '2023:bholashankar': 'bholaashankar',
     '2026:ramayanariseofalegend': 'ramayanapart1',
     '2015:baahubalithebeginning': 'baahubali',
-    '2017:baahubali2theconclusion': 'baahubali2'
+       '2017:baahubali2theconclusion': 'baahubali2',
+    '2023:rockyaurranikiipremkahaani': 'rockyaurranikipremkahani',
+    '2023:rockyaurranikipremkahaani': 'rockyaurranikipremkahani'
   };
 
     var verifiedPartOne = new Map();
