@@ -1,20 +1,20 @@
 {
   "method": "opening-v1",
   "metric": "Friday–Sunday India net, crore",
-  "historicalFilms": 129,
+  "historicalFilms": 136,
   "retrospective": {
-    "fridayFilms": 80,
-    "targetFilms": 80,
-    "actorBaselineFilms": 1,
+    "fridayFilms": 86,
+    "targetFilms": 86,
+    "actorBaselineFilms": 2,
     "languageBaselineFilms": 56,
-    "allBaselineMae": 47.12,
+    "allBaselineMae": 46.75,
     "matchedFilms": 0,
     "baselineMae": null,
     "candidateMae": null
   },
   "retrospectiveByReleaseDay": {
     "Wednesday": {
-      "targetFilms": 7,
+      "targetFilms": 8,
       "actorBaselineFilms": 0,
       "languageBaselineFilms": 5,
       "allBaselineMae": 30.59,
@@ -32,10 +32,10 @@
       "candidateMae": 78.24
     },
     "Friday": {
-      "targetFilms": 80,
-      "actorBaselineFilms": 1,
+      "targetFilms": 86,
+      "actorBaselineFilms": 2,
       "languageBaselineFilms": 56,
-      "allBaselineMae": 47.12,
+      "allBaselineMae": 46.75,
       "matchedFilms": 0,
       "baselineMae": null,
       "candidateMae": null
