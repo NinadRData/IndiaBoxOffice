@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-12T07:15:24+00:00",
+  "checkedAt": "2026-12-13T00:34:36+00:00",
   "feeds": [
     {
       "file": "sacnilk.json",
       "label": "Box office snapshot",
       "rows": 27,
       "maxAgeHours": 30,
-      "updatedAt": "2026-12-12T07:02:19.769099+00:00",
+      "updatedAt": "2026-12-12T22:35:52.128496+00:00",
       "warnings": []
     },
     {
@@ -14,15 +14,15 @@
       "label": "Daily tracking",
       "rows": 3,
       "maxAgeHours": 30,
-      "updatedAt": "2026-12-12T07:02:23.299615+00:00",
+      "updatedAt": "2026-12-12T22:35:56.312805+00:00",
       "warnings": []
     },
     {
       "file": "discovered.json",
       "label": "Film discovery",
-      "rows": 37,
+      "rows": 38,
       "maxAgeHours": 40,
-      "updatedAt": "2026-12-12T07:03:01.805827+00:00",
+      "updatedAt": "2026-12-12T22:36:32.423775+00:00",
       "warnings": []
     },
     {
@@ -31,7 +31,9 @@
       "rows": 127,
       "maxAgeHours": 40,
       "updatedAt": "2026-12-11T03:10:36.716796+00:00",
-      "warnings": []
+      "warnings": [
+        "Last publication is outside the expected interval"
+      ]
     },
     {
       "file": "historical.json",
@@ -46,7 +48,7 @@
       "label": "Advance bookings",
       "rows": 2,
       "maxAgeHours": 24,
-      "updatedAt": "2026-12-12T12:32:23+05:30",
+      "updatedAt": "2026-12-13T04:30:28+05:30",
       "warnings": []
     }
   ]
