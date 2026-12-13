@@ -3,102 +3,222 @@
   var list = document.getElementById('home-booking-list');
   if (!status || !list) return;
 
-  var validSource = /^https:\/\/www\.sacnilk\.com\/livetracker\/[A-Za-z0-9_-]+_Advance-Booking-Live$/;
+  var root = '#/advance-bookings';
+  var validSource = /^https:\/\/www\.sacnilk\.com\/livetracker\/([A-Za-z0-9_-]+_Advance-Booking-Live)$/;
+  var datePattern = /^\d{4}-\d{2}-\d{2}$/;
+  var today = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(new Date());
+  var dates = new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+  });
+  var timestamps = new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short'
+  });
 
-  function make(tag, className, text) {
+  function make(tag, text) {
     var node = document.createElement(tag);
-    if (className) node.className = className;
     if (text != null) node.textContent = text;
     return node;
   }
 
+  function link(text, href) {
+    var node = make('a', text);
+    node.href = href;
+    return node;
+  }
+
+  function id(film) {
+    var match = film && validSource.exec(film.source || '');
+    return match && typeof film.title === 'string' && film.title.trim() ? match[1] : null;
+  }
+
+  function bookingLink(film) {
+    return link(film.title, root + '/' + encodeURIComponent(id(film)));
+  }
+
   function money(crore) {
+    if (!Number.isFinite(crore)) return '—';
     var value = crore >= 1 ? crore : crore >= .01 ? crore * 100 : crore * 10000000;
     var unit = crore >= 1 ? ' Cr' : crore >= .01 ? ' L' : '';
     return '₹' + value.toLocaleString('en-IN', { maximumFractionDigits: 2 }) + unit;
   }
 
-  function validFilm(film) {
-    return film && typeof film.title === 'string' && film.title.trim() &&
-      Number.isFinite(film.grossCr) && film.grossCr > 0 &&
-      validSource.test(film.source);
+  function dateLabel(date) {
+    var parsed = datePattern.test(date || '') ? Date.parse(date + 'T12:00:00Z') : NaN;
+    return Number.isFinite(parsed) ? dates.format(parsed) : '—';
   }
 
-   function renderGroup(label, films, released) {
-    var group = make('section', 'booking-group');
-    group.append(make('h3', '', label));
-    list.append(group);
+  function table(host, label, headings, data) {
+    var frame = make('div');
+    frame.className = 'home-results-table';
+    var grid = make('table');
+    grid.setAttribute('aria-label', label);
+    var header = grid.createTHead().insertRow();
 
-    var rows = films.slice().sort(function (a, b) {
-      return b.grossCr - a.grossCr;
-    }).map(function (film) {
-      var period = released
-        ? 'Next ' + film.windowDays + (film.windowDays === 1 ? ' day' : ' days')
-        : new Date(film.releaseDate + 'T12:00:00Z').toLocaleDateString(
-            'en-IN', { timeZone: 'UTC', day: 'numeric', month: 'short' }
-          );
-      var metric = released && !film.withoutBlocks
-        ? 'Reported gross'
-        : 'Excludes blocked seats';
-      var source = make('a', 'booking-source', 'Details ↗');
-      source.href = film.source;
-
-      return {
-        film: {
-          title: film.title,
-          year: Number((film.releaseDate || '').slice(0, 4)),
-          url: film.source
-        },
-        values: [money(film.grossCr), period, metric, source]
-      };
+    headings.forEach(function (heading) {
+      var cell = make('th', heading);
+      cell.scope = 'col';
+      header.append(cell);
     });
 
-    window.renderHomeResultsTable(
-      group, label + ' advance bookings',
-      ['#', 'Film', 'Advance gross', released ? 'Booking window' : 'Release', 'Basis', 'Details'],
-      rows, 'No bookings reported in this group.'
+    var body = grid.createTBody();
+    data.forEach(function (values) {
+      var row = body.insertRow();
+      values.forEach(function (value) {
+        var cell = row.insertCell();
+        if (value instanceof Node) cell.append(value);
+        else cell.textContent = value;
+      });
+    });
+
+    frame.append(grid);
+    host.append(frame);
+    if (typeof paginateFilmRows === 'function') {
+      paginateFilmRows(host, Array.from(body.rows), label);
+    }
+  }
+
+  function renderGroup(label, films, released) {
+    var group = make('section');
+    group.className = 'booking-group';
+    group.append(make('h3', label));
+    list.append(group);
+    if (!films.length) {
+      group.append(make('p', 'No bookings reported.'));
+      return;
+    }
+
+    table(group, label, ['#', 'Film', 'Advance gross', released ? 'Booking window' : 'Release', 'Basis'],
+      films.slice().sort(function (a, b) { return b.grossCr - a.grossCr; }).map(function (film, i) {
+        return [
+          String(i + 1), bookingLink(film), money(film.grossCr),
+          released ? 'Next ' + film.windowDays + (film.windowDays === 1 ? ' day' : ' days') : dateLabel(film.releaseDate),
+          released && !film.withoutBlocks ? 'Reported gross' : 'Excludes blocked seats'
+        ];
+      })
     );
   }
 
-  fetch('data/advance_bookings.json', { cache: 'no-cache' })
+  var feedRequest = fetch('data/advance_bookings.json', { cache: 'no-cache' })
     .then(function (response) {
       if (!response.ok) throw new Error('Booking feed unavailable');
       return response.json();
     })
     .then(function (feed) {
       var updated = Date.parse(feed.updatedAt);
-      if (!Array.isArray(feed.films) || !Number.isFinite(updated)) {
-        throw new Error('Invalid booking feed');
-      }
-
-      var today = new Intl.DateTimeFormat('sv-SE', {
-        timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
-      }).format(new Date());
-
+      if (!Array.isArray(feed.films) || !Number.isFinite(updated)) throw new Error('Invalid booking feed');
+      var released = Array.isArray(feed.inRelease) ? feed.inRelease : [];
       var upcoming = feed.films.filter(function (film) {
-        return validFilm(film) &&
-          /^\d{4}-\d{2}-\d{2}$/.test(film.releaseDate || '') &&
+        return id(film) && Number.isFinite(film.grossCr) && datePattern.test(film.releaseDate || '') &&
           film.releaseDate >= today;
       });
+      var running = released.filter(function (film) {
+        return id(film) && Number.isFinite(film.grossCr) && Number.isInteger(film.windowDays);
+      });
 
-      var released = (Array.isArray(feed.inRelease) ? feed.inRelease : [])
-        .filter(function (film) {
-          return validFilm(film) &&
-            Number.isInteger(film.windowDays) && film.windowDays > 0;
-        });
+      var pages = new Map();
+      feed.films.concat(released, Object.values(feed.archive || {})).forEach(function (film) {
+        if (id(film)) pages.set(id(film), film);
+      });
+      var live = new Set(upcoming.concat(running).map(id));
 
-      var time = new Intl.DateTimeFormat('en-IN', {
-        timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short'
-      }).format(new Date(updated));
-
-      status.textContent = 'Updated ' + time + ' IST' +
-        (Date.now() - updated > 24 * 3600000 ? ' · feed may be out of date' : '');
+      status.textContent = 'Updated ' + timestamps.format(updated) + ' IST' +
+        (Date.now() - updated > 86400000 ? ' · feed may be out of date' : '');
 
       list.replaceChildren();
       renderGroup('Upcoming releases', upcoming, false);
-      renderGroup('Already released · future shows', released, true);
+      renderGroup('Already released · future shows', running, true);
+
+      var saved = Array.from(pages.values()).filter(function (film) { return !live.has(id(film)); });
+      if (saved.length) {
+        var archive = make('details');
+        archive.className = 'booking-group';
+        archive.append(make('summary', 'Past advance bookings'));
+        saved.sort(function (a, b) { return (b.releaseDate || '').localeCompare(a.releaseDate || ''); });
+        table(archive, 'Past advance bookings', ['Film', 'Release'],
+          saved.map(function (film) { return [bookingLink(film), dateLabel(film.releaseDate)]; })
+        );
+        list.append(archive);
+      }
+
+      return pages;
     })
     .catch(function () {
       status.textContent = 'Advance bookings are currently unavailable.';
+      return null;
     });
+
+  function showDetail(hash, identity) {
+    var page = document.getElementById('page-advance-booking');
+    if (!page) {
+      page = make('div');
+      page.id = 'page-advance-booking';
+      page.className = 'page';
+      document.getElementById('page-main').after(page);
+    }
+
+    var hero = make('div');
+    hero.className = 'page-hero';
+    var heading = make('h1', 'Advance bookings');
+    hero.append(link('← Advance bookings', root), heading);
+
+    var content = make('section');
+    content.className = 'booking-group';
+    content.style.cssText = 'max-width:1100px;margin:1rem auto;padding:0 1rem 2rem';
+
+    page.replaceChildren(hero, content);
+    content.append(make('p', 'Loading show dates…'));
+    showPage('advance-booking', true);
+
+    feedRequest.then(function (pages) {
+      if (window.location.hash !== hash) return;
+      var film = pages && pages.get(identity);
+      content.replaceChildren();
+      if (!film) {
+        content.append(make('p', pages ? 'This booking record is unavailable.' : 'The booking feed could not be loaded.'));
+        return;
+      }
+
+      heading.textContent = film.title + ' · Advance bookings';
+      if (film.releaseDate) content.append(make('p', 'India release · ' + dateLabel(film.releaseDate)));
+      if (Number.isFinite(Date.parse(film.splitUpdatedAt))) {
+        content.append(make('p', 'Show-date table collected ' +
+          timestamps.format(Date.parse(film.splitUpdatedAt)) + ' IST'));
+      }
+      if (!Array.isArray(film.days) || !film.days.length) {
+        content.append(make('p', 'A show-date split is unavailable for this film.'));
+        return;
+      }
+
+      table(content, film.title + ' advance booking by show date',
+        ['Show date', 'Day', 'India gross', 'Excl. blocked seats', 'Tickets booked', 'Shows', 'Status'],
+        film.days.map(function (day) {
+          return [dateLabel(day.date), day.day, money(day.grossCr), money(day.withoutBlocksCr),
+            day.tickets || '—', day.shows || '—', day.status || '—'];
+        })
+      );
+    });
+  }
+
+  window.restoreAdvanceBookingRoute = function () {
+    var hash = window.location.hash;
+    if (hash === root) {
+      showPage('main', true);
+      requestAnimationFrame(function () {
+        if (window.location.hash !== root) return;
+        var tab = document.getElementById('box-office-tab-advance-bookings');
+        if (tab) {
+          tab.click();
+          tab.scrollIntoView({ block: 'start' });
+        }
+      });
+      return true;
+    }
+
+    var match = /^#\/advance-bookings\/([A-Za-z0-9_-]+_Advance-Booking-Live)$/.exec(hash);
+    if (!match) return false;
+    showDetail(hash, match[1]);
+    return true;
+  };
 })();
