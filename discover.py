@@ -195,7 +195,7 @@ def main():
 
             parser.links.append((item["url"], item["title"]))
 
-       booking_seeds = {}
+    booking_seeds = {}
     booking_path = ROOT / "data" / "advance_bookings.json"
     if booking_path.exists():
         try:
