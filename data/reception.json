@@ -1,7 +1,7 @@
 {
   "source": "TMDB",
   "scale": "0-10",
-  "updatedAt": "2026-12-12T03:07:00Z",
+  "updatedAt": "2026-12-13T01:55:20Z",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/PK_2014",
@@ -704,6 +704,230 @@
         }
       ],
       "runtime": 161
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Avengers_4_2019",
+      "year": 2019,
+      "title": "Avengers: Endgame",
+      "release": "2019-04-26",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 8.246,
+          "voteCount": 29685,
+          "tmdbId": 299534,
+          "collectionId": 86311,
+          "director": "Anthony Russo",
+          "directorId": 19271,
+          "actors": [
+            {
+              "name": "Robert Downey Jr.",
+              "id": 3223
+            },
+            {
+              "name": "Chris Evans",
+              "id": 16828
+            },
+            {
+              "name": "Mark Ruffalo",
+              "id": 103
+            },
+            {
+              "name": "Chris Hemsworth",
+              "id": 74568
+            },
+            {
+              "name": "Scarlett Johansson",
+              "id": 1245
+            },
+            {
+              "name": "Jeremy Renner",
+              "id": 17604
+            },
+            {
+              "name": "Josh Brolin",
+              "id": 16851
+            },
+            {
+              "name": "Don Cheadle",
+              "id": 1896
+            },
+            {
+              "name": "Paul Rudd",
+              "id": 22226
+            },
+            {
+              "name": "Benedict Cumberbatch",
+              "id": 71580
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
+      "score": 8.246,
+      "voteCount": 29685,
+      "tmdbId": 299534,
+      "collectionId": 86311,
+      "director": "Anthony Russo",
+      "directorId": 19271,
+      "actors": [
+        {
+          "name": "Robert Downey Jr.",
+          "id": 3223
+        },
+        {
+          "name": "Chris Evans",
+          "id": 16828
+        },
+        {
+          "name": "Mark Ruffalo",
+          "id": 103
+        },
+        {
+          "name": "Chris Hemsworth",
+          "id": 74568
+        },
+        {
+          "name": "Scarlett Johansson",
+          "id": 1245
+        },
+        {
+          "name": "Jeremy Renner",
+          "id": 17604
+        },
+        {
+          "name": "Josh Brolin",
+          "id": 16851
+        },
+        {
+          "name": "Don Cheadle",
+          "id": 1896
+        },
+        {
+          "name": "Paul Rudd",
+          "id": 22226
+        },
+        {
+          "name": "Benedict Cumberbatch",
+          "id": 71580
+        }
+      ],
+      "runtime": 181
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Sye_Raa_Narsimha_Reddy_2019",
+      "year": 2019,
+      "title": "Sye Raa Narasimha Reddy",
+      "release": "2019-10-02",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 6.144,
+          "voteCount": 45,
+          "tmdbId": 496495,
+          "collectionId": null,
+          "director": "Surender Reddy",
+          "directorId": 1070462,
+          "actors": [
+            {
+              "name": "Chiranjeevi",
+              "id": 147079
+            },
+            {
+              "name": "Kichcha Sudeepa",
+              "id": 389604
+            },
+            {
+              "name": "Vijay Sethupathi",
+              "id": 1123766
+            },
+            {
+              "name": "Ravi Kishan",
+              "id": 85882
+            },
+            {
+              "name": "Jagapati Babu",
+              "id": 465273
+            },
+            {
+              "name": "Nayanthara",
+              "id": 91548
+            },
+            {
+              "name": "Tamannaah Bhatia",
+              "id": 85721
+            },
+            {
+              "name": "Henry Maynard",
+              "id": 135913
+            },
+            {
+              "name": "Oscar Skagerberg",
+              "id": 1960503
+            },
+            {
+              "name": "Mark Kitto",
+              "id": 2853896
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
+      "score": 6.144,
+      "voteCount": 45,
+      "tmdbId": 496495,
+      "collectionId": null,
+      "director": "Surender Reddy",
+      "directorId": 1070462,
+      "actors": [
+        {
+          "name": "Chiranjeevi",
+          "id": 147079
+        },
+        {
+          "name": "Kichcha Sudeepa",
+          "id": 389604
+        },
+        {
+          "name": "Vijay Sethupathi",
+          "id": 1123766
+        },
+        {
+          "name": "Ravi Kishan",
+          "id": 85882
+        },
+        {
+          "name": "Jagapati Babu",
+          "id": 465273
+        },
+        {
+          "name": "Nayanthara",
+          "id": 91548
+        },
+        {
+          "name": "Tamannaah Bhatia",
+          "id": 85721
+        },
+        {
+          "name": "Henry Maynard",
+          "id": 135913
+        },
+        {
+          "name": "Oscar Skagerberg",
+          "id": 1960503
+        },
+        {
+          "name": "Mark Kitto",
+          "id": 2853896
+        }
+      ],
+      "runtime": 169
     },
     {
       "url": "https://www.sacnilk.com/movie/Akhanda_2021",
@@ -5088,6 +5312,36 @@
       "runtime": 164
     },
     {
+      "url": "https://www.sacnilk.com/movie/Bholaa_Shankar_2022",
+      "year": 2023,
+      "title": "Bholaa Shankar",
+      "release": "2023-08-11",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
+        }
+      ],
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": null,
+      "score": null,
+      "voteCount": null,
+      "tmdbId": null,
+      "collectionId": null,
+      "director": "",
+      "directorId": null,
+      "actors": [],
+      "runtime": null
+    },
+    {
       "url": "https://www.sacnilk.com/movie/PKSDT_2023",
       "year": 2023,
       "title": "Bro",
@@ -6400,6 +6654,118 @@
       "runtime": 151
     },
     {
+      "url": "https://www.sacnilk.com/movie/Oh_My_God_2022",
+      "year": 2023,
+      "title": "OMG 2",
+      "release": "2023-08-11",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 7.327,
+          "voteCount": 98,
+          "tmdbId": 888710,
+          "collectionId": 1150797,
+          "director": "Amit Rai",
+          "directorId": 229257,
+          "actors": [
+            {
+              "name": "Pankaj Tripathi",
+              "id": 1179460
+            },
+            {
+              "name": "Akshay Kumar",
+              "id": 35070
+            },
+            {
+              "name": "Yami Gautam Dhar",
+              "id": 1115720
+            },
+            {
+              "name": "Pavan Malhotra",
+              "id": 53379
+            },
+            {
+              "name": "Arun Govil",
+              "id": 1228593
+            },
+            {
+              "name": "Govind Namdeo",
+              "id": 85659
+            },
+            {
+              "name": "Aarush Varma",
+              "id": 4223729
+            },
+            {
+              "name": "Geeta Agrawal Sharma",
+              "id": 1197127
+            },
+            {
+              "name": "Brijendra Kala",
+              "id": 230440
+            },
+            {
+              "name": "Shreedhar Dubey",
+              "id": 2503023
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
+      "score": 7.327,
+      "voteCount": 98,
+      "tmdbId": 888710,
+      "collectionId": 1150797,
+      "director": "Amit Rai",
+      "directorId": 229257,
+      "actors": [
+        {
+          "name": "Pankaj Tripathi",
+          "id": 1179460
+        },
+        {
+          "name": "Akshay Kumar",
+          "id": 35070
+        },
+        {
+          "name": "Yami Gautam Dhar",
+          "id": 1115720
+        },
+        {
+          "name": "Pavan Malhotra",
+          "id": 53379
+        },
+        {
+          "name": "Arun Govil",
+          "id": 1228593
+        },
+        {
+          "name": "Govind Namdeo",
+          "id": 85659
+        },
+        {
+          "name": "Aarush Varma",
+          "id": 4223729
+        },
+        {
+          "name": "Geeta Agrawal Sharma",
+          "id": 1197127
+        },
+        {
+          "name": "Brijendra Kala",
+          "id": 230440
+        },
+        {
+          "name": "Shreedhar Dubey",
+          "id": 2503023
+        }
+      ],
+      "runtime": 155
+    },
+    {
       "url": "https://www.sacnilk.com/movie/Pathan_2022",
       "year": 2023,
       "title": "Pathaan",
@@ -6977,6 +7343,36 @@
         }
       ],
       "runtime": 150
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Tu_Jhoothi_Main_Makkar_2023",
+      "year": 2023,
+      "title": "Tu Jhoothi Main Makkar",
+      "release": "2023-03-08",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
+        }
+      ],
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": null,
+      "score": null,
+      "voteCount": null,
+      "tmdbId": null,
+      "collectionId": null,
+      "director": "",
+      "directorId": null,
+      "actors": [],
+      "runtime": null
     },
     {
       "url": "https://www.sacnilk.com/movie/Vaathi_2022",
@@ -9995,6 +10391,78 @@
       "runtime": 143
     },
     {
+      "url": "https://www.sacnilk.com/movie/Shaitaan_2024",
+      "year": 2024,
+      "title": "Shaitaan",
+      "release": "2024-03-08",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 6.199,
+          "voteCount": 118,
+          "tmdbId": 1187619,
+          "collectionId": null,
+          "director": "Vikas Bahl",
+          "directorId": 1042011,
+          "actors": [
+            {
+              "name": "Ajay Devgn",
+              "id": 42803
+            },
+            {
+              "name": "R. Madhavan",
+              "id": 85519
+            },
+            {
+              "name": "Janki Bodiwala",
+              "id": 2106881
+            },
+            {
+              "name": "Jyothika",
+              "id": 147324
+            },
+            {
+              "name": "Anngad Raaj",
+              "id": 4306162
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
+      "score": 6.199,
+      "voteCount": 118,
+      "tmdbId": 1187619,
+      "collectionId": null,
+      "director": "Vikas Bahl",
+      "directorId": 1042011,
+      "actors": [
+        {
+          "name": "Ajay Devgn",
+          "id": 42803
+        },
+        {
+          "name": "R. Madhavan",
+          "id": 85519
+        },
+        {
+          "name": "Janki Bodiwala",
+          "id": 2106881
+        },
+        {
+          "name": "Jyothika",
+          "id": 147324
+        },
+        {
+          "name": "Anngad Raaj",
+          "id": 4306162
+        }
+      ],
+      "runtime": 132
+    },
+    {
       "url": "https://www.sacnilk.com/movie/Singham_3_2023",
       "year": 2024,
       "title": "Singham Again",
@@ -10678,6 +11146,118 @@
         }
       ],
       "runtime": 161
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/avatar_fire_and_ash_2025",
+      "year": 2025,
+      "title": "Avatar: Fire and Ash",
+      "release": "2025-12-19",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 7.63,
+          "voteCount": 4816,
+          "tmdbId": 83533,
+          "collectionId": 87096,
+          "director": "James Cameron",
+          "directorId": 2710,
+          "actors": [
+            {
+              "name": "Sam Worthington",
+              "id": 65731
+            },
+            {
+              "name": "Zoe Saldaña",
+              "id": 8691
+            },
+            {
+              "name": "Sigourney Weaver",
+              "id": 10205
+            },
+            {
+              "name": "Stephen Lang",
+              "id": 32747
+            },
+            {
+              "name": "Oona Chaplin",
+              "id": 566331
+            },
+            {
+              "name": "Jack Champion",
+              "id": 1895760
+            },
+            {
+              "name": "Kate Winslet",
+              "id": 204
+            },
+            {
+              "name": "Cliff Curtis",
+              "id": 7248
+            },
+            {
+              "name": "Joel David Moore",
+              "id": 59231
+            },
+            {
+              "name": "CCH Pounder",
+              "id": 30485
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
+      "score": 7.63,
+      "voteCount": 4816,
+      "tmdbId": 83533,
+      "collectionId": 87096,
+      "director": "James Cameron",
+      "directorId": 2710,
+      "actors": [
+        {
+          "name": "Sam Worthington",
+          "id": 65731
+        },
+        {
+          "name": "Zoe Saldaña",
+          "id": 8691
+        },
+        {
+          "name": "Sigourney Weaver",
+          "id": 10205
+        },
+        {
+          "name": "Stephen Lang",
+          "id": 32747
+        },
+        {
+          "name": "Oona Chaplin",
+          "id": 566331
+        },
+        {
+          "name": "Jack Champion",
+          "id": 1895760
+        },
+        {
+          "name": "Kate Winslet",
+          "id": 204
+        },
+        {
+          "name": "Cliff Curtis",
+          "id": 7248
+        },
+        {
+          "name": "Joel David Moore",
+          "id": 59231
+        },
+        {
+          "name": "CCH Pounder",
+          "id": 30485
+        }
+      ],
+      "runtime": 198
     },
     {
       "url": "https://www.sacnilk.com/movie/Baaghi_4_2025",
@@ -13262,9 +13842,45 @@
               "id": 3040155
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1825111,
+          "collectionId": null,
+          "director": "Mahesh Limaye",
+          "directorId": 1431944,
+          "actors": [
+            {
+              "name": "Ashok Saraf",
+              "id": 559476
+            },
+            {
+              "name": "Sankarshan Karhade",
+              "id": 4293415
+            },
+            {
+              "name": "Nivedita Joshi Saraf",
+              "id": 1563545
+            },
+            {
+              "name": "Sakhi Gokhale",
+              "id": 2545947
+            },
+            {
+              "name": "Shrirang Godbole",
+              "id": 1662173
+            },
+            {
+              "name": "Vaidehi Parshurami",
+              "id": 3040155
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -13722,10 +14338,62 @@
               "id": 1196109
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 9.333,
+          "voteCount": 3,
+          "tmdbId": 1322273,
+          "collectionId": null,
+          "director": "Pavan Sadineni",
+          "directorId": 1651660,
+          "actors": [
+            {
+              "name": "Dulquer Salmaan",
+              "id": 1115225
+            },
+            {
+              "name": "Satvika Veeravalli",
+              "id": 5219530
+            },
+            {
+              "name": "Shruti Haasan",
+              "id": 85883
+            },
+            {
+              "name": "Ruhani Sharma",
+              "id": 1913620
+            },
+            {
+              "name": "Swasika",
+              "id": 1174161
+            },
+            {
+              "name": "Murali Sharma",
+              "id": 85588
+            },
+            {
+              "name": "Gautham Vasudev Menon",
+              "id": 120953
+            },
+            {
+              "name": "Nassar",
+              "id": 130111
+            },
+            {
+              "name": "Praveen",
+              "id": 1638475
+            },
+            {
+              "name": "Rajkumar Kasireddy",
+              "id": 1196109
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 9.333,
       "voteCount": 3,
       "tmdbId": 1322273,
@@ -14054,10 +14722,46 @@
               "id": 1053452
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 6.0,
+          "voteCount": 1,
+          "tmdbId": 1713050,
+          "collectionId": null,
+          "director": "Muralikanth Devasoth",
+          "directorId": 5886861,
+          "actors": [
+            {
+              "name": "Nithiin",
+              "id": 1001828
+            },
+            {
+              "name": "Aafiya Sayed",
+              "id": 6025447
+            },
+            {
+              "name": "Sai Kumar",
+              "id": 146148
+            },
+            {
+              "name": "Harsha Vardhan",
+              "id": 215912
+            },
+            {
+              "name": "Raichal Rabecca Philip",
+              "id": 3458667
+            },
+            {
+              "name": "Nithin Prasanna",
+              "id": 1053452
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 6.0,
       "voteCount": 1,
       "tmdbId": 1713050,
@@ -14186,9 +14890,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -14198,6 +14913,118 @@
       "directorId": null,
       "actors": [],
       "runtime": null
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Awarapan_2_2026",
+      "year": 2026,
+      "title": "Awarapan 2",
+      "release": "2026-08-14",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 5.1,
+          "voteCount": 8,
+          "tmdbId": 1444466,
+          "collectionId": 1726913,
+          "director": "Nitin Kakkar",
+          "directorId": 1143362,
+          "actors": [
+            {
+              "name": "Emraan Hashmi",
+              "id": 85969
+            },
+            {
+              "name": "Shabana Azmi",
+              "id": 85672
+            },
+            {
+              "name": "Disha Patani",
+              "id": 1546398
+            },
+            {
+              "name": "Puran Gabbi",
+              "id": 6393639
+            },
+            {
+              "name": "Suvinder Vicky",
+              "id": 1629321
+            },
+            {
+              "name": "Vijayant Kohli",
+              "id": 1758521
+            },
+            {
+              "name": "Atul Kumar",
+              "id": 1517760
+            },
+            {
+              "name": "Aniruddh Rawal",
+              "id": 2332932
+            },
+            {
+              "name": "Myrah Shivan",
+              "id": 6429322
+            },
+            {
+              "name": "Jukreed Kamdee",
+              "id": 6521699
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
+      "score": 5.1,
+      "voteCount": 8,
+      "tmdbId": 1444466,
+      "collectionId": 1726913,
+      "director": "Nitin Kakkar",
+      "directorId": 1143362,
+      "actors": [
+        {
+          "name": "Emraan Hashmi",
+          "id": 85969
+        },
+        {
+          "name": "Shabana Azmi",
+          "id": 85672
+        },
+        {
+          "name": "Disha Patani",
+          "id": 1546398
+        },
+        {
+          "name": "Puran Gabbi",
+          "id": 6393639
+        },
+        {
+          "name": "Suvinder Vicky",
+          "id": 1629321
+        },
+        {
+          "name": "Vijayant Kohli",
+          "id": 1758521
+        },
+        {
+          "name": "Atul Kumar",
+          "id": 1517760
+        },
+        {
+          "name": "Aniruddh Rawal",
+          "id": 2332932
+        },
+        {
+          "name": "Myrah Shivan",
+          "id": 6429322
+        },
+        {
+          "name": "Jukreed Kamdee",
+          "id": 6521699
+        }
+      ],
+      "runtime": 142
     },
     {
       "url": "https://www.sacnilk.com/movie/Bachelor_Party_Deux_2026",
@@ -14621,10 +15448,62 @@
               "id": 585387
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 7.0,
+          "voteCount": 1,
+          "tmdbId": 1533928,
+          "collectionId": 1707799,
+          "director": "Amal Neerad",
+          "directorId": 587720,
+          "actors": [
+            {
+              "name": "Naslen",
+              "id": 3037048
+            },
+            {
+              "name": "Kunchacko Boban",
+              "id": 997494
+            },
+            {
+              "name": "Soubin Shahir",
+              "id": 1470729
+            },
+            {
+              "name": "Sreenath Bhasi",
+              "id": 1135717
+            },
+            {
+              "name": "Sharafudheen",
+              "id": 1473469
+            },
+            {
+              "name": "Chandu Salimkumar",
+              "id": 3891285
+            },
+            {
+              "name": "Shine Tom Chacko",
+              "id": 1296632
+            },
+            {
+              "name": "Nadhiya",
+              "id": 237986
+            },
+            {
+              "name": "Rajisha Vijayan",
+              "id": 1649677
+            },
+            {
+              "name": "Jyothirmayi",
+              "id": 585387
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 7.0,
       "voteCount": 1,
       "tmdbId": 1533928,
@@ -14885,9 +15764,57 @@
               "id": 503842
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1450342,
+          "collectionId": null,
+          "director": "Sampath Nandi",
+          "directorId": 1139361,
+          "actors": [
+            {
+              "name": "Sharwanand",
+              "id": 588007
+            },
+            {
+              "name": "Anupama Parameswaran",
+              "id": 1470724
+            },
+            {
+              "name": "Dimple Hayathi",
+              "id": 1906653
+            },
+            {
+              "name": "Dayanand Reddy",
+              "id": 2989069
+            },
+            {
+              "name": "Rohit Pathak",
+              "id": 2103238
+            },
+            {
+              "name": "Aadukalam Naren",
+              "id": 503842
+            },
+            {
+              "name": "Sharath Lohitashwa",
+              "id": 1477614
+            },
+            {
+              "name": "Lal",
+              "id": 182174
+            },
+            {
+              "name": "Avinash",
+              "id": 1179742
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -14919,6 +15846,18 @@
         {
           "name": "Aadukalam Naren",
           "id": 503842
+        },
+        {
+          "name": "Sharath Lohitashwa",
+          "id": 1477614
+        },
+        {
+          "name": "Lal",
+          "id": 182174
+        },
+        {
+          "name": "Avinash",
+          "id": 1179742
         }
       ],
       "runtime": 154
@@ -15345,12 +16284,64 @@
               "id": 1158785
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 6.571,
+          "voteCount": 7,
+          "tmdbId": 1733518,
+          "collectionId": 1826640,
+          "director": "Rejin S Babu",
+          "directorId": 3684390,
+          "actors": [
+            {
+              "name": "Dileesh Pothan",
+              "id": 1574334
+            },
+            {
+              "name": "Vineeth Radhakrishnan",
+              "id": 544988
+            },
+            {
+              "name": "Sagar Surya",
+              "id": 3037049
+            },
+            {
+              "name": "Revathy Sharma",
+              "id": 3564142
+            },
+            {
+              "name": "Aditi Balan",
+              "id": 1922502
+            },
+            {
+              "name": "Madhupal",
+              "id": 591115
+            },
+            {
+              "name": "Lenaa",
+              "id": 1061909
+            },
+            {
+              "name": "Mokksha",
+              "id": 3428938
+            },
+            {
+              "name": "Merin Philip",
+              "id": 2664003
+            },
+            {
+              "name": "Raghunath Paleri",
+              "id": 1158785
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
-      "score": 6.5,
-      "voteCount": 4,
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
+      "score": 6.571,
+      "voteCount": 7,
       "tmdbId": 1733518,
       "collectionId": 1826640,
       "director": "Rejin S Babu",
@@ -15789,9 +16780,57 @@
               "id": 1179742
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1735403,
+          "collectionId": null,
+          "director": "Srinivasa Raju",
+          "directorId": 1342974,
+          "actors": [
+            {
+              "name": "Ganesh",
+              "id": 141837
+            },
+            {
+              "name": "Devika Bhat",
+              "id": 6361910
+            },
+            {
+              "name": "Malvika Sharma",
+              "id": 2052174
+            },
+            {
+              "name": "Ramkumar",
+              "id": 3540909
+            },
+            {
+              "name": "Rangayana Raghu",
+              "id": 1141473
+            },
+            {
+              "name": "Lakshmi",
+              "id": 86015
+            },
+            {
+              "name": "Achyuth Kumar",
+              "id": 1333834
+            },
+            {
+              "name": "Sadhu Kokila",
+              "id": 1298330
+            },
+            {
+              "name": "Avinash",
+              "id": 1179742
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -16261,10 +17300,62 @@
               "id": 1470726
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 4.833,
+          "voteCount": 3,
+          "tmdbId": 1179380,
+          "collectionId": null,
+          "director": "Abhijith Joseph",
+          "directorId": 3211806,
+          "actors": [
+            {
+              "name": "Sandeep Pradeep",
+              "id": 3510835
+            },
+            {
+              "name": "Anuraj OB",
+              "id": 3426235
+            },
+            {
+              "name": "Riyaa Jithu",
+              "id": 4741980
+            },
+            {
+              "name": "Mukesh",
+              "id": 82733
+            },
+            {
+              "name": "Miya George",
+              "id": 1189245
+            },
+            {
+              "name": "Midhun Venugopal",
+              "id": 3389496
+            },
+            {
+              "name": "Althaf Salim",
+              "id": 1855736
+            },
+            {
+              "name": "Alphonse Puthren",
+              "id": 1171340
+            },
+            {
+              "name": "Shiva Hariharan",
+              "id": 3389564
+            },
+            {
+              "name": "Shabareesh Varma",
+              "id": 1470726
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 4.833,
       "voteCount": 3,
       "tmdbId": 1179380,
@@ -16409,9 +17500,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -16873,10 +17975,62 @@
               "id": 4107238
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 6.0,
+          "voteCount": 1,
+          "tmdbId": 1489396,
+          "collectionId": null,
+          "director": "Laxman Utekar",
+          "directorId": 1118108,
+          "actors": [
+            {
+              "name": "Shraddha Kapoor",
+              "id": 130991
+            },
+            {
+              "name": "Randeep Hooda",
+              "id": 6519
+            },
+            {
+              "name": "Mohammed Zeeshan Ayyub",
+              "id": 1307516
+            },
+            {
+              "name": "Siddharth Jadhav",
+              "id": 1046748
+            },
+            {
+              "name": "Anant Joshi",
+              "id": 2039294
+            },
+            {
+              "name": "Ulka Gupta",
+              "id": 1841321
+            },
+            {
+              "name": "Devika Daftardar",
+              "id": 1661855
+            },
+            {
+              "name": "Ishtiyak Khan",
+              "id": 86244
+            },
+            {
+              "name": "Nilesh Divekar",
+              "id": 3917410
+            },
+            {
+              "name": "Akshara Singh",
+              "id": 4107238
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 6.0,
       "voteCount": 1,
       "tmdbId": 1489396,
@@ -17349,10 +18503,62 @@
               "id": 3392618
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 7.0,
+          "voteCount": 1,
+          "tmdbId": 1505644,
+          "collectionId": 1804812,
+          "director": "Tharun Bhascker",
+          "directorId": 1673599,
+          "actors": [
+            {
+              "name": "Vishwak Sen",
+              "id": 1893251
+            },
+            {
+              "name": "Abhinav Gomatam",
+              "id": 1378575
+            },
+            {
+              "name": "Venkatesh Kakumanu",
+              "id": 1611383
+            },
+            {
+              "name": "Maganti Srinath",
+              "id": 2480544
+            },
+            {
+              "name": "Anisha Ambrose",
+              "id": 1223430
+            },
+            {
+              "name": "Shivathmika",
+              "id": 1657814
+            },
+            {
+              "name": "Priyadarshini Ram",
+              "id": 6072527
+            },
+            {
+              "name": "Karuna Kumar",
+              "id": 2558326
+            },
+            {
+              "name": "Mahesh Chintala",
+              "id": 6566985
+            },
+            {
+              "name": "Jeevan Kumar",
+              "id": 3392618
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 7.0,
       "voteCount": 1,
       "tmdbId": 1505644,
@@ -17825,10 +19031,62 @@
               "id": 4355257
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 7.0,
+          "voteCount": 1,
+          "tmdbId": 1510775,
+          "collectionId": null,
+          "director": "Aditya Datt",
+          "directorId": 1424261,
+          "actors": [
+            {
+              "name": "Emraan Hashmi",
+              "id": 85969
+            },
+            {
+              "name": "Genelia D'Souza",
+              "id": 87358
+            },
+            {
+              "name": "Aparshakti Khurana",
+              "id": 1756890
+            },
+            {
+              "name": "Abhishek Singh",
+              "id": 1461359
+            },
+            {
+              "name": "Snehill Dixit Mehra",
+              "id": 2979492
+            },
+            {
+              "name": "Inayat Verma",
+              "id": 2821357
+            },
+            {
+              "name": "Avneet Kaur",
+              "id": 1261264
+            },
+            {
+              "name": "Resh Lamba",
+              "id": 3278538
+            },
+            {
+              "name": "Sagar Tugnait",
+              "id": 6201772
+            },
+            {
+              "name": "Treesha Thosar",
+              "id": 4355257
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 7.0,
       "voteCount": 1,
       "tmdbId": 1510775,
@@ -18301,10 +19559,62 @@
               "id": 1755587
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 7.0,
+          "voteCount": 2,
+          "tmdbId": 1704200,
+          "collectionId": null,
+          "director": "Vishnu Revikumar",
+          "directorId": 6248135,
+          "actors": [
+            {
+              "name": "Kunchacko Boban",
+              "id": 997494
+            },
+            {
+              "name": "Suraj Venjaramoodu",
+              "id": 930731
+            },
+            {
+              "name": "Jagadish",
+              "id": 111669
+            },
+            {
+              "name": "Hakkim Shajahan",
+              "id": 2298643
+            },
+            {
+              "name": "Suhasini Maniratnam",
+              "id": 584464
+            },
+            {
+              "name": "Vinay Forrt",
+              "id": 1160633
+            },
+            {
+              "name": "Anu Sithara",
+              "id": 1679826
+            },
+            {
+              "name": "Kavya Ramachandran",
+              "id": 4802438
+            },
+            {
+              "name": "Archana Padmini",
+              "id": 2921082
+            },
+            {
+              "name": "Srikant Murali",
+              "id": 1755587
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 7.0,
       "voteCount": 2,
       "tmdbId": 1704200,
@@ -18409,10 +19719,58 @@
               "id": 3226949
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 4.0,
+          "voteCount": 1,
+          "tmdbId": 1619638,
+          "collectionId": null,
+          "director": "Vamsi Reddy Dondapati",
+          "directorId": 6642484,
+          "actors": [
+            {
+              "name": "Priyadarshi Pullikonda",
+              "id": 1751708
+            },
+            {
+              "name": "Naga Durga",
+              "id": 5812400
+            },
+            {
+              "name": "Abhinav Gomatam",
+              "id": 1378575
+            },
+            {
+              "name": "Surabhi Prabhavathi",
+              "id": 3747367
+            },
+            {
+              "name": "Mime Madhu",
+              "id": 3280453
+            },
+            {
+              "name": "Bitthiri Satthi",
+              "id": 1906654
+            },
+            {
+              "name": "Abhay Bethiganti",
+              "id": 1751705
+            },
+            {
+              "name": "Mounika Reddy",
+              "id": 3081342
+            },
+            {
+              "name": "Jordaar Sujatha",
+              "id": 3226949
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 4.0,
       "voteCount": 1,
       "tmdbId": 1619638,
@@ -18989,12 +20347,64 @@
               "id": 6734146
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 7.667,
+          "voteCount": 3,
+          "tmdbId": 1655020,
+          "collectionId": null,
+          "director": "Madhumita",
+          "directorId": 1172251,
+          "actors": [
+            {
+              "name": "Arjun Das",
+              "id": 2483439
+            },
+            {
+              "name": "Sanchana Natarajan",
+              "id": 2126568
+            },
+            {
+              "name": "Zaara Vineet",
+              "id": 3269293
+            },
+            {
+              "name": "Anupama Kumar",
+              "id": 1026839
+            },
+            {
+              "name": "Archana Chandhoke",
+              "id": 1222860
+            },
+            {
+              "name": "Badava Gopi",
+              "id": 1326604
+            },
+            {
+              "name": "Niirav Sudharson",
+              "id": 6405025
+            },
+            {
+              "name": "Jayaprakash",
+              "id": 560038
+            },
+            {
+              "name": "Karthik Kumar",
+              "id": 582195
+            },
+            {
+              "name": "Bhavana Vijayan",
+              "id": 6734146
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
-      "score": 8.5,
-      "voteCount": 2,
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
+      "score": 7.667,
+      "voteCount": 3,
       "tmdbId": 1655020,
       "collectionId": null,
       "director": "Madhumita",
@@ -19305,9 +20715,41 @@
               "id": 2176503
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1698932,
+          "collectionId": null,
+          "director": "Haris Imtiyaz Khan",
+          "directorId": 6226708,
+          "actors": [
+            {
+              "name": "Jackie Shroff",
+              "id": 86014
+            },
+            {
+              "name": "Sharad Kelkar",
+              "id": 1139872
+            },
+            {
+              "name": "Neha Sargam",
+              "id": 4835689
+            },
+            {
+              "name": "Veerendra Saxena",
+              "id": 86024
+            },
+            {
+              "name": "Shaji Choudhary",
+              "id": 2176503
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -19633,9 +21075,45 @@
               "id": 6640423
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1823596,
+          "collectionId": null,
+          "director": "Prashant Deshaval",
+          "directorId": 6640429,
+          "actors": [
+            {
+              "name": "Bhatt Bhushan",
+              "id": 6640415
+            },
+            {
+              "name": "Bhavin Mehta",
+              "id": 6640416
+            },
+            {
+              "name": "Sagar Panchal",
+              "id": 6640418
+            },
+            {
+              "name": "Akash Pandya",
+              "id": 6640419
+            },
+            {
+              "name": "Rj Saloni",
+              "id": 6640421
+            },
+            {
+              "name": "Mayur Soneji",
+              "id": 6640423
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -19997,9 +21475,49 @@
               "id": 6689814
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1837212,
+          "collectionId": null,
+          "director": "Vijay Swamy",
+          "directorId": 6689817,
+          "actors": [
+            {
+              "name": "Chikkanna",
+              "id": 1689602
+            },
+            {
+              "name": "Dharmanna Kadur",
+              "id": 2252711
+            },
+            {
+              "name": "Manu",
+              "id": 5591528
+            },
+            {
+              "name": "Mithra",
+              "id": 2071782
+            },
+            {
+              "name": "Kuri Prathap",
+              "id": 2009563
+            },
+            {
+              "name": "Tara",
+              "id": 1115876
+            },
+            {
+              "name": "Vandhitha",
+              "id": 6689814
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -20133,9 +21651,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -20568,10 +22097,62 @@
               "id": 1353425
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 7.8,
+          "voteCount": 3,
+          "tmdbId": 1503283,
+          "collectionId": null,
+          "director": "Santhosh Kumar",
+          "directorId": 5875894,
+          "actors": [
+            {
+              "name": "Manikandan",
+              "id": 1721513
+            },
+            {
+              "name": "Vagai Chandrasekar",
+              "id": 583943
+            },
+            {
+              "name": "Divya Sripada",
+              "id": 2827518
+            },
+            {
+              "name": "Unnimaya Prasad",
+              "id": 2180490
+            },
+            {
+              "name": "A. Venkatesh",
+              "id": 584471
+            },
+            {
+              "name": "R. K. Vijaimurugan",
+              "id": 1328271
+            },
+            {
+              "name": "Shanmugam Muthusamy",
+              "id": 1811508
+            },
+            {
+              "name": "Sabumon Abdusamad",
+              "id": 1382642
+            },
+            {
+              "name": "Jenson Dhivakar",
+              "id": 2668204
+            },
+            {
+              "name": "Lallu Prasath",
+              "id": 1353425
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 7.8,
       "voteCount": 3,
       "tmdbId": 1503283,
@@ -20716,9 +22297,50 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": null,
+      "score": null,
+      "voteCount": null,
+      "tmdbId": null,
+      "collectionId": null,
+      "director": "",
+      "directorId": null,
+      "actors": [],
+      "runtime": null
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Mr_Bhaarath_2026",
+      "year": 2026,
+      "title": "Mr Bhaarath",
+      "release": "2026-12-11",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
+        }
+      ],
+      "checkedAt": "2026-12-13T01:55:20Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -21151,10 +22773,62 @@
               "id": 5201983
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 7.6,
+          "voteCount": 8,
+          "tmdbId": 1384528,
+          "collectionId": null,
+          "director": "Rajkumar Periasamy",
+          "directorId": 1670825,
+          "actors": [
+            {
+              "name": "Dhanush",
+              "id": 550165
+            },
+            {
+              "name": "Mammootty",
+              "id": 124111
+            },
+            {
+              "name": "Sai Pallavi",
+              "id": 1473119
+            },
+            {
+              "name": "Sreeleela",
+              "id": 2476557
+            },
+            {
+              "name": "Indrans",
+              "id": 1061913
+            },
+            {
+              "name": "Naseeruddin Shah",
+              "id": 6497
+            },
+            {
+              "name": "Renu Desai",
+              "id": 1339560
+            },
+            {
+              "name": "Sanjay Swaroop",
+              "id": 1338658
+            },
+            {
+              "name": "Prasanna Ramkumar",
+              "id": 4068715
+            },
+            {
+              "name": "Saravana Kumar",
+              "id": 5201983
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 7.6,
       "voteCount": 8,
       "tmdbId": 1384528,
@@ -21739,9 +23413,61 @@
               "id": 6100286
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1555984,
+          "collectionId": null,
+          "director": "Aamir Pallikkal",
+          "directorId": 3229040,
+          "actors": [
+            {
+              "name": "Joemon Jyothir",
+              "id": 3721857
+            },
+            {
+              "name": "Saiju Kurup",
+              "id": 591117
+            },
+            {
+              "name": "Rajesh Madhavan",
+              "id": 3041802
+            },
+            {
+              "name": "Anusree Nair",
+              "id": 1115745
+            },
+            {
+              "name": "Safwan",
+              "id": 3882185
+            },
+            {
+              "name": "Junaiz",
+              "id": 4333836
+            },
+            {
+              "name": "Hanan Shaah",
+              "id": 5549653
+            },
+            {
+              "name": "Aswin Vijayan",
+              "id": 3905447
+            },
+            {
+              "name": "Tiss Thomas",
+              "id": 6208583
+            },
+            {
+              "name": "Innocent Sonnet",
+              "id": 6100286
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -22215,10 +23941,62 @@
               "id": 5125701
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 8.0,
+          "voteCount": 3,
+          "tmdbId": 1374689,
+          "collectionId": null,
+          "director": "Vinod Kapri",
+          "directorId": 1501859,
+          "actors": [
+            {
+              "name": "Padam Singh",
+              "id": 4427530
+            },
+            {
+              "name": "Hira Devi Mishra",
+              "id": 1676097
+            },
+            {
+              "name": "Subhash Chandra",
+              "id": 2244750
+            },
+            {
+              "name": "Shubham Chaudhary",
+              "id": 2712084
+            },
+            {
+              "name": "Sadab Khan",
+              "id": 5125699
+            },
+            {
+              "name": "Sadab Khan",
+              "id": 5125700
+            },
+            {
+              "name": "Alok Verma",
+              "id": 3773439
+            },
+            {
+              "name": "Jaya Shah",
+              "id": 2367563
+            },
+            {
+              "name": "Gopa Nayal",
+              "id": 5123213
+            },
+            {
+              "name": "Deewan Kanwal",
+              "id": 5125701
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 8.0,
       "voteCount": 3,
       "tmdbId": 1374689,
@@ -22363,9 +24141,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -22670,10 +24459,46 @@
               "id": 6695698
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 10.0,
+          "voteCount": 1,
+          "tmdbId": 1441306,
+          "collectionId": null,
+          "director": "Sayantan Ghosal",
+          "directorId": 2284098,
+          "actors": [
+            {
+              "name": "Sabyasachi Chowdhury",
+              "id": 3685709
+            },
+            {
+              "name": "Payel De",
+              "id": 2982307
+            },
+            {
+              "name": "Saheb Chatterjee",
+              "id": 2398762
+            },
+            {
+              "name": "Monalisa Chatterjee",
+              "id": 2732322
+            },
+            {
+              "name": "Firdausi Basu",
+              "id": 6578673
+            },
+            {
+              "name": "Lopamudra Sinha",
+              "id": 6695698
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 10.0,
       "voteCount": 1,
       "tmdbId": 1441306,
@@ -23066,10 +24891,54 @@
               "id": 5671716
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 8.0,
+          "voteCount": 1,
+          "tmdbId": 1540824,
+          "collectionId": null,
+          "director": "Praveen S Vijaay",
+          "directorId": 3542208,
+          "actors": [
+            {
+              "name": "Keerthy Suresh",
+              "id": 1295762
+            },
+            {
+              "name": "Mysskin",
+              "id": 560039
+            },
+            {
+              "name": "Charukesh",
+              "id": 6378829
+            },
+            {
+              "name": "Balasaravanan",
+              "id": 1006024
+            },
+            {
+              "name": "Shilpa Manjunath",
+              "id": 1744061
+            },
+            {
+              "name": "Sundarrajan",
+              "id": 581075
+            },
+            {
+              "name": "Thangapandiyan",
+              "id": 2036689
+            },
+            {
+              "name": "Uma Ramachandran",
+              "id": 5671716
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 8.0,
       "voteCount": 1,
       "tmdbId": 1540824,
@@ -23534,12 +25403,64 @@
               "id": 1336123
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 7.6,
+          "voteCount": 42,
+          "tmdbId": 1402181,
+          "collectionId": null,
+          "director": "Jithu Madhavan",
+          "directorId": 3550698,
+          "actors": [
+            {
+              "name": "Suriya",
+              "id": 85720
+            },
+            {
+              "name": "Nazriya Nazim",
+              "id": 1171339
+            },
+            {
+              "name": "Naslen",
+              "id": 3037048
+            },
+            {
+              "name": "Anandaraj",
+              "id": 581072
+            },
+            {
+              "name": "Suresh Mathiyalagan",
+              "id": 4547585
+            },
+            {
+              "name": "Lal",
+              "id": 182174
+            },
+            {
+              "name": "Raj Priyan",
+              "id": 6307483
+            },
+            {
+              "name": "Thilagavathi",
+              "id": 6616686
+            },
+            {
+              "name": "Rajalakshmi",
+              "id": 6625548
+            },
+            {
+              "name": "Gajaraj",
+              "id": 1336123
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 7.6,
-      "voteCount": 41,
+      "voteCount": 42,
       "tmdbId": 1402181,
       "collectionId": null,
       "director": "Jithu Madhavan",
@@ -23682,9 +25603,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -24117,10 +26049,62 @@
               "id": 583977
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 8.0,
+          "voteCount": 1,
+          "tmdbId": 1213227,
+          "collectionId": null,
+          "director": "Mysskin",
+          "directorId": 560039,
+          "actors": [
+            {
+              "name": "Vijay Sethupathi",
+              "id": 1123766
+            },
+            {
+              "name": "Nassar",
+              "id": 130111
+            },
+            {
+              "name": "Shruti Haasan",
+              "id": 85883
+            },
+            {
+              "name": "Yugi Sethu",
+              "id": 584885
+            },
+            {
+              "name": "Narain",
+              "id": 587752
+            },
+            {
+              "name": "K. S. Ravikumar",
+              "id": 93194
+            },
+            {
+              "name": "Sampath Raj",
+              "id": 85595
+            },
+            {
+              "name": "Ira Dayanand",
+              "id": 4898996
+            },
+            {
+              "name": "Shaji Chen",
+              "id": 1314904
+            },
+            {
+              "name": "Ajay Rathnam",
+              "id": 583977
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 8.0,
       "voteCount": 1,
       "tmdbId": 1213227,
@@ -24710,10 +26694,46 @@
               "id": 3853591
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 6.5,
+          "voteCount": 2,
+          "tmdbId": 1395627,
+          "collectionId": null,
+          "director": "Karthik Varma Dandu",
+          "directorId": 1665566,
+          "actors": [
+            {
+              "name": "Naga Chaitanya Akkineni",
+              "id": 237052
+            },
+            {
+              "name": "Meenakshi Chaudhary",
+              "id": 2504878
+            },
+            {
+              "name": "Sparsh Shrivastava",
+              "id": 2505976
+            },
+            {
+              "name": "Jayaram",
+              "id": 141704
+            },
+            {
+              "name": "Satya",
+              "id": 1638503
+            },
+            {
+              "name": "Baby Kiara Khanna",
+              "id": 3853591
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 6.5,
       "voteCount": 2,
       "tmdbId": 1395627,
@@ -25170,10 +27190,62 @@
               "id": 4209008
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-13T01:55:20Z",
+          "collectedAt": "2026-12-13T01:55:20Z",
+          "score": 6.2,
+          "voteCount": 4,
+          "tmdbId": 1209723,
+          "collectionId": null,
+          "director": "Sooraj Barjatya",
+          "directorId": 110227,
+          "actors": [
+            {
+              "name": "Ayushmann Khurrana",
+              "id": 1033157
+            },
+            {
+              "name": "Sharvari",
+              "id": 2518564
+            },
+            {
+              "name": "Anupam Kher",
+              "id": 6217
+            },
+            {
+              "name": "Geeta Agrawal Sharma",
+              "id": 1197127
+            },
+            {
+              "name": "Supriya Pathak",
+              "id": 86892
+            },
+            {
+              "name": "Seema Pahwa",
+              "id": 1276863
+            },
+            {
+              "name": "Saumya Tandon",
+              "id": 150452
+            },
+            {
+              "name": "Shaad Randhawa",
+              "id": 229276
+            },
+            {
+              "name": "Swanand Kirkire",
+              "id": 1363304
+            },
+            {
+              "name": "Krrish Rao",
+              "id": 4209008
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-12T03:07:00Z",
-      "collectedAt": "2026-12-12T03:07:00Z",
+      "checkedAt": "2026-12-13T01:55:20Z",
+      "collectedAt": "2026-12-13T01:55:20Z",
       "score": 6.2,
       "voteCount": 4,
       "tmdbId": 1209723,
@@ -25223,6 +27295,2942 @@
         }
       ],
       "runtime": 173
+    }
+  ],
+  "filmographies": [
+    {
+      "role": "actor",
+      "id": 82732,
+      "name": "Mohanlal",
+      "checked": "2026-12-13",
+      "films": [
+        {
+          "title": "Alone",
+          "year": 2023,
+          "language": "ml",
+          "order": 0,
+          "character": "Kalidas"
+        },
+        {
+          "title": "Unnaipol Oruvan",
+          "year": 2009,
+          "language": "ta",
+          "order": 1,
+          "character": "I. G. Raghavan Maraar"
+        },
+        {
+          "title": "Uyarum Njan Nadake",
+          "year": 1985,
+          "language": "ml",
+          "order": 0,
+          "character": "Darappan"
+        },
+        {
+          "title": "Monster",
+          "year": 2022,
+          "language": "ml",
+          "order": 0,
+          "character": "Lucky Singh"
+        },
+        {
+          "title": "Company",
+          "year": 2002,
+          "language": "hi",
+          "order": 2,
+          "character": "Commissioner Veerappalli Srinivasan"
+        },
+        {
+          "title": "Iruvar",
+          "year": 1997,
+          "language": "ta",
+          "order": 0,
+          "character": "Anandan"
+        },
+        {
+          "title": "Vandanam",
+          "year": 1989,
+          "language": "ml",
+          "order": 0,
+          "character": "Unnikrishnan"
+        },
+        {
+          "title": "Thanmathra",
+          "year": 2005,
+          "language": "ml",
+          "order": 0,
+          "character": "Rameshan"
+        },
+        {
+          "title": "Keerthi Chakra",
+          "year": 2006,
+          "language": "ml",
+          "order": 0,
+          "character": "Major Mahadevan"
+        },
+        {
+          "title": "Manichitrathazhu",
+          "year": 1993,
+          "language": "ml",
+          "order": 1,
+          "character": "Dr. Sunny Joseph"
+        },
+        {
+          "title": "Christian Brothers",
+          "year": 2011,
+          "language": "ml",
+          "order": 0,
+          "character": "Christi Varghese Mappila / Sherson"
+        },
+        {
+          "title": "Tezz",
+          "year": 2012,
+          "language": "hi",
+          "order": 6,
+          "character": "Shivan Menon"
+        },
+        {
+          "title": "Sagar Alias Jacky Reloaded",
+          "year": 2009,
+          "language": "ml",
+          "order": 0,
+          "character": "Sagar Alias 'Jacky'"
+        },
+        {
+          "title": "100 Years of Chrysostom",
+          "year": 2018,
+          "language": "ml",
+          "order": 1,
+          "character": ""
+        },
+        {
+          "title": "Casanovva",
+          "year": 2012,
+          "language": "ml",
+          "order": 0,
+          "character": "Casanovva"
+        },
+        {
+          "title": "Nimishangal",
+          "year": 1986,
+          "language": "ml",
+          "order": 2,
+          "character": "Murali"
+        },
+        {
+          "title": "Spirit",
+          "year": 2012,
+          "language": "ml",
+          "order": 0,
+          "character": "Raghunandan"
+        },
+        {
+          "title": "Akkare Akkare Akkare",
+          "year": 1990,
+          "language": "ml",
+          "order": 0,
+          "character": "Ramdas"
+        },
+        {
+          "title": "Alibhai",
+          "year": 2007,
+          "language": "ml",
+          "order": 0,
+          "character": "Anwar Ali/Ali Bhai"
+        },
+        {
+          "title": "Bhramaram",
+          "year": 2009,
+          "language": "ml",
+          "order": 0,
+          "character": "Sivankutty/Jose/Vishnu"
+        },
+        {
+          "title": "Naran",
+          "year": 2005,
+          "language": "ml",
+          "order": 0,
+          "character": "Mullankolli Velayudhan"
+        },
+        {
+          "title": "Pranayam",
+          "year": 2011,
+          "language": "ml",
+          "order": 2,
+          "character": "Mathews"
+        },
+        {
+          "title": "Vrusshabha",
+          "year": 2025,
+          "language": "ml",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "title": "Shikkar",
+          "year": 2010,
+          "language": "ml",
+          "order": 0,
+          "character": "Balaraman"
+        },
+        {
+          "title": "Red Chillies",
+          "year": 2009,
+          "language": "ml",
+          "order": 0,
+          "character": "Oyyarath Magaranth Ramanathan (O.M.R)"
+        },
+        {
+          "title": "Run Baby Run",
+          "year": 2012,
+          "language": "ml",
+          "order": 0,
+          "character": "Venu"
+        },
+        {
+          "title": "Boeing Boeing",
+          "year": 1985,
+          "language": "ml",
+          "order": 0,
+          "character": "Shyam"
+        },
+        {
+          "title": "Kilukkam",
+          "year": 1991,
+          "language": "ml",
+          "order": 0,
+          "character": "Joji"
+        },
+        {
+          "title": "Arabeem Ottakom P. Madhavan Nayarum in Oru Marubhoomi Kadha",
+          "year": 2011,
+          "language": "ml",
+          "order": 0,
+          "character": "P. Madhavan Nair"
+        },
+        {
+          "title": "Oru Naal Varum",
+          "year": 2010,
+          "language": "ml",
+          "order": 0,
+          "character": "Kulappulli Sukumaran / DYSP Nandhakumar"
+        },
+        {
+          "title": "Kireedam",
+          "year": 1989,
+          "language": "ml",
+          "order": 0,
+          "character": "Sethu Madhavan"
+        },
+        {
+          "title": "Karmayodha",
+          "year": 2012,
+          "language": "ml",
+          "order": 0,
+          "character": "Madhava Menon/Mad Maddy"
+        },
+        {
+          "title": "Chithram",
+          "year": 1988,
+          "language": "ml",
+          "order": 0,
+          "character": "Vishnu"
+        },
+        {
+          "title": "Irupatham Noottandu",
+          "year": 1987,
+          "language": "ml",
+          "order": 0,
+          "character": "Sagar Alias Jacky"
+        },
+        {
+          "title": "Gandhinagar 2nd Street",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Sethu (Ram Singh)"
+        },
+        {
+          "title": "Neru",
+          "year": 2023,
+          "language": "ml",
+          "order": 0,
+          "character": "Vijay Mohan"
+        },
+        {
+          "title": "Narasimham",
+          "year": 2000,
+          "language": "ml",
+          "order": 0,
+          "character": "Poovalli Induchoodan"
+        },
+        {
+          "title": "Lokpal",
+          "year": 2013,
+          "language": "ml",
+          "order": 0,
+          "character": "Nandagopalan / Lokpal"
+        },
+        {
+          "title": "Vadakkumnadhan",
+          "year": 2006,
+          "language": "ml",
+          "order": 0,
+          "character": "Prof. Iringannoor Bharatha Pisharadi"
+        },
+        {
+          "title": "Vanaprastham",
+          "year": 1999,
+          "language": "ml",
+          "order": 0,
+          "character": "Kunhikuttan"
+        },
+        {
+          "title": "China Town",
+          "year": 2011,
+          "language": "ml",
+          "order": 0,
+          "character": "Mathukutty / Xavier"
+        },
+        {
+          "title": "Aaram Thamburan",
+          "year": 1997,
+          "language": "ml",
+          "order": 0,
+          "character": "Kanimangalam Jagannathan Thampuran (Aaraam Thampuran)"
+        },
+        {
+          "title": "Ulsavapittennu",
+          "year": 1989,
+          "language": "ml",
+          "order": 0,
+          "character": "Rajan"
+        },
+        {
+          "title": "Pingami",
+          "year": 1994,
+          "language": "ml",
+          "order": 0,
+          "character": "Captain Vijay Menon"
+        },
+        {
+          "title": "Nirnayam",
+          "year": 1995,
+          "language": "ml",
+          "order": 0,
+          "character": "Dr. Roy Mathews"
+        },
+        {
+          "title": "Thoovanathumbikal",
+          "year": 1987,
+          "language": "ml",
+          "order": 0,
+          "character": "Jayakrishnan"
+        },
+        {
+          "title": "Yoddha",
+          "year": 1992,
+          "language": "ml",
+          "order": 0,
+          "character": "Thaipparambil Ashokan Menon"
+        },
+        {
+          "title": "Evidam Swargamanu",
+          "year": 2009,
+          "language": "ml",
+          "order": 0,
+          "character": "Mathews"
+        },
+        {
+          "title": "Red Wine",
+          "year": 2013,
+          "language": "ml",
+          "order": 0,
+          "character": "ACP Ratheesh Vasudevan"
+        },
+        {
+          "title": "Snehaveedu",
+          "year": 2011,
+          "language": "ml",
+          "order": 0,
+          "character": "Ajayan"
+        },
+        {
+          "title": "Alexander The Great",
+          "year": 2010,
+          "language": "ml",
+          "order": 0,
+          "character": "Alexander Varma"
+        },
+        {
+          "title": "His Highness Abdullah",
+          "year": 1990,
+          "language": "ml",
+          "order": 0,
+          "character": "Abdullah / Ananthan Namboothiri"
+        },
+        {
+          "title": "Kadal Kadannu Oru Maathukutty",
+          "year": 2013,
+          "language": "ml",
+          "order": 12,
+          "character": "Himself"
+        },
+        {
+          "title": "Chotta Mumbai",
+          "year": 2007,
+          "language": "ml",
+          "order": 0,
+          "character": "Vasco da Gama"
+        },
+        {
+          "title": "Madambi",
+          "year": 2008,
+          "language": "ml",
+          "order": 0,
+          "character": "Puthanveetil Gopalakrishna Pillai"
+        },
+        {
+          "title": "Kandahar",
+          "year": 2010,
+          "language": "ml",
+          "order": 0,
+          "character": "Major Mahadevan"
+        },
+        {
+          "title": "Manu Uncle",
+          "year": 1988,
+          "language": "ml",
+          "order": 7,
+          "character": "Himself (Cameo)"
+        },
+        {
+          "title": "Anubandham",
+          "year": 1985,
+          "language": "ml",
+          "order": 2,
+          "character": "Bhaskaran"
+        },
+        {
+          "title": "Gandharvam",
+          "year": 1993,
+          "language": "ml",
+          "order": 0,
+          "character": "Samuel Alexander"
+        },
+        {
+          "title": "Namukku Parkkan Munthiri Thoppukal",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Solomon"
+        },
+        {
+          "title": "No. 20 Madras Mail",
+          "year": 1990,
+          "language": "ml",
+          "order": 0,
+          "character": "Tony Kurushingal"
+        },
+        {
+          "title": "Devasuram",
+          "year": 1993,
+          "language": "ml",
+          "order": 0,
+          "character": "Mangalassery Neelakantan"
+        },
+        {
+          "title": "Drishyam",
+          "year": 2013,
+          "language": "ml",
+          "order": 0,
+          "character": "Georgekutty"
+        },
+        {
+          "title": "Devadoothan",
+          "year": 2000,
+          "language": "ml",
+          "order": 0,
+          "character": "Vishal Krishnamoorthy"
+        },
+        {
+          "title": "Ravanaprabhu",
+          "year": 2001,
+          "language": "ml",
+          "order": 0,
+          "character": "Mangalassery Neelakandan /  \tM.N. Karthikeyan"
+        },
+        {
+          "title": "Mampazhakkalam",
+          "year": 2004,
+          "language": "ml",
+          "order": 0,
+          "character": "Puramanayil Chandran"
+        },
+        {
+          "title": "Ladies & Gentleman",
+          "year": 2013,
+          "language": "ml",
+          "order": 0,
+          "character": "Chandrabose"
+        },
+        {
+          "title": "Spadikam",
+          "year": 1995,
+          "language": "ml",
+          "order": 0,
+          "character": "Aadu Thoma / Thomas Chacko"
+        },
+        {
+          "title": "Uncle Bun",
+          "year": 1991,
+          "language": "ml",
+          "order": 0,
+          "character": "Charlie Chacko"
+        },
+        {
+          "title": "Mahasamudram",
+          "year": 2006,
+          "language": "ml",
+          "order": 0,
+          "character": "Isahak"
+        },
+        {
+          "title": "Innathe Chintha Vishayam",
+          "year": 2008,
+          "language": "ml",
+          "order": 0,
+          "character": "Gopakumar"
+        },
+        {
+          "title": "Udayananu Tharam",
+          "year": 2005,
+          "language": "ml",
+          "order": 0,
+          "character": "Udayabhanu"
+        },
+        {
+          "title": "Geethanjali",
+          "year": 2013,
+          "language": "ml",
+          "order": 2,
+          "character": "Dr. Sunny Joseph"
+        },
+        {
+          "title": "Baba Kalyani",
+          "year": 2006,
+          "language": "ml",
+          "order": 0,
+          "character": "ACP Baba Kalyani"
+        },
+        {
+          "title": "Jilla",
+          "year": 2014,
+          "language": "ta",
+          "order": 0,
+          "character": "Siva"
+        },
+        {
+          "title": "Thenmavin Kombath",
+          "year": 1994,
+          "language": "ml",
+          "order": 0,
+          "character": "Manikyan"
+        },
+        {
+          "title": "Dasharatham",
+          "year": 1989,
+          "language": "ml",
+          "order": 0,
+          "character": "Rajiv Menon"
+        },
+        {
+          "title": "Pavithram",
+          "year": 1994,
+          "language": "ml",
+          "order": 0,
+          "character": "Unnikrishnan"
+        },
+        {
+          "title": "Bharatham",
+          "year": 1991,
+          "language": "ml",
+          "order": 0,
+          "character": "Gopinathan"
+        },
+        {
+          "title": "Thalavattam",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Vinod"
+        },
+        {
+          "title": "Oru Yaatra Mozhi",
+          "year": 1997,
+          "language": "ml",
+          "order": 0,
+          "character": "Govindan Kutty"
+        },
+        {
+          "title": "Grandmaster",
+          "year": 2012,
+          "language": "ml",
+          "order": 0,
+          "character": "Chandrashekhar"
+        },
+        {
+          "title": "Kaalapani",
+          "year": 1996,
+          "language": "ml",
+          "order": 0,
+          "character": "Govardhan Menon"
+        },
+        {
+          "title": "Vasthuhara",
+          "year": 1991,
+          "language": "ml",
+          "order": 0,
+          "character": "Venu"
+        },
+        {
+          "title": "Moonnam Mura",
+          "year": 1988,
+          "language": "ml",
+          "order": 0,
+          "character": "Ali Imran"
+        },
+        {
+          "title": "Vietnam Colony",
+          "year": 1992,
+          "language": "ml",
+          "order": 0,
+          "character": "G Krishnamoorthy"
+        },
+        {
+          "title": "Mr. Fraud",
+          "year": 2014,
+          "language": "ml",
+          "order": 0,
+          "character": "Bhai Ji / John Cliff / Sivaram"
+        },
+        {
+          "title": "Koothara",
+          "year": 2014,
+          "language": "ml",
+          "order": 3,
+          "character": "Seiran Semiramis Aegan Derketoa / Ustaad Saali"
+        },
+        {
+          "title": "Ariyaatha Veethikal",
+          "year": 1984,
+          "language": "ml",
+          "order": 1,
+          "character": ""
+        },
+        {
+          "title": "Aalkkoottathil Thaniye",
+          "year": 1984,
+          "language": "ml",
+          "order": 1,
+          "character": "Anil Kumar"
+        },
+        {
+          "title": "Karimpin Poovinakkare",
+          "year": 1985,
+          "language": "ml",
+          "order": 1,
+          "character": "Bhadran"
+        },
+        {
+          "title": "Kandu Kandarinju",
+          "year": 1985,
+          "language": "ml",
+          "order": 1,
+          "character": "Krishnanunny"
+        },
+        {
+          "title": "Avidathepole Ivideyum",
+          "year": 1985,
+          "language": "ml",
+          "order": 2,
+          "character": "Sukumaran"
+        },
+        {
+          "title": "Visa",
+          "year": 1983,
+          "language": "ml",
+          "order": 1,
+          "character": "Sunny"
+        },
+        {
+          "title": "Adiyozhukkukal",
+          "year": 1984,
+          "language": "ml",
+          "order": 1,
+          "character": "Gopi"
+        },
+        {
+          "title": "Parayanumvayya Parayathirikkanumvayya",
+          "year": 1985,
+          "language": "ml",
+          "order": 8,
+          "character": "Current Hamsa"
+        },
+        {
+          "title": "Enthino Pookunna Pookal",
+          "year": 1982,
+          "language": "ml",
+          "order": 1,
+          "character": "Surendran"
+        },
+        {
+          "title": "Ahimsa",
+          "year": 1981,
+          "language": "ml",
+          "order": 3,
+          "character": "Mohan"
+        },
+        {
+          "title": "Idanilangal",
+          "year": 1985,
+          "language": "ml",
+          "order": 1,
+          "character": ""
+        },
+        {
+          "title": "Athirathram",
+          "year": 1984,
+          "language": "ml",
+          "order": 1,
+          "character": "Prasad"
+        },
+        {
+          "title": "Sesham Kazhchayil",
+          "year": 1983,
+          "language": "ml",
+          "order": 5,
+          "character": "Police Inspector"
+        },
+        {
+          "title": "Oru Mukham Pala Mukham",
+          "year": 1983,
+          "language": "ml",
+          "order": 3,
+          "character": "Sukumaran Thampi"
+        },
+        {
+          "title": "Naanayam",
+          "year": 1983,
+          "language": "ml",
+          "order": 1,
+          "character": "Babu"
+        },
+        {
+          "title": "Pinnilavu",
+          "year": 1983,
+          "language": "ml",
+          "order": 3,
+          "character": "Raghu"
+        },
+        {
+          "title": "Chakravalam Chuvannappol",
+          "year": 1983,
+          "language": "ml",
+          "order": 2,
+          "character": "Vasu"
+        },
+        {
+          "title": "Sindoora Sandhyakku Mounam",
+          "year": 1982,
+          "language": "ml",
+          "order": 4,
+          "character": "Kishore"
+        },
+        {
+          "title": "Oothikachiya Ponnu",
+          "year": 1981,
+          "language": "ml",
+          "order": 2,
+          "character": "Nandan"
+        },
+        {
+          "title": "Mazha Peyyunnu Maddalam Kottunnu",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Shambhu"
+        },
+        {
+          "title": "Vartha",
+          "year": 1986,
+          "language": "ml",
+          "order": 1,
+          "character": "Vasu"
+        },
+        {
+          "title": "Poomukhappadiyil Ninneyum Kaathu",
+          "year": 1986,
+          "language": "ml",
+          "order": 6,
+          "character": "Pauly"
+        },
+        {
+          "title": "Adimakal Udamakal",
+          "year": 1987,
+          "language": "ml",
+          "order": 1,
+          "character": "Mohan Cheriyan"
+        },
+        {
+          "title": "Geetham",
+          "year": 1986,
+          "language": "ml",
+          "order": 9,
+          "character": "Jagadeesh Nair"
+        },
+        {
+          "title": "Sandhyakku Virinja Poovu",
+          "year": 1983,
+          "language": "ml",
+          "order": 4,
+          "character": "Ramu"
+        },
+        {
+          "title": "Padayottam",
+          "year": 1982,
+          "language": "ml",
+          "order": 5,
+          "character": "Kannan"
+        },
+        {
+          "title": "Harikrishnans",
+          "year": 1998,
+          "language": "ml",
+          "order": 1,
+          "character": "Adv. Harikrishnan (Krishnan)"
+        },
+        {
+          "title": "Janakan",
+          "year": 2010,
+          "language": "ml",
+          "order": 1,
+          "character": "Surya Narayanan"
+        },
+        {
+          "title": "Pakal Nakshatrangal",
+          "year": 2008,
+          "language": "ml",
+          "order": 0,
+          "character": "Sidharthan"
+        },
+        {
+          "title": "Ustaad",
+          "year": 1999,
+          "language": "ml",
+          "order": 0,
+          "character": "Parameswaran (Ustaad)"
+        },
+        {
+          "title": "Udayon",
+          "year": 2005,
+          "language": "ml",
+          "order": 0,
+          "character": "Shooranad Pappoyi / Shooranad Kunju"
+        },
+        {
+          "title": "Rock N' Roll",
+          "year": 2007,
+          "language": "ml",
+          "order": 0,
+          "character": "Chandramouli"
+        },
+        {
+          "title": "Hallo",
+          "year": 2007,
+          "language": "ml",
+          "order": 0,
+          "character": "Adv. Sivaraman Nambiar"
+        },
+        {
+          "title": "Hariharan Pilla Happy Aanu",
+          "year": 2003,
+          "language": "ml",
+          "order": 0,
+          "character": "Hariharan Pillai"
+        },
+        {
+          "title": "Kilukkam Kilukilukkam",
+          "year": 2006,
+          "language": "ml",
+          "order": 18,
+          "character": "Joji"
+        },
+        {
+          "title": "Chandrolsavam",
+          "year": 2005,
+          "language": "ml",
+          "order": 0,
+          "character": "Chirakkal Shreehari"
+        },
+        {
+          "title": "Rasathanthram",
+          "year": 2006,
+          "language": "ml",
+          "order": 0,
+          "character": "Premachndran"
+        },
+        {
+          "title": "Vismayathumbathu",
+          "year": 2004,
+          "language": "ml",
+          "order": 0,
+          "character": "Sreekumar"
+        },
+        {
+          "title": "Photographer",
+          "year": 2006,
+          "language": "ml",
+          "order": 0,
+          "character": "Dijo"
+        },
+        {
+          "title": "Gopura Vasalile",
+          "year": 1991,
+          "language": "ta",
+          "order": 7,
+          "character": "Self -  Accordionist"
+        },
+        {
+          "title": "Natturajavu",
+          "year": 2004,
+          "language": "ml",
+          "order": 0,
+          "character": "Pulikkattil Charlie"
+        },
+        {
+          "title": "Vamanapuram Bus Route",
+          "year": 2004,
+          "language": "ml",
+          "order": 0,
+          "character": "Lever Johny"
+        },
+        {
+          "title": "Love",
+          "year": 2004,
+          "language": "kn",
+          "order": 2,
+          "character": "Mohan Nair"
+        },
+        {
+          "title": "Onnaman",
+          "year": 2002,
+          "language": "ml",
+          "order": 0,
+          "character": "Ravisankar"
+        },
+        {
+          "title": "Kilichundan Mambazham",
+          "year": 2003,
+          "language": "ml",
+          "order": 0,
+          "character": "Abdul Khader"
+        },
+        {
+          "title": "Balettan",
+          "year": 2003,
+          "language": "ml",
+          "order": 0,
+          "character": "Athaniparambil Balachandran Menon (Balettan)"
+        },
+        {
+          "title": "Thandavam",
+          "year": 2002,
+          "language": "ml",
+          "order": 0,
+          "character": "Kasinathan"
+        },
+        {
+          "title": "Mr. Brahmachari",
+          "year": 2003,
+          "language": "ml",
+          "order": 0,
+          "character": "Ananthan Thampi"
+        },
+        {
+          "title": "Chathurangam",
+          "year": 2002,
+          "language": "ml",
+          "order": 0,
+          "character": "Attipraickal Jimmy Jacob"
+        },
+        {
+          "title": "Summer in Bethlehem",
+          "year": 1998,
+          "language": "ml",
+          "order": 14,
+          "character": "Niranjan (Guest Role)"
+        },
+        {
+          "title": "Kakkakuyil",
+          "year": 2001,
+          "language": "ml",
+          "order": 0,
+          "character": "Sivaraman"
+        },
+        {
+          "title": "Unnathangalil",
+          "year": 2001,
+          "language": "ml",
+          "order": 9,
+          "character": "Rakshakan"
+        },
+        {
+          "title": "Praja",
+          "year": 2001,
+          "language": "ml",
+          "order": 0,
+          "character": "Zakkir Ali Hussain"
+        },
+        {
+          "title": "Raktha Sakshikal Zindabad",
+          "year": 1998,
+          "language": "ml",
+          "order": 0,
+          "character": "Siva Subrahmanya Iyyar"
+        },
+        {
+          "title": "Kanmadam",
+          "year": 1998,
+          "language": "ml",
+          "order": 0,
+          "character": "Vishwanathan"
+        },
+        {
+          "title": "Varnapakittu",
+          "year": 1997,
+          "language": "ml",
+          "order": 0,
+          "character": "Sunny Palamatom"
+        },
+        {
+          "title": "Life Is Beautiful",
+          "year": 2000,
+          "language": "ml",
+          "order": 0,
+          "character": "Vinayachandran"
+        },
+        {
+          "title": "Ayal Kadha Ezhuthukayanu",
+          "year": 1998,
+          "language": "ml",
+          "order": 0,
+          "character": "Vidyasagar (Sagar Kottappuram)"
+        },
+        {
+          "title": "Achaneyanenikkishtam",
+          "year": 2001,
+          "language": "ml",
+          "order": 4,
+          "character": "Mahadevan"
+        },
+        {
+          "title": "Sradha",
+          "year": 2000,
+          "language": "ml",
+          "order": 0,
+          "character": "Ganga Prasad IPS"
+        },
+        {
+          "title": "Wanted",
+          "year": 2004,
+          "language": "ml",
+          "order": 4,
+          "character": "Narayana Swamy"
+        },
+        {
+          "title": "Guru",
+          "year": 1997,
+          "language": "ml",
+          "order": 0,
+          "character": "Raghuraman"
+        },
+        {
+          "title": "Chandralekha",
+          "year": 1997,
+          "language": "ml",
+          "order": 0,
+          "character": "Appukuttan Nair"
+        },
+        {
+          "title": "The Prince",
+          "year": 1996,
+          "language": "ml",
+          "order": 0,
+          "character": "Jeeva"
+        },
+        {
+          "title": "Agnidevan",
+          "year": 1995,
+          "language": "ml",
+          "order": 0,
+          "character": "Aniyankuttan (Ravi Varma)"
+        },
+        {
+          "title": "Hello My Dear Wrong Number",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Venugopal"
+        },
+        {
+          "title": "Maya Mayooram",
+          "year": 1993,
+          "language": "ml",
+          "order": 0,
+          "character": "Narendran (Appu) and Krishnan Unni (Unni)"
+        },
+        {
+          "title": "Gandeevam",
+          "year": 1994,
+          "language": "te",
+          "order": 10,
+          "character": "Boat Man (Cameo)"
+        },
+        {
+          "title": "Minnaram",
+          "year": 1994,
+          "language": "ml",
+          "order": 0,
+          "character": "Bobby"
+        },
+        {
+          "title": "Thacholi Varghese Chekavar",
+          "year": 1995,
+          "language": "ml",
+          "order": 0,
+          "character": "Thacholi Varghese Chekavar"
+        },
+        {
+          "title": "Maanthrikam",
+          "year": 1995,
+          "language": "ml",
+          "order": 0,
+          "character": "Maj. Stephen Ronald (Alby)"
+        },
+        {
+          "title": "Pakshe",
+          "year": 1994,
+          "language": "ml",
+          "order": 0,
+          "character": "Balachandra Menon"
+        },
+        {
+          "title": "Butterflies",
+          "year": 1993,
+          "language": "ml",
+          "order": 0,
+          "character": "Prince Menon"
+        },
+        {
+          "title": "Rajashilpi",
+          "year": 1992,
+          "language": "ml",
+          "order": 0,
+          "character": "Shambu"
+        },
+        {
+          "title": "Kamaladalam",
+          "year": 1992,
+          "language": "ml",
+          "order": 0,
+          "character": "Nandagopal"
+        },
+        {
+          "title": "Vishnulokam",
+          "year": 1991,
+          "language": "ml",
+          "order": 0,
+          "character": "Vishnu"
+        },
+        {
+          "title": "Soorya Gayathri",
+          "year": 1992,
+          "language": "ml",
+          "order": 0,
+          "character": "Dr. Balasubrahmaniam"
+        },
+        {
+          "title": "Nadodi",
+          "year": 1992,
+          "language": "ml",
+          "order": 0,
+          "character": "Sachidanandan / Balakrishnan Bhagavathar"
+        },
+        {
+          "title": "Midhunam",
+          "year": 1993,
+          "language": "ml",
+          "order": 0,
+          "character": "Sethumadhavan"
+        },
+        {
+          "title": "Kalippattam",
+          "year": 1993,
+          "language": "ml",
+          "order": 0,
+          "character": "Venu"
+        },
+        {
+          "title": "Adwaytham",
+          "year": 1991,
+          "language": "ml",
+          "order": 0,
+          "character": "Shivaprasad"
+        },
+        {
+          "title": "Sadayam",
+          "year": 1992,
+          "language": "ml",
+          "order": 0,
+          "character": "Sathyanathan"
+        },
+        {
+          "title": "Chenkol",
+          "year": 1993,
+          "language": "ml",
+          "order": 0,
+          "character": "Sethu Madhavan"
+        },
+        {
+          "title": "Dhanam",
+          "year": 1991,
+          "language": "ml",
+          "order": 0,
+          "character": "Sivasankaran Nair"
+        },
+        {
+          "title": "Ulladakkam",
+          "year": 1991,
+          "language": "ml",
+          "order": 0,
+          "character": "Dr. Sunny"
+        },
+        {
+          "title": "Thazhvaram",
+          "year": 1990,
+          "language": "ml",
+          "order": 0,
+          "character": "Balan"
+        },
+        {
+          "title": "Kizhakkunarum Pakshi",
+          "year": 1991,
+          "language": "ml",
+          "order": 0,
+          "character": "Ananthu"
+        },
+        {
+          "title": "Abhimanyu",
+          "year": 1991,
+          "language": "ml",
+          "order": 0,
+          "character": "Harikrishnan"
+        },
+        {
+          "title": "Appu",
+          "year": 1990,
+          "language": "ml",
+          "order": 0,
+          "character": "Appukuttan"
+        },
+        {
+          "title": "Mukham",
+          "year": 1990,
+          "language": "ml",
+          "order": 0,
+          "character": "Hariprasad"
+        },
+        {
+          "title": "Arhatha",
+          "year": 1990,
+          "language": "ml",
+          "order": 0,
+          "character": "Devaraj"
+        },
+        {
+          "title": "Aye Auto",
+          "year": 1990,
+          "language": "ml",
+          "order": 0,
+          "character": "Sudhi"
+        },
+        {
+          "title": "Lal Salam",
+          "year": 1990,
+          "language": "ml",
+          "order": 0,
+          "character": "Netturan"
+        },
+        {
+          "title": "Naaduvazhikal",
+          "year": 1989,
+          "language": "ml",
+          "order": 0,
+          "character": "Arjun"
+        },
+        {
+          "title": "Adhipan",
+          "year": 1989,
+          "language": "ml",
+          "order": 0,
+          "character": "Advt. Shyam Prakash"
+        },
+        {
+          "title": "Season",
+          "year": 1989,
+          "language": "ml",
+          "order": 0,
+          "character": "Jeevan / Uncle"
+        },
+        {
+          "title": "Varavelpu",
+          "year": 1989,
+          "language": "ml",
+          "order": 0,
+          "character": "Murali"
+        },
+        {
+          "title": "Douthyam",
+          "year": 1989,
+          "language": "ml",
+          "order": 0,
+          "character": "Capt. Roy Jacob Thomas"
+        },
+        {
+          "title": "Peruvannapurathe Visheshangal",
+          "year": 1989,
+          "language": "ml",
+          "order": 18,
+          "character": "Achu"
+        },
+        {
+          "title": "Vellanakalude Naadu",
+          "year": 1988,
+          "language": "ml",
+          "order": 0,
+          "character": "C. Pavithran Nair"
+        },
+        {
+          "title": "Vazhiyorakazchakal",
+          "year": 1987,
+          "language": "ml",
+          "order": 0,
+          "character": "Raghavan / Antony Issac"
+        },
+        {
+          "title": "Anuragi",
+          "year": 1988,
+          "language": "ml",
+          "order": 0,
+          "character": "Shamu"
+        },
+        {
+          "title": "Aryan",
+          "year": 1988,
+          "language": "ml",
+          "order": 0,
+          "character": "Devanarayanan Namboothiri/Devan"
+        },
+        {
+          "title": "Mukunthetta Sumitra Vilikkunnu",
+          "year": 1988,
+          "language": "ml",
+          "order": 0,
+          "character": "Mukundan K. Kartha"
+        },
+        {
+          "title": "Sarvakalashala",
+          "year": 1987,
+          "language": "ml",
+          "order": 0,
+          "character": "Lal"
+        },
+        {
+          "title": "Pattanapravesham",
+          "year": 1988,
+          "language": "ml",
+          "order": 0,
+          "character": "Ramdas / Dasan"
+        },
+        {
+          "title": "Doore Doore Oru Koodu Koottam",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Diwakaran"
+        },
+        {
+          "title": "Amrutham Gamaya",
+          "year": 1987,
+          "language": "ml",
+          "order": 0,
+          "character": "Dr. P. K. Haridas"
+        },
+        {
+          "title": "Sanmanassullavarkku Samadhanam",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Gopalakrishna Panikkar"
+        },
+        {
+          "title": "Iniyum Kurukshetrum",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Suresh Babu"
+        },
+        {
+          "title": "Orkkapurathu",
+          "year": 1988,
+          "language": "ml",
+          "order": 0,
+          "character": "Freddy"
+        },
+        {
+          "title": "Ente Entethu Mathram",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Mr. Menon"
+        },
+        {
+          "title": "Ninnishtam Ennishtam",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Srikuttan / Sriettan"
+        },
+        {
+          "title": "Cheppu",
+          "year": 1987,
+          "language": "ml",
+          "order": 0,
+          "character": "Ramachandran"
+        },
+        {
+          "title": "Bhoomiyile Rajakkanmar",
+          "year": 1987,
+          "language": "ml",
+          "order": 0,
+          "character": "Mahendra Varma"
+        },
+        {
+          "title": "January Oru Orma",
+          "year": 1987,
+          "language": "ml",
+          "order": 0,
+          "character": "Raju"
+        },
+        {
+          "title": "Sukhamo Devi",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Sunny"
+        },
+        {
+          "title": "Ivide Ellavarkkum Sukham",
+          "year": 1987,
+          "language": "ml",
+          "order": 0,
+          "character": "Appu"
+        },
+        {
+          "title": "Revathikkoru Pavakkutty",
+          "year": 1986,
+          "language": "ml",
+          "order": 1,
+          "character": "Dr. P. Madhavankutty"
+        },
+        {
+          "title": "Manasilloru Manimuthu",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "title": "Pappan Priyappetta Pappan",
+          "year": 1986,
+          "language": "ml",
+          "order": 1,
+          "character": "Inspector Devodas"
+        },
+        {
+          "title": "Mizhineerppoovukal",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Richard"
+        },
+        {
+          "title": "Panchagni",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Rashid"
+        },
+        {
+          "title": "Rajavinte Makan",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Vincent Gomes"
+        },
+        {
+          "title": "Kunjattakilikal",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Balakrishnan"
+        },
+        {
+          "title": "Yuvajanotsavam",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Jayan"
+        },
+        {
+          "title": "Deshadanakkili Karayarilla",
+          "year": 1986,
+          "language": "ml",
+          "order": 2,
+          "character": "Harisankar"
+        },
+        {
+          "title": "Abhayam Thedi",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Appu"
+        },
+        {
+          "title": "Onnu Muthal Poojyam Vare",
+          "year": 1986,
+          "language": "ml",
+          "order": 2,
+          "character": "Telephone Uncle"
+        },
+        {
+          "title": "T. P. Balagopalan M.A.",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Balagopalan"
+        },
+        {
+          "title": "Onnanam Kunnil Oradi Kunnil",
+          "year": 1985,
+          "language": "ml",
+          "order": 0,
+          "character": "Nithin"
+        },
+        {
+          "title": "Pathamudayam",
+          "year": 1985,
+          "language": "ml",
+          "order": 0,
+          "character": "Jayamohan"
+        },
+        {
+          "title": "Kaliyil Alpam Karyam",
+          "year": 1984,
+          "language": "ml",
+          "order": 0,
+          "character": "Vinayan"
+        },
+        {
+          "title": "Adhyayam Onnu Muthal",
+          "year": 1985,
+          "language": "ml",
+          "order": 0,
+          "character": "Vishnu Thomas"
+        },
+        {
+          "title": "Aram + Aram = Kinnaram",
+          "year": 1985,
+          "language": "ml",
+          "order": 0,
+          "character": "Narayanankutty"
+        },
+        {
+          "title": "Swanthamevide Bandhamevide",
+          "year": 1984,
+          "language": "ml",
+          "order": 0,
+          "character": "Rajendran"
+        },
+        {
+          "title": "Vasantha Sena",
+          "year": 1985,
+          "language": "ml",
+          "order": 7,
+          "character": "Devan"
+        },
+        {
+          "title": "Koodum Thedi",
+          "year": 1985,
+          "language": "ml",
+          "order": 0,
+          "character": "Peter"
+        },
+        {
+          "title": "Poochakkoru Mookkuthi",
+          "year": 1984,
+          "language": "ml",
+          "order": 0,
+          "character": "Gopalakrishnan"
+        },
+        {
+          "title": "Ivide Thudangunnu",
+          "year": 1984,
+          "language": "ml",
+          "order": 0,
+          "character": "Krishnakumar"
+        },
+        {
+          "title": "Azhiyatha Bandhangal",
+          "year": 1985,
+          "language": "ml",
+          "order": 0,
+          "character": "Balakrishnan"
+        },
+        {
+          "title": "Appunni",
+          "year": 1984,
+          "language": "ml",
+          "order": 1,
+          "character": "Menon Mash"
+        },
+        {
+          "title": "Kelkatha Sabdam",
+          "year": 1982,
+          "language": "ml",
+          "order": 1,
+          "character": "Babu"
+        },
+        {
+          "title": "Ente Mamattukkuttiyammakku",
+          "year": 1983,
+          "language": "ml",
+          "order": 2,
+          "character": "Alex"
+        },
+        {
+          "title": "Manjil Virinja Pookkal",
+          "year": 1980,
+          "language": "ml",
+          "order": 2,
+          "character": "Narendran"
+        },
+        {
+          "title": "Ente Mohangal Poovaninju",
+          "year": 1982,
+          "language": "ml",
+          "order": 2,
+          "character": "Vinu"
+        },
+        {
+          "title": "Kurukkante Kalyanam",
+          "year": 1982,
+          "language": "ml",
+          "order": 8,
+          "character": "Sainaba's Husband"
+        },
+        {
+          "title": "Kattathe Kilikkoodu",
+          "year": 1983,
+          "language": "ml",
+          "order": 0,
+          "character": "Unni Krishnan"
+        },
+        {
+          "title": "Pathonpatham Noottandu",
+          "year": 2022,
+          "language": "ml",
+          "order": 42,
+          "character": "Self - Narrator (voice)"
+        },
+        {
+          "title": "Sreekrishna Parunthu",
+          "year": 1984,
+          "language": "ml",
+          "order": 0,
+          "character": "Kumaran Thampi"
+        },
+        {
+          "title": "Peruchazhi",
+          "year": 2014,
+          "language": "ml",
+          "order": 0,
+          "character": "Jagannathan"
+        },
+        {
+          "title": "Kariyilakkattu Pole",
+          "year": 1986,
+          "language": "ml",
+          "order": 1,
+          "character": "Inspector Achuthankutty"
+        },
+        {
+          "title": "Kannappa",
+          "year": 2025,
+          "language": "te",
+          "order": 4,
+          "character": "Kirata"
+        },
+        {
+          "title": "Nadodikkattu",
+          "year": 1987,
+          "language": "ml",
+          "order": 0,
+          "character": "Dasan"
+        },
+        {
+          "title": "Jeevante Jeevan",
+          "year": 1985,
+          "language": "ml",
+          "order": 0,
+          "character": "Jayan"
+        },
+        {
+          "title": "Kaveri",
+          "year": 1986,
+          "language": "ml",
+          "order": 1,
+          "character": "Balachandran Nair"
+        },
+        {
+          "title": "Malaikottai Vaaliban",
+          "year": 2024,
+          "language": "ml",
+          "order": 0,
+          "character": "Malaikottai Vaaliban"
+        },
+        {
+          "title": "Flash",
+          "year": 2007,
+          "language": "ml",
+          "order": 0,
+          "character": "Dr. Mithun Madhavan"
+        },
+        {
+          "title": "Bhagavan",
+          "year": 2009,
+          "language": "ml",
+          "order": 0,
+          "character": "Dr. Balagopal"
+        },
+        {
+          "title": "College Kumaran",
+          "year": 2008,
+          "language": "ml",
+          "order": 0,
+          "character": "Canteen Kumaran"
+        },
+        {
+          "title": "Ennum Eppozhum",
+          "year": 2015,
+          "language": "ml",
+          "order": 0,
+          "character": "Vineeth N Pillai"
+        },
+        {
+          "title": "Rasam",
+          "year": 2015,
+          "language": "ml",
+          "order": 3,
+          "character": "Himself"
+        },
+        {
+          "title": "Loham",
+          "year": 2015,
+          "language": "ml",
+          "order": 0,
+          "character": "Raju / Rajeev Sathyamoorthy"
+        },
+        {
+          "title": "Lailaa O Lailaa",
+          "year": 2015,
+          "language": "ml",
+          "order": 0,
+          "character": "Jayamohan (Agent X)"
+        },
+        {
+          "title": "Paradesi",
+          "year": 2007,
+          "language": "ml",
+          "order": 0,
+          "character": "Valiyakath Moosa"
+        },
+        {
+          "title": "Iniyenkilum",
+          "year": 1983,
+          "language": "ml",
+          "order": 0,
+          "character": "Ravi"
+        },
+        {
+          "title": "Pulimurugan",
+          "year": 2016,
+          "language": "ml",
+          "order": 0,
+          "character": "'Puli' Murugan"
+        },
+        {
+          "title": "Aattakalasham",
+          "year": 1983,
+          "language": "ml",
+          "order": 1,
+          "character": "Babu"
+        },
+        {
+          "title": "Unnikale Oru Kadha Parayam",
+          "year": 1987,
+          "language": "ml",
+          "order": 0,
+          "character": "Eby Abraham"
+        },
+        {
+          "title": "Ayitham",
+          "year": 1988,
+          "language": "ml",
+          "order": 0,
+          "character": "Shankaran"
+        },
+        {
+          "title": "Olympian Anthony Adam",
+          "year": 1999,
+          "language": "ml",
+          "order": 0,
+          "character": "SP Chakkamoottil Antony Varghese IPS (Olympian Anthony Adam)"
+        },
+        {
+          "title": "Thudarum",
+          "year": 2025,
+          "language": "ml",
+          "order": 0,
+          "character": "Shanmughan"
+        },
+        {
+          "title": "Sobharaj",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Shobharaj/Dharmaraj"
+        },
+        {
+          "title": "Lal Americayil",
+          "year": 1989,
+          "language": "ml",
+          "order": 0,
+          "character": "Vinod"
+        },
+        {
+          "title": "Jailer",
+          "year": 2023,
+          "language": "ta",
+          "order": 12,
+          "character": "Mathew"
+        },
+        {
+          "title": "Kanal",
+          "year": 2015,
+          "language": "ml",
+          "order": 0,
+          "character": "John David"
+        },
+        {
+          "title": "Pop Carn",
+          "year": 2003,
+          "language": "ta",
+          "order": 0,
+          "character": "Vikramaditya"
+        },
+        {
+          "title": "Unaru",
+          "year": 1984,
+          "language": "ml",
+          "order": 0,
+          "character": "Ramu"
+        },
+        {
+          "title": "Uyarangalil",
+          "year": 1984,
+          "language": "ml",
+          "order": 0,
+          "character": "P.K. Jayarajan"
+        },
+        {
+          "title": "Onnanu Nammal",
+          "year": 1984,
+          "language": "ml",
+          "order": 2,
+          "character": "'Nandu' Nanda Kumar"
+        },
+        {
+          "title": "Adiverukal",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Balakrishnan"
+        },
+        {
+          "title": "Aduthaduthu",
+          "year": 1984,
+          "language": "ml",
+          "order": 9,
+          "character": "Vishnu Mohan"
+        },
+        {
+          "title": "Aamayum Muyalum",
+          "year": 2014,
+          "language": "ml",
+          "order": 16,
+          "character": "Narrator (voice)"
+        },
+        {
+          "title": "Kerala Varma Pazhassi Raja",
+          "year": 2009,
+          "language": "ml",
+          "order": 20,
+          "character": "Narrator"
+        },
+        {
+          "title": "Picket 43",
+          "year": 2015,
+          "language": "ml",
+          "order": 11,
+          "character": "Narrator"
+        },
+        {
+          "title": "Twenty 20",
+          "year": 2008,
+          "language": "ml",
+          "order": 0,
+          "character": "Devaraja Prathapa Varma"
+        },
+        {
+          "title": "Oppam",
+          "year": 2016,
+          "language": "ml",
+          "order": 0,
+          "character": "Jayaraman"
+        },
+        {
+          "title": "Janatha Garage",
+          "year": 2016,
+          "language": "te",
+          "order": 1,
+          "character": "Satyam"
+        },
+        {
+          "title": "Aakasha Gopuram",
+          "year": 2008,
+          "language": "ml",
+          "order": 0,
+          "character": "Albert Samson"
+        },
+        {
+          "title": "Mythri",
+          "year": 2015,
+          "language": "kn",
+          "order": 0,
+          "character": "Mahadev Godke"
+        },
+        {
+          "title": "Ram Gopal Varma Ki Aag",
+          "year": 2007,
+          "language": "hi",
+          "order": 2,
+          "character": "Inspector Narsimha"
+        },
+        {
+          "title": "Kurukshetra",
+          "year": 2008,
+          "language": "ml",
+          "order": 0,
+          "character": "Colonel Mahadevan"
+        },
+        {
+          "title": "Angel John",
+          "year": 2009,
+          "language": "ml",
+          "order": 1,
+          "character": "Angel John"
+        },
+        {
+          "title": "Manamantha",
+          "year": 2016,
+          "language": "te",
+          "order": 0,
+          "character": "Sai Ram"
+        },
+        {
+          "title": "Mizhikal Sakshi",
+          "year": 2008,
+          "language": "ml",
+          "order": 1,
+          "character": "Syed Ahmed"
+        },
+        {
+          "title": "Halla Bol",
+          "year": 2008,
+          "language": "hi",
+          "order": 16,
+          "character": "Himself (uncredited)"
+        },
+        {
+          "title": "Wilson Periera",
+          "year": 2010,
+          "language": "en",
+          "order": 0,
+          "character": "All Characters  (Voice)"
+        },
+        {
+          "title": "Hridayapoorvam",
+          "year": 2025,
+          "language": "ml",
+          "order": 0,
+          "character": "Sandeep Balakrishnan"
+        },
+        {
+          "title": "Munthirivallikal Thalirkkumbol",
+          "year": 2017,
+          "language": "ml",
+          "order": 0,
+          "character": "Ulahannan"
+        },
+        {
+          "title": "Namukku Parkkan",
+          "year": 2012,
+          "language": "ml",
+          "order": 8,
+          "character": "Narrator (voice)"
+        },
+        {
+          "title": "1971: Beyond Borders",
+          "year": 2017,
+          "language": "ml",
+          "order": 0,
+          "character": "Major Mahadevan / Colonel Sahadevan"
+        },
+        {
+          "title": "Sree Ayyappanum Vavarum",
+          "year": 1982,
+          "language": "ml",
+          "order": 4,
+          "character": "Army Commander"
+        },
+        {
+          "title": "Thiranottam",
+          "year": 1978,
+          "language": "ml",
+          "order": 0,
+          "character": "Kuttappan"
+        },
+        {
+          "title": "Sanchari",
+          "year": 1981,
+          "language": "ml",
+          "order": 3,
+          "character": "Dr. Shekhar"
+        },
+        {
+          "title": "Padayani",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Rameshan"
+        },
+        {
+          "title": "C/O Saira Banu",
+          "year": 2017,
+          "language": "ml",
+          "order": 18,
+          "character": "Peter George (Voice)"
+        },
+        {
+          "title": "Oru Kochu Swapnam",
+          "year": 1984,
+          "language": "ml",
+          "order": 1,
+          "character": ""
+        },
+        {
+          "title": "Dhanya",
+          "year": 1981,
+          "language": "ml",
+          "order": 2,
+          "character": ""
+        },
+        {
+          "title": "Dhruvasangamam",
+          "year": 1981,
+          "language": "ml",
+          "order": 3,
+          "character": "Shankarankutty"
+        },
+        {
+          "title": "Thakilu Kottampuram",
+          "year": 1981,
+          "language": "ml",
+          "order": 2,
+          "character": "Paul"
+        },
+        {
+          "title": "Changatham",
+          "year": 1983,
+          "language": "ml",
+          "order": 2,
+          "character": "S T Daniel"
+        },
+        {
+          "title": "Villain",
+          "year": 2017,
+          "language": "ml",
+          "order": 0,
+          "character": "Mathew Manjooran"
+        },
+        {
+          "title": "Guruji, Oru Vakku",
+          "year": 1985,
+          "language": "ml",
+          "order": 2,
+          "character": "Unni"
+        },
+        {
+          "title": "Tiyaan",
+          "year": 2017,
+          "language": "ml",
+          "order": 14,
+          "character": "The Voice of Time (voice)"
+        },
+        {
+          "title": "Odiyan",
+          "year": 2018,
+          "language": "ml",
+          "order": 0,
+          "character": "'Odiyan' Manikyan"
+        },
+        {
+          "title": "Velipadinte Pusthakam",
+          "year": 2017,
+          "language": "ml",
+          "order": 0,
+          "character": "Prof. Michael Idikkula"
+        },
+        {
+          "title": "Reflections",
+          "year": 2005,
+          "language": "ml",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "title": "Kadathanadan Ambadi",
+          "year": 1990,
+          "language": "ml",
+          "order": 1,
+          "character": "Kadathanadan Ambadi"
+        },
+        {
+          "title": "Aham",
+          "year": 1992,
+          "language": "ml",
+          "order": 0,
+          "character": "Sidharthan"
+        },
+        {
+          "title": "Kayamkulam Kochunni",
+          "year": 2018,
+          "language": "ml",
+          "order": 1,
+          "character": "Ithikkara Pakki"
+        },
+        {
+          "title": "Nieraali",
+          "year": 2018,
+          "language": "ml",
+          "order": 0,
+          "character": "Sunny George"
+        },
+        {
+          "title": "Aadhi",
+          "year": 2018,
+          "language": "ml",
+          "order": 12,
+          "character": "Himself"
+        },
+        {
+          "title": "Enikkum oru Divasam",
+          "year": 1982,
+          "language": "ml",
+          "order": 0,
+          "character": "Babu"
+        },
+        {
+          "title": "Nokkethadhoorathu Kannum Nattu",
+          "year": 1984,
+          "language": "ml",
+          "order": 2,
+          "character": "Sreekumar"
+        },
+        {
+          "title": "Kaappaan",
+          "year": 2019,
+          "language": "ta",
+          "order": 1,
+          "character": "Chandrakanth Varma"
+        },
+        {
+          "title": "Asthram",
+          "year": 1983,
+          "language": "ml",
+          "order": 2,
+          "character": "Das"
+        },
+        {
+          "title": "Drama",
+          "year": 2018,
+          "language": "ml",
+          "order": 0,
+          "character": "Rajagopal"
+        },
+        {
+          "title": "Lucifer",
+          "year": 2019,
+          "language": "ml",
+          "order": 0,
+          "character": "Stephen Nedumpally / Khureshi-Ab'raam"
+        },
+        {
+          "title": "Akkare",
+          "year": 1984,
+          "language": "ml",
+          "order": 3,
+          "character": "Sudhan"
+        },
+        {
+          "title": "Madrasile Mon",
+          "year": 1982,
+          "language": "ml",
+          "order": 2,
+          "character": ""
+        },
+        {
+          "title": "Thenum Vayambum",
+          "year": 1981,
+          "language": "ml",
+          "order": 3,
+          "character": "Varma"
+        },
+        {
+          "title": "Attimari",
+          "year": 1981,
+          "language": "ml",
+          "order": 5,
+          "character": "Shan"
+        },
+        {
+          "title": "Kaaliya Mardhanam",
+          "year": 1982,
+          "language": "ml",
+          "order": 2,
+          "character": "Johnny"
+        },
+        {
+          "title": "Njan Onnu Parayatte",
+          "year": 1982,
+          "language": "ml",
+          "order": 3,
+          "character": "Shekharankutty"
+        },
+        {
+          "title": "Aa Divasam",
+          "year": 1982,
+          "language": "ml",
+          "order": 2,
+          "character": ""
+        },
+        {
+          "title": "Aakrosam",
+          "year": 1982,
+          "language": "ml",
+          "order": 3,
+          "character": "Mohanachandran"
+        },
+        {
+          "title": "Football",
+          "year": 1982,
+          "language": "ml",
+          "order": 3,
+          "character": "Balakrishnan"
+        },
+        {
+          "title": "Kolakkomaban",
+          "year": 1983,
+          "language": "ml",
+          "order": 0,
+          "character": "Gopi"
+        },
+        {
+          "title": "Himavahini",
+          "year": 1983,
+          "language": "ml",
+          "order": 1,
+          "character": "Paappi"
+        },
+        {
+          "title": "Guru Dakshina",
+          "year": 1983,
+          "language": "ml",
+          "order": 2,
+          "character": "Minister Prabhakaran"
+        },
+        {
+          "title": "Ente Katha",
+          "year": 1983,
+          "language": "ml",
+          "order": 2,
+          "character": "Ramesh"
+        },
+        {
+          "title": "Kuyiline Thedi",
+          "year": 1983,
+          "language": "ml",
+          "order": 2,
+          "character": "Thampurankutty"
+        },
+        {
+          "title": "Bhookambam",
+          "year": 1983,
+          "language": "ml",
+          "order": 5,
+          "character": "Raghu"
+        },
+        {
+          "title": "Hello Madras Girl",
+          "year": 1983,
+          "language": "ml",
+          "order": 2,
+          "character": "Lal"
+        },
+        {
+          "title": "Naseema",
+          "year": 1983,
+          "language": "ml",
+          "order": 3,
+          "character": "Saithali"
+        },
+        {
+          "title": "Engane Nee Marakkum",
+          "year": 1983,
+          "language": "ml",
+          "order": 1,
+          "character": "Shambu"
+        },
+        {
+          "title": "Thavalam",
+          "year": 1983,
+          "language": "ml",
+          "order": 1,
+          "character": ""
+        },
+        {
+          "title": "Marakkillorikkalum",
+          "year": 1983,
+          "language": "ml",
+          "order": 6,
+          "character": "Murali"
+        },
+        {
+          "title": "Arabikkadal",
+          "year": 1983,
+          "language": "ml",
+          "order": 2,
+          "character": ""
+        },
+        {
+          "title": "Aadhipathyam",
+          "year": 1983,
+          "language": "ml",
+          "order": 5,
+          "character": "Mohan"
+        },
+        {
+          "title": "Vanitha Police",
+          "year": 1984,
+          "language": "ml",
+          "order": 3,
+          "character": ""
+        },
+        {
+          "title": "Paavam Poornima",
+          "year": 1984,
+          "language": "ml",
+          "order": 2,
+          "character": ""
+        },
+        {
+          "title": "Lakshmana Rekha",
+          "year": 1984,
+          "language": "ml",
+          "order": 1,
+          "character": "Sudhakaran Nair"
+        },
+        {
+          "title": "Manasariyathe",
+          "year": 1984,
+          "language": "ml",
+          "order": 2,
+          "character": "Mammootty"
+        },
+        {
+          "title": "Kurishuyudham",
+          "year": 1984,
+          "language": "ml",
+          "order": 3,
+          "character": "Johnny"
+        },
+        {
+          "title": "Vetta",
+          "year": 1984,
+          "language": "ml",
+          "order": 0,
+          "character": "Balan"
+        },
+        {
+          "title": "Thirakal",
+          "year": 1984,
+          "language": "ml",
+          "order": 0,
+          "character": "James George"
+        },
+        {
+          "title": "Kilikkonchel",
+          "year": 1984,
+          "language": "ml",
+          "order": 0,
+          "character": "Ratheesh"
+        },
+        {
+          "title": "Itha Innu Muthal",
+          "year": 1984,
+          "language": "ml",
+          "order": 13,
+          "character": "Mohanlal"
+        },
+        {
+          "title": "Naayakan",
+          "year": 1985,
+          "language": "ml",
+          "order": 0,
+          "character": "Krishnadas"
+        },
+        {
+          "title": "Omanikkan Ormavaikkan",
+          "year": 1985,
+          "language": "ml",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "title": "Njan Piranna Nattil",
+          "year": 1985,
+          "language": "ml",
+          "order": 0,
+          "character": "Inspector Rajasekharan"
+        },
+        {
+          "title": "Mulamoottil Adima",
+          "year": 1985,
+          "language": "ml",
+          "order": 0,
+          "character": "Adima Kannu / Mulamoottil Adima"
+        },
+        {
+          "title": "Angadikkappurathu",
+          "year": 1985,
+          "language": "ml",
+          "order": 1,
+          "character": "Babu"
+        },
+        {
+          "title": "Ittymaani: Made In China",
+          "year": 2019,
+          "language": "ml",
+          "order": 0,
+          "character": "Ittimaani"
+        },
+        {
+          "title": "Marakkar: Lion of the Arabian Sea",
+          "year": 2021,
+          "language": "ml",
+          "order": 0,
+          "character": "Kunjali Marakkar IV"
+        },
+        {
+          "title": "Barroz: Guardian of Treasures",
+          "year": 2024,
+          "language": "ml",
+          "order": 0,
+          "character": "Barroz"
+        },
+        {
+          "title": "Big Brother",
+          "year": 2020,
+          "language": "ml",
+          "order": 0,
+          "character": "Sachidanandhan"
+        },
+        {
+          "title": "L2: Empuraan",
+          "year": 2025,
+          "language": "ml",
+          "order": 0,
+          "character": "Stephen Nedumpally / Khureshi-Ab'raam"
+        },
+        {
+          "title": "Indrajaalam",
+          "year": 1990,
+          "language": "ml",
+          "order": 0,
+          "character": "Kannan Nair"
+        },
+        {
+          "title": "Drishyam 2",
+          "year": 2021,
+          "language": "ml",
+          "order": 0,
+          "character": "Georgekutty"
+        },
+        {
+          "title": "Aaraattu",
+          "year": 2022,
+          "language": "ml",
+          "order": 0,
+          "character": "Neyyattinkara Gopan / Suryachandra Lal (Fake) / Agent X"
+        },
+        {
+          "title": "Padamudra",
+          "year": 1988,
+          "language": "ml",
+          "order": 0,
+          "character": "Soap Kuttappan and Maathu Pandaaram (Dual roles)"
+        },
+        {
+          "title": "Oppam Oppathinoppam",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "title": "Rangam",
+          "year": 1985,
+          "language": "ml",
+          "order": 2,
+          "character": "Appunni"
+        },
+        {
+          "title": "Bro Daddy",
+          "year": 2022,
+          "language": "ml",
+          "order": 0,
+          "character": "John Kattadi"
+        },
+        {
+          "title": "Drishyam 3",
+          "year": 2026,
+          "language": "ml",
+          "order": 0,
+          "character": "Georgekutty"
+        },
+        {
+          "title": "12th Man",
+          "year": 2022,
+          "language": "ml",
+          "order": 0,
+          "character": "Chandrashekhar"
+        },
+        {
+          "title": "A.R.M - Ajayante Randam Moshanam",
+          "year": 2024,
+          "language": "ml",
+          "order": 21,
+          "character": "Cosmic Creator (voice)"
+        },
+        {
+          "title": "Patriot",
+          "year": 2026,
+          "language": "ml",
+          "order": 1,
+          "character": "Col. Rahim Naik"
+        },
+        {
+          "title": "Bha. Bha. Ba.",
+          "year": 2025,
+          "language": "ml",
+          "order": 3,
+          "character": "Ghilli Bala \"Balettan\""
+        },
+        {
+          "title": "Thudakkam",
+          "year": 2026,
+          "language": "ml",
+          "order": 2,
+          "character": "Master"
+        },
+        {
+          "title": "Khalifa: The Ruler",
+          "year": 2026,
+          "language": "ml",
+          "order": 1,
+          "character": "Mambarakkal Ahmed Ali"
+        },
+        {
+          "title": "Jailer 2",
+          "year": 2026,
+          "language": "ta",
+          "order": 29,
+          "character": "Mathew"
+        },
+        {
+          "title": "Neram Pularumbol",
+          "year": 1986,
+          "language": "ml",
+          "order": 0,
+          "character": "Godfree"
+        },
+        {
+          "title": "Gu",
+          "year": 2024,
+          "language": "ml",
+          "order": 10,
+          "character": "Narrator (Voice)"
+        },
+        {
+          "title": "Aakasha Mittayee",
+          "year": 2017,
+          "language": "ml",
+          "order": 16,
+          "character": "Narrator (Voice)"
+        },
+        {
+          "title": "Haiwaan",
+          "year": 2026,
+          "language": "hi",
+          "order": 11,
+          "character": "Jayaraman"
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 1879517,
+      "name": "Sandeep Reddy Vanga",
+      "checked": "2026-12-13",
+      "films": [
+        {
+          "title": "Arjun Reddy",
+          "year": 2017,
+          "language": "te",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Kabir Singh",
+          "year": 2019,
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Animal",
+          "year": 2023,
+          "language": "hi",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 1343127,
+      "name": "A. Harsha",
+      "checked": "2026-12-13",
+      "films": [
+        {
+          "title": "Vedha",
+          "year": 2022,
+          "language": "kn",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Bhimaa",
+          "year": 2024,
+          "language": "te",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Birugaali",
+          "year": 2009,
+          "language": "kn",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Chingari",
+          "year": 2012,
+          "language": "kn",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Anjaniputra",
+          "year": 2017,
+          "language": "kn",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Jai Maruthi 800",
+          "year": 2016,
+          "language": "kn",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Vajrakaya",
+          "year": 2015,
+          "language": "kn",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Bhajarangi",
+          "year": 2013,
+          "language": "kn",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Seetharama Kalyana",
+          "year": 2019,
+          "language": "kn",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Bhajarangi 2",
+          "year": 2021,
+          "language": "kn",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Baaghi 4",
+          "year": 2025,
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Geleya",
+          "year": 2007,
+          "language": "kn",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 2001262,
+      "name": "Aakash Kaushik",
+      "checked": "2026-12-13",
+      "films": [
+        {
+          "title": "Udta Teer",
+          "year": 2026,
+          "language": "hi",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 3229040,
+      "name": "Aamir Pallikkal",
+      "checked": "2026-12-13",
+      "films": [
+        {
+          "title": "Ayisha",
+          "year": 2023,
+          "language": "ml",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "ED: Extra Decent",
+          "year": 2024,
+          "language": "ml",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Prempaatta",
+          "year": 2026,
+          "language": "ml",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 3211806,
+      "name": "Abhijith Joseph",
+      "checked": "2026-12-13",
+      "films": [
+        {
+          "title": "John Luther",
+          "year": 2022,
+          "language": "ml",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Cosmic Samson",
+          "year": 2026,
+          "language": "ml",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 1482695,
+      "name": "Adhik Ravichandran",
+      "checked": "2026-12-13",
+      "films": [
+        {
+          "title": "Bagheera",
+          "year": 2023,
+          "language": "ta",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Trisha Illana Nayanthara",
+          "year": 2015,
+          "language": "ta",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Mark Antony",
+          "year": 2023,
+          "language": "ta",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Anbanavan Asaradhavan Adangadhavan",
+          "year": 2017,
+          "language": "ta",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Good Bad Ugly",
+          "year": 2025,
+          "language": "ta",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 1424261,
+      "name": "Aditya Datt",
+      "checked": "2026-12-13",
+      "films": [
+        {
+          "title": "Dil Diya Hai",
+          "year": 2006,
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Crakk: Jeetega... Toh Jiyegaa",
+          "year": 2024,
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Aashiq Banaya Aapne",
+          "year": 2005,
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Table No. 21",
+          "year": 2013,
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Commando 3",
+          "year": 2019,
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Will You Marry Me?",
+          "year": 2012,
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Good Luck!",
+          "year": 2008,
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Gunmaaster G9",
+          "year": 2026,
+          "language": "hi",
+          "order": null,
+          "character": ""
+        }
+      ]
     }
   ]
 }
