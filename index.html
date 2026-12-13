@@ -5601,7 +5601,7 @@ var YR_DATA = {
     <a href="https://www.sacnilk.com/advance-booking-live">View booking tracker ↗</a>  </div>
   <div id="home-booking-list"></div>
 </section>
-<script src="advance-bookings.js?v=4" defer></script>
+<script src="advance-bookings.js?v=5" defer></script>
 <!-- WEEKEND BOX OFFICE: India net, Friday–Sunday -->
 <section id="weekend-box-office" style="padding:1.75rem 2rem 0">
   <h2 style="font-size:1rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5rem">
@@ -19142,6 +19142,9 @@ function restoreFilmFromUrl() {
 }
 
 function restoreSiteFromUrl() {
+  if (typeof window.restoreAdvanceBookingRoute === 'function' &&
+      window.restoreAdvanceBookingRoute()) return;
+
   if (!restoreFilmFromUrl()) {
     restoreSectionFromUrl();
     return;
