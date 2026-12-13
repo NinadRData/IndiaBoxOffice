@@ -3632,6 +3632,33 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
     });
   };
 })();</script>
+<style>
+.traj-card-heading{font-size:1.2rem;color:var(--text);margin:0 0 .65rem}
+.traj-feature-grid,.traj-head-grid{display:grid;gap:.8rem}
+.traj-feature-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.traj-head-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+.traj-feature-card,.traj-head-card{
+  background:var(--bg2);color:var(--text);border:1px solid var(--border);
+  border-radius:10px;min-width:0;padding:.9rem
+}
+.traj-feature-card{
+  display:grid;align-content:start;gap:.5rem;text-align:left;font:inherit;cursor:pointer
+}
+.traj-feature-card:hover,.traj-feature-card:focus-visible{border-color:var(--gold)}
+.traj-feature-art{display:flex;gap:5px}
+.traj-card-poster{
+  display:grid;place-items:center;width:48px;aspect-ratio:2/3;flex:none;
+  overflow:hidden;border-radius:5px;background:var(--bg3);color:var(--text-dim)
+}
+.traj-card-poster img{width:100%;height:100%;object-fit:cover}
+.traj-feature-figures,#traj-head-note{font-size:.8rem;color:var(--text-dim)}
+.traj-head-panel{margin-bottom:1.15rem}
+#traj-head-note{margin:0 0 .75rem}
+.traj-head-card{display:flex;align-items:flex-start;gap:.75rem;border-top-width:3px}
+.traj-head-copy{display:grid;gap:.32rem;min-width:0}
+.traj-head-copy a{color:var(--text);font-weight:700;text-underline-offset:.15em}
+.traj-head-amount{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem}
+</style>
 </head>
 <body>
 
@@ -7092,9 +7119,9 @@ function openHomeWeekendTable() {
   </div>
 
    <div id="traj-content" style="max-width:1100px;margin:0 auto">
-    <section id="traj-auto-panel" class="compact-disclosure" hidden>
-      <h2 style="font-size:1rem;margin:0 0 .6rem">Suggested comparisons</h2>
-      <div id="traj-auto-picks" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+       <section id="traj-auto-panel" class="compact-disclosure" hidden>
+      <h2 class="traj-card-heading">Featured comparisons</h2>
+      <div id="traj-auto-picks" class="traj-feature-grid"></div>
     </section>
     <details id="traj-period-panel" class="compact-disclosure">
       <summary>Compare past releases from a similar time of year</summary>
@@ -7151,7 +7178,12 @@ function openHomeWeekendTable() {
       Pick films above to compare their trajectories
     </div>
 
-    <div id="traj-wrap" style="display:none">
+      <div id="traj-wrap" style="display:none">
+      <section class="traj-head-panel" aria-labelledby="traj-head-title">
+        <h2 class="traj-card-heading" id="traj-head-title">Head to head</h2>
+        <p id="traj-head-note"></p>
+        <div id="traj-head-cards" class="traj-head-grid"></div>
+      </section>
       <div class="chart-box">
         <div class="chart-lbl" id="traj-title"></div>
         <div id="traj-legend" style="margin-bottom:.75rem"></div>
@@ -7312,7 +7344,8 @@ function catalogKey(title, year) {
    if (id === '2023:bholaashankar') name = 'bholaa shankar';
   if (id === '2026:ramayanapart1') name = 'ramayana: part 1';
   if (id === '2015:baahubali') name = 'baahubali';
-  if (id === '2017:baahubali2') name = 'baahubali 2';
+   if (id === '2017:baahubali2') name = 'baahubali 2';
+  if (id === '2023:rockyaurranikipremkahani') name = 'rocky aur rani ki prem kahani';
 
   return name + '|' + year;
 }
@@ -25926,6 +25959,46 @@ function renderTrajDaily(items, maxDay) {
   tableHost.innerHTML = html;
 }
 
+function trackingIndiaRun(film) {
+  var record = FilmCatalog.current?.find(film.title, film.year);
+  var release = Date.parse((record?.release || film.release) + 'T00:00:00Z');
+  if (!Number.isFinite(release)) return [];
+
+  var source = record?.dailyIndiaNet || [];
+  var rows = source.length ? source : (film.daily || []);
+  var months = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  var totals = [];
+  var total = 0;
+
+  for (var row of rows) {
+    if (!row || row.bucket) break;
+    if (!source.length && isFilmPreviewRow(row, film)) continue;
+
+    var day = totals.length + 1;
+    var date = new Date(release + (day - 1) * 86400000);
+    var iso = date.toISOString().slice(0, 10);
+    var label = String(row.date || '').trim().toLowerCase()
+      .replace(/^(sun|mon|tue|wed|thu|fri|sat)[, ]+/, '')
+      .replace(/,? \d{4}$/, '');
+    var month = months[date.getUTCMonth()];
+    var number = date.getUTCDate();
+
+    if (source.length
+      ? row.date !== iso || row.day !== day
+      : label !== iso && label !== month + ' ' + number && label !== number + ' ' + month
+    ) break;
+
+    var amount = source.length ? row.indiaNet : row.gross;
+    if (amount == null || !Number.isFinite(Number(amount)) || Number(amount) < 0) break;
+
+    total += Number(amount);
+    totals.push({d: day, v: total});
+    if (day === 28) break;
+  }
+
+  return totals;
+}
+
 function trajComparisonProfiles(films) {
   var identity = FilmCatalog.identity;
   var masters = new Map(FILMS.map(function (film) {
@@ -25972,9 +26045,8 @@ function trajComparisonProfiles(films) {
     var date = Date.parse(release + 'T00:00:00Z');
     if (!language || !Number.isFinite(date) || release > today) return;
 
-    var points = trajSeries(film, 'india');
-    if (!points.length) return;
-
+      var points = trackingIndiaRun(film);
+    if (points.length < 3) return;
     var verified = verifiedWomenLed.has(id) || master?.femaleLed === true;
     var womenLed = verified || (master?.femaleLed !== false && actresses.has(lead));
     var previous = profiles.get(id);
@@ -25982,7 +26054,7 @@ function trajComparisonProfiles(films) {
       profiles.set(id, {
         id: id, film: film, date: date, language: language, lead: lead,
         director: director, verified: verified, womenLed: womenLed,
-        opening: points[0].v, days: points.length
+              run: points, days: points.length
       });
     }
   });
@@ -26020,48 +26092,53 @@ fetch('data/film_genres.json', {cache: 'no-cache'})
   }).catch(function () {});
 
 function trajComparisonPeers(anchor, profiles) {
-  var anchorId = FilmCatalog.identity(anchor.film.title, anchor.film.year);
-  var anchorGenres = trackingGenreTags(anchorId);
-  var franchises = typeof FRANCHISES === 'undefined' ? [] : FRANCHISES;
+  if (anchor.run.length < 3) return [];
+  var opening = anchor.run[2].v;
+  var anchorGenres = trackingGenreTags(anchor.id);
 
-  return profiles.filter(function (candidate) {
-    return candidate.date < anchor.date && candidate.language === anchor.language;
-  }).map(function (candidate) {
-    var candidateId = FilmCatalog.identity(candidate.film.title, candidate.film.year);
-    var sequel = /^20\d\d:jailer(?:2)?$/.test(anchorId) &&
-      /^20\d\d:jailer(?:2)?$/.test(candidateId);
+  return profiles.flatMap(function (peer) {
+    if (
+      peer.date >= anchor.date ||
+      peer.language !== anchor.language ||
+      peer.run.length < 3
+    ) return [];
 
-    if (!sequel) {
-      sequel = franchises.some(function (franchise) {
-        var ids = franchise.films.map(function (film) {
-          return FilmCatalog.identity(film.n, film.y);
-        });
-        return ids.includes(anchorId) && ids.includes(candidateId);
-      });
-    }
+    var peerOpening = peer.run[2].v;
+    var scale = Math.min(opening, peerOpening) / Math.max(opening, peerOpening);
+    if (!(scale >= 0.5)) return [];
 
-    var sameLead = anchor.lead && anchor.lead === candidate.lead;
-    var sameDirector = anchor.director && anchor.director === candidate.director;
-    var candidateGenres = trackingGenreTags(candidateId);
-    var shared = anchorGenres.filter(function (genre) {
-      return !['drama', 'family'].includes(genre) && candidateGenres.includes(genre);
+    var days = [1, 7, 14, 21, 28].filter(function (day) {
+      return day <= anchor.run.length && day <= peer.run.length;
     });
 
-    var largerOpening = Math.max(anchor.opening, candidate.opening);
-    var scale = largerOpening > 0
-      ? Math.min(anchor.opening, candidate.opening) / largerOpening : 0;
-    var sameContext = sameLead || sameDirector || shared.length >= 2 ||
-      (anchor.verified && candidate.verified && shared.includes('period'));
+    var differences = days.map(function (day) {
+      return Math.abs(
+        anchor.run[day - 1].v / opening -
+        peer.run[day - 1].v / peerOpening
+      );
+    });
 
-    if (!sequel && (scale < 0.45 || !shared.length || !sameContext)) return null;
+    var gap = differences.reduce(function (sum, value) {
+      return sum + value;
+    }, 0) / differences.length;
 
-    var score = (sequel ? 100 : 0) + (sameLead ? 10 : 0) +
-      (sameDirector ? 5 : 0) + shared.length * 3 + scale * 6;
+    if (gap > 0.4 || differences.at(-1) > 0.7) return [];
 
-    return {film: candidate.film, score: score};
-  }).filter(Boolean).sort(function (a, b) {
-    return b.score - a.score || a.film.title.localeCompare(b.film.title);
-  }).slice(0, 3).map(function (match) { return match.film; });
+    var peerGenres = trackingGenreTags(peer.id);
+    var sharedGenre = anchorGenres.some(function (tag) {
+      return tag !== 'drama' && peerGenres.includes(tag);
+    });
+
+    var score = Math.abs(Math.log(scale)) + gap -
+      (sharedGenre ? 0.06 : 0) -
+      (anchor.lead && anchor.lead === peer.lead ? 0.06 : 0);
+
+    return [{film: peer.film, score: score}];
+  }).sort(function (a, b) {
+    return a.score - b.score || a.film.title.localeCompare(b.film.title);
+  }).slice(0, 3).map(function (peer) {
+    return peer.film;
+  });
 }
 function selectTrajComparison(films) {
   trajSel = films.map(function (film) { return film.key; });
@@ -26086,40 +26163,167 @@ function trackWithSuggestedPeers(key) {
   }
 }
 
+function trajCardNode(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function trajCardMoney(value) {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? '₹' + value.toLocaleString('en-IN', {maximumFractionDigits: 2}) + ' Cr'
+    : '—';
+}
+
+function trajCardPoster(film) {
+  var poster = trajCardNode('span', 'traj-card-poster', film.title.slice(0, 1));
+  poster.setAttribute('aria-hidden', 'true');
+
+  tmdbSearch(film.title, film.year, function (result) {
+    if (!/^https:\/\/image\.tmdb\.org\/t\/p\//.test(result?.poster || '')) return;
+
+    var image = document.createElement('img');
+    image.alt = '';
+    image.loading = 'lazy';
+    image.addEventListener('load', function () {
+      poster.replaceChildren(image);
+    }, {once: true});
+    image.src = result.poster;
+  });
+
+  return poster;
+}
+
 function renderTrajSuggestions(films) {
   var panel = document.getElementById('traj-auto-panel');
   var host = document.getElementById('traj-auto-picks');
   if (!panel || !host || !panel.closest('.page.active')) return;
 
   var profiles = trajComparisonProfiles(films);
+  var byKey = new Map(profiles.map(function (profile) {
+    return [profile.film.key, profile];
+  }));
   var groups = [];
+  var seen = new Set();
+
   for (var anchor of profiles) {
     var peers = trajComparisonPeers(anchor, profiles);
     if (!peers.length) continue;
-    groups.push([anchor.film].concat(peers));
-    if (groups.length === 8) break;
+
+    var group = [anchor.film].concat(peers);
+    var key = JSON.stringify(group.map(function (film) { return film.key; }).sort());
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    var common = Math.min.apply(null, group.map(function (film) {
+      return byKey.get(film.key).run.length;
+    }));
+    var day = [28, 21, 14, 7, 3].find(function (value) { return value <= common; });
+    groups.push({
+      films: group,
+      day: day,
+      amounts: group.map(function (film) {
+        return byKey.get(film.key).run[day - 1].v;
+      })
+    });
+
+    if (groups.length === 6) break;
   }
 
   var signature = JSON.stringify(groups.map(function (group) {
-    return group.map(function (film) { return [film.key, film.title]; });
+    return [group.day, group.amounts, group.films.map(function (film) {
+      return [film.key, film.title];
+    })];
   }));
   if (host.dataset.signature === signature) return;
+
   host.dataset.signature = signature;
   host.replaceChildren();
   panel.hidden = !groups.length;
 
   groups.forEach(function (group) {
-    var button = document.createElement('button');
+    var button = trajCardNode('button', 'traj-feature-card');
     button.type = 'button';
-    button.className = 'lf';
-    button.textContent = group[0].title + ' vs ' + group.slice(1).map(function (film) {
+
+    var artwork = trajCardNode('span', 'traj-feature-art');
+    var title = trajCardNode('strong', '', group.films.map(function (film) {
       return film.title;
-    }).join(', ');
-    button.addEventListener('click', function () { selectTrajComparison(group); });
+    }).join(' vs '));
+    var figures = trajCardNode('span', 'traj-feature-figures',
+      group.amounts.map(trajCardMoney).join(' · '));
+
+    group.films.forEach(function (film) { artwork.append(trajCardPoster(film)); });
+    button.append(artwork, title,
+      trajCardNode('span', 'traj-feature-figures', 'Day ' + group.day + ' · India net'),
+      figures);
+
+    button.addEventListener('click', function () {
+      selectTrajComparison(group.films);
+      if (!document.getElementById('traj-head-note').textContent) return;
+      document.getElementById('traj-head-title').scrollIntoView({block: 'nearest'});
+    });
+
     host.append(button);
   });
 }
 
+function renderTrajHeadToHead(items, metricName) {
+  var host = document.getElementById('traj-head-cards');
+  var note = document.getElementById('traj-head-note');
+  if (!host || !note) return;
+
+  var rows = items.map(function (item) {
+    var film = item.film;
+    return {
+      film: film,
+      color: item.color,
+      points: trajMetric === 'india' ? trackingIndiaRun(film) : item.points,
+      total: trajMetric === 'india' ? film.india : film.ww
+    };
+  });
+
+  var commonDay = rows[0].points.map(function (point) { return point.d; })
+    .filter(function (day) {
+      return rows.every(function (row) {
+        return row.points.some(function (point) { return point.d === day; });
+      });
+    }).reduce(function (largest, day) { return Math.max(largest, day); }, 0);
+
+  note.textContent = commonDay
+    ? metricName + ' · Day ' + commonDay + ' since release'
+    : metricName + ' · No shared reported day';
+
+  var signature = JSON.stringify([trajMetric, commonDay, rows.map(function (row) {
+    return [row.film.key, row.film.title, row.color, row.total, row.film.ow,
+      row.points.find(function (point) { return point.d === commonDay; })?.v];
+  })]);
+  if (host.dataset.signature === signature) return;
+
+  host.dataset.signature = signature;
+  host.replaceChildren();
+
+  rows.forEach(function (row) {
+    var card = trajCardNode('article', 'traj-head-card');
+    card.style.borderTopColor = row.color;
+    var body = trajCardNode('div', 'traj-head-copy');
+    var title = trajCardNode('a', '', row.film.title);
+    title.href = filmTitleHref(row.film.title, row.film.year);
+
+    var point = row.points.find(function (item) { return item.d === commonDay; });
+    body.append(title, trajCardNode('strong', 'traj-head-amount', trajCardMoney(point?.v)));
+
+    if (trajMetric === 'india') {
+      body.append(trajCardNode('span', 'traj-feature-figures',
+        'Opening weekend ' + trajCardMoney(row.film.ow)));
+    }
+    body.append(trajCardNode('span', 'traj-feature-figures',
+      'Reported total ' + trajCardMoney(row.total)));
+
+    card.append(trajCardPoster(row.film), body);
+    host.append(card);
+  });
+}
 function renderTraj() {  var chipHost = document.getElementById('traj-chips');
   var empty = document.getElementById('traj-empty');
   var wrap = document.getElementById('traj-wrap');
@@ -26206,6 +26410,7 @@ if (!chipHost || !empty || !wrap) return;
 
   empty.style.display = 'none';
   wrap.style.display = 'block';
+  renderTrajHeadToHead(items, metricName);
 
   document.getElementById('traj-title').textContent =
     'Cumulative ' + metricName + ' · ₹ Cr · by day since release';
