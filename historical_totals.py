@@ -408,6 +408,42 @@ def main():
         except (OSError, ValueError, UnicodeError) as error:
             print("Annual reference list unavailable:", year, str(error))
 
+        # Pair verified daily-history seeds with their lifetime India-net references.
+    seeds_path = ROOT / "data" / "historical-seeds.json"
+    try:
+        seeds = json.loads(seeds_path.read_text(encoding="utf-8")).get("films", [])
+    except (OSError, ValueError, AttributeError):
+        seeds = []
+
+    known_refs = {film["url"] for film in parser.films}
+    snapshot_refs = snapshot_urls or set()
+    for film in [*seeds, *annual_by_url.values()]:
+        if not isinstance(film, dict):
+            continue
+
+        url = film.get("url")
+        year = film.get("year")
+        amount = film.get("indiaNet")
+        if (not isinstance(url, str)
+                or not re.fullmatch(r"https://www\.sacnilk\.com/movie/[A-Za-z0-9_-]+", url)
+                or url in known_refs or url in snapshot_refs
+                or type(year) is not int or not 2021 <= year < current_year
+                or type(amount) not in (int, float) or not 0 < amount < 10000
+                or not isinstance(film.get("title"), str) or not film["title"].strip()):
+            continue
+
+        reference = {
+            "title": film["title"],
+            "year": year,
+            "url": url,
+            "indiaNet": amount,
+        }
+        if film.get("language") in ("Hindi", "Tamil", "Telugu", "Malayalam", "Kannada"):
+            reference["industry"] = film["language"]
+
+        parser.films.append(reference)
+        known_refs.add(url)
+
     output = {
         "annualFilms": list(annual_by_url.values()),
         "industryFilms": [
