@@ -134,12 +134,16 @@
           !/^\d{4}-\d{2}-\d{2}$/.test(film.release || '') || !Array.isArray(film.days)) return;
       var key = FilmCatalog.identity(film.title, film.year);
       var release = Date.parse(film.release + 'T00:00:00Z');
-      if (keyCounts.get(key) !== 1 || !Number.isFinite(release) ||
-          Date.now() - release < 60 * 86400000) return;
+           if (keyCounts.get(key) !== 1 || !Number.isFinite(release)) return;
 
       var matched = FILMS.filter(function (old) {
         return old && FilmCatalog.identity(old.n, old.y) === key;
       });
+
+      var age = Date.now() - release;
+      var linked = matched.length === 1 &&
+        (matched[0].sacnilkUrl || matched[0].sourceUrl) === film.url;
+      if (age < 0 || (age < 60 * 86400000 && !linked)) return;
       var pageMatches = Array.from(new Set(pages.filter(function (page) {
         return page && FilmCatalog.identity(page.title, page.year) === key;
       })));
