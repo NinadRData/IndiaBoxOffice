@@ -201,6 +201,14 @@
         return Number.isFinite(value) && value >= 0 ? value : null;
       }
 
+         function reportFilms() {
+        return section.closest('#page-data-daily')
+          ? films.filter(function (record) {
+              return allowInFilmListings(record.film);
+            })
+          : films;
+      }
+
       function refreshLanguages() {
         var previous = languageSelect.value;
         var releases = new Set();
