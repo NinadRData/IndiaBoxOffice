@@ -497,6 +497,44 @@ def main():
         offset = dt.date.today().toordinal() * 8 % len(backfill)
         sources.extend((backfill[offset:] + backfill[:offset])[:8])
 
+      # Backfill movie URLs already identified by the site's collectors.
+    extra = {}
+    for filename in ("sacnilk.json", "reception.json", "discovered.json"):
+        try:
+            feed = json.loads((ROOT / "data" / filename).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+
+        for film in feed.get("films", []):
+            if not isinstance(film, dict):
+                continue
+
+            title = film.get("title")
+            year = film.get("year")
+            url = film.get("url")
+            if (
+                not isinstance(title, str) or not title.strip()
+                or type(year) is not int or not 2021 <= year <= dt.date.today().year
+                or not isinstance(url, str)
+                or not re.fullmatch(r"https://www\.sacnilk\.com/movie/[A-Za-z0-9_-]+", url)
+                or url in known_urls or url in saved
+            ):
+                continue
+
+            extra.setdefault(url, {
+                "title": title,
+                "year": year,
+                "url": url,
+                "language": film.get("language"),
+            })
+
+    batch = sorted(extra.values(), key=lambda film: film["url"])
+    if batch:
+        offset = dt.date.today().toordinal() * 12 % len(batch)
+        batch = (batch[offset:] + batch[:offset])[:12]
+        sources.extend(batch)
+        print("Additional verified movie URLs queued:", len(batch))
+
     print("Historical candidates:", len(sources))
 
     for source in sources:
