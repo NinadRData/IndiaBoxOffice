@@ -3466,7 +3466,7 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
   color: var(--site-ink);
 }</style>
 
-<script src="film-catalog.js?v=9"></script>
+<script src="film-catalog.js?v=10"></script>
 
 <script>
 (function () {
@@ -6121,7 +6121,9 @@ function openHomeWeekendTable() {
         function (start) {
           var end = iso(add(utcDate(start), 2));
 
-          return Object.keys(films).flatMap(function (url) {
+                  return Object.keys(films).flatMap(function (url) {
+            if (results.closest('#page-data-weekend') &&
+                !allowInFilmListings(films[url])) return [];
             var report = periodTotal(daysByFilm[url], start, end);
 
             return report.count ? [{
@@ -6184,15 +6186,20 @@ function openHomeWeekendTable() {
           a.film.title.localeCompare(b.film.title);
       });
 
-          drawWeekendCalendar();
+               if (start === latestFriday) renderHomeWeekend(rows, start, end);
+
+      if (results.closest('#page-data-weekend')) {
+        rows = rows.filter(function (row) {
+          return allowInFilmListings(row.film);
+        });
+      }
+
+      drawWeekendCalendar();
       window.setDataBackdrop('weekend', rows.filter(function (row) {
-        return row.weekend > 0;
+        return row.weekend > 0 && allowInFilmListings(row.film);
       }).slice(0, 3).map(function (row) {
         return row.film;
       }));
-
-      if (start === latestFriday) renderHomeWeekend(rows, start, end);
-
       var stale =
         Date.now() - Date.parse(tracker.updatedAt) >
         48 * 60 * 60 * 1000;
@@ -6722,8 +6729,20 @@ function openHomeWeekendTable() {
   <button onclick="clearActorSearch()" title="Clear" style="flex-shrink:0;width:28px;height:28px;border-radius:50%;border:0.5px solid rgba(192,132,252,.35);background:rgba(192,132,252,.08);color:rgba(192,132,252,.7);font-size:.85rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s" onmouseover="this.style.background='rgba(192,132,252,.22)';this.style.color='#c084fc'" onmouseout="this.style.background='rgba(192,132,252,.08)';this.style.color='rgba(192,132,252,.7)'">✕</button>
 </div>
     </div>
+   <label for="actor-industry-filter" style="display:flex;align-items:center;gap:.65rem;margin-bottom:1rem;color:var(--text)">
+     Actor industry
+     <select id="actor-industry-filter" onchange="changeActorIndustry()" style="background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:.45rem .65rem;font:inherit">
+       <option value="">All industries</option>
+       <option value="Hindi">Hindi</option>
+       <option value="Telugu">Telugu</option>
+       <option value="Tamil">Tamil</option>
+       <option value="Malayalam">Malayalam</option>
+       <option value="Kannada">Kannada</option>
+       <option value="unclassified">Unclassified</option>
+     </select>
+   </label>
    <div id="actor-range-wrap" style="display:none;margin-bottom:1.5rem;background:var(--bg3);border:0.5px solid rgba(192,132,252,.15);border-radius:6px;padding:1rem 1.1rem">
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:.6rem">
+     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:.6rem">
     <span style="font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3)">Range</span>
     <button class="lf on" onclick="setActorRange('all',this)">All Films</button>
     <button class="lf" onclick="setActorRange(5,this)">Last 5</button>
@@ -7757,8 +7776,8 @@ function renderPastFilms() {
     if (page && page.title && page.year) catalogKeys.add(catalogKey(page.title, page.year));
   });
 
-  var released = getLookupPool().filter(function (film) {
-    var year = Number(film.y);
+  var released = getLookupPool().filter(allowInFilmListings).filter(function (film) {
+  var year = Number(film.y);
     if (!Number.isInteger(year) || year < 1 || year > pastFilmsCurrentYear) return false;
 
     var hasResults = [film.ww, film.india, film.ow, film.ff].some(function (value) {
@@ -18109,7 +18128,7 @@ function getAutoSimilarMovies(currentFilm, limit) {
 
   Object.keys(FILM_PAGES).forEach(function (entryKey) {
     var film = FILM_PAGES[entryKey];
-    if (!film || !film.key || !film.title) return;
+      if (!allowInFilmListings(film) || !film.key || !film.title) return;
 
     var completeness =
       (Array.isArray(film.cast) ? film.cast.length : 0) * 3 +
@@ -18911,8 +18930,8 @@ var maxTL = Math.max.apply(null, page.timeline.map(function (t) {
         [
                 {l:'India Net',       v:page.india != null ? '₹'+page.india+' Cr' : '—', c:'#f5c518', s:'Domestic theatrical nett'},
           {l:'Worldwide',       v:page.ww != null ? '₹'+page.ww+' Cr' : '—', c:'#f5c518', s:'Global gross'},
-          {l:'Opening Weekend', v:page.ow != null ? '₹'+page.ow+' Cr' : '—', c:'#f97316', s:'3-day opening'},
-          {l:'Multiplier',      v:page.india != null && page.ow != null && Number.isFinite(Number(page.india)) && Number.isFinite(Number(page.ow)) && Number(page.ow) > 0 ? (Math.round(Number(page.india) / Number(page.ow) * 100) / 100)+'×' : '—', c:'#22c55e', s:'India net ÷ opening weekend'},          {l:'Footfalls',       v:page.ff != null ? page.ff+'M' : '—', c:'#4fc3f7', s:'Tickets sold'},
+          {l:'Opening Weekend', v:page.ow != null ? '₹'+page.ow+' Cr' : '—', c:'#f97316', s:'First theatrical weekend'},
+  {l:'Multiplier',      v:page.india != null && page.ow != null && Number.isFinite(Number(page.india)) && Number.isFinite(Number(page.ow)) && Number(page.ow) > 0 ? (Math.round(Number(page.india) / Number(page.ow) * 100) / 100)+'×' : '—', c:'#22c55e', s:'India net ÷ opening weekend'},          {l:'Footfalls',       v:page.ff != null ? page.ff+'M' : '—', c:'#4fc3f7', s:'Tickets sold'},
           {l:'Budget',          v:page.budget != null ? '₹'+page.budget+' Cr' : '—', c:'rgba(255,255,255,.6)', s:'Production cost'},
           {l:'Overseas',        v:Number.isFinite(page.overseasGross) ? '₹'+page.overseasGross+' Cr' : '—', c:'#fb923c', s:'Gross outside India'},
   {l:'Letterboxd',      v:page.lb != null ? page.lb+' / 5' : '—', c:'rgba(255,255,255,.6)', s:'Audience rating'},
@@ -20419,8 +20438,8 @@ function renderHomeWorldwideLeaders() {
   if (heading) heading.textContent = 'Top Films of ' + year;
 
   var seen = new Set();
-  var leaders = getYearFilms(year).filter(function (film) {
-    var key = catalogKey(film.n, year);
+  var leaders = getYearFilms(year, true).filter(function (film) {
+  var key = catalogKey(film.n, year);
     var gross = Number(film.ww);
     if (!Number.isFinite(gross) || gross <= 0 || seen.has(key)) return false;
     seen.add(key);
@@ -20593,10 +20612,11 @@ function normalizeTitle(s) {
   return s.toLowerCase().replace(/[\s\-_]+/g,'');
 }
 
-function getYearFilms(yr) {
+function getYearFilms(yr, includeEnglish) {
   var yrNum = parseInt(yr);
   var results = FILMS.filter(function(f){
-    return f.y === yrNum && (f.ww != null || f.india != null);
+    return f.y === yrNum && (f.ww != null || f.india != null) &&
+      (includeEnglish || allowInFilmListings(f));
   })    .map(function(f){
       var merged = {n:f.n, l:f.l, ow:f.ow, india:f.india, ww:f.ww, studio:f.studio, liveKey:f.liveKey||null};
       if (f.liveKey) {
@@ -21039,7 +21059,7 @@ function renderTG(){
 
   // Build extended dataset: TOP50 + FILMS with ww data, deduped
 var extendedPool = FILMS.filter(function (film) {
-  return film.ww != null;
+  return film.ww != null && allowInFilmListings(film);
 }).map(function (film) {
   var overseas = getTGOverseasValue(film);
 
@@ -21332,7 +21352,8 @@ function renderFF(){
   var isFiltered = ffLang !== 'all' || ffDecade !== 'all' ||
     ffActor !== 'all' || ffYear !== 'all' || Boolean(query);
 
-  var list = isFiltered ? getFootfallSearchFilms() : FF_SORTED;
+    var list = (isFiltered ? getFootfallSearchFilms() : FF_SORTED)
+    .filter(allowInFilmListings);
   if (query) {
     list = list.filter(function (film) {
       var title = film.n.toLowerCase();
@@ -21456,9 +21477,11 @@ var ALLOWED_ACTORS = ['Akshay Kumar','Amitabh Bachchan','Allu Arjun','Chiranjeev
   var inp = document.getElementById('actorSearch-input');
   var drop = document.getElementById('actorSearch-drop');
   if (!inp || !drop) return;
-  var q = inp.value.trim().toLowerCase();
-  var matches = getEligibleActorNames().filter(function(a){
-    return a.toLowerCase().indexOf(q) >= 0;
+   var q = inp.value.trim().toLowerCase();
+  var industry = document.getElementById('actor-industry-filter').value;
+  var matches = getEligibleActorNames().filter(function (name) {
+    return (!industry || primaryActorIndustry(name) === industry) &&
+      name.toLowerCase().includes(q);
   });
   if (!matches.length) { drop.style.display='none'; return; }
   drop.innerHTML = matches.map(function(a){
@@ -21467,7 +21490,20 @@ var ALLOWED_ACTORS = ['Akshay Kumar','Amitabh Bachchan','Allu Arjun','Chiranjeev
   drop.style.display = 'block';
 }
 
+function changeActorIndustry() {
+  var industry = document.getElementById('actor-industry-filter').value;
+  if (currentActor && industry && primaryActorIndustry(currentActor) !== industry) {
+    clearActorSearch();
+  }
+  document.getElementById('actorSearch-input').focus();
+  filterActorSearch();
+}
+
 function selectActorSearch(name) {
+  var industry = document.getElementById('actor-industry-filter');
+  if (industry && industry.value && primaryActorIndustry(name) !== industry.value) {
+    industry.value = '';
+  }
   var inp = document.getElementById('actorSearch-input');
   var drop = document.getElementById('actorSearch-drop');
   if (inp) inp.value = name;
@@ -21931,6 +21967,7 @@ function recordCreditName(name) {
 }
 
 function countsAsActingCredit(film, name) {
+  if (!allowInFilmListings(film)) return false;
   var title = film.n || film.title;
   var year = Number(film.y || film.year);
   var person = actorIndustryKey(recordCreditName(name));
@@ -22199,7 +22236,8 @@ function renderPeopleGrossRecords() {
 function getPeopleRecordDirectorFilms(name) {
   var films = new Map();
   FILMS.forEach(function (film) {
-    if (!film || !film.n || !film.y || !peopleGrossDirectorNames(film.director).includes(name)) return;
+      if (!allowInFilmListings(film) || !film.n || !film.y ||
+        !peopleGrossDirectorNames(film.director).includes(name)) return;
     var key = catalogKey(film.n, film.y);
     if (!films.has(key)) {
       films.set(key, { n: film.n, y: film.y, bo: film.ww, ff: film.ff, lb: film.lb, india: film.india });
@@ -22648,6 +22686,16 @@ function isEnglishRecordFilm(title, year, language) {
     '2025:avatarfireandash',
     '2019:avengersendgame'
   ]).has(FilmCatalog.identity(title, year));
+}
+
+function allowInFilmListings(film) {
+  if (!film) return false;
+
+  var title = film.n || film.title;
+  var year = Number(film.y || film.year || String(film.date || '').slice(0, 4));
+  var language = film.l || film.lang || film.language;
+
+  return !isEnglishRecordFilm(title, year, language === '—' ? '' : language);
 }
 
 function setDailyRecScope(scope) {
@@ -24129,7 +24177,10 @@ function renderPreds(restartFeature) {
     return a.dateInfo.date - b.dateInfo.date;
   });
 
-    renderHomeUpcoming(films);
+   renderHomeUpcoming(films);
+  films = films.filter(function (item) {
+    return allowInFilmListings(item.film);
+  });
 
   var monthOptions = {};
   films.forEach(function (item) {
@@ -25234,8 +25285,7 @@ function buildDirectorFilmographiesFromEntries() {
   }
 
   function merge(director, film, overwrite) {
-    if (!film) return;
-
+    if (!allowInFilmListings(film)) return;
       var names = peopleGrossDirectorNames(director);
     if (names.length !== 1) {
       names.forEach(function (name) { merge(name, film, overwrite); });
@@ -25562,7 +25612,8 @@ var FILM_CMP_COLORS = ['#f472b6', '#4fc3f7', '#f5c518', '#4ade80'];
 
 function allFilmsFlat() {
   var seen = {}, out = [];
-  function add(n,y,l,ww,india,ff,lb,ow,budget,multiplier) {
+   function add(n,y,l,ww,india,ff,lb,ow,budget,multiplier) {
+    if (!allowInFilmListings({n:n, y:y, l:l})) return;
     var k = n.toLowerCase().trim()+'|'+y;
     if (seen[k]) return; seen[k] = true;
     out.push({n:n,y:y,l:l||'',ww:ww||null,india:india||null,ff:ff||null,lb:lb||null,ow:ow||null,budget:budget||null,multiplier:multiplier||null});
@@ -25701,7 +25752,7 @@ function trajPool() {
   Object.keys(FILM_PAGES).forEach(function (key) {
     var film = FILM_PAGES[key];
 
-    if (!film || !film.key || !film.title || seen[film.key]) return;
+      if (!allowInFilmListings(film) || !film.key || !film.title || seen[film.key]) return;
 
     var hasIndia = film.daily && film.daily.some(function (row) {
       return !row.bucket && row.total != null;
@@ -28905,7 +28956,8 @@ body.light #page-topgrossers #tg-china-note {
 
     feeds.forEach(function (feed) {
       ((feed && feed.films) || []).forEach(function (film) {
-        if (!film || !movieUrl.test(film.url) || !Array.isArray(film.days)) return;
+              if (!allowInFilmListings(film) ||
+            !movieUrl.test(film.url) || !Array.isArray(film.days)) return;
 
         var key = film.url + '|' + film.year;
         if (!calendars.has(key)) calendars.set(key, new Map());
