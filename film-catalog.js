@@ -165,10 +165,10 @@
     var date = Date.parse(release + 'T00:00:00Z');
     if (!Number.isFinite(date)) return null;
     var weekday = new Date(date).getUTCDay();
-    if (weekday === 0 || weekday === 6) return null;
-    var offset = 5 - weekday;
+      var offset = weekday === 0 || weekday === 6 ? 0 : 5 - weekday;
+    var count = weekday === 0 ? 1 : weekday === 6 ? 2 : 3;
     var total = 0;
-    for (var i = offset; i < offset + 3; i++) {
+    for (var i = offset; i < offset + count; i++) {
       var day = new Date(date + i * 86400000).toISOString().slice(0, 10);
       var matches = days.filter(function (row) { return row && row.date === day; });
       if (matches.length !== 1 || matches[0].day !== i + 1 || !validMoney(matches[0].indiaNet)) return null;
