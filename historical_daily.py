@@ -329,7 +329,7 @@ def main():
                     not isinstance(title, str)
                     or not title.strip()
                     or type(year) is not int
-                    or not 2021 <= year <= 2024
+                    or not 2021 <= year < dt.date.today().year
                     or not isinstance(url, str)
                     or not re.fullmatch(
                         r"https://www\.sacnilk\.com/movie/[A-Za-z0-9_-]+",
@@ -408,7 +408,7 @@ def main():
                     or not isinstance(title, str)
                     or not title.strip()
                     or not isinstance(year, int)
-                    or not 2021 <= year <= 2024
+                    or not 2021 <= year < dt.date.today().year
                     or not isinstance(url, str)
                     or not re.fullmatch(
                         r"https://www\.sacnilk\.com/movie/[A-Za-z0-9_-]+",
