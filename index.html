@@ -8243,6 +8243,12 @@ function tmdbRequest(url) {
 }
 
 function tmdbSearch(title, year, cb) {
+  var identity = FilmCatalog.identity(title, year);
+  var searchTitles = {
+    '2023:waltairveerayya': 'Waltair Veerayya',
+    '2023:bholaashankar': 'Bholaa Shankar'
+  };
+  title = searchTitles[identity] || title;
   var cacheKey = title + '|' + (year || '');
 
   if (tmdbCache[cacheKey] !== undefined) {
@@ -8291,7 +8297,8 @@ function tmdbSearch(title, year, cb) {
         'baahubali2|2017': 350312,
         'dhurandhar2|2026': 1582770,
         'ramayanapart1|2026': 656908,
-        'kgf2|2022': 587412
+                'kgf2|2022': 587412,
+        'waltairveerayya|2023': 989017
       };
 
       var verifiedId = verifiedIds[wanted + '|' + wantedYear];
@@ -8307,7 +8314,10 @@ function tmdbSearch(title, year, cb) {
                 var sameTitle = verifiedId
           ? movie.id === verifiedId
           : normalizeTMDBTitle(movie.title) === wanted ||
-            normalizeTMDBTitle(movie.original_title) === wanted;
+            normalizeTMDBTitle(movie.original_title) === wanted ||
+            (Boolean(year) &&
+              (FilmCatalog.identity(movie.title, year) === identity ||
+               FilmCatalog.identity(movie.original_title, year) === identity));
 
         var movieYear = String(
           movie.release_date || ''
