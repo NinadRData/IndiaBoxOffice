@@ -159,13 +159,16 @@
     }
 
     var hero = make('div');
-    hero.className = 'page-hero';
+       hero.className = 'page-hero booking-detail-hero';
     var heading = make('h1', 'Advance bookings');
-    hero.append(link('← Advance bookings', root), heading);
+    hero.append(
+      link('← Advance bookings', root),
+      make('p', 'India advance bookings'),
+      heading
+    );
 
     var content = make('section');
-    content.className = 'booking-group';
-    content.style.cssText = 'max-width:1100px;margin:1rem auto;padding:0 1rem 2rem';
+    content.className = 'booking-detail-content';
 
     page.replaceChildren(hero, content);
     content.append(make('p', 'Loading show dates…'));
@@ -180,7 +183,7 @@
         return;
       }
 
-      heading.textContent = film.title + ' · Advance bookings';
+      heading.textContent = film.title;
       if (film.releaseDate) content.append(make('p', 'India release · ' + dateLabel(film.releaseDate)));
       if (Number.isFinite(Date.parse(film.splitUpdatedAt))) {
         content.append(make('p', 'Show-date table collected ' +
@@ -190,6 +193,51 @@
         content.append(make('p', 'A show-date split is unavailable for this film.'));
         return;
       }
+
+        var days = film.days;
+      var peak = days.reduce(function (best, row) {
+        return row.grossCr > best.grossCr ? row : best;
+      });
+      var cards = make('dl');
+      cards.className = 'booking-summary';
+
+      function addMetric(label, value, note) {
+        var card = make('div');
+        card.append(make('dt', label), make('dd', value), make('small', note));
+        cards.append(card);
+      }
+
+      addMetric('Show dates', String(days.length),
+        dateLabel(days[0].date) + ' to ' + dateLabel(days[days.length - 1].date));
+      addMetric('Highest by show date', money(peak.grossCr), dateLabel(peak.date));
+      addMetric('Excluding blocked seats', money(peak.withoutBlocksCr),
+        'On the highest-grossing show date');
+      content.append(cards);
+
+      var breakdown = make('section');
+      breakdown.className = 'booking-breakdown';
+      breakdown.append(make('h2', 'Advance gross by show date'));
+      var bars = make('ul');
+
+      days.forEach(function (day) {
+        var item = make('li');
+        var scale = peak.grossCr > 0 ? day.grossCr / peak.grossCr : 0;
+        var track = make('span');
+        track.className = 'booking-bar-track';
+        track.setAttribute('aria-hidden', 'true');
+        var fill = make('span');
+        fill.style.width = Math.max(0, Math.min(100, scale * 100)) + '%';
+        track.append(fill);
+        item.append(
+          make('span', day.day + ' · ' + dateLabel(day.date)),
+          track,
+          make('strong', money(day.grossCr))
+        );
+        bars.append(item);
+      });
+
+      breakdown.append(bars);
+      content.append(breakdown, make('h2', 'Show-date breakdown'));
 
       table(content, film.title + ' advance booking by show date',
         ['Show date', 'Day', 'India gross', 'Excl. blocked seats', 'Tickets booked', 'Shows', 'Status'],
