@@ -14,7 +14,13 @@
     '2024:gunturkaraam': 'gunturkaaram',
     '2023:salaarpart1ceasefire': 'salaar',
         '2023:salaarceasefirepart1': 'salaar',
-    '2021:pushpatherisepart1': 'pushpatherise',
+       '2021:pushpatherisepart1': 'pushpatherise',
+    '2021:pushpapart1therise': 'pushpatherise',
+    '2021:pushpapart1': 'pushpatherise',
+    '2022:kgfchapter2': 'kgf2',
+    '2024:pushpa2therule': 'pushpa2',
+    '2024:pushpatherulepart2': 'pushpa2',
+    '2024:pushpatherule': 'pushpa2',
     '2022:ponniyinselvanpart1': 'ponniyinselvani',
     '2022:ponniyinselvan1': 'ponniyinselvani',
     '2022:ps1': 'ponniyinselvani',
@@ -42,7 +48,7 @@
   function identity(title, year) {
     var key = rawTitleKey(title, year);
     var match = verifiedPartOne.get(key);
-    if (match) return rawTitleKey(match.title, year);
+       if (match) key = rawTitleKey(match.title, year);
     return aliases[key] ? Number(year) + ':' + aliases[key] : key;
   }
 
