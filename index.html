@@ -3659,6 +3659,106 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
 .traj-head-copy a{color:var(--text);font-weight:700;text-underline-offset:.15em}
 .traj-head-amount{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem}
 </style>
+<style>
+#page-advance-booking .booking-detail-hero {
+  display: block;
+  min-height: 0;
+  padding: clamp(1.5rem, 5vw, 4rem) max(1rem, calc((100% - 1080px) / 2));
+  color: #f7f4eb;
+  background: radial-gradient(ellipse at 85% 0%, #4c3820, #151819 68%);
+  border-bottom: 1px solid #746043;
+}
+.booking-detail-hero a {
+  display: inline-block;
+  color: #f7d883;
+  margin-bottom: 1.5rem;
+  text-underline-offset: .2em;
+}
+.booking-detail-hero p {
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .72rem;
+  font-weight: 700;
+  color: #ebd5a6;
+}
+.booking-detail-hero h1 {
+  margin: .35rem 0 0;
+  font-size: clamp(2.3rem, 7vw, 5rem);
+  line-height: .98;
+  color: inherit;
+}
+.booking-detail-content {
+  width: min(1080px, calc(100% - 2rem));
+  margin: 1.25rem auto 3rem;
+}
+.booking-detail-content > p {
+  margin: .25rem 0;
+  color: var(--text-dim);
+  font-size: .88rem;
+}
+.booking-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+  margin: 1.2rem 0;
+}
+.booking-summary > div, .booking-breakdown {
+  border: 1px solid var(--border);
+  border-radius: .8rem;
+  background: var(--bg2);
+  padding: 1rem;
+}
+.booking-summary dt, .booking-summary small {
+  color: var(--text-dim);
+  font-size: .8rem;
+}
+.booking-summary dd {
+  margin: .25rem 0;
+  color: var(--text);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.booking-breakdown { margin-bottom: 1.4rem; }
+.booking-detail-content h2 { font-size: 1.08rem; margin: 0 0 .8rem; }
+.booking-breakdown ul { list-style: none; margin: 0; padding: 0; }
+.booking-breakdown li {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(4rem, 2fr) auto;
+  gap: .7rem;
+  align-items: center;
+  margin: .7rem 0;
+  font-size: .87rem;
+}
+.booking-breakdown strong { text-align: right; white-space: nowrap; }
+.booking-bar-track {
+  display: block;
+  height: .55rem;
+  background: var(--bg3);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.booking-bar-track > span {
+  display: block;
+  height: 100%;
+  background: #bd8726;
+  border-radius: inherit;
+}
+.booking-detail-content .home-results-table { overflow-x: auto; }
+.booking-detail-content td { font-variant-numeric: tabular-nums; }
+#page-actresses #director-table-wrap :is(.table-hdr, .table-row) {
+  grid-template-columns: minmax(220px, 2fr) repeat(5, minmax(78px, .7fr));
+  min-width: 680px;
+}
+@media (max-width: 600px) {
+  .booking-breakdown li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .35rem .7rem;
+    margin: .9rem 0;
+  }
+  .booking-bar-track { grid-column: 1 / -1; grid-row: 2; }
+}
+</style>
 </head>
 <body>
 
@@ -5601,7 +5701,7 @@ var YR_DATA = {
     <a href="https://www.sacnilk.com/advance-booking-live">View booking tracker ↗</a>  </div>
   <div id="home-booking-list"></div>
 </section>
-<script src="advance-bookings.js?v=5" defer></script>
+<script src="advance-bookings.js?v=6" defer></script>
 <!-- WEEKEND BOX OFFICE: India net, Friday–Sunday -->
 <section id="weekend-box-office" style="padding:1.75rem 2rem 0">
   <h2 style="font-size:1rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5rem">
