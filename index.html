@@ -3466,7 +3466,7 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
   color: var(--site-ink);
 }</style>
 
-<script src="film-catalog.js?v=8"></script>
+<script src="film-catalog.js?v=9"></script>
 
 <script>
 (function () {
@@ -5194,6 +5194,7 @@ function getBOMilestones(threshold) {
   var seenByActor = {};
 
   function creditActor(a, key, filmObj, qualifies) {
+       if (isEnglishRecordFilm(filmObj.n, filmObj.y, filmObj.l)) return;
     a = recordCreditName(a);
        if (isRecordActress(a) || !countsTowardCareerGross(filmObj, a)) return;
     key = catalogKey(filmObj.n, filmObj.y);    // Check BO_SKIP
@@ -6981,13 +6982,7 @@ function openHomeWeekendTable() {
     <button class="lf" onclick="setDailyRecMetric('mondayDrop',this)">Worst 1st Monday Drop</button>
   </div>
 
-  <div role="group" aria-label="Film group"
-       style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.75rem">
-    <button type="button" class="rec-tab on" data-daily-rec-scope="indian"
-            aria-pressed="true" onclick="setDailyRecScope('indian')">Indian Films</button>
-    <button type="button" class="rec-tab" data-daily-rec-scope="english"
-            aria-pressed="false" onclick="setDailyRecScope('english')">English Films</button>
-  </div>
+ 
 
  
 
@@ -7549,7 +7544,9 @@ function catalogKey(title, year) {
   var name = String(preferred || title || '').trim().toLowerCase();
   var id = FilmCatalog.identity(title, year);
 
-  if (id === '2021:pushpatherise') name = 'pushpa: the rise';
+   if (id === '2021:pushpatherise') name = 'pushpa: the rise';
+  if (id === '2022:kgf2') name = 'kgf 2';
+  if (id === '2024:pushpa2') name = 'pushpa 2';
   if (id === '2022:ponniyinselvani') name = 'ponniyin selvan i';
   if (id === '2023:ponniyinselvanii') name = 'ponniyin selvan ii';
   if (Number(year) === 2023 && name === 'gadar 2: the katha continues') name = 'gadar 2';
@@ -21891,6 +21888,9 @@ function setPeopleGrossMetric(metric) {
 
 function peopleGrossDirectorNames(value) {
   var aliases = {
+       shankar: 'S. Shankar',
+    sshankar: 'S. Shankar',
+    shankarshanmugam: 'S. Shankar',
     armurugadoss: 'A. R. Murugadoss',
     ssrajamouli: 'S.S. Rajamouli',
     sandeepreddyvanga: 'Sandeep Reddy Vanga'
@@ -21981,7 +21981,9 @@ function getPeopleGrossFilms(role) {
     return Object.entries(DIRECTOR_DATA).flatMap(function (entry) {
       var name = entry[0];
 
-      return entry[1].map(function (film) {
+         return entry[1].filter(function (film) {
+        return !isEnglishRecordFilm(film.n, film.y, film.l);
+      }).map(function (film) {
         return {
           title: film.n,
           year: film.y,
@@ -21998,7 +22000,8 @@ function getPeopleGrossFilms(role) {
   var releases = new Map();
   FILMS.forEach(function (film) {
     var year = Number(film && film.y);
-    if (!film || !film.n || !Number.isInteger(year) || year < 1) return;
+       if (!film || !film.n || !Number.isInteger(year) || year < 1 ||
+        isEnglishRecordFilm(film.n, year, film.l)) return;
 
     var key = catalogKey(film.n, year);
     if (!releases.has(key)) {
@@ -22214,7 +22217,8 @@ function restorePeopleProfileFromUrl() {
     return true;
   }
 
-  var role = section === 'directors' ? 'director' : 'actress';
+    var role = section === 'directors' ? 'director' : 'actress';
+  if (role === 'director') name = peopleGrossDirectorNames(name)[0] || name;
   var films = role === 'director'
     ? (Object.prototype.hasOwnProperty.call(DIRECTOR_DATA, name)
       ? DIRECTOR_DATA[name] : getPeopleRecordDirectorFilms(name))
@@ -22606,9 +22610,24 @@ var dailyRecDecade = 0;
 var dailyRecScope = 'indian';
 
 function isEnglishRecordFilm(title, year, language) {
-  var original = String(language || '').trim().toLowerCase();
+   var original = String(language || '').trim().toLowerCase();
   if (['english', 'hollywood', 'en'].includes(original)) return true;
 
+  if (title) {
+    var record = FilmCatalog.current?.find(title, year);
+    var saved = String(record?.language || record?.master?.l || '').trim().toLowerCase();
+    if (['english', 'hollywood', 'en'].includes(saved)) return true;
+
+    if (!original && !saved) {
+      var identity = FilmCatalog.identity(title, year);
+      var master = FILMS.find(function (film) {
+        return FilmCatalog.identity(film.n, film.y) === identity;
+      });
+      if (['english', 'hollywood', 'en'].includes(String(master?.l || '').trim().toLowerCase())) {
+        return true;
+      }
+    }
+  }
   return new Set([
     '2009:avatar',
     '2022:avatar2',
@@ -23155,10 +23174,7 @@ bestThirdWeekendDrop: 'Best 3rd Weekend Drop vs 2nd',
     var indiaNet = catalog?.indiaNet ?? master?.india ?? film.india;
     if (minimumNet && (!Number.isFinite(indiaNet) || indiaNet < minimumNet)) return;
 
-       var recordLanguage = FilmCatalog.current?.find(film.title, film.year)?.language ||
-      film.language || film.lang;
-    var isEnglish = isEnglishRecordFilm(film.title, film.year, recordLanguage);
-    if (isEnglish !== (dailyRecScope === 'english')) return;
+         if (isEnglishRecordFilm(film.title, film.year, language)) return;
 
     var result = isWorldwideOpening ? film : getDailyRecValue(film, dailyRecMetric);
     if (!result || !isFinite(result.value)) return;
@@ -23324,7 +23340,9 @@ function getFranchiseTotals(){
   return FRANCHISES.map(function(fr){
     var matched = fr.films.map(function(ref){
       return FILMS.find(function(f){ return f.n.toLowerCase().trim()===ref.n.toLowerCase().trim() && f.y===ref.y; });
-    }).filter(Boolean);
+       }).filter(function (film) {
+      return film && !isEnglishRecordFilm(film.n, film.y, film.l);
+    });
     var totalWW = matched.reduce(function(s,f){ return s+(f.ww||0); },0);
     totalWW = Math.round(totalWW*100)/100;
     return {name:fr.name, count:matched.length, total:totalWW, films:matched};
@@ -23352,7 +23370,10 @@ function setProfLangFilter(l, btn){
 }
   
 function getMostProfitable(){
-  return FILMS.filter(function(f){ return f.ww!=null && f.budget!=null && f.budget>0; })
+   return FILMS.filter(function (f) {
+    return f.ww != null && f.budget != null && f.budget > 0 &&
+      !isEnglishRecordFilm(f.n, f.y, f.l);
+  })
     .map(function(f){
       var roi = Math.round((f.ww/f.budget)*100)/100;
       return {n:f.n, y:f.y, l:f.l, ww:f.ww, budget:f.budget, roi:roi};
@@ -25364,7 +25385,8 @@ updatePeopleProfileHero('director', dir, fms);
 
   var sorted = fms.slice();
   if (curDirSort === 'year')        sorted.sort(function(a,b){ return a.y-b.y; });
-  else if (curDirSort === 'boxoffice')  sorted.sort(function(a,b){ return (b.bo||0)-(a.bo||0); });
+    else if (curDirSort === 'boxoffice')  sorted.sort(function(a,b){ return (b.bo||0)-(a.bo||0); });
+  else if (curDirSort === 'india')      sorted.sort(function(a,b){ return (b.india ?? -1) - (a.india ?? -1); });
   else if (curDirSort === 'footfalls')  sorted.sort(function(a,b){ return (b.ff||0)-(a.ff||0); });
   else if (curDirSort === 'letterboxd') sorted.sort(function(a,b){ return (b.lb||0)-(a.lb||0); });
 
@@ -25375,6 +25397,7 @@ tableEl.innerHTML =
   '<div class="table-hdr">' +
     '<div class="table-hdr-cell">Film</div>' +
     '<div class="table-hdr-cell r people-sortable" onclick="setDirSort(\'year\')">Year</div>' +
+       '<div class="table-hdr-cell r people-sortable" onclick="setDirSort(\'india\')">India net</div>' +
     '<div class="table-hdr-cell r people-sortable" onclick="setDirSort(\'boxoffice\')">Worldwide</div>' +
     '<div class="table-hdr-cell r people-sortable" onclick="setDirSort(\'footfalls\')">Footfalls</div>' +
     '<div class="table-hdr-cell r people-sortable" onclick="setDirSort(\'letterboxd\')">Letterboxd</div>' +
@@ -25393,6 +25416,11 @@ tableEl.innerHTML =
         (barPct?'<div class="table-bar"><div class="table-bar-fill" style="width:'+barPct+'%;background:#22c55e66"></div></div>':'')+
         '</div>'+
         '<div class="table-cell-r"><span class="table-yr">'+f.y+'</span></div>'+
+                '<div class="table-cell-r">'+
+          (Number.isFinite(f.india)
+            ? '<span class="table-bo">'+peopleProfileFormat(f.india, 'Cr')+'</span>'
+            : '<span class="table-dim">—</span>')+
+        '</div>'+
         '<div class="table-cell-r">'+(f.bo?'<span class="table-bo">₹'+f.bo+' Cr</span>':'<span class="table-dim">—</span>')+'</div>'+
         '<div class="table-cell-r">'+(f.ff?'<span class="table-ff">'+f.ff+'M</span>':'<span class="table-dim">—</span>')+'</div>'+
         '<div class="table-cell-r">'+starsHtml+'</div>'+
