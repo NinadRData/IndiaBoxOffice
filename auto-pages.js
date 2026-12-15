@@ -539,6 +539,12 @@
           byId.set(id, byId.has(id) ? null : film);
         });
 
+             var today = new Intl.DateTimeFormat('sv-SE', {
+          timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(new Date());
+        var upcomingCredits = [];
+        window.peopleUpcomingCredits = upcomingCredits;
+
         reception.filmographies.forEach(function (profile) {
           if (!profile?.name || !['actor', 'director'].includes(profile.role) ||
               !Array.isArray(profile.films)) return;
@@ -546,6 +552,20 @@
           profile.films.forEach(function (credit) {
             if (typeof credit?.title !== 'string' || !credit.title.trim() ||
                 /[<>"`\\]/.test(credit.title) || !Number.isInteger(credit.year)) return;
+                          var cameo = /\b(?:cameo|special appearance|guest appearance)\b/i.test(credit.character);
+            if (profile.role === 'actor' && cameo) return;
+
+            if (credit.release && credit.release > today) {
+              upcomingCredits.push({
+                name: profile.name,
+                role: profile.role,
+                title: credit.title,
+                year: credit.year,
+                date: credit.release,
+                language: languages[credit.language] || ''
+              });
+              return;
+            }
 
             var id = FilmCatalog.identity(credit.title, credit.year);
             if (byId.has(id) && !byId.get(id)) return;
