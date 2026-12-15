@@ -1,6 +1,6 @@
 {
   "kind": "historical",
-  "updatedAt": "2026-12-15T05:29:43.161543+00:00",
+  "updatedAt": "2026-12-15T05:50:01.401796+00:00",
   "films": [
     {
       "title": "Lokah: Chapter 1 – Chandra",
@@ -6294,6 +6294,7 @@
       "year": 2023,
       "url": "https://www.sacnilk.com/movie/Tiger_3",
       "release": "2023-11-12",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -6461,13 +6462,21 @@
           "indiaNet": 0.04
         }
       ],
-      "fetchedAt": "2026-11-25T05:00:12.670080+00:00"
+      "completedIndiaNet": 282.79,
+      "budget": 300.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Tiger_3",
+      "worldwideGross": 464.0,
+      "worldwideGrossDay": 33,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Tiger_3",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:31.146368+00:00"
     },
     {
       "title": "Adipurush",
       "year": 2023,
       "url": "https://www.sacnilk.com/movie/Adipurush_2022",
       "release": "2023-06-16",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -6590,7 +6599,14 @@
           "indiaNet": 0.03
         }
       ],
-      "fetchedAt": "2026-11-25T05:00:13.694415+00:00"
+      "completedIndiaNet": 288.15,
+      "budget": 500.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Adipurush_2022",
+      "worldwideGross": 393.0,
+      "worldwideGrossDay": 42,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Adipurush_2022",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:29.389109+00:00"
     },
     {
       "title": "Aadujeevitham - The Goat Life",
@@ -9076,6 +9092,7 @@
       "year": 2022,
       "url": "https://www.sacnilk.com/movie/Vikram_2021",
       "release": "2022-06-03",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -9293,13 +9310,21 @@
           "indiaNet": 0.05
         }
       ],
-      "fetchedAt": "2026-11-26T05:49:20.369806+00:00"
+      "completedIndiaNet": 247.32,
+      "budget": 120.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Vikram_2021",
+      "worldwideGross": 414.43,
+      "worldwideGrossDay": 91,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Vikram_2021",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:53.348398+00:00"
     },
     {
       "title": "Vaathi/SIR",
       "year": 2023,
       "url": "https://www.sacnilk.com/movie/Vaathi_2022",
       "release": "2023-02-17",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -9477,7 +9502,14 @@
           "indiaNet": 0.05
         }
       ],
-      "fetchedAt": "2026-11-26T05:49:21.199200+00:00"
+      "completedIndiaNet": 77.29,
+      "budget": 35.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Vaathi_2022",
+      "worldwideGross": 116.2,
+      "worldwideGrossDay": 35,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Vaathi_2022",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:52.330511+00:00"
     },
     {
       "title": "Valimai",
@@ -9806,6 +9838,7 @@
       "year": 2024,
       "url": "https://www.sacnilk.com/movie/Singham_3_2023",
       "release": "2024-11-01",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -10058,7 +10091,14 @@
           "indiaNet": 0.01
         }
       ],
-      "fetchedAt": "2026-11-26T05:58:31.291047+00:00"
+      "completedIndiaNet": 247.86,
+      "budget": 325.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Singham_3_2023",
+      "worldwideGross": 372.41,
+      "worldwideGrossDay": 52,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Singham_3_2023",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:44.131659+00:00"
     },
     {
       "title": "Fighter",
@@ -11280,6 +11320,7 @@
       "year": 2022,
       "url": "https://www.sacnilk.com/movie/Thiruchitrambalam_2022",
       "release": "2022-08-18",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -11472,13 +11513,21 @@
           "indiaNet": 0.13
         }
       ],
-      "fetchedAt": "2026-11-26T06:36:23.701232+00:00"
+      "completedIndiaNet": 77.11,
+      "budget": 35.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Thiruchitrambalam_2022",
+      "worldwideGross": 117.2,
+      "worldwideGrossDay": 50,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Thiruchitrambalam_2022",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:50.373511+00:00"
     },
     {
       "title": "Thunivu",
       "year": 2023,
       "url": "https://www.sacnilk.com/movie/Thunivu_2023",
       "release": "2023-01-11",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -11701,13 +11750,21 @@
           "indiaNet": 0.01
         }
       ],
-      "fetchedAt": "2026-11-26T06:36:24.639603+00:00"
+      "completedIndiaNet": 121.87,
+      "budget": 200.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Thunivu_2023",
+      "worldwideGross": 200.0,
+      "worldwideGrossDay": 44,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Thunivu_2023",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:40.191035+00:00"
     },
     {
       "title": "Tillu Square",
       "year": 2024,
       "url": "https://www.sacnilk.com/movie/Tillu_Square_2023",
       "release": "2024-03-29",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -11985,7 +12042,14 @@
           "indiaNet": 0.01
         }
       ],
-      "fetchedAt": "2026-11-26T06:36:25.483470+00:00"
+      "completedIndiaNet": 83.39,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": 126.75,
+      "worldwideGrossDay": 108,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Tillu_Square_2023",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:51.332490+00:00"
     },
     {
       "title": "Doctor",
@@ -12465,6 +12529,7 @@
       "year": 2023,
       "url": "https://www.sacnilk.com/movie/Thalapathy_66_2022",
       "release": "2023-01-11",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -12687,13 +12752,21 @@
           "indiaNet": 0.02
         }
       ],
-      "fetchedAt": "2026-11-27T14:25:12.338012+00:00"
+      "completedIndiaNet": 178.14,
+      "budget": 200.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Thalapathy_66_2022",
+      "worldwideGross": 297.55,
+      "worldwideGrossDay": 44,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Thalapathy_66_2022",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:49.423669+00:00"
     },
     {
       "title": "The Greatest of All Time",
       "year": 2024,
       "url": "https://www.sacnilk.com/movie/The_Greatest_of_All_Time_2024",
       "release": "2024-09-05",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -12996,13 +13069,21 @@
           "indiaNet": 0.01
         }
       ],
-      "fetchedAt": "2026-11-27T14:25:13.179987+00:00"
+      "completedIndiaNet": 252.71,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": 457.12,
+      "worldwideGrossDay": 92,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/The_Greatest_of_All_Time_2024",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:37.687637+00:00"
     },
     {
       "title": "The Kashmir Files",
       "year": 2022,
       "url": "https://www.sacnilk.com/movie/The_Kashmir_Files_2021",
       "release": "2022-03-11",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -13205,13 +13286,21 @@
           "indiaNet": 0.02
         }
       ],
-      "fetchedAt": "2026-11-27T14:25:14.045350+00:00"
+      "completedIndiaNet": 252.25,
+      "budget": 20.0,
+      "budgetSource": "https://www.sacnilk.com/movie/The_Kashmir_Files_2021",
+      "worldwideGross": 341.0,
+      "worldwideGrossDay": 70,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/The_Kashmir_Files_2021",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:42.416176+00:00"
     },
     {
       "title": "Guntur Kaaram",
       "year": 2024,
       "url": "https://www.sacnilk.com/movie/SSMB28_2022",
       "release": "2024-01-12",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -13494,7 +13583,14 @@
           "indiaNet": 0.19
         }
       ],
-      "fetchedAt": "2026-11-28T13:40:50.675689+00:00"
+      "completedIndiaNet": 127.41,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": 181.38,
+      "worldwideGrossDay": 355,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/SSMB28_2022",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:38.677844+00:00"
     },
     {
       "title": "Salaar: Cease Fire - Part 1",
@@ -14128,6 +14224,7 @@
       "year": 2024,
       "url": "https://www.sacnilk.com/movie/Raayan_2024",
       "release": "2024-07-26",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -14305,7 +14402,14 @@
           "indiaNet": 0.02
         }
       ],
-      "fetchedAt": "2026-11-30T16:15:26.489929+00:00"
+      "completedIndiaNet": 94.79,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": 154.0,
+      "worldwideGrossDay": 35,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Raayan_2024",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:45.733119+00:00"
     },
     {
       "title": "Rocky Aur Rani Ki Prem Kahani",
@@ -15266,6 +15370,7 @@
       "year": 2021,
       "url": "https://www.sacnilk.com/movie/Pushpa_2020",
       "release": "2021-12-17",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -15558,7 +15663,14 @@
           "indiaNet": 0.91
         }
       ],
-      "fetchedAt": "2026-12-03T04:23:16.295474+00:00"
+      "completedIndiaNet": 267.55,
+      "budget": 150.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Pushpa_2020",
+      "worldwideGross": 350.1,
+      "worldwideGrossDay": 70,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Pushpa_2020",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:32.910431+00:00"
     },
     {
       "title": "Annaatthe",
@@ -17952,6 +18064,7 @@
       "year": 2024,
       "url": "https://www.sacnilk.com/movie/Suriya_42_2023",
       "release": "2024-11-14",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -18064,13 +18177,21 @@
           "indiaNet": 0.05
         }
       ],
-      "fetchedAt": "2026-12-05T02:46:13.171115+00:00"
+      "completedIndiaNet": 70.37,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": 106.64,
+      "worldwideGrossDay": 22,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Suriya_42_2023",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:46.741707+00:00"
     },
     {
       "title": "Beast",
       "year": 2022,
       "url": "https://www.sacnilk.com/movie/Thalapathy_65_2022",
       "release": "2022-04-13",
+      "language": null,
       "days": [
         {
           "day": 1,
@@ -18193,7 +18314,14 @@
           "indiaNet": 0.4
         }
       ],
-      "fetchedAt": "2026-12-05T02:46:14.001424+00:00"
+      "completedIndiaNet": 130.25,
+      "budget": 150.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Thalapathy_65_2022",
+      "worldwideGross": 216.58,
+      "worldwideGrossDay": 30,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Thalapathy_65_2022",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:48.394203+00:00"
     },
     {
       "title": "Amaran",
@@ -43165,6 +43293,2083 @@
       "worldwideGrossSource": "https://www.sacnilk.com/movie/toxic_2026",
       "worldwideChecked": true,
       "fetchedAt": "2026-12-15T05:29:42.661389+00:00"
+    },
+    {
+      "title": "Sooryavanshi",
+      "year": 2021,
+      "url": "https://www.sacnilk.com/movie/Sooryavanshi_2020",
+      "release": "2021-11-05",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2021-11-05",
+          "indiaNet": 26.29
+        },
+        {
+          "day": 2,
+          "date": "2021-11-06",
+          "indiaNet": 23.85
+        },
+        {
+          "day": 3,
+          "date": "2021-11-07",
+          "indiaNet": 26.94
+        },
+        {
+          "day": 4,
+          "date": "2021-11-08",
+          "indiaNet": 14.51
+        },
+        {
+          "day": 5,
+          "date": "2021-11-09",
+          "indiaNet": 11.22
+        },
+        {
+          "day": 6,
+          "date": "2021-11-10",
+          "indiaNet": 9.55
+        },
+        {
+          "day": 7,
+          "date": "2021-11-11",
+          "indiaNet": 8.3
+        },
+        {
+          "day": 8,
+          "date": "2021-11-12",
+          "indiaNet": 6.83
+        },
+        {
+          "day": 9,
+          "date": "2021-11-13",
+          "indiaNet": 10.35
+        },
+        {
+          "day": 10,
+          "date": "2021-11-14",
+          "indiaNet": 13.39
+        },
+        {
+          "day": 11,
+          "date": "2021-11-15",
+          "indiaNet": 4.5
+        },
+        {
+          "day": 12,
+          "date": "2021-11-16",
+          "indiaNet": 3.92
+        },
+        {
+          "day": 13,
+          "date": "2021-11-17",
+          "indiaNet": 3.42
+        },
+        {
+          "day": 14,
+          "date": "2021-11-18",
+          "indiaNet": 3.16
+        },
+        {
+          "day": 15,
+          "date": "2021-11-19",
+          "indiaNet": 3.26
+        },
+        {
+          "day": 16,
+          "date": "2021-11-20",
+          "indiaNet": 3.77
+        },
+        {
+          "day": 17,
+          "date": "2021-11-21",
+          "indiaNet": 5.33
+        },
+        {
+          "day": 18,
+          "date": "2021-11-22",
+          "indiaNet": 1.88
+        },
+        {
+          "day": 19,
+          "date": "2021-11-23",
+          "indiaNet": 1.7
+        },
+        {
+          "day": 20,
+          "date": "2021-11-24",
+          "indiaNet": 1.56
+        },
+        {
+          "day": 21,
+          "date": "2021-11-25",
+          "indiaNet": 1.18
+        },
+        {
+          "day": 22,
+          "date": "2021-11-26",
+          "indiaNet": 0.71
+        },
+        {
+          "day": 23,
+          "date": "2021-11-27",
+          "indiaNet": 1.43
+        },
+        {
+          "day": 24,
+          "date": "2021-11-28",
+          "indiaNet": 2.05
+        },
+        {
+          "day": 25,
+          "date": "2021-11-29",
+          "indiaNet": 0.62
+        },
+        {
+          "day": 26,
+          "date": "2021-11-30",
+          "indiaNet": 0.64
+        },
+        {
+          "day": 27,
+          "date": "2021-12-01",
+          "indiaNet": 0.51
+        },
+        {
+          "day": 28,
+          "date": "2021-12-02",
+          "indiaNet": 0.47
+        },
+        {
+          "day": 29,
+          "date": "2021-12-03",
+          "indiaNet": 0.36
+        },
+        {
+          "day": 30,
+          "date": "2021-12-04",
+          "indiaNet": 0.66
+        },
+        {
+          "day": 31,
+          "date": "2021-12-05",
+          "indiaNet": 0.99
+        },
+        {
+          "day": 32,
+          "date": "2021-12-06",
+          "indiaNet": 0.25
+        },
+        {
+          "day": 33,
+          "date": "2021-12-07",
+          "indiaNet": 0.25
+        },
+        {
+          "day": 34,
+          "date": "2021-12-08",
+          "indiaNet": 0.2
+        },
+        {
+          "day": 35,
+          "date": "2021-12-09",
+          "indiaNet": 0.27
+        },
+        {
+          "day": 36,
+          "date": "2021-12-10",
+          "indiaNet": 0.1
+        },
+        {
+          "day": 37,
+          "date": "2021-12-11",
+          "indiaNet": 0.21
+        },
+        {
+          "day": 38,
+          "date": "2021-12-12",
+          "indiaNet": 0.41
+        },
+        {
+          "day": 39,
+          "date": "2021-12-13",
+          "indiaNet": 0.1
+        },
+        {
+          "day": 40,
+          "date": "2021-12-14",
+          "indiaNet": 0.08
+        },
+        {
+          "day": 41,
+          "date": "2021-12-15",
+          "indiaNet": 0.08
+        },
+        {
+          "day": 42,
+          "date": "2021-12-16",
+          "indiaNet": 0.03
+        },
+        {
+          "day": 49,
+          "date": "2021-12-23",
+          "indiaNet": 0.22
+        }
+      ],
+      "completedIndiaNet": 195.55,
+      "budget": 180.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Sooryavanshi_2020",
+      "worldwideGross": 293.0,
+      "worldwideGrossDay": 49,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Sooryavanshi_2020",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:22.290685+00:00"
+    },
+    {
+      "title": "Tere Ishk Mein",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Tere_Ishk_Mein_2024",
+      "release": "2025-11-28",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2025-11-28",
+          "indiaNet": 16.0
+        },
+        {
+          "day": 2,
+          "date": "2025-11-29",
+          "indiaNet": 17.0
+        },
+        {
+          "day": 3,
+          "date": "2025-11-30",
+          "indiaNet": 19.0
+        },
+        {
+          "day": 4,
+          "date": "2025-12-01",
+          "indiaNet": 8.75
+        },
+        {
+          "day": 5,
+          "date": "2025-12-02",
+          "indiaNet": 10.25
+        },
+        {
+          "day": 6,
+          "date": "2025-12-03",
+          "indiaNet": 6.85
+        },
+        {
+          "day": 7,
+          "date": "2025-12-04",
+          "indiaNet": 5.8
+        },
+        {
+          "day": 8,
+          "date": "2025-12-05",
+          "indiaNet": 3.75
+        },
+        {
+          "day": 9,
+          "date": "2025-12-06",
+          "indiaNet": 5.7
+        },
+        {
+          "day": 10,
+          "date": "2025-12-07",
+          "indiaNet": 6.9
+        },
+        {
+          "day": 11,
+          "date": "2025-12-08",
+          "indiaNet": 2.4
+        },
+        {
+          "day": 12,
+          "date": "2025-12-09",
+          "indiaNet": 2.75
+        },
+        {
+          "day": 13,
+          "date": "2025-12-10",
+          "indiaNet": 2.0
+        },
+        {
+          "day": 14,
+          "date": "2025-12-11",
+          "indiaNet": 1.65
+        },
+        {
+          "day": 15,
+          "date": "2025-12-12",
+          "indiaNet": 1.05
+        },
+        {
+          "day": 16,
+          "date": "2025-12-13",
+          "indiaNet": 1.65
+        },
+        {
+          "day": 17,
+          "date": "2025-12-14",
+          "indiaNet": 1.85
+        },
+        {
+          "day": 18,
+          "date": "2025-12-15",
+          "indiaNet": 0.55
+        },
+        {
+          "day": 19,
+          "date": "2025-12-16",
+          "indiaNet": 0.6
+        },
+        {
+          "day": 20,
+          "date": "2025-12-17",
+          "indiaNet": 0.5
+        },
+        {
+          "day": 21,
+          "date": "2025-12-18",
+          "indiaNet": 0.5
+        },
+        {
+          "day": 22,
+          "date": "2025-12-19",
+          "indiaNet": 0.12
+        },
+        {
+          "day": 23,
+          "date": "2025-12-20",
+          "indiaNet": 0.18
+        },
+        {
+          "day": 24,
+          "date": "2025-12-21",
+          "indiaNet": 0.25
+        },
+        {
+          "day": 25,
+          "date": "2025-12-22",
+          "indiaNet": 0.11
+        },
+        {
+          "day": 26,
+          "date": "2025-12-23",
+          "indiaNet": 0.12
+        },
+        {
+          "day": 27,
+          "date": "2025-12-24",
+          "indiaNet": 0.14
+        },
+        {
+          "day": 28,
+          "date": "2025-12-25",
+          "indiaNet": 0.05
+        },
+        {
+          "day": 29,
+          "date": "2025-12-26",
+          "indiaNet": 0.04
+        },
+        {
+          "day": 30,
+          "date": "2025-12-27",
+          "indiaNet": 0.04
+        },
+        {
+          "day": 31,
+          "date": "2025-12-28",
+          "indiaNet": 0.05
+        },
+        {
+          "day": 32,
+          "date": "2025-12-29",
+          "indiaNet": 0.03
+        },
+        {
+          "day": 33,
+          "date": "2025-12-30",
+          "indiaNet": 0.04
+        },
+        {
+          "day": 34,
+          "date": "2025-12-31",
+          "indiaNet": 0.04
+        }
+      ],
+      "completedIndiaNet": 116.71,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": 161.96,
+      "worldwideGrossDay": 34,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Tere_Ishk_Mein_2024",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:24.821434+00:00"
+    },
+    {
+      "title": "Thamma",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Thama_2025",
+      "release": "2025-10-21",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2025-10-21",
+          "indiaNet": 24.0
+        },
+        {
+          "day": 2,
+          "date": "2025-10-22",
+          "indiaNet": 18.6
+        },
+        {
+          "day": 3,
+          "date": "2025-10-23",
+          "indiaNet": 13.0
+        },
+        {
+          "day": 4,
+          "date": "2025-10-24",
+          "indiaNet": 10.0
+        },
+        {
+          "day": 5,
+          "date": "2025-10-25",
+          "indiaNet": 13.1
+        },
+        {
+          "day": 6,
+          "date": "2025-10-26",
+          "indiaNet": 12.6
+        },
+        {
+          "day": 7,
+          "date": "2025-10-27",
+          "indiaNet": 4.3
+        },
+        {
+          "day": 8,
+          "date": "2025-10-28",
+          "indiaNet": 5.75
+        },
+        {
+          "day": 9,
+          "date": "2025-10-29",
+          "indiaNet": 3.65
+        },
+        {
+          "day": 10,
+          "date": "2025-10-30",
+          "indiaNet": 3.4
+        },
+        {
+          "day": 11,
+          "date": "2025-10-31",
+          "indiaNet": 3.0
+        },
+        {
+          "day": 12,
+          "date": "2025-11-01",
+          "indiaNet": 4.4
+        },
+        {
+          "day": 13,
+          "date": "2025-11-02",
+          "indiaNet": 4.5
+        },
+        {
+          "day": 14,
+          "date": "2025-11-03",
+          "indiaNet": 1.5
+        },
+        {
+          "day": 15,
+          "date": "2025-11-04",
+          "indiaNet": 2.25
+        },
+        {
+          "day": 16,
+          "date": "2025-11-05",
+          "indiaNet": 1.9
+        },
+        {
+          "day": 17,
+          "date": "2025-11-06",
+          "indiaNet": 1.15
+        },
+        {
+          "day": 18,
+          "date": "2025-11-07",
+          "indiaNet": 0.8
+        },
+        {
+          "day": 19,
+          "date": "2025-11-08",
+          "indiaNet": 1.5
+        },
+        {
+          "day": 20,
+          "date": "2025-11-09",
+          "indiaNet": 1.65
+        },
+        {
+          "day": 21,
+          "date": "2025-11-10",
+          "indiaNet": 0.4
+        },
+        {
+          "day": 22,
+          "date": "2025-11-11",
+          "indiaNet": 0.7
+        },
+        {
+          "day": 23,
+          "date": "2025-11-12",
+          "indiaNet": 0.5
+        },
+        {
+          "day": 24,
+          "date": "2025-11-13",
+          "indiaNet": 0.35
+        },
+        {
+          "day": 25,
+          "date": "2025-11-14",
+          "indiaNet": 0.2
+        },
+        {
+          "day": 26,
+          "date": "2025-11-15",
+          "indiaNet": 0.35
+        },
+        {
+          "day": 27,
+          "date": "2025-11-16",
+          "indiaNet": 0.4
+        },
+        {
+          "day": 28,
+          "date": "2025-11-17",
+          "indiaNet": 0.15
+        },
+        {
+          "day": 29,
+          "date": "2025-11-18",
+          "indiaNet": 0.15
+        },
+        {
+          "day": 30,
+          "date": "2025-11-19",
+          "indiaNet": 0.1
+        },
+        {
+          "day": 31,
+          "date": "2025-11-20",
+          "indiaNet": 0.1
+        },
+        {
+          "day": 32,
+          "date": "2025-11-21",
+          "indiaNet": 0.03
+        },
+        {
+          "day": 33,
+          "date": "2025-11-22",
+          "indiaNet": 0.05
+        },
+        {
+          "day": 34,
+          "date": "2025-11-23",
+          "indiaNet": 0.07
+        },
+        {
+          "day": 35,
+          "date": "2025-11-24",
+          "indiaNet": 0.03
+        },
+        {
+          "day": 36,
+          "date": "2025-11-25",
+          "indiaNet": 0.03
+        },
+        {
+          "day": 37,
+          "date": "2025-11-26",
+          "indiaNet": 0.04
+        },
+        {
+          "day": 38,
+          "date": "2025-11-27",
+          "indiaNet": 0.04
+        },
+        {
+          "day": 39,
+          "date": "2025-11-28",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 40,
+          "date": "2025-11-29",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 41,
+          "date": "2025-11-30",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 42,
+          "date": "2025-12-01",
+          "indiaNet": 0.01
+        }
+      ],
+      "completedIndiaNet": 134.78,
+      "budget": 125.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Thama_2025",
+      "worldwideGross": 187.59,
+      "worldwideGrossDay": 42,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Thama_2025",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:25.740232+00:00"
+    },
+    {
+      "title": "Sikandar",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/Sikandar_2025",
+      "release": "2025-03-30",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2025-03-30",
+          "indiaNet": 26.0
+        },
+        {
+          "day": 2,
+          "date": "2025-03-31",
+          "indiaNet": 29.0
+        },
+        {
+          "day": 3,
+          "date": "2025-04-01",
+          "indiaNet": 19.5
+        },
+        {
+          "day": 4,
+          "date": "2025-04-02",
+          "indiaNet": 9.75
+        },
+        {
+          "day": 5,
+          "date": "2025-04-03",
+          "indiaNet": 6.0
+        },
+        {
+          "day": 6,
+          "date": "2025-04-04",
+          "indiaNet": 3.5
+        },
+        {
+          "day": 7,
+          "date": "2025-04-05",
+          "indiaNet": 4.0
+        },
+        {
+          "day": 8,
+          "date": "2025-04-06",
+          "indiaNet": 4.75
+        },
+        {
+          "day": 9,
+          "date": "2025-04-07",
+          "indiaNet": 1.75
+        },
+        {
+          "day": 10,
+          "date": "2025-04-08",
+          "indiaNet": 1.5
+        },
+        {
+          "day": 11,
+          "date": "2025-04-09",
+          "indiaNet": 1.35
+        },
+        {
+          "day": 12,
+          "date": "2025-04-10",
+          "indiaNet": 0.7
+        },
+        {
+          "day": 13,
+          "date": "2025-04-11",
+          "indiaNet": 0.3
+        },
+        {
+          "day": 14,
+          "date": "2025-04-12",
+          "indiaNet": 0.4
+        },
+        {
+          "day": 15,
+          "date": "2025-04-13",
+          "indiaNet": 0.6
+        },
+        {
+          "day": 16,
+          "date": "2025-04-14",
+          "indiaNet": 0.25
+        },
+        {
+          "day": 17,
+          "date": "2025-04-15",
+          "indiaNet": 0.25
+        },
+        {
+          "day": 18,
+          "date": "2025-04-16",
+          "indiaNet": 0.15
+        },
+        {
+          "day": 19,
+          "date": "2025-04-17",
+          "indiaNet": 0.15
+        },
+        {
+          "day": 20,
+          "date": "2025-04-18",
+          "indiaNet": 0.05
+        },
+        {
+          "day": 21,
+          "date": "2025-04-19",
+          "indiaNet": 0.05
+        },
+        {
+          "day": 22,
+          "date": "2025-04-20",
+          "indiaNet": 0.1
+        },
+        {
+          "day": 23,
+          "date": "2025-04-21",
+          "indiaNet": 0.06
+        },
+        {
+          "day": 24,
+          "date": "2025-04-22",
+          "indiaNet": 0.04
+        },
+        {
+          "day": 25,
+          "date": "2025-04-23",
+          "indiaNet": 0.05
+        },
+        {
+          "day": 26,
+          "date": "2025-04-24",
+          "indiaNet": 0.05
+        },
+        {
+          "day": 27,
+          "date": "2025-04-25",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 28,
+          "date": "2025-04-26",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 29,
+          "date": "2025-04-27",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 30,
+          "date": "2025-04-28",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 32,
+          "date": "2025-04-30",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 33,
+          "date": "2025-05-01",
+          "indiaNet": 0.01
+        }
+      ],
+      "completedIndiaNet": 110.36,
+      "budget": 200.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Sikandar_2025",
+      "worldwideGross": 184.89,
+      "worldwideGrossDay": 33,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Sikandar_2025",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:40.874940+00:00"
+    },
+    {
+      "title": "Eetha",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Eetha_2026",
+      "release": "2026-12-04",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-04",
+          "indiaNet": 6.0
+        },
+        {
+          "day": 2,
+          "date": "2026-12-05",
+          "indiaNet": 9.75
+        },
+        {
+          "day": 3,
+          "date": "2026-12-06",
+          "indiaNet": 13.0
+        },
+        {
+          "day": 4,
+          "date": "2026-12-07",
+          "indiaNet": 6.0
+        },
+        {
+          "day": 5,
+          "date": "2026-12-08",
+          "indiaNet": 7.25
+        },
+        {
+          "day": 6,
+          "date": "2026-12-09",
+          "indiaNet": 6.25
+        },
+        {
+          "day": 7,
+          "date": "2026-12-10",
+          "indiaNet": 5.5
+        },
+        {
+          "day": 8,
+          "date": "2026-12-11",
+          "indiaNet": 6.75
+        },
+        {
+          "day": 9,
+          "date": "2026-12-12",
+          "indiaNet": 12.0
+        },
+        {
+          "day": 10,
+          "date": "2026-12-13",
+          "indiaNet": 13.75
+        },
+        {
+          "day": 11,
+          "date": "2026-12-14",
+          "indiaNet": 5.25
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:53.970653+00:00"
+    },
+    {
+      "title": "Gunmaaster G9",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Gunmaaster_G9_2026",
+      "release": "2026-11-27",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-11-27",
+          "indiaNet": 3.65
+        },
+        {
+          "day": 2,
+          "date": "2026-11-28",
+          "indiaNet": 4.35
+        },
+        {
+          "day": 3,
+          "date": "2026-11-29",
+          "indiaNet": 5.0
+        },
+        {
+          "day": 4,
+          "date": "2026-11-30",
+          "indiaNet": 2.15
+        },
+        {
+          "day": 5,
+          "date": "2026-12-01",
+          "indiaNet": 2.35
+        },
+        {
+          "day": 6,
+          "date": "2026-12-02",
+          "indiaNet": 1.75
+        },
+        {
+          "day": 7,
+          "date": "2026-12-03",
+          "indiaNet": 1.5
+        },
+        {
+          "day": 8,
+          "date": "2026-12-04",
+          "indiaNet": 0.3
+        },
+        {
+          "day": 9,
+          "date": "2026-12-05",
+          "indiaNet": 0.45
+        },
+        {
+          "day": 10,
+          "date": "2026-12-06",
+          "indiaNet": 0.57
+        },
+        {
+          "day": 11,
+          "date": "2026-12-07",
+          "indiaNet": 0.25
+        },
+        {
+          "day": 12,
+          "date": "2026-12-08",
+          "indiaNet": 0.28
+        },
+        {
+          "day": 13,
+          "date": "2026-12-09",
+          "indiaNet": 0.2
+        },
+        {
+          "day": 14,
+          "date": "2026-12-10",
+          "indiaNet": 0.2
+        },
+        {
+          "day": 15,
+          "date": "2026-12-11",
+          "indiaNet": 0.1
+        },
+        {
+          "day": 16,
+          "date": "2026-12-12",
+          "indiaNet": 0.17
+        },
+        {
+          "day": 17,
+          "date": "2026-12-13",
+          "indiaNet": 0.2
+        },
+        {
+          "day": 18,
+          "date": "2026-12-14",
+          "indiaNet": 0.1
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:54.553111+00:00"
+    },
+    {
+      "title": "Hail Mary",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Hail_Mary_2026",
+      "release": "2026-11-26",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-11-26",
+          "indiaNet": 0.75
+        },
+        {
+          "day": 2,
+          "date": "2026-11-27",
+          "indiaNet": 1.2
+        },
+        {
+          "day": 3,
+          "date": "2026-11-28",
+          "indiaNet": 1.9
+        },
+        {
+          "day": 4,
+          "date": "2026-11-29",
+          "indiaNet": 2.3
+        },
+        {
+          "day": 5,
+          "date": "2026-11-30",
+          "indiaNet": 1.03
+        },
+        {
+          "day": 6,
+          "date": "2026-12-01",
+          "indiaNet": 1.0
+        },
+        {
+          "day": 7,
+          "date": "2026-12-02",
+          "indiaNet": 0.73
+        },
+        {
+          "day": 8,
+          "date": "2026-12-03",
+          "indiaNet": 0.55
+        },
+        {
+          "day": 9,
+          "date": "2026-12-04",
+          "indiaNet": 0.58
+        },
+        {
+          "day": 10,
+          "date": "2026-12-05",
+          "indiaNet": 0.86
+        },
+        {
+          "day": 11,
+          "date": "2026-12-06",
+          "indiaNet": 1.03
+        },
+        {
+          "day": 12,
+          "date": "2026-12-07",
+          "indiaNet": 0.35
+        },
+        {
+          "day": 13,
+          "date": "2026-12-08",
+          "indiaNet": 0.35
+        },
+        {
+          "day": 14,
+          "date": "2026-12-09",
+          "indiaNet": 0.31
+        },
+        {
+          "day": 15,
+          "date": "2026-12-10",
+          "indiaNet": 0.27
+        },
+        {
+          "day": 16,
+          "date": "2026-12-11",
+          "indiaNet": 0.19
+        },
+        {
+          "day": 17,
+          "date": "2026-12-12",
+          "indiaNet": 0.34
+        },
+        {
+          "day": 18,
+          "date": "2026-12-13",
+          "indiaNet": 0.34
+        },
+        {
+          "day": 19,
+          "date": "2026-12-14",
+          "indiaNet": 0.13
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:55.142188+00:00"
+    },
+    {
+      "title": "Hubballi Hunters",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Hubballi_Hunters_2026",
+      "release": "2026-12-11",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-11",
+          "indiaNet": 0.21
+        },
+        {
+          "day": 2,
+          "date": "2026-12-12",
+          "indiaNet": 0.48
+        },
+        {
+          "day": 3,
+          "date": "2026-12-13",
+          "indiaNet": 0.79
+        },
+        {
+          "day": 4,
+          "date": "2026-12-14",
+          "indiaNet": 0.5
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:55.730043+00:00"
+    },
+    {
+      "title": "Idupu Kayitham",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Idupu_Kayitham_2026",
+      "release": "2026-12-11",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-11",
+          "indiaNet": 1.85
+        },
+        {
+          "day": 2,
+          "date": "2026-12-12",
+          "indiaNet": 3.65
+        },
+        {
+          "day": 3,
+          "date": "2026-12-13",
+          "indiaNet": 4.35
+        },
+        {
+          "day": 4,
+          "date": "2026-12-14",
+          "indiaNet": 2.5
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:56.325932+00:00"
+    },
+    {
+      "title": "Jailer 2",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Jailer_2_2026",
+      "release": "2026-10-15",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-10-15",
+          "indiaNet": 59.7
+        },
+        {
+          "day": 2,
+          "date": "2026-10-16",
+          "indiaNet": 37.1
+        },
+        {
+          "day": 3,
+          "date": "2026-10-17",
+          "indiaNet": 47.25
+        },
+        {
+          "day": 4,
+          "date": "2026-10-18",
+          "indiaNet": 55.85
+        },
+        {
+          "day": 5,
+          "date": "2026-10-19",
+          "indiaNet": 42.35
+        },
+        {
+          "day": 6,
+          "date": "2026-10-20",
+          "indiaNet": 46.8
+        },
+        {
+          "day": 7,
+          "date": "2026-10-21",
+          "indiaNet": 28.15
+        },
+        {
+          "day": 8,
+          "date": "2026-10-22",
+          "indiaNet": 17.15
+        },
+        {
+          "day": 9,
+          "date": "2026-10-23",
+          "indiaNet": 14.5
+        },
+        {
+          "day": 10,
+          "date": "2026-10-24",
+          "indiaNet": 24.15
+        },
+        {
+          "day": 11,
+          "date": "2026-10-25",
+          "indiaNet": 25.7
+        },
+        {
+          "day": 12,
+          "date": "2026-10-26",
+          "indiaNet": 9.45
+        },
+        {
+          "day": 13,
+          "date": "2026-10-27",
+          "indiaNet": 8.3
+        },
+        {
+          "day": 14,
+          "date": "2026-10-28",
+          "indiaNet": 7.2
+        },
+        {
+          "day": 15,
+          "date": "2026-10-29",
+          "indiaNet": 6.25
+        },
+        {
+          "day": 16,
+          "date": "2026-10-30",
+          "indiaNet": 5.5
+        },
+        {
+          "day": 17,
+          "date": "2026-10-31",
+          "indiaNet": 9.7
+        },
+        {
+          "day": 18,
+          "date": "2026-11-01",
+          "indiaNet": 11.2
+        },
+        {
+          "day": 19,
+          "date": "2026-11-02",
+          "indiaNet": 3.4
+        },
+        {
+          "day": 20,
+          "date": "2026-11-03",
+          "indiaNet": 3.35
+        },
+        {
+          "day": 21,
+          "date": "2026-11-04",
+          "indiaNet": 3.0
+        },
+        {
+          "day": 22,
+          "date": "2026-11-05",
+          "indiaNet": 1.6
+        },
+        {
+          "day": 23,
+          "date": "2026-11-06",
+          "indiaNet": 0.6
+        },
+        {
+          "day": 24,
+          "date": "2026-11-07",
+          "indiaNet": 1.0
+        },
+        {
+          "day": 25,
+          "date": "2026-11-08",
+          "indiaNet": 1.15
+        },
+        {
+          "day": 26,
+          "date": "2026-11-09",
+          "indiaNet": 1.25
+        },
+        {
+          "day": 27,
+          "date": "2026-11-10",
+          "indiaNet": 0.88
+        },
+        {
+          "day": 28,
+          "date": "2026-11-11",
+          "indiaNet": 0.52
+        },
+        {
+          "day": 29,
+          "date": "2026-11-12",
+          "indiaNet": 0.35
+        },
+        {
+          "day": 30,
+          "date": "2026-11-13",
+          "indiaNet": 0.31
+        },
+        {
+          "day": 31,
+          "date": "2026-11-14",
+          "indiaNet": 0.38
+        },
+        {
+          "day": 32,
+          "date": "2026-11-15",
+          "indiaNet": 0.39
+        },
+        {
+          "day": 33,
+          "date": "2026-11-16",
+          "indiaNet": 0.13
+        },
+        {
+          "day": 34,
+          "date": "2026-11-17",
+          "indiaNet": 0.18
+        },
+        {
+          "day": 35,
+          "date": "2026-11-18",
+          "indiaNet": 0.16
+        },
+        {
+          "day": 36,
+          "date": "2026-11-19",
+          "indiaNet": 0.16
+        },
+        {
+          "day": 37,
+          "date": "2026-11-20",
+          "indiaNet": 0.06
+        },
+        {
+          "day": 38,
+          "date": "2026-11-21",
+          "indiaNet": 0.1
+        },
+        {
+          "day": 39,
+          "date": "2026-11-22",
+          "indiaNet": 0.11
+        },
+        {
+          "day": 40,
+          "date": "2026-11-23",
+          "indiaNet": 0.06
+        },
+        {
+          "day": 41,
+          "date": "2026-11-24",
+          "indiaNet": 0.06
+        },
+        {
+          "day": 42,
+          "date": "2026-11-25",
+          "indiaNet": 0.05
+        },
+        {
+          "day": 43,
+          "date": "2026-11-26",
+          "indiaNet": 0.05
+        },
+        {
+          "day": 44,
+          "date": "2026-11-27",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 45,
+          "date": "2026-11-28",
+          "indiaNet": 0.02
+        },
+        {
+          "day": 46,
+          "date": "2026-11-29",
+          "indiaNet": 0.03
+        },
+        {
+          "day": 47,
+          "date": "2026-11-30",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 48,
+          "date": "2026-12-01",
+          "indiaNet": 0.02
+        },
+        {
+          "day": 49,
+          "date": "2026-12-02",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 50,
+          "date": "2026-12-03",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 51,
+          "date": "2026-12-04",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 52,
+          "date": "2026-12-05",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 53,
+          "date": "2026-12-06",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 54,
+          "date": "2026-12-07",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 55,
+          "date": "2026-12-08",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 56,
+          "date": "2026-12-09",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 57,
+          "date": "2026-12-10",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 58,
+          "date": "2026-12-11",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 59,
+          "date": "2026-12-12",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 61,
+          "date": "2026-12-14",
+          "indiaNet": 0.01
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:57.358465+00:00"
+    },
+    {
+      "title": "John Doe",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/John_Doe_2026",
+      "release": "2026-11-13",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-11-13",
+          "indiaNet": 0.21
+        },
+        {
+          "day": 2,
+          "date": "2026-11-14",
+          "indiaNet": 0.41
+        },
+        {
+          "day": 3,
+          "date": "2026-11-15",
+          "indiaNet": 0.5
+        },
+        {
+          "day": 4,
+          "date": "2026-11-16",
+          "indiaNet": 0.36
+        },
+        {
+          "day": 5,
+          "date": "2026-11-17",
+          "indiaNet": 0.35
+        },
+        {
+          "day": 6,
+          "date": "2026-11-18",
+          "indiaNet": 0.3
+        },
+        {
+          "day": 7,
+          "date": "2026-11-19",
+          "indiaNet": 0.25
+        },
+        {
+          "day": 8,
+          "date": "2026-11-20",
+          "indiaNet": 0.09
+        },
+        {
+          "day": 9,
+          "date": "2026-11-21",
+          "indiaNet": 0.17
+        },
+        {
+          "day": 10,
+          "date": "2026-11-22",
+          "indiaNet": 0.16
+        },
+        {
+          "day": 11,
+          "date": "2026-11-23",
+          "indiaNet": 0.04
+        },
+        {
+          "day": 12,
+          "date": "2026-11-24",
+          "indiaNet": 0.04
+        },
+        {
+          "day": 13,
+          "date": "2026-11-25",
+          "indiaNet": 0.04
+        },
+        {
+          "day": 14,
+          "date": "2026-11-26",
+          "indiaNet": 0.04
+        },
+        {
+          "day": 15,
+          "date": "2026-11-27",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 16,
+          "date": "2026-11-28",
+          "indiaNet": 0.02
+        },
+        {
+          "day": 17,
+          "date": "2026-11-29",
+          "indiaNet": 0.02
+        },
+        {
+          "day": 18,
+          "date": "2026-11-30",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 19,
+          "date": "2026-12-01",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 20,
+          "date": "2026-12-02",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 21,
+          "date": "2026-12-03",
+          "indiaNet": 0.01
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:57.953357+00:00"
+    },
+    {
+      "title": "Kaali Kheti",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Kaali_Kheti_2026",
+      "release": "2026-11-20",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-11-20",
+          "indiaNet": 0.19
+        },
+        {
+          "day": 2,
+          "date": "2026-11-21",
+          "indiaNet": 0.25
+        },
+        {
+          "day": 3,
+          "date": "2026-11-22",
+          "indiaNet": 0.34
+        },
+        {
+          "day": 4,
+          "date": "2026-11-23",
+          "indiaNet": 0.12
+        },
+        {
+          "day": 5,
+          "date": "2026-11-24",
+          "indiaNet": 0.16
+        },
+        {
+          "day": 6,
+          "date": "2026-11-25",
+          "indiaNet": 0.09
+        },
+        {
+          "day": 7,
+          "date": "2026-11-26",
+          "indiaNet": 0.09
+        },
+        {
+          "day": 8,
+          "date": "2026-11-27",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 9,
+          "date": "2026-11-28",
+          "indiaNet": 0.02
+        },
+        {
+          "day": 10,
+          "date": "2026-11-29",
+          "indiaNet": 0.02
+        },
+        {
+          "day": 11,
+          "date": "2026-11-30",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 12,
+          "date": "2026-12-01",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 13,
+          "date": "2026-12-02",
+          "indiaNet": 0.01
+        },
+        {
+          "day": 14,
+          "date": "2026-12-03",
+          "indiaNet": 0.01
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:58.536866+00:00"
+    },
+    {
+      "title": "King of Salangpur",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/King_of_Salangpur_2026",
+      "release": "2026-11-27",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-11-27",
+          "indiaNet": 0.2
+        },
+        {
+          "day": 2,
+          "date": "2026-11-28",
+          "indiaNet": 0.45
+        },
+        {
+          "day": 3,
+          "date": "2026-11-29",
+          "indiaNet": 0.9
+        },
+        {
+          "day": 4,
+          "date": "2026-11-30",
+          "indiaNet": 0.45
+        },
+        {
+          "day": 5,
+          "date": "2026-12-01",
+          "indiaNet": 0.7
+        },
+        {
+          "day": 6,
+          "date": "2026-12-02",
+          "indiaNet": 0.47
+        },
+        {
+          "day": 7,
+          "date": "2026-12-03",
+          "indiaNet": 0.38
+        },
+        {
+          "day": 8,
+          "date": "2026-12-04",
+          "indiaNet": 0.25
+        },
+        {
+          "day": 9,
+          "date": "2026-12-05",
+          "indiaNet": 0.68
+        },
+        {
+          "day": 10,
+          "date": "2026-12-06",
+          "indiaNet": 0.95
+        },
+        {
+          "day": 11,
+          "date": "2026-12-07",
+          "indiaNet": 0.24
+        },
+        {
+          "day": 12,
+          "date": "2026-12-08",
+          "indiaNet": 0.58
+        },
+        {
+          "day": 13,
+          "date": "2026-12-09",
+          "indiaNet": 0.25
+        },
+        {
+          "day": 14,
+          "date": "2026-12-10",
+          "indiaNet": 0.2
+        },
+        {
+          "day": 15,
+          "date": "2026-12-11",
+          "indiaNet": 0.17
+        },
+        {
+          "day": 16,
+          "date": "2026-12-12",
+          "indiaNet": 0.43
+        },
+        {
+          "day": 17,
+          "date": "2026-12-13",
+          "indiaNet": 0.48
+        },
+        {
+          "day": 18,
+          "date": "2026-12-14",
+          "indiaNet": 0.12
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:59.135226+00:00"
+    },
+    {
+      "title": "Lakshmiputhra",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Lakshmiputhra_2026",
+      "release": "2026-11-27",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-11-27",
+          "indiaNet": 0.46
+        },
+        {
+          "day": 2,
+          "date": "2026-11-28",
+          "indiaNet": 0.59
+        },
+        {
+          "day": 3,
+          "date": "2026-11-29",
+          "indiaNet": 0.81
+        },
+        {
+          "day": 4,
+          "date": "2026-11-30",
+          "indiaNet": 0.5
+        },
+        {
+          "day": 5,
+          "date": "2026-12-01",
+          "indiaNet": 0.48
+        },
+        {
+          "day": 6,
+          "date": "2026-12-02",
+          "indiaNet": 0.39
+        },
+        {
+          "day": 7,
+          "date": "2026-12-03",
+          "indiaNet": 0.41
+        },
+        {
+          "day": 8,
+          "date": "2026-12-04",
+          "indiaNet": 0.17
+        },
+        {
+          "day": 9,
+          "date": "2026-12-05",
+          "indiaNet": 0.21
+        },
+        {
+          "day": 10,
+          "date": "2026-12-06",
+          "indiaNet": 0.38
+        },
+        {
+          "day": 11,
+          "date": "2026-12-07",
+          "indiaNet": 0.19
+        },
+        {
+          "day": 12,
+          "date": "2026-12-08",
+          "indiaNet": 0.18
+        },
+        {
+          "day": 13,
+          "date": "2026-12-09",
+          "indiaNet": 0.18
+        },
+        {
+          "day": 14,
+          "date": "2026-12-10",
+          "indiaNet": 0.15
+        },
+        {
+          "day": 15,
+          "date": "2026-12-11",
+          "indiaNet": 0.03
+        },
+        {
+          "day": 16,
+          "date": "2026-12-12",
+          "indiaNet": 0.06
+        },
+        {
+          "day": 17,
+          "date": "2026-12-13",
+          "indiaNet": 0.08
+        },
+        {
+          "day": 18,
+          "date": "2026-12-14",
+          "indiaNet": 0.03
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:49:59.718714+00:00"
+    },
+    {
+      "title": "Makkal Kaavalan",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Makkal_Kaavalan_2026",
+      "release": "2026-12-04",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-04",
+          "indiaNet": 0.9
+        },
+        {
+          "day": 2,
+          "date": "2026-12-05",
+          "indiaNet": 1.7
+        },
+        {
+          "day": 3,
+          "date": "2026-12-06",
+          "indiaNet": 2.2
+        },
+        {
+          "day": 4,
+          "date": "2026-12-07",
+          "indiaNet": 0.95
+        },
+        {
+          "day": 5,
+          "date": "2026-12-08",
+          "indiaNet": 1.15
+        },
+        {
+          "day": 6,
+          "date": "2026-12-09",
+          "indiaNet": 0.97
+        },
+        {
+          "day": 7,
+          "date": "2026-12-10",
+          "indiaNet": 0.85
+        },
+        {
+          "day": 8,
+          "date": "2026-12-11",
+          "indiaNet": 0.7
+        },
+        {
+          "day": 9,
+          "date": "2026-12-12",
+          "indiaNet": 1.24
+        },
+        {
+          "day": 10,
+          "date": "2026-12-13",
+          "indiaNet": 1.2
+        },
+        {
+          "day": 11,
+          "date": "2026-12-14",
+          "indiaNet": 0.44
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:50:00.309165+00:00"
+    },
+    {
+      "title": "Mayan - Beyond The Shadows",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Mayan__Beyond_The_Shadows_2026",
+      "release": "2026-12-03",
+      "language": null,
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-03",
+          "indiaNet": 3.0
+        },
+        {
+          "day": 2,
+          "date": "2026-12-04",
+          "indiaNet": 3.05
+        },
+        {
+          "day": 3,
+          "date": "2026-12-05",
+          "indiaNet": 4.3
+        },
+        {
+          "day": 4,
+          "date": "2026-12-06",
+          "indiaNet": 5.0
+        },
+        {
+          "day": 5,
+          "date": "2026-12-07",
+          "indiaNet": 2.65
+        },
+        {
+          "day": 6,
+          "date": "2026-12-08",
+          "indiaNet": 2.35
+        },
+        {
+          "day": 7,
+          "date": "2026-12-09",
+          "indiaNet": 1.75
+        },
+        {
+          "day": 8,
+          "date": "2026-12-10",
+          "indiaNet": 1.45
+        },
+        {
+          "day": 9,
+          "date": "2026-12-11",
+          "indiaNet": 1.65
+        },
+        {
+          "day": 10,
+          "date": "2026-12-12",
+          "indiaNet": 2.4
+        },
+        {
+          "day": 11,
+          "date": "2026-12-13",
+          "indiaNet": 2.25
+        },
+        {
+          "day": 12,
+          "date": "2026-12-14",
+          "indiaNet": 0.75
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-15T05:50:00.901628+00:00"
     }
   ]
 }

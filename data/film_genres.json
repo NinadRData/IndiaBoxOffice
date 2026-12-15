@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-15T05:29:43.401923+00:00",
+  "updatedAt": "2026-12-15T05:50:09.710621+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -1268,6 +1268,18 @@
         "drama"
       ],
       "fetchedAt": "2026-12-15T05:29:43.401923+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Virupaksha_2023",
+      "year": 2023,
+      "title": "Virupaksha",
+      "tmdbId": 1034590,
+      "genres": [
+        "horror",
+        "mystery",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-15T05:50:09.710621+00:00"
     }
   ]
 }
