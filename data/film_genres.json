@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-14T01:40:17.582136+00:00",
+  "updatedAt": "2026-12-15T01:24:25.231425+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -1189,6 +1189,40 @@
         "fantasy"
       ],
       "fetchedAt": "2026-12-14T01:40:17.582136+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Arivu_2026",
+      "year": 2026,
+      "title": "Arivu",
+      "tmdbId": 1648189,
+      "genres": [
+        "drama"
+      ],
+      "fetchedAt": "2026-12-15T01:24:25.231425+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Awarapan_2_2026",
+      "year": 2026,
+      "title": "Awarapan 2",
+      "tmdbId": 1444466,
+      "genres": [
+        "action",
+        "drama",
+        "romance"
+      ],
+      "fetchedAt": "2026-12-15T01:24:25.231425+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Baaghi_4_2025",
+      "year": 2025,
+      "title": "Baaghi 4",
+      "tmdbId": 758923,
+      "genres": [
+        "action",
+        "romance",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-15T01:24:25.231425+00:00"
     }
   ]
 }
