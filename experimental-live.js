@@ -93,6 +93,43 @@
     }, 0);
   }
 
+   function recentRun(targetRows, peerRows, targetTotal, peerTotal) {
+    var targetDay = targetRows[targetRows.length - 1];
+    var peerDay = peerRows[peerRows.length - 1];
+    var sameWeekday = new Date(targetDay.date).getUTCDay() ===
+      new Date(peerDay.date).getUTCDay();
+    var windows = sameWeekday ? [7, 3, 1] : [7];
+    var weights = sameWeekday ? [3, 2, 1] : [3];
+    var logPace = 0;
+    var distance = 0;
+    var totalWeight = 0;
+
+    windows.forEach(function (days, index) {
+      if (targetRows.length <= days || peerRows.length <= days) {
+        return;
+      }
+
+      var targetRecent = sum(targetRows.slice(-days));
+      var peerRecent = sum(peerRows.slice(-days));
+      var targetShare = (targetRecent + targetTotal * 0.005) / targetTotal;
+      var peerShare = (peerRecent + peerTotal * 0.005) / peerTotal;
+      var difference = Math.log(targetShare / peerShare);
+      var weight = weights[index];
+
+      distance += weight * Math.abs(difference);
+      logPace += weight * difference;
+      totalWeight += weight;
+    });
+
+    var relativePace = totalWeight ? Math.exp(logPace / totalWeight) : 1;
+
+    return {
+      distance: totalWeight ? distance / totalWeight : 0,
+      scale: (targetTotal / peerTotal) *
+        (0.35 + 0.65 * Math.min(2, Math.max(0.2, relativePace)))
+    };
+  }
+
   function money(value) {
     return '₹' + value.toLocaleString('en-IN', {
       maximumFractionDigits: 2
@@ -466,8 +503,7 @@ var receptionFeed = results[6];
         var n = data.rows.length;
         var b = bounds(data);
 
-        // Later runs use the existing forecast.
-        if (n < b.first || n > b.second) return null;
+              if (n < b.first) return null;
 
         var stage = n >= b.second
           ? 'second'
@@ -508,9 +544,7 @@ var receptionFeed = results[6];
         );
 
         var stageTotal = total(data.rows, 0, stageDay);
-        var latestTotal = total(data.rows, 0, n);
-        var recentDays = Math.min(3, n - stageDay);
-        var targetRecent = total(data.rows, n - recentDays, n);
+               var latestTotal = total(data.rows, 0, n);
 
         if (
           !language ||
@@ -699,20 +733,13 @@ var receptionFeed = results[6];
             'Thu', 'Fri', 'Sat'
           ];
 
-                  var pace = latestTotal / peerToDate;
-
-          if (recentDays > 0) {
-            var peerRecent = total(
-              peer.rows,
-              peerThroughDay - recentDays,
-              peerThroughDay
-            );
-
-            if (peerRecent > 0) {
-              var recentPace = targetRecent / peerRecent;
-              pace = 0.75 * pace + 0.25 * recentPace;
-            }
-          }
+                            var recent = recentRun(
+            data.rows,
+            peer.rows.slice(0, peerThroughDay),
+            latestTotal,
+            peerToDate
+          );
+          distance += 1.5 * recent.distance;
 
           candidates.push({
             title: other.title,
@@ -721,7 +748,7 @@ var receptionFeed = results[6];
             genresChecked: genresChecked,
             holidaysChecked: holidaysChecked,
             firstWeekend: peerOpening,
-                                  estimate: latestTotal + (refs[0] - peerToDate) * pace,
+                                            estimate: latestTotal + (refs[0] - peerToDate) * recent.scale,
             distance: distance
           });
         });
@@ -869,14 +896,14 @@ var receptionFeed = results[6];
             return;
           }
 
-          var estimate = Math.max(
-            banked,
-            banked * reference[0] / comparableTotal
-          );
+                    var recent = recentRun(days, throughDay, banked, comparableTotal);
+          var estimate = banked +
+            (reference[0] - comparableTotal) * recent.scale;
 
           var distance =
             Math.abs(Math.log(comparableWeek / firstWeek)) +
-            Math.abs(Math.log(comparableHold / hold));
+            Math.abs(Math.log(comparableHold / hold)) +
+            1.5 * recent.distance;
 
           peers.push({
             title: other.title,
@@ -1113,11 +1140,10 @@ var receptionFeed = results[6];
               'updates the banked total and the estimate of what is left to earn, ' +
               'using the comparisons’ remaining collections and recent pace. ' +
               'Source totals can be revised.'
-            : 'Uses three older same-language films, matched by ' +
-              'first-week size (within 5×) and day-seven hold; projected using ' +
-              'their reported totals through the same day. Source ' +
-              'totals may have been revised. Holidays, genres, ' +
-              'releases and changing conditions are not modelled.';
+                       : 'Uses three older same-language films, matched by ' +
+              'first-week size (within 5×), day-seven hold, and recent daily pace. ' +
+              'Each report updates the banked total and scales what is left to earn. ' +
+              'Source totals may be revised.';
 
             box.innerHTML =
             '<div style="display:flex;align-items:baseline;justify-content:space-between;' +
