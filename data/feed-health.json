@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-14T09:11:12+00:00",
+  "checkedAt": "2026-12-15T11:42:34+00:00",
   "feeds": [
     {
       "file": "sacnilk.json",
       "label": "Box office snapshot",
       "rows": 27,
       "maxAgeHours": 30,
-      "updatedAt": "2026-12-14T05:13:04.764073+00:00",
+      "updatedAt": "2026-12-15T02:33:01.691417+00:00",
       "warnings": []
     },
     {
@@ -14,7 +14,7 @@
       "label": "Daily tracking",
       "rows": 2,
       "maxAgeHours": 30,
-      "updatedAt": "2026-12-14T05:13:07.626278+00:00",
+      "updatedAt": "2026-12-15T02:33:04.428345+00:00",
       "warnings": []
     },
     {
@@ -22,31 +22,31 @@
       "label": "Film discovery",
       "rows": 40,
       "maxAgeHours": 40,
-      "updatedAt": "2026-12-14T05:13:51.383606+00:00",
+      "updatedAt": "2026-12-15T05:49:10.032493+00:00",
       "warnings": []
     },
     {
       "file": "worldwide.json",
       "label": "Worldwide tracking",
-      "rows": 129,
+      "rows": 156,
       "maxAgeHours": 40,
-      "updatedAt": "2026-12-14T01:41:24.903930+00:00",
+      "updatedAt": "2026-12-15T05:51:50.519780+00:00",
       "warnings": []
     },
     {
       "file": "historical.json",
       "label": "Historical archive",
-      "rows": 109,
+      "rows": 206,
       "maxAgeHours": 168,
-      "updatedAt": "2026-12-14T01:40:13.288463+00:00",
+      "updatedAt": "2026-12-15T05:50:01.401796+00:00",
       "warnings": []
     },
     {
       "file": "advance_bookings.json",
       "label": "Advance bookings",
-      "rows": 2,
+      "rows": 3,
       "maxAgeHours": 24,
-      "updatedAt": "2026-12-14T07:55:47+05:30",
+      "updatedAt": "2026-12-15T05:00:57+05:30",
       "warnings": []
     }
   ]
