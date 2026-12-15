@@ -197,11 +197,18 @@ def parse(html, source):
     budget = extract_reported_amount(html, r"(?:Production\s+)?Budget")
     last_day = result[-1]["day"]
     last_date = dt.date.fromisoformat(result[-1]["date"])
+    india_so_far = sum(row["indiaNet"] for row in result)
+    completed_india_net = None
     worldwide = None
 
     if (dt.date.today() - last_date).days >= 60:
+        completed_india_net = extract_reported_amount(
+            html, r"(?:Total\s+)?India\s+Nett?(?:\s+Collection)?"
+        )
+        if completed_india_net is not None and completed_india_net + 0.01 < india_so_far:
+            completed_india_net = None
+
         worldwide = extract_worldwide(html, last_day, allow_prose=False)
-        india_so_far = sum(row["indiaNet"] for row in result)
         if worldwide is not None and worldwide + 0.01 < india_so_far:
             worldwide = None
 
@@ -212,6 +219,7 @@ def parse(html, source):
         "release": release,
         "language": source.get("language"),
         "days": result,
+        "completedIndiaNet": completed_india_net,
         "budget": budget,
         "budgetSource": source["url"] if budget is not None else None,
         "worldwideGross": worldwide,
@@ -541,7 +549,7 @@ def main():
         previous = saved.get(source["url"])
 
         # The first metadata check bypasses the normal monthly wait.
-        if previous and previous.get("worldwideChecked"):
+        if previous and previous.get("worldwideChecked") and "completedIndiaNet" in previous:
             try:
                 last = dt.datetime.fromisoformat(
                     previous.get("fetchedAt", "").replace("Z", "+00:00")
