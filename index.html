@@ -6783,7 +6783,7 @@ function openHomeWeekendTable() {
       <button class="rec-tab" onclick="setRecSection('profitable',this)">Most Profitable</button>
 <button class="rec-tab" onclick="setRecSection('opening',this)">Opening Weekend Milestones</button>
   <button class="rec-tab" onclick="setRecSection('daily',this)">Daily Records</button>
-    </div>
+  <button class="rec-tab" onclick="setRecSection('misc',this)">Other Records</button>    </div>
 
          <div class="records-field" id="rec-actor-search-field">
       <label>
@@ -6941,6 +6941,20 @@ function openHomeWeekendTable() {
     <strong style="color:rgba(255,255,255,.45)">Note:</strong> Calculated dynamically from films in the database with recorded opening weekend figures.
   </div>
   </div><!-- closes rec-sec-opening -->
+<div id="rec-sec-misc" style="display:none">
+  <label class="records-field">
+    Record
+    <select id="misc-record-type" onchange="renderMiscRecords()">
+      <option value="month">Highest grossing by release month</option>
+      <option value="studio">Highest grossing studios</option>
+    </select>
+  </label>
+  <label class="records-field" id="misc-record-month-field">
+    Release month
+    <select id="misc-record-month" onchange="renderMiscRecords()"></select>
+  </label>
+  <div id="misc-record-results"></div>
+</div>
 <div id="rec-sec-daily" style="display:none">
   <div role="group" aria-label="Daily Records release period"
     style="display:flex;align-items:center;gap:8px;margin-bottom:.85rem;flex-wrap:wrap">
@@ -20435,8 +20449,8 @@ function currentBoxOfficeYear() {
 }
 
 function renderHomeWorldwideLeaders() {
-  renderHomeWorldwidePosters('posterRow', getTopGrossers().slice(0, 15));
-
+  renderHomeWorldwidePosters('posterRow', getTopGrossers().filter(allowInFilmListings).slice(0, 15));
+      
   var year = Number(currentBoxOfficeYear());
   var heading = document.getElementById('home-year-title');
   if (heading) heading.textContent = 'Top Films of ' + year;
@@ -21964,7 +21978,100 @@ tableEl.innerHTML =
 var curFFTab='1cr', curBOTab='200';
 var ACTRESS_LIST = ['Ahaan Panday','Alia Bhatt','Ameesha Patel','Amy Jackson','Anita Guha','Anushka Sharma','Anushka Shetty','Asin','Aishwarya Rai','Bhagyashree','Deepika Padukone','Dimple Kapadia','Fatima Sana Shaikh','Genelia D\'Souza','Gouthami','Harshaali Malhotra','Hema Malini','Ileana D\'Cruz','Janhvi Kapoor','Kajol','Kajal Aggarwal','Kanan Kaushal','Kareena Kapoor','Karisma Kapoor','Katrina Kaif','Kiara Advani','Kriti Sanon','Madhuri Dixit','Madhubala','Mandakini','Manisha Koirala','Meenakshi Chaudhary','Meena Kumari','Nanda','Nargis','Nayanthara','Neetu Singh','Nutan','Padmini Kolhapure','Parveen Babi','Priyanka Chopra','Radhika Apte','Rakhee','Rashmika Mandanna','Raveena Tandon','Rekha','Sara Ali Khan','Sapthami Gowda','Sharmila Tagore','Shraddha Kapoor','Shruti Haasan','Sneha','Sonakshi Sinha','Sonali Bendre','Sukanya','Taapsee Pannu','Tabu','Tamannaah','Tina Munim','Trisha Krishnan','Vaani Kapoor','Vyjayanthimala','Waheeda Rehman','Zaira Wasim','Zeenat Aman','Sanjay Dutt','Vicky Kaushal','Rana Daggubati'];
 
-function setRecSection(sec, btn) {
+function renderMiscRecords() {
+  var type = document.getElementById('misc-record-type').value;
+  var month = document.getElementById('misc-record-month');
+  var host = document.getElementById('misc-record-results');
+  var byStudio = type === 'studio';
+  document.getElementById('misc-record-month-field').hidden = byStudio;
+
+  if (!month.options.length) {
+    for (var i = 0; i < 12; i++) {
+      month.add(new Option(new Intl.DateTimeFormat('en', {
+        month: 'long', timeZone: 'UTC'
+      }).format(Date.UTC(2000, i, 1)), String(i + 1)));
+    }
+  }
+
+  var studios = new Map();
+  var films = [];
+  var seen = new Set();
+  var aliases = {
+    yrf: 'Yash Raj Films',
+    yashrajfilms: 'Yash Raj Films',
+    mythri: 'Mythri Movie Makers',
+    mythrimoviemakers: 'Mythri Movie Makers',
+    jiostudios: 'Jio Studios'
+  };
+
+  FILMS.forEach(function (film) {
+    if (!allowInFilmListings(film) || !film.n || !film.y) return;
+
+    var key = FilmCatalog.identity(film.n, film.y);
+    if (seen.has(key)) return;
+
+    var record = FilmCatalog.current?.find(film.n, film.y);
+    var gross = record?.worldwideGross ?? film.ww;
+    if (!Number.isFinite(gross) || gross <= 0) return;
+    seen.add(key);
+
+    if (!byStudio) {
+      var release = record?.release || film.release ||
+        getFilmPageForYear(film.n, film.y)?.release;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(release || '') ||
+          Number(release.slice(5, 7)) !== Number(month.value)) return;
+
+      films.push({name: film.n, year: film.y, gross: gross});
+      return;
+    }
+
+    var credited = new Set();
+    String(film.studio || '').split(/\s+[\/&]\s+/).forEach(function (value) {
+      var name = value.trim();
+      var studioKey = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (!studioKey || ['tba', 'tbd', 'unknown', 'na'].includes(studioKey)) return;
+
+      name = aliases[studioKey] || name;
+      studioKey = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (credited.has(studioKey)) return;
+      credited.add(studioKey);
+
+      if (!studios.has(studioKey)) {
+        studios.set(studioKey, {name: name, gross: 0, count: 0});
+      }
+      var studio = studios.get(studioKey);
+      studio.gross += gross;
+      studio.count++;
+    });
+  });
+
+  var rows = (byStudio ? Array.from(studios.values()) : films)
+    .sort(function (a, b) { return b.gross - a.gross; });
+
+  var note = document.createElement('p');
+  note.textContent = byStudio
+    ? 'Worldwide gross from films with recorded studio credits. Co-productions count the full gross for each credited studio.'
+    : 'Worldwide gross for films released in the selected month, across all years. Only films with a known release date qualify.';
+  var list = document.createElement('ol');
+
+  rows.slice(0, 25).forEach(function (row) {
+    var item = document.createElement('li');
+    if (byStudio) {
+      item.append(row.name + ' · ' + row.count + ' films');
+    } else {
+      var link = document.createElement('a');
+      link.href = filmTitleHref(row.name, row.year);
+      link.textContent = row.name + ' (' + row.year + ')';
+      item.append(link);
+    }
+    item.append(' · ₹' + row.gross.toLocaleString('en-IN', {
+      maximumFractionDigits: 2
+    }) + ' Cr');
+    list.append(item);
+  });
+  host.replaceChildren(note, list);
+}
+  function setRecSection(sec, btn) {
   document.querySelectorAll('[id^="rec-sec-"]').forEach(function (el) {
     el.style.display = 'none';
   });
@@ -21990,7 +22097,7 @@ function setRecSection(sec, btn) {
   if (sec === 'profitable') renderProfitableRecords();
   if (sec === 'opening') renderOWRecords();
   if (sec === 'daily') renderDailyRecords();
-}
+  if (sec === 'misc') renderMiscRecords();}
 
 var peopleGrossMetric = 'ww';
 
