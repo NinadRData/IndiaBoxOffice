@@ -21737,6 +21737,50 @@ function updatePeopleProfileHero(type, name, films) {
       '<div class="people-profile-stat-value">' + peopleProfileFormat(footfalls, 'M') + '</div>' +
     '</div>';
 
+   var upcoming = hero.querySelector('.people-upcoming-films');
+  if (upcoming) upcoming.remove();
+
+  var role = type === 'director' ? 'director' : 'actor';
+  var credits = (window.peopleUpcomingCredits || []).filter(function (film) {
+    var samePerson = role === 'director'
+      ? peopleGrossDirectorNames(film.name).includes(name)
+      : actorIndustryKey(recordCreditName(film.name)) === actorIndustryKey(recordCreditName(name));
+    return film.role === role && samePerson && allowInFilmListings(film);
+  }).sort(function (a, b) {
+    return a.date.localeCompare(b.date);
+  });
+
+  var seenUpcoming = new Set();
+  credits = credits.filter(function (film) {
+    var key = FilmCatalog.identity(film.title, film.year);
+    if (seenUpcoming.has(key)) return false;
+    seenUpcoming.add(key);
+    return true;
+  });
+
+  if (credits.length) {
+    upcoming = document.createElement('section');
+    upcoming.className = 'people-upcoming-films';
+    upcoming.style.cssText = 'padding:1rem;background:var(--bg2);color:var(--text)';
+    var heading = document.createElement('h3');
+    heading.textContent = 'Upcoming films';
+    var list = document.createElement('ul');
+
+    credits.forEach(function (film) {
+      var row = document.createElement('li');
+      var link = document.createElement('a');
+      link.href = '#/schedule';
+      link.textContent = film.title;
+      row.append(link, ' · ' + new Date(film.date + 'T12:00:00Z').toLocaleDateString(
+        'en-IN', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}
+      ));
+      list.append(row);
+    });
+
+    upcoming.append(heading, list);
+    stats.after(upcoming);
+  }
+
   var profileKey = type + '|' + name;
   hero.dataset.peopleProfileKey = profileKey;
 
