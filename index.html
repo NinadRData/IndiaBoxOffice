@@ -3464,7 +3464,7 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
   color: var(--site-ink);
 }</style>
 
-<script src="film-catalog.js?v=10"></script>
+<script src="film-catalog.js?v=11"></script>
 
 <script>
 (function () {
@@ -4037,8 +4037,8 @@ var FILMS = [
 {n:'Son of Sardaar 2',y:2025,l:'Hindi',director:'Vijay Kumar Arora',actors:['Ajay Devgn','Mrunal Thakur'],studio:'Ajay Devgn Ffilms',india:43,ww:62,ow:24,ff:null,lb:2.6,budget:150},
 {n:'Sky Force',y:2025,l:'Hindi',director:'Sandeep Kewlani & Abhishek Anil Kapur',actors:['Akshay Kumar','Veer Pahariya'],studio:'Jio Studios',india:131.44,ww:168.88,ow:73.2,ff:null,lb:null,budget:160},
 {n:'Sikandar',y:2025,l:'Hindi',director:'A. R. Murugadoss',actors:['Salman Khan','Rashmika Mandanna'],studio:'YRF',india:103.45,ww:176.18,ow:27.5,ff:5.76,lb:1.7,budget:200},
-{n:'Jaat',y:2025,l:'Hindi',director:'Gopichand Malineni',actors:['Sunny Deol','Randeep Hooda'],studio:'Mythri',india:119,ww:140,ow:30,ff:5.27,lb:2.4,budget:100},
-{n:'HanuMan',y:2024,l:'Telugu',director:'Prasanth Varma',actors:['Teja Sajja','Amritha Aiyer'],studio:'Primeshow',india:201.91,ww:295,ow:46,ff:16.5,lb:3.6,budget:40},
+{n:'Jaat',y:2025,l:'Hindi',director:'Gopichand Malineni',actors:['Sunny Deol','Randeep Hooda'],studio:'Mythri',india:88.72,ww:118.85,ow:30.75,ff:5.27,lb:2.4,budget:100,os:14,sacnilkUrl:'https://www.sacnilk.com/movie/Jaat_2025'},
+  {n:'HanuMan',y:2024,l:'Telugu',director:'Prasanth Varma',actors:['Teja Sajja','Amritha Aiyer'],studio:'Primeshow',india:201.91,ww:295,ow:46,ff:16.5,lb:3.6,budget:40},
 {n:'Fighter',y:2024,l:'Hindi',director:'Siddharth Anand',actors:['Hrithik Roshan','Deepika Padukone'],studio:'Excel',india:248,ww:344,ow:75,ff:11.7,lb:2.6,budget:250},
 {n:'Stree',y:2018,l:'Hindi',director:'Amar Kaushik',actors:['Rajkummar Rao','Shraddha Kapoor'],studio:'Maddock',india:129.9,ww:180.76,ow:31.26,ff:null,lb:3.8,budget:25},
 {n:'Kabir Singh',y:2019,l:'Hindi',director:'Sandeep Reddy Vanga',actors:['Shahid Kapoor','Kiara Advani'],studio:'Cine1 Studios',india:278,ww:379,ow:71,ff:26,lb:3.2,budget:60},
@@ -4083,8 +4083,8 @@ var FILMS = [
 {n:'Yeh Jawaani Hai Deewani',y:2013,l:'Hindi',director:'Ayan Mukerji',actors:['Ranbir Kapoor','Deepika Padukone'],studio:'Dharma',india:188,ww:344,ow:62,ff:20.26,lb:3.8,budget:40},
 {n:'Kaabil',y:2017,l:'Hindi',director:'Sanjay Gupta',actors:['Hrithik Roshan'],studio:null,india:103.84,ww:208.14,ow:38,ff:null,lb:null,budget:50},
 {n:'Cocktail 2',y:2026,l:'Hindi',director:'Homi Adajania',actors:['Rashmika Mandanna'],studio:'Maddock Studios',india:95.20,ww:147.42,ow:47.50,ff:null,lb:null,budget:100},
-{n:'Alpha',y:2026,l:'Hindi',director:'Shiv Rawail',actors:['Alia Bhatt'],studio:'YRF',india:57.88,ww:98.80,ow:34.00,ff:null,lb:null,budget:150},
-{n:'Dhamaal',y:2007,l:'Hindi',director:'Indra Kumar',actors:[],studio:null,india:32,ww:50.19,ow:8,ff:null,lb:null,budget:20},
+{n:'Alpha',y:2026,l:'Hindi',director:'Shiv Rawail',actors:['Alia Bhatt','Sharvari','Anil Kapoor','Bobby Deol'],studio:'YRF',india:57.88,ww:98.80,ow:34.00,ff:null,lb:null,budget:150},
+  {n:'Dhamaal',y:2007,l:'Hindi',director:'Indra Kumar',actors:[],studio:null,india:32,ww:50.19,ow:8,ff:null,lb:null,budget:20},
 {n:'Double Dhamaal',y:2011,l:'Hindi',director:'Indra Kumar',actors:[],studio:null,india:43.88,ww:70,ow:22.78,ff:null,lb:null,budget:35},
 {n:'Singham',y:2011,l:'Hindi',director:'Rohit Shetty',actors:['Ajay Devgn'],studio:null,india:100.3,ww:147.89,ow:30.98,ff:null,lb:null,budget:70},
 {n:'Golmaal: Fun Unlimited',y:2006,l:'Hindi',director:'Rohit Shetty',actors:['Ajay Devgn'],studio:null,india:29.3,ww:45.89,ow:7.54,ff:null,lb:null,budget:15},
@@ -7580,7 +7580,12 @@ function catalogKey(title, year) {
    if (id === '2017:baahubali2') name = 'baahubali 2';
   if (id === '2023:rockyaurranikipremkahani') name = 'rocky aur rani ki prem kahani';
 
-  return name + '|' + year;
+    var preferredNames = {
+    '2023:tujhoothimainmakkaar': 'tu jhoothi main makkaar',
+    '2022:brahmastrapartoneshiva': 'brahmastra part one: shiva',
+    '2026:bhootbhangla': 'bhooth bhangla'
+  };
+  return (preferredNames[id] || name) + '|' + year;
 }
 
 function filmPageWithCatalogMetrics(originalPage) {
@@ -8297,71 +8302,72 @@ function tmdbSearch(title, year, cb) {
     });
   }
 
-  var searchUrl =
-    'https://api.themoviedb.org/3/search/movie?api_key=' +
-    TMDB_KEY +
-    '&query=' + encodeURIComponent(title) +
-    (year ? '&year=' + year : '') +
-    '&language=en-US&page=1';
+   var wantedYear = year ? String(year).slice(0, 4) : '';
+  var wanted = normalizeTMDBTitle(title);
+  var stem = title.split(/\s*[:–—]\s*|\s+-\s+/, 1)[0].trim();
+  var wantedStem = normalizeTMDBTitle(stem);
 
-  tmdbRequest(searchUrl)
-    .then(function (data) {
-      var wanted = normalizeTMDBTitle(title);
-      var wantedYear = year ? String(year).slice(0, 4) : '';
-            // Verified TMDB IDs for titles written differently on the site.
-      var verifiedIds = {
-        'pushpa2|2024': 857598,
-        'baahubali2|2017': 350312,
-        'dhurandhar2|2026': 1582770,
-        'ramayanapart1|2026': 656908,
-                'kgf2|2022': 587412,
-        'waltairveerayya|2023': 989017
-      };
+  var verifiedIds = {
+    'pushpa2|2024': 857598,
+    'baahubali2|2017': 350312,
+    'dhurandhar2|2026': 1582770,
+    'ramayanapart1|2026': 656908,
+    'kgf2|2022': 587412,
+    'waltairveerayya|2023': 989017,
+    'brahmastrapartoneshiva|2022': 496331
+  };
+  var verifiedId = verifiedIds[wanted + '|' + wantedYear] ||
+    verifiedIds[identity.split(':')[1] + '|' + wantedYear];
 
-      var verifiedId = verifiedIds[wanted + '|' + wantedYear];
+  function searchPosterTitle(query, allowStem) {
+    var url = 'https://api.themoviedb.org/3/search/movie?api_key=' +
+      TMDB_KEY + '&query=' + encodeURIComponent(query) +
+      (wantedYear ? '&year=' + wantedYear : '') + '&language=en-US&page=1';
 
-      var indianLanguages = [
-        'hi', 'ta', 'te', 'ml', 'kn', 'bn',
-        'mr', 'pa', 'gu', 'or', 'as', 'ur'
-      ];
+    return tmdbRequest(url).then(function (data) {
+      var candidates = (Array.isArray(data.results) ? data.results : []).filter(function (movie) {
+        var movieYear = String(movie.release_date || '').slice(0, 4);
+        var indian = ['hi','ta','te','ml','kn','bn','mr','pa','gu','or','as','ur']
+          .includes(movie.original_language) || (movie.origin_country || []).includes('IN');
 
-      var matches = (
-        Array.isArray(data.results) ? data.results : []
-      ).filter(function (movie) {
-                var sameTitle = verifiedId
-          ? movie.id === verifiedId
-          : normalizeTMDBTitle(movie.title) === wanted ||
-            normalizeTMDBTitle(movie.original_title) === wanted ||
-            (Boolean(year) &&
-              (FilmCatalog.identity(movie.title, year) === identity ||
-               FilmCatalog.identity(movie.original_title, year) === identity));
-
-        var movieYear = String(
-          movie.release_date || ''
-        ).slice(0, 4);
-
-        var indian =
-          indianLanguages.indexOf(movie.original_language) !== -1 ||
-          (
-            Array.isArray(movie.origin_country) &&
-            movie.origin_country.indexOf('IN') !== -1
-          );
-
-        return (
-          sameTitle &&
-          (!wantedYear || movieYear === wantedYear) &&
-          indian
-        );
+        return (!wantedYear || movieYear === wantedYear) &&
+          (indian || (verifiedId && movie.id === verifiedId));
       });
 
-      // Avoid choosing a poster when the match is ambiguous.
-      if (matches.length !== 1) {
+      var exact = candidates.filter(function (movie) {
+        if (verifiedId) return movie.id === verifiedId;
+        return [movie.title, movie.original_title].some(function (name) {
+          return normalizeTMDBTitle(name) === wanted ||
+            (wantedYear && FilmCatalog.identity(name, year) === identity);
+        });
+      });
+
+      if (exact.length || !allowStem || verifiedId) {
+        return {match: exact.length === 1 ? exact[0] : null, ambiguous: exact.length > 1};
+      }
+
+      var shortMatches = candidates.filter(function (movie) {
+        return [movie.title, movie.original_title].some(function (name) {
+          return normalizeTMDBTitle(name) === wantedStem;
+        });
+      });
+      return {match: shortMatches.length === 1 ? shortMatches[0] : null};
+    });
+  }
+
+  searchPosterTitle(title, false)
+    .then(function (result) {
+      if (result.match || result.ambiguous || !wantedYear ||
+          wantedStem.length < 5 || wantedStem === wanted) return result;
+      return searchPosterTitle(stem, true);
+    })
+    .then(function (result) {
+      if (!result.match) {
         finish(null, false);
         return;
       }
 
-      var match = matches[0];
-
+      var match = result.match;
       function output(details) {
         var backgrounds =
           details &&
@@ -20633,8 +20639,25 @@ function getYearFilms(yr, includeEnglish) {
       return merged;
     });
 
-   results.sort(function(a,b){ return (b.ww||0)-(a.ww||0); });
-  return results;
+  var preferredTitles = {
+    '2023:tujhoothimainmakkaar': 'Tu Jhoothi Main Makkaar',
+    '2022:brahmastrapartoneshiva': 'Brahmastra Part One: Shiva',
+    '2026:bhootbhangla': 'Bhooth Bhangla'
+  };
+  var byRelease = new Map();
+
+  results.forEach(function (film) {
+    var key = FilmCatalog.identity(film.n, yrNum);
+    var previous = byRelease.get(key);
+    if (!previous || film.n === preferredTitles[key]) byRelease.set(key, film);
+  });
+
+  return Array.from(byRelease, function (entry) {
+    var title = preferredTitles[entry[0]];
+    return title ? Object.assign({}, entry[1], {n: title}) : entry[1];
+  }).sort(function (a, b) {
+    return (b.ww || 0) - (a.ww || 0);
+  });
 }
 
 function escapeYearTableText(value) {
@@ -21971,7 +21994,9 @@ function countsAsActingCredit(film, name) {
   var person = actorIndustryKey(recordCreditName(name));
 
   var excluded = {
-    '2023:jawan': ['sanjaydutt', 'deepikapadukone'],
+       '2023:jawan': ['sanjaydutt', 'deepikapadukone'],
+    '2025:war2': ['bobbydeol'],
+    '2026:ramayanapart1': ['sunnydeol'],
     '2022:vikram': ['suriya'],
     '2025:coolie': ['aamirkhan'],
     '2023:jailer': ['mohanlal', 'shivarajkumar'],
