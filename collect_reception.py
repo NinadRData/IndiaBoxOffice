@@ -146,7 +146,12 @@ def collect_filmographies(films, previous, today, key):
         if isinstance(row, dict) and row.get("role") and type(row.get("id")) is int
     }
 
-    people = {("director", 1879517): "Sandeep Reddy Vanga"}
+       people = {
+        ("director", 1879517): "Sandeep Reddy Vanga",
+        ("actor", 35070): "Akshay Kumar",
+        ("actor", 42803): "Ajay Devgn",
+        ("actor", 77235): "Bobby Deol",
+    }
     for film in films:
         person_id = film.get("directorId")
         if type(person_id) is int and film.get("director"):
@@ -170,7 +175,10 @@ def collect_filmographies(films, previous, today, key):
     due = [item for item in people.items()
            if saved.get(item[0], {}).get("checked", "") <= cutoff]
     due.sort(key=lambda item: (
-        item[1] not in ("Mohanlal", "Sandeep Reddy Vanga"),
+               item[1] not in (
+            "Akshay Kumar", "Ajay Devgn", "Bobby Deol",
+            "Mohanlal", "Sandeep Reddy Vanga",
+        ),
         saved.get(item[0], {}).get("checked", ""),
         item[1],
     ))
@@ -191,11 +199,10 @@ def collect_filmographies(films, previous, today, key):
                     release = dt.date.fromisoformat(credit.get("release_date") or "")
                 except ValueError:
                     continue
-                if release > today:
-                    continue
                 movies[film_id] = {
                     "title": title,
                     "year": release.year,
+                    "release": release.isoformat(),
                     "language": credit.get("original_language"),
                     "order": credit.get("order"),
                     "character": credit.get("character") or "",
