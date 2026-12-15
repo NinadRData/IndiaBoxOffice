@@ -543,6 +543,57 @@ def main():
         sources.extend(batch)
         print("Additional verified movie URLs queued:", len(batch))
 
+       # Backfill recent films from known source URLs at any collection level.
+    languages = {"Hindi", "Tamil", "Telugu", "Malayalam", "Kannada"}
+    labels = {}
+    for film in reference.get("industryFilms", []):
+        if isinstance(film, dict) and film.get("industry") in languages:
+            key = (film.get("url"), film.get("year"))
+            labels.setdefault(key, set()).add(film["industry"])
+
+    backlog = {}
+    current_year = dt.date.today().year
+    for film in reference.get("films", []) + reference.get("annualFilms", []):
+        if not isinstance(film, dict):
+            continue
+
+        url = film.get("url")
+        year = film.get("year")
+        title = film.get("title")
+        if (
+            not isinstance(url, str)
+            or not re.fullmatch(r"https://www\.sacnilk\.com/movie/[A-Za-z0-9_-]+", url)
+            or type(year) is not int
+            or not current_year - 3 <= year <= current_year
+            or not isinstance(title, str)
+            or not title.strip()
+        ):
+            continue
+
+        choices = labels.get((url, year), set()) | {
+            value for value in (film.get("language"), film.get("industry"))
+            if value in languages
+        }
+        if len(choices) == 1:
+            backlog[url] = {
+                "title": title,
+                "year": year,
+                "url": url,
+                "language": next(iter(choices)),
+            }
+
+    queued = {film["url"] for film in sources}
+    pending = sorted(
+        (film for url, film in backlog.items()
+         if url not in queued and url not in saved),
+        key=lambda film: (film["language"], film["url"]),
+    )
+    if pending:
+        offset = dt.date.today().toordinal() * 12 % len(pending)
+        batch = (pending[offset:] + pending[:offset])[:12]
+        sources.extend(batch)
+        print("Recent releases queued:", len(batch), "of", len(pending))
+
     print("Historical candidates:", len(sources))
 
     for source in sources:
