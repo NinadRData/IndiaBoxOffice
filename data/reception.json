@@ -1,7 +1,7 @@
 {
   "source": "TMDB",
   "scale": "0-10",
-  "updatedAt": "2026-12-15T05:50:01Z",
+  "updatedAt": "2026-12-15T22:56:09Z",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/PK_2014",
@@ -8774,6 +8774,118 @@
       "runtime": 151
     },
     {
+      "url": "https://www.sacnilk.com/movie/Mrs_Chatterjee_Vs_Norway_2022",
+      "year": 2023,
+      "title": "Mrs Chatterjee Vs Norway",
+      "release": "2023-03-17",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-15T22:56:09Z",
+          "collectedAt": "2026-12-15T22:56:09Z",
+          "score": 5.944,
+          "voteCount": 80,
+          "tmdbId": 986594,
+          "collectionId": null,
+          "director": "Ashima Chibber",
+          "directorId": 1162244,
+          "actors": [
+            {
+              "name": "Rani Mukerji",
+              "id": 35776
+            },
+            {
+              "name": "Jim Sarbh",
+              "id": 1744502
+            },
+            {
+              "name": "Bodhisattva Mazumdar",
+              "id": 1322024
+            },
+            {
+              "name": "Saswati Guhathakurta",
+              "id": 2635514
+            },
+            {
+              "name": "Soumya Mukherjee",
+              "id": 2473777
+            },
+            {
+              "name": "Balaji Gauri",
+              "id": 1549694
+            },
+            {
+              "name": "Yuvaan Vanvari",
+              "id": 3974245
+            },
+            {
+              "name": "Anirban Bhattacharya",
+              "id": 1795155
+            },
+            {
+              "name": "Neena Gupta",
+              "id": 583509
+            },
+            {
+              "name": "Charu Shankar",
+              "id": 2340243
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-15T22:56:09Z",
+      "collectedAt": "2026-12-15T22:56:09Z",
+      "score": 5.944,
+      "voteCount": 80,
+      "tmdbId": 986594,
+      "collectionId": null,
+      "director": "Ashima Chibber",
+      "directorId": 1162244,
+      "actors": [
+        {
+          "name": "Rani Mukerji",
+          "id": 35776
+        },
+        {
+          "name": "Jim Sarbh",
+          "id": 1744502
+        },
+        {
+          "name": "Bodhisattva Mazumdar",
+          "id": 1322024
+        },
+        {
+          "name": "Saswati Guhathakurta",
+          "id": 2635514
+        },
+        {
+          "name": "Soumya Mukherjee",
+          "id": 2473777
+        },
+        {
+          "name": "Balaji Gauri",
+          "id": 1549694
+        },
+        {
+          "name": "Yuvaan Vanvari",
+          "id": 3974245
+        },
+        {
+          "name": "Anirban Bhattacharya",
+          "id": 1795155
+        },
+        {
+          "name": "Neena Gupta",
+          "id": 583509
+        },
+        {
+          "name": "Charu Shankar",
+          "id": 2340243
+        }
+      ],
+      "runtime": 135
+    },
+    {
       "url": "https://www.sacnilk.com/movie/Oh_My_God_2022",
       "year": 2023,
       "title": "OMG 2",
@@ -9439,6 +9551,118 @@
       "director": "",
       "directorId": null,
       "actors": []
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Sam_Bahadur_2022",
+      "year": 2023,
+      "title": "Sam Bahadur",
+      "release": "2023-12-01",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-15T22:56:09Z",
+          "collectedAt": "2026-12-15T22:56:09Z",
+          "score": 7.08,
+          "voteCount": 44,
+          "tmdbId": 814215,
+          "collectionId": null,
+          "director": "Meghna Gulzar",
+          "directorId": 113667,
+          "actors": [
+            {
+              "name": "Vicky Kaushal",
+              "id": 1469935
+            },
+            {
+              "name": "Sanya Malhotra",
+              "id": 1756851
+            },
+            {
+              "name": "Fatima Sana Shaikh",
+              "id": 1046204
+            },
+            {
+              "name": "Mohammed Zeeshan Ayyub",
+              "id": 1307516
+            },
+            {
+              "name": "Edward Sonnenblick",
+              "id": 1936126
+            },
+            {
+              "name": "Neeraj Kabi",
+              "id": 1285549
+            },
+            {
+              "name": "Govind Namdeo",
+              "id": 85659
+            },
+            {
+              "name": "Paul O'Neill",
+              "id": 3963090
+            },
+            {
+              "name": "Rajiv Kachroo",
+              "id": 2224417
+            },
+            {
+              "name": "Sammy Jonas Heaney",
+              "id": 2456713
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-15T22:56:09Z",
+      "collectedAt": "2026-12-15T22:56:09Z",
+      "score": 7.08,
+      "voteCount": 44,
+      "tmdbId": 814215,
+      "collectionId": null,
+      "director": "Meghna Gulzar",
+      "directorId": 113667,
+      "actors": [
+        {
+          "name": "Vicky Kaushal",
+          "id": 1469935
+        },
+        {
+          "name": "Sanya Malhotra",
+          "id": 1756851
+        },
+        {
+          "name": "Fatima Sana Shaikh",
+          "id": 1046204
+        },
+        {
+          "name": "Mohammed Zeeshan Ayyub",
+          "id": 1307516
+        },
+        {
+          "name": "Edward Sonnenblick",
+          "id": 1936126
+        },
+        {
+          "name": "Neeraj Kabi",
+          "id": 1285549
+        },
+        {
+          "name": "Govind Namdeo",
+          "id": 85659
+        },
+        {
+          "name": "Paul O'Neill",
+          "id": 3963090
+        },
+        {
+          "name": "Rajiv Kachroo",
+          "id": 2224417
+        },
+        {
+          "name": "Sammy Jonas Heaney",
+          "id": 2456713
+        }
+      ],
+      "runtime": 150
     },
     {
       "url": "https://www.sacnilk.com/movie/Samajavaragamana_2023",
@@ -11474,6 +11698,118 @@
       "runtime": 169
     },
     {
+      "url": "https://www.sacnilk.com/movie/Article_370_2024",
+      "year": 2024,
+      "title": "Article 370",
+      "release": "2024-02-23",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-15T22:56:09Z",
+          "collectedAt": "2026-12-15T22:56:09Z",
+          "score": 7.1,
+          "voteCount": 56,
+          "tmdbId": 1233531,
+          "collectionId": null,
+          "director": "Aditya Suhas Jambhale",
+          "directorId": 3096978,
+          "actors": [
+            {
+              "name": "Yami Gautam Dhar",
+              "id": 1115720
+            },
+            {
+              "name": "Priyamani",
+              "id": 1107197
+            },
+            {
+              "name": "Skand Thakur",
+              "id": 2719094
+            },
+            {
+              "name": "Vaibhav Tatwawadi",
+              "id": 1438182
+            },
+            {
+              "name": "Sumit Kaul",
+              "id": 2116150
+            },
+            {
+              "name": "Raj Arjun",
+              "id": 1758662
+            },
+            {
+              "name": "Arun Govil",
+              "id": 1228593
+            },
+            {
+              "name": "Kiran Karmarkar",
+              "id": 1106490
+            },
+            {
+              "name": "Raj Zutshi",
+              "id": 76790
+            },
+            {
+              "name": "Divya Seth Shah",
+              "id": 2469617
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-15T22:56:09Z",
+      "collectedAt": "2026-12-15T22:56:09Z",
+      "score": 7.1,
+      "voteCount": 56,
+      "tmdbId": 1233531,
+      "collectionId": null,
+      "director": "Aditya Suhas Jambhale",
+      "directorId": 3096978,
+      "actors": [
+        {
+          "name": "Yami Gautam Dhar",
+          "id": 1115720
+        },
+        {
+          "name": "Priyamani",
+          "id": 1107197
+        },
+        {
+          "name": "Skand Thakur",
+          "id": 2719094
+        },
+        {
+          "name": "Vaibhav Tatwawadi",
+          "id": 1438182
+        },
+        {
+          "name": "Sumit Kaul",
+          "id": 2116150
+        },
+        {
+          "name": "Raj Arjun",
+          "id": 1758662
+        },
+        {
+          "name": "Arun Govil",
+          "id": 1228593
+        },
+        {
+          "name": "Kiran Karmarkar",
+          "id": 1106490
+        },
+        {
+          "name": "Raj Zutshi",
+          "id": 76790
+        },
+        {
+          "name": "Divya Seth Shah",
+          "id": 2469617
+        }
+      ],
+      "runtime": 158
+    },
+    {
       "url": "https://www.sacnilk.com/movie/Bagheera_2024",
       "year": 2024,
       "title": "Bagheera",
@@ -12210,6 +12546,118 @@
         }
       ],
       "runtime": 158
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Chandu_Champion_2024",
+      "year": 2024,
+      "title": "Chandu Champion",
+      "release": "2024-06-14",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-15T22:56:09Z",
+          "collectedAt": "2026-12-15T22:56:09Z",
+          "score": 7.188,
+          "voteCount": 40,
+          "tmdbId": 1020951,
+          "collectionId": null,
+          "director": "Kabir Khan",
+          "directorId": 85048,
+          "actors": [
+            {
+              "name": "Kartik Aaryan",
+              "id": 1846859
+            },
+            {
+              "name": "Vijay Raaz",
+              "id": 6500
+            },
+            {
+              "name": "Bhuvan Arora",
+              "id": 1295875
+            },
+            {
+              "name": "Rajpal Yadav",
+              "id": 35756
+            },
+            {
+              "name": "Yashpal Sharma",
+              "id": 86022
+            },
+            {
+              "name": "Aniruddh Dave",
+              "id": 1255561
+            },
+            {
+              "name": "Nitin Bhajan",
+              "id": 4875331
+            },
+            {
+              "name": "Hemangi Kavi",
+              "id": 2204422
+            },
+            {
+              "name": "Shreyas Talpade",
+              "id": 53974
+            },
+            {
+              "name": "Brijendra Kala",
+              "id": 230440
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-15T22:56:09Z",
+      "collectedAt": "2026-12-15T22:56:09Z",
+      "score": 7.188,
+      "voteCount": 40,
+      "tmdbId": 1020951,
+      "collectionId": null,
+      "director": "Kabir Khan",
+      "directorId": 85048,
+      "actors": [
+        {
+          "name": "Kartik Aaryan",
+          "id": 1846859
+        },
+        {
+          "name": "Vijay Raaz",
+          "id": 6500
+        },
+        {
+          "name": "Bhuvan Arora",
+          "id": 1295875
+        },
+        {
+          "name": "Rajpal Yadav",
+          "id": 35756
+        },
+        {
+          "name": "Yashpal Sharma",
+          "id": 86022
+        },
+        {
+          "name": "Aniruddh Dave",
+          "id": 1255561
+        },
+        {
+          "name": "Nitin Bhajan",
+          "id": 4875331
+        },
+        {
+          "name": "Hemangi Kavi",
+          "id": 2204422
+        },
+        {
+          "name": "Shreyas Talpade",
+          "id": 53974
+        },
+        {
+          "name": "Brijendra Kala",
+          "id": 230440
+        }
+      ],
+      "runtime": 143
     },
     {
       "url": "https://www.sacnilk.com/movie/The_Crew_2023",
@@ -16013,6 +16461,118 @@
       "runtime": 142
     },
     {
+      "url": "https://www.sacnilk.com/movie/Srikanth_2024",
+      "year": 2024,
+      "title": "Srikanth",
+      "release": "2024-05-10",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-15T22:56:09Z",
+          "collectedAt": "2026-12-15T22:56:09Z",
+          "score": 7.5,
+          "voteCount": 35,
+          "tmdbId": 1093971,
+          "collectionId": null,
+          "director": "Tushar Hiranandani",
+          "directorId": 550327,
+          "actors": [
+            {
+              "name": "Rajkummar Rao",
+              "id": 117727
+            },
+            {
+              "name": "Jyothika",
+              "id": 147324
+            },
+            {
+              "name": "Alaya F",
+              "id": 2588963
+            },
+            {
+              "name": "Sharad Kelkar",
+              "id": 1139872
+            },
+            {
+              "name": "Anusha Nuthula",
+              "id": 2701138
+            },
+            {
+              "name": "Srikant Mane",
+              "id": 4825561
+            },
+            {
+              "name": "Arnav Abdagire",
+              "id": 4825565
+            },
+            {
+              "name": "Srinivas Beesetty",
+              "id": 4825567
+            },
+            {
+              "name": "Jameel Khan",
+              "id": 113686
+            },
+            {
+              "name": "Clarissa Saaiman",
+              "id": 4825576
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-15T22:56:09Z",
+      "collectedAt": "2026-12-15T22:56:09Z",
+      "score": 7.5,
+      "voteCount": 35,
+      "tmdbId": 1093971,
+      "collectionId": null,
+      "director": "Tushar Hiranandani",
+      "directorId": 550327,
+      "actors": [
+        {
+          "name": "Rajkummar Rao",
+          "id": 117727
+        },
+        {
+          "name": "Jyothika",
+          "id": 147324
+        },
+        {
+          "name": "Alaya F",
+          "id": 2588963
+        },
+        {
+          "name": "Sharad Kelkar",
+          "id": 1139872
+        },
+        {
+          "name": "Anusha Nuthula",
+          "id": 2701138
+        },
+        {
+          "name": "Srikant Mane",
+          "id": 4825561
+        },
+        {
+          "name": "Arnav Abdagire",
+          "id": 4825565
+        },
+        {
+          "name": "Srinivas Beesetty",
+          "id": 4825567
+        },
+        {
+          "name": "Jameel Khan",
+          "id": 113686
+        },
+        {
+          "name": "Clarissa Saaiman",
+          "id": 4825576
+        }
+      ],
+      "runtime": 134
+    },
+    {
       "url": "https://www.sacnilk.com/movie/Stree_2_2024",
       "year": 2024,
       "title": "Stree 2",
@@ -16172,6 +16732,118 @@
         {
           "name": "Varun Dhawan",
           "id": 1108119
+        }
+      ],
+      "runtime": 143
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Teri_Baaton_Mein_Aisa_Uljha_Jiya_2024",
+      "year": 2024,
+      "title": "Teri Baaton Mein Aisa Uljha Jiya",
+      "release": "2024-02-09",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-15T22:56:09Z",
+          "collectedAt": "2026-12-15T22:56:09Z",
+          "score": 5.904,
+          "voteCount": 68,
+          "tmdbId": 1110390,
+          "collectionId": null,
+          "director": "Aradhana Sah",
+          "directorId": 3999942,
+          "actors": [
+            {
+              "name": "Shahid Kapoor",
+              "id": 78245
+            },
+            {
+              "name": "Kriti Sanon",
+              "id": 1285028
+            },
+            {
+              "name": "Dimple Kapadia",
+              "id": 78921
+            },
+            {
+              "name": "Dharmendra",
+              "id": 85655
+            },
+            {
+              "name": "Ashish Verma",
+              "id": 1724104
+            },
+            {
+              "name": "Anubha Fatehpuria",
+              "id": 2918853
+            },
+            {
+              "name": "Rakesh Bedi",
+              "id": 110200
+            },
+            {
+              "name": "Rajesh Kumar",
+              "id": 1336965
+            },
+            {
+              "name": "Grusha Kapoor",
+              "id": 131887
+            },
+            {
+              "name": "Brij Bhushan Shukla",
+              "id": 2092890
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-15T22:56:09Z",
+      "collectedAt": "2026-12-15T22:56:09Z",
+      "score": 5.904,
+      "voteCount": 68,
+      "tmdbId": 1110390,
+      "collectionId": null,
+      "director": "Aradhana Sah",
+      "directorId": 3999942,
+      "actors": [
+        {
+          "name": "Shahid Kapoor",
+          "id": 78245
+        },
+        {
+          "name": "Kriti Sanon",
+          "id": 1285028
+        },
+        {
+          "name": "Dimple Kapadia",
+          "id": 78921
+        },
+        {
+          "name": "Dharmendra",
+          "id": 85655
+        },
+        {
+          "name": "Ashish Verma",
+          "id": 1724104
+        },
+        {
+          "name": "Anubha Fatehpuria",
+          "id": 2918853
+        },
+        {
+          "name": "Rakesh Bedi",
+          "id": 110200
+        },
+        {
+          "name": "Rajesh Kumar",
+          "id": 1336965
+        },
+        {
+          "name": "Grusha Kapoor",
+          "id": 131887
+        },
+        {
+          "name": "Brij Bhushan Shukla",
+          "id": 2092890
         }
       ],
       "runtime": 143
@@ -18562,6 +19234,36 @@
         }
       ],
       "runtime": 165
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Kesari_Chapter_2_2025",
+      "year": 2025,
+      "title": "Kesari Chapter 2",
+      "release": "2025-04-18",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-15T22:56:09Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
+        }
+      ],
+      "checkedAt": "2026-12-15T22:56:09Z",
+      "collectedAt": null,
+      "score": null,
+      "voteCount": null,
+      "tmdbId": null,
+      "collectionId": null,
+      "director": "",
+      "directorId": null,
+      "actors": [],
+      "runtime": null
     },
     {
       "url": "https://www.sacnilk.com/movie/Lucifer_2_2023",
@@ -29280,6 +29982,118 @@
         }
       ],
       "runtime": 165
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Thalapathy_69_2025",
+      "year": 2026,
+      "title": "Jana Nayagan",
+      "release": "2026-07-23",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-15T22:56:09Z",
+          "collectedAt": "2026-12-15T22:56:09Z",
+          "score": 4.828,
+          "voteCount": 29,
+          "tmdbId": 1235877,
+          "collectionId": null,
+          "director": "H. Vinoth",
+          "directorId": 1341628,
+          "actors": [
+            {
+              "name": "Vijay",
+              "id": 91547
+            },
+            {
+              "name": "Pooja Hegde",
+              "id": 587753
+            },
+            {
+              "name": "Bobby Deol",
+              "id": 77235
+            },
+            {
+              "name": "Mamitha Baiju",
+              "id": 2191938
+            },
+            {
+              "name": "Priyamani",
+              "id": 1107197
+            },
+            {
+              "name": "Prakash Raj",
+              "id": 89153
+            },
+            {
+              "name": "Gautham Vasudev Menon",
+              "id": 120953
+            },
+            {
+              "name": "Narain",
+              "id": 587752
+            },
+            {
+              "name": "Nassar",
+              "id": 130111
+            },
+            {
+              "name": "Sunil Varma",
+              "id": 213428
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-15T22:56:09Z",
+      "collectedAt": "2026-12-15T22:56:09Z",
+      "score": 4.828,
+      "voteCount": 29,
+      "tmdbId": 1235877,
+      "collectionId": null,
+      "director": "H. Vinoth",
+      "directorId": 1341628,
+      "actors": [
+        {
+          "name": "Vijay",
+          "id": 91547
+        },
+        {
+          "name": "Pooja Hegde",
+          "id": 587753
+        },
+        {
+          "name": "Bobby Deol",
+          "id": 77235
+        },
+        {
+          "name": "Mamitha Baiju",
+          "id": 2191938
+        },
+        {
+          "name": "Priyamani",
+          "id": 1107197
+        },
+        {
+          "name": "Prakash Raj",
+          "id": 89153
+        },
+        {
+          "name": "Gautham Vasudev Menon",
+          "id": 120953
+        },
+        {
+          "name": "Narain",
+          "id": 587752
+        },
+        {
+          "name": "Nassar",
+          "id": 130111
+        },
+        {
+          "name": "Sunil Varma",
+          "id": 213428
+        }
+      ],
+      "runtime": 183
     },
     {
       "url": "https://www.sacnilk.com/movie/John_Doe_2026",
@@ -45650,6 +46464,374 @@
           "year": 2024,
           "release": "2024-08-15",
           "language": "te",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 3096978,
+      "name": "Aditya Suhas Jambhale",
+      "checked": "2026-12-15",
+      "films": [
+        {
+          "title": "Kharvas",
+          "year": 2018,
+          "release": "2018-07-20",
+          "language": "mr",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Article 370",
+          "year": 2024,
+          "release": "2024-02-23",
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Baramulla",
+          "year": 2025,
+          "release": "2025-11-06",
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Amritsar Junction",
+          "year": 2020,
+          "release": "2020-02-01",
+          "language": "pa",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Aaba... Aiktaay Na?",
+          "year": 2017,
+          "release": "2017-02-10",
+          "language": "mr",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 89150,
+      "name": "Anurag Singh",
+      "checked": "2026-12-15",
+      "films": [
+        {
+          "title": "Jatt & Juliet",
+          "year": 2012,
+          "release": "2012-06-29",
+          "language": "pa",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Jatt & Juliet 2",
+          "year": 2013,
+          "release": "2013-06-28",
+          "language": "pa",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Yaar Annmulle",
+          "year": 2011,
+          "release": "2011-10-07",
+          "language": "pa",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Disco Singh",
+          "year": 2014,
+          "release": "2014-04-11",
+          "language": "pa",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Punjab 1984",
+          "year": 2014,
+          "release": "2014-06-27",
+          "language": "pa",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Border 2",
+          "year": 2026,
+          "release": "2026-01-23",
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Super Singh",
+          "year": 2017,
+          "release": "2017-06-16",
+          "language": "pa",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Kesari",
+          "year": 2019,
+          "release": "2019-03-21",
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Raqeeb",
+          "year": 2007,
+          "release": "2007-05-18",
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Dil Bole Hadippa!",
+          "year": 2009,
+          "release": "2009-09-18",
+          "language": "hi",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 3999942,
+      "name": "Aradhana Sah",
+      "checked": "2026-12-15",
+      "films": [
+        {
+          "title": "Teri Baaton Mein Aisa Uljha Jiya",
+          "year": 2024,
+          "release": "2024-02-09",
+          "language": "hi",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 1642537,
+      "name": "Arun Matheswaran",
+      "checked": "2026-12-15",
+      "films": [
+        {
+          "title": "Captain Miller",
+          "year": 2024,
+          "release": "2024-01-11",
+          "language": "ta",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Rocky",
+          "year": 2021,
+          "release": "2021-12-23",
+          "language": "ta",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Saani Kaayidham",
+          "year": 2022,
+          "release": "2022-05-06",
+          "language": "ta",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "DC",
+          "year": 2026,
+          "release": "2026-08-06",
+          "language": "ta",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 1162244,
+      "name": "Ashima Chibber",
+      "checked": "2026-12-15",
+      "films": [
+        {
+          "title": "Mere Dad Ki Maruti",
+          "year": 2013,
+          "release": "2013-03-15",
+          "language": "hi",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Mrs. Chatterjee Vs Norway",
+          "year": 2023,
+          "release": "2023-03-16",
+          "language": "hi",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 1124416,
+      "name": "C. Prem Kumar",
+      "checked": "2026-12-15",
+      "films": [
+        {
+          "title": "96",
+          "year": 2018,
+          "release": "2018-10-04",
+          "language": "ta",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Meiyazhagan",
+          "year": 2024,
+          "release": "2024-09-27",
+          "language": "ta",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Jaanu",
+          "year": 2020,
+          "release": "2020-02-06",
+          "language": "te",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Asareeri",
+          "year": 2027,
+          "release": "2027-01-01",
+          "language": "ta",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 3573560,
+      "name": "Deeno Dennis",
+      "checked": "2026-12-15",
+      "films": [
+        {
+          "title": "Bazooka",
+          "year": 2025,
+          "release": "2025-04-10",
+          "language": "ml",
+          "order": null,
+          "character": ""
+        }
+      ]
+    },
+    {
+      "role": "director",
+      "id": 1144604,
+      "name": "Destin Daniel Cretton",
+      "checked": "2026-12-15",
+      "films": [
+        {
+          "title": "Longbranch: A Suburban Parable",
+          "year": 2002,
+          "release": "2002-10-10",
+          "language": "en",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "I Am Not a Hipster",
+          "year": 2013,
+          "release": "2013-01-09",
+          "language": "en",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Short Term 12",
+          "year": 2008,
+          "release": "2008-09-23",
+          "language": "en",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Drakmar: A Vassal's Journey",
+          "year": 2006,
+          "release": "2006-05-05",
+          "language": "en",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Short Term 12",
+          "year": 2013,
+          "release": "2013-08-23",
+          "language": "en",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "The Glass Castle",
+          "year": 2017,
+          "release": "2017-08-11",
+          "language": "en",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Bartholomew's Song",
+          "year": 2006,
+          "release": "2006-04-11",
+          "language": "en",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Just Mercy",
+          "year": 2019,
+          "release": "2019-12-25",
+          "language": "en",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Shang-Chi and the Legend of the Ten Rings",
+          "year": 2021,
+          "release": "2021-09-01",
+          "language": "en",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Deacon's Mondays",
+          "year": 2007,
+          "release": "2007-09-13",
+          "language": "en",
+          "order": null,
+          "character": ""
+        },
+        {
+          "title": "Spider-Man: Brand New Day",
+          "year": 2026,
+          "release": "2026-07-29",
+          "language": "en",
           "order": null,
           "character": ""
         }
