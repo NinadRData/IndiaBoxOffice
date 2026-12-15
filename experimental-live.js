@@ -350,6 +350,21 @@ var receptionFeed = results[6];
           totals[key].push(film.indiaNet);
         });
 
+           function referenceFor(film, asOf, lastReported) {
+        var listed = totals[film.url + '|' + film.year];
+        if (listed) return listed;
+
+        if (
+          Number.isFinite(film.completedIndiaNet) &&
+          film.completedIndiaNet > 0 &&
+          lastReported + 60 * 86400000 <= asOf
+        ) {
+          return [film.completedIndiaNet];
+        }
+
+        return null;
+      }
+
       var industries = {};
 
       (documents[3].films || [])
@@ -611,9 +626,7 @@ var receptionFeed = results[6];
             'T00:00:00Z'
           );
 
-          var refs = totals[
-            other.url + '|' + other.year
-          ];
+                  var refs = referenceFor(other, asOf, lastPeer);
 
           if (
             !Number.isFinite(lastPeer) ||
@@ -872,7 +885,7 @@ var receptionFeed = results[6];
             (last && last.date) + 'T00:00:00Z'
           );
 
-          var reference = totals[other.url + '|' + other.year];
+                 var reference = referenceFor(other, asOf, comparableLastDate);
 
           if (
             !Number.isFinite(comparableLastDate) ||
