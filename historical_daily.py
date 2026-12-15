@@ -514,7 +514,7 @@ def main():
             url = film.get("url")
             if (
                 not isinstance(title, str) or not title.strip()
-                or type(year) is not int or not 2021 <= year <= dt.date.today().year
+                or type(year) is not int or not 1888 <= year <= dt.date.today().year
                 or not isinstance(url, str)
                 or not re.fullmatch(r"https://www\.sacnilk\.com/movie/[A-Za-z0-9_-]+", url)
                 or url in known_urls or url in saved
