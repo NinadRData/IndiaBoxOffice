@@ -21606,12 +21606,95 @@ var ALLOWED_ACTORS = ['Akshay Kumar','Amitabh Bachchan','Allu Arjun','Chiranjeev
     return a.localeCompare(b);
   });
 }
-  function filterActorSearch() {
+var actorSearchLookups = new Map();
+var actorSearchTimer;
+
+function loadActorSearchGender(name, films) {
+  var key = actorIndustryKey(recordCreditName(name));
+  if (window.peopleGenderByName?.has(key)) return Promise.resolve();
+  if (actorSearchLookups.has(key)) return actorSearchLookups.get(key);
+
+  var ids = window.peopleTmdbIdsByName?.get(key);
+  var api = 'https://api.themoviedb.org/3/';
+  var token = '?api_key=' + encodeURIComponent(TMDB_KEY);
+
+  var request = ids?.size === 1
+    ? tmdbRequest(api + 'person/' + Array.from(ids)[0] + token)
+    : tmdbRequest(api + 'search/person' + token + '&query=' + encodeURIComponent(name))
+        .then(function (data) {
+          var matches = (data.results || []).filter(function (person) {
+            if (actorIndustryKey(recordCreditName(person.name)) !== key) return false;
+
+            return (person.known_for || []).some(function (credit) {
+              var year = Number(String(credit.release_date || '').slice(0, 4));
+              if (credit.media_type !== 'movie' || !year) return false;
+
+              return [credit.title, credit.original_title].some(function (title) {
+                return title && films.has(FilmCatalog.identity(title, year));
+              });
+            });
+          });
+
+          return matches.length === 1 ? matches[0] : null;
+        });
+
+  var lookup = request.then(function (person) {
+    if (!person || ![1, 2].includes(person.gender)) return;
+    if (!window.peopleGenderByName) window.peopleGenderByName = new Map();
+    if (window.peopleGenderByName.has(key)) return;
+
+    window.peopleGenderByName.set(key, {name: name, gender: person.gender});
+  }).catch(function () {
+    actorSearchLookups.delete(key);
+  });
+
+  actorSearchLookups.set(key, lookup);
+  return lookup;
+}
+
+function queueActorSearchGenderLookups(input, query, industry) {
+  clearTimeout(actorSearchTimer);
+  if (query.length < 3) return;
+
+  actorSearchTimer = setTimeout(function () {
+    Promise.resolve(window.autoFilmPagesReady).catch(function () {}).then(function () {
+      if (input.value.trim().toLowerCase() !== query || document.activeElement !== input) return;
+
+      var candidates = new Map();
+
+      FILMS.forEach(function (film) {
+        (film.actors || []).forEach(function (name) {
+          name = recordCreditName(name);
+          var key = actorIndustryKey(name);
+
+          if (!name.toLowerCase().includes(query) || isRecordActress(name) ||
+              window.peopleGenderByName?.has(key) ||
+              (industry && primaryActorIndustry(name) !== industry)) return;
+
+          if (!candidates.has(key)) candidates.set(key, {name: name, films: new Set()});
+          candidates.get(key).films.add(FilmCatalog.identity(film.n, film.y));
+        });
+      });
+
+      var next = Array.from(candidates.values()).slice(0, 6);
+      return Promise.all(next.map(function (person) {
+        return loadActorSearchGender(person.name, person.films);
+      })).then(function () {
+        if (input.value.trim().toLowerCase() === query && document.activeElement === input) {
+          filterActorSearch(true);
+        }
+      });
+    });
+  }, 250);
+}
+
+function filterActorSearch(skipLookup) {
   var inp = document.getElementById('actorSearch-input');
   var drop = document.getElementById('actorSearch-drop');
   if (!inp || !drop) return;
-   var q = inp.value.trim().toLowerCase();
+  var q = inp.value.trim().toLowerCase();
   var industry = document.getElementById('actor-industry-filter').value;
+  if (!skipLookup) queueActorSearchGenderLookups(inp, q, industry);
   var matches = getEligibleActorNames().filter(function (name) {
     return (!industry || primaryActorIndustry(name) === industry) &&
       name.toLowerCase().includes(q);
@@ -28283,7 +28366,7 @@ window.addEventListener('load', function () {
 <script src="daily-page-sync.js?v=6" defer></script>
 <script src="sourced-history-conflicts.js?v=1" defer></script>
   <script src="forecast-source-dates.js?v=1" defer></script>
-    <script src="auto-pages.js?v=16" defer></script>
+    <script src="auto-pages.js?v=17" defer></script>
   <script src="worldwide-sync.js?v=6" defer></script>
  <script src="daily-chart.js?v=8" defer></script>
   <script>
