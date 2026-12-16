@@ -7,6 +7,29 @@ F<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+  .compare-category-heading {
+  color: var(--text);
+  font-size: .8rem;
+  font-weight: 650;
+  margin-bottom: .45rem;
+}
+
+.compare-section-heading {
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 750;
+  margin-bottom: .8rem;
+}
+
+.people-upcoming-row .table-title a {
+  color: var(--text);
+}
+
+.people-upcoming-date {
+  color: var(--text-dim);
+  font-size: .8rem;
+  margin-top: .2rem;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 
 .daily-rec-toolbar {
@@ -3464,7 +3487,7 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
   color: var(--site-ink);
 }</style>
 
-<script src="film-catalog.js?v=11"></script>
+<script src="film-catalog.js?v=12"></script>
 
 <script>
 (function () {
@@ -3615,14 +3638,13 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
 
     tmdbSearch(page.title, page.year, function (image) {
       if (!root.isConnected || !image) return;
-      var tmdbImage = /^https:\/\/image\.tmdb\.org\/t\/p\/[A-Za-z0-9_./-]+$/;
-      if (tmdbImage.test(image.poster || '')) {
+          if (isFilmArtworkUrl(image.poster)) {
         var posterImage = node('img');
         posterImage.alt = page.title + ' poster';
         posterImage.addEventListener('load', function () { poster.replaceChildren(posterImage); });
         posterImage.src = image.poster;
       }
-      if (tmdbImage.test(image.backdrop || '')) {
+           if (isFilmArtworkUrl(image.backdrop)) {
         hero.style.backgroundImage = 'linear-gradient(90deg,#11171cf7,#11171c48),url("' + image.backdrop + '")';
         hero.style.backgroundSize = 'cover';
         hero.style.backgroundPosition = 'center 24%';
@@ -5327,6 +5349,9 @@ function getActorFilms(actor) {
       y: film.y,
       bo: countsForGross ? film.ww : null,
       ow: film.ow,
+            release: film.release || FilmCatalog.current?.find(film.n, film.y)?.release ||
+        getFilmPageForYear(film.n, film.y)?.release || '',
+      theatrical: film.theatrical,
       ow4: film.ow4,
       india: countsForGross ? film.india : null,
       ff: film.ff,
@@ -7276,18 +7301,18 @@ function openHomeWeekendTable() {
 
       <!-- Stat bars -->
       <div style="margin-bottom:2rem">
-        <div style="font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:1rem">Head-to-Head Stats</div>
+        <div class="compare-section-heading">Head-to-Head Stats</div>
         <div id="cmp-bars"></div>
       </div>
 
             <!-- Film-by-film comparison table -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem">
         <div>
-          <div style="font-size:.57rem;letter-spacing:2px;text-transform:uppercase;color:rgba(244,114,182,.6);margin-bottom:.6rem" id="cmpA-films-lbl"></div>
+          <div class="compare-section-heading" id="cmpA-films-lbl"></div>
           <div id="cmpA-films"></div>
         </div>
         <div>
-          <div style="font-size:.57rem;letter-spacing:2px;text-transform:uppercase;color:rgba(79,195,247,.6);margin-bottom:.6rem" id="cmpB-films-lbl"></div>
+          <div class="compare-section-heading" id="cmpB-films-lbl"></div>
           <div id="cmpB-films"></div>
         </div>
       </div>
@@ -8280,8 +8305,33 @@ function tmdbRequest(url) {
   });
 }
 
+var verifiedFilmArtwork = {
+  '2018:20': {
+    poster: 'https://image.tmdb.org/t/p/w500/igWtprRqAQfJWoaUkjF0rm1nA66.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/w1280/5Ou4oQHf2sYdLMGfv3FtXHWO3vL.jpg',
+    id: 373449
+  },
+  '2026:vvaan': {
+    poster: 'https://www.keralatv.in/media/2026/07/The-Vvan-Release-Date-941x941.jpg',
+    backdrop: 'https://m.media-amazon.com/images/S/pv-target-images/a526646803c0b78c4c047be7449c1ac9b00ed19cbcf83e03b683058710aee787._SX1080_FMjpg_.jpg'
+  }
+};
+
+function isFilmArtworkUrl(url) {
+  return /^https:\/\/image\.tmdb\.org\/t\/p\/[A-Za-z0-9_./-]+$/.test(url || '') ||
+    Boolean(url && Object.values(verifiedFilmArtwork).some(function (art) {
+      return url === art.poster || url === art.backdrop;
+    }));
+}
+
 function tmdbSearch(title, year, cb) {
   var identity = FilmCatalog.identity(title, year);
+  var verifiedArtwork = verifiedFilmArtwork[identity];
+
+  if (verifiedArtwork) {
+    cb(Object.assign({genres: []}, verifiedArtwork));
+    return;
+  }
   var searchTitles = {
     '2023:waltairveerayya': 'Waltair Veerayya',
     '2023:bholaashankar': 'Bholaa Shankar'
@@ -21682,6 +21732,92 @@ function peopleProfileFormat(value, unit) {
   return unit === 'Cr' ? '₹' + formatted + ' Cr' : formatted + 'M';
 }
 
+  function getPeopleUpcomingFilms(type, name) {
+  var role = type === 'director' ? 'director' : 'actor';
+  var today = getHomeBiggiesToday();
+  var films = new Map();
+
+  function matches(person) {
+    if (!person) return false;
+    if (role === 'director') return peopleGrossDirectorNames(person).includes(name);
+    return actorIndustryKey(recordCreditName(person)) ===
+      actorIndustryKey(recordCreditName(name));
+  }
+
+  function add(film) {
+    var id = FilmCatalog.identity(film.title, film.year);
+    var actual = FilmCatalog.current?.find(film.title, film.year);
+
+    if (!films.has(id) && allowInFilmListings(film) &&
+        !(actual?.release && actual.release < today)) {
+      films.set(id, film);
+    }
+  }
+
+  UPCOMING.forEach(function (film) {
+    var scheduledKey = schedulePredictionKey(film.n);
+    var metadata = PREDS.filter(function (entry) {
+      return schedulePredictionKey(entry.title) === scheduledKey;
+    });
+    var details = metadata.length === 1 ? metadata[0] : {};
+    var people = role === 'director'
+      ? [film.director, details.director]
+      : [film.actor, details.actor].concat(Array.isArray(film.actors) ? film.actors : []);
+
+    var noteNames = String(film.note || '').split(/[·,]/).map(function (part) {
+      return part.trim();
+    });
+    if (!people.concat(noteNames).some(matches)) return;
+
+    var scheduled = getHomeScheduleDate(film);
+    var exact = /^\d{4}-\d{2}-\d{2}$/.test(film.date || '') ? film.date : '';
+    var last = scheduled && (scheduled.lastDate || scheduled.date);
+    var sortDate = exact || (last ? [
+      last.getFullYear(),
+      String(last.getMonth() + 1).padStart(2, '0'),
+      String(last.getDate()).padStart(2, '0')
+    ].join('-') : '');
+
+    if (!sortDate || sortDate < today) return;
+
+    add({
+      title: film.n,
+      year: Number(sortDate.slice(0, 4)),
+      language: film.l,
+      date: exact || (scheduled?.lastDate ? '' : sortDate),
+      dateLabel: scheduled?.lastDate ? scheduled.short : '',
+      sortDate: sortDate
+    });
+  });
+
+  (window.peopleUpcomingCredits || []).forEach(function (film) {
+    if (film.role !== role || !matches(film.name) || !film.date || film.date < today) return;
+    add(Object.assign({sortDate: film.date}, film));
+  });
+
+  return Array.from(films.values()).sort(function (a, b) {
+    return a.sortDate.localeCompare(b.sortDate) || a.title.localeCompare(b.title);
+  });
+}
+
+function renderPeopleUpcomingRows(type, name, blankColumns) {
+  return getPeopleUpcomingFilms(type, name).map(function (film) {
+    var release = film.date ? new Date(film.date + 'T12:00:00Z') : null;
+    var label = release && Number.isFinite(release.getTime())
+      ? release.toLocaleDateString('en-IN', {
+          day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+        })
+      : film.dateLabel;
+
+    return '<div class="table-row people-upcoming-row">' +
+      '<div><div class="table-title"><a href="#/schedule">' +
+      similarMovieEscape(film.title) + '</a></div>' +
+      '<div class="people-upcoming-date">Upcoming' +
+      (label ? ' · ' + similarMovieEscape(label) : '') + '</div></div>' +
+      '<div class="table-cell-r"><span class="table-yr">' + film.year + '</span></div>' +
+      '<div class="table-cell-r table-dim">—</div>'.repeat(blankColumns) + '</div>';
+  }).join('');
+}
 function updatePeopleProfileHero(type, name, films) {
   var isActor = type === 'actor';
   var page = document.getElementById(isActor ? 'page-actors' : 'page-actresses');
@@ -21760,50 +21896,7 @@ function updatePeopleProfileHero(type, name, films) {
       '<div class="people-profile-stat-value">' + peopleProfileFormat(footfalls, 'M') + '</div>' +
     '</div>';
 
-   var upcoming = hero.querySelector('.people-upcoming-films');
-  if (upcoming) upcoming.remove();
-
-  var role = type === 'director' ? 'director' : 'actor';
-  var credits = (window.peopleUpcomingCredits || []).filter(function (film) {
-    var samePerson = role === 'director'
-      ? peopleGrossDirectorNames(film.name).includes(name)
-      : actorIndustryKey(recordCreditName(film.name)) === actorIndustryKey(recordCreditName(name));
-    return film.role === role && samePerson && allowInFilmListings(film);
-  }).sort(function (a, b) {
-    return a.date.localeCompare(b.date);
-  });
-
-  var seenUpcoming = new Set();
-  credits = credits.filter(function (film) {
-    var key = FilmCatalog.identity(film.title, film.year);
-    if (seenUpcoming.has(key)) return false;
-    seenUpcoming.add(key);
-    return true;
-  });
-
-  if (credits.length) {
-    upcoming = document.createElement('section');
-    upcoming.className = 'people-upcoming-films';
-    upcoming.style.cssText = 'padding:1rem;background:var(--bg2);color:var(--text)';
-    var heading = document.createElement('h3');
-    heading.textContent = 'Upcoming films';
-    var list = document.createElement('ul');
-
-    credits.forEach(function (film) {
-      var row = document.createElement('li');
-      var link = document.createElement('a');
-      link.href = '#/schedule';
-      link.textContent = film.title;
-      row.append(link, ' · ' + new Date(film.date + 'T12:00:00Z').toLocaleDateString(
-        'en-IN', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}
-      ));
-      list.append(row);
-    });
-
-    upcoming.append(heading, list);
-    stats.after(upcoming);
-  }
-
+  
   var profileKey = type + '|' + name;
   hero.dataset.peopleProfileKey = profileKey;
 
@@ -21944,7 +22037,8 @@ tableEl.innerHTML =
     '<div class="table-hdr-cell r people-sortable" onclick="setSort(\'footfalls\')">Footfalls</div>' +
     '<div class="table-hdr-cell r people-sortable" onclick="setSort(\'letterboxd\')">Letterboxd</div>' +
     '</div></div></div>' +
-  '<div class="actor-rows-scroll" tabindex="0" aria-label="Actor filmography rows">' +
+   '<div class="actor-rows-scroll" tabindex="0" aria-label="Actor filmography rows">' +
+  renderPeopleUpcomingRows('actor', actor, 5) +
   sorted.map(function(f){
       var barPct=0;
       if(curActorSort==='footfalls'&&f.ff) barPct=Math.round(f.ff/maxSortVal*100);
@@ -25577,9 +25671,7 @@ function refreshDirectorFilmographies() {
 
 refreshDirectorFilmographies();
 
-document.addEventListener('film-catalog-ready', function () {
-  refreshDirectorFilmographies();
-
+function refreshVisiblePeopleFilmographies() {
   if (document.getElementById('page-actors').classList.contains('active') && currentActor) {
     renderActor();
   }
@@ -25592,8 +25684,20 @@ document.addEventListener('film-catalog-ready', function () {
       renderActress();
     }
   }
+}
+
+document.addEventListener('film-catalog-ready', function () {
+  refreshDirectorFilmographies();
+  refreshVisiblePeopleFilmographies();
 });
-  
+
+document.addEventListener('DOMContentLoaded', function () {
+  Promise.allSettled([
+    window.upcomingDiscoveryReady,
+    window.upcomingReceptionReady,
+    window.autoFilmPagesReady
+  ]).then(refreshVisiblePeopleFilmographies);
+});
   
 
 function setDirSort(s) {
@@ -25664,8 +25768,9 @@ tableEl.innerHTML =
        '<div class="table-hdr-cell r people-sortable" onclick="setDirSort(\'india\')">India net</div>' +
     '<div class="table-hdr-cell r people-sortable" onclick="setDirSort(\'boxoffice\')">Worldwide</div>' +
     '<div class="table-hdr-cell r people-sortable" onclick="setDirSort(\'footfalls\')">Footfalls</div>' +
-    '<div class="table-hdr-cell r people-sortable" onclick="setDirSort(\'letterboxd\')">Letterboxd</div>' +
+      '<div class="table-hdr-cell r people-sortable" onclick="setDirSort(\'letterboxd\')">Letterboxd</div>' +
   '</div>' +
+  renderPeopleUpcomingRows('director', dir, 4) +
   sorted.map(function(f){
       var barPct = 0;
       if (curDirSort==='boxoffice' && f.bo) barPct = Math.round(f.bo/maxSortVal*100);
@@ -25755,8 +25860,9 @@ tableEl.innerHTML =
     '<div class="table-hdr-cell r people-sortable" onclick="setActressSort(\'year\')">Year</div>' +
     '<div class="table-hdr-cell r people-sortable" onclick="setActressSort(\'boxoffice\')">Box Office</div>' +
     '<div class="table-hdr-cell r people-sortable" onclick="setActressSort(\'footfalls\')">Footfalls</div>' +
-    '<div class="table-hdr-cell r people-sortable" onclick="setActressSort(\'letterboxd\')">Letterboxd</div>' +
+     '<div class="table-hdr-cell r people-sortable" onclick="setActressSort(\'letterboxd\')">Letterboxd</div>' +
   '</div>' +
+  renderPeopleUpcomingRows('actress', actress, 3) +
   sorted.map(function(f){
       var barPct = 0;
       if (curActressSort==='footfalls' && f.ff) barPct = Math.round(f.ff/maxSortVal*100);
@@ -27824,20 +27930,41 @@ function resolveCompareActor(inputId) {
 
 function cmpStats(actor) {
   var fms = getActorFilms(actor);
-  var withFF = fms.filter(function(f){return f.ff>0;});
-  var withBO = fms.filter(function(f){return f.bo>0;});
-  var withLB = fms.filter(function(f){return f.lb>0;});
-  var totalFF = withFF.reduce(function(s,f){return s+f.ff;},0);
-  var totalBO = withBO.reduce(function(s,f){return s+f.bo;},0);
-  var topFF = withFF.length ? withFF.reduce(function(a,b){return b.ff>a.ff?b:a;}) : null;
-  var topBO = withBO.length ? withBO.reduce(function(a,b){return b.bo>a.bo?b:a;}) : null;
-  var avgLB = withLB.length ? (withLB.reduce(function(s,f){return s+f.lb;},0)/withLB.length) : 0;
-  var hits300 = withBO.filter(function(f){return f.bo>=300;}).length;
-  var hits2crFF = withFF.filter(function(f){return f.ff>=20;}).length;
-  var span = fms.length ? fms[fms.length-1].y - fms[0].y : 0;
-  return {fms:fms, withFF:withFF, withBO:withBO, totalFF:totalFF, totalBO:totalBO,
-    topFF:topFF, topBO:topBO, avgLB:avgLB,     hits100:0, hits300:hits300, hits2crFF:hits2crFF,
-    span:span, startY:fms.length?fms[0].y:0, endY:fms.length?fms[fms.length-1].y:0};
+  var withFF = fms.filter(function (film) { return film.ff > 0; });
+  var withBO = fms.filter(function (film) { return film.bo > 0; });
+  var withLB = fms.filter(function (film) { return film.lb > 0; });
+
+  function averageOpeningWeekend(films) {
+    var values = films.map(function (film) { return film.ow; }).filter(function (value) {
+      return Number.isFinite(value) && value > 0;
+    });
+    return values.length
+      ? values.reduce(function (sum, value) { return sum + value; }, 0) / values.length
+      : 0;
+  }
+
+  var latestFive = fms.filter(function (film) {
+    return film.theatrical !== false;
+  }).sort(function (a, b) {
+    return b.y - a.y || (b.release || '').localeCompare(a.release || '') ||
+      a.n.localeCompare(b.n);
+  }).slice(0, 5);
+
+  return {
+    fms: fms,
+    withFF: withFF,
+    totalFF: withFF.reduce(function (sum, film) { return sum + film.ff; }, 0),
+    topBO: withBO.length ? withBO.reduce(function (a, b) {
+      return b.bo > a.bo ? b : a;
+    }) : null,
+    avgLB: withLB.length ? withLB.reduce(function (sum, film) {
+      return sum + film.lb;
+    }, 0) / withLB.length : 0,
+    hits300: withBO.filter(function (film) { return film.bo >= 300; }).length,
+    hits2crFF: withFF.filter(function (film) { return film.ff >= 20; }).length,
+    avgOW: averageOpeningWeekend(fms),
+    avgOWLastFive: averageOpeningWeekend(latestFive)
+  };
 }
 
 function cmpBar(label, aVal, bVal, aLabel, bLabel, fmt, colorA, colorB) {
@@ -27845,7 +27972,7 @@ function cmpBar(label, aVal, bVal, aLabel, bLabel, fmt, colorA, colorB) {
   var pctA = Math.round(aVal/max*100), pctB = Math.round(bVal/max*100);
   var winA = aVal >= bVal, winB = bVal >= aVal;
   return '<div style="margin-bottom:1rem">' +
-    '<div style="font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:.4rem">'+label+'</div>' +
+    '<div class="compare-category-heading">'+label+'</div>' +
     '<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;align-items:center">' +
       '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">' +
         '<div style="font-size:.8rem;font-weight:600;color:'+(winA?colorA:'rgba(255,255,255,.35)')+'">'+fmt(aVal)+(winA&&aVal>bVal?' <span style="font-size:.55rem;color:'+colorA+'">▲</span>':'')+'</div>' +
@@ -27898,28 +28025,25 @@ function renderCompare() {
   var sA = cmpStats(a), sB = cmpStats(b);
   var colA = '#f472b6', colB = '#4fc3f7';
 
-  // Badges
-  ['A','B'].forEach(function(x){
-    var s = x==='A'?sA:sB, nm = x==='A'?a:b, col = x==='A'?colA:colB;
-    document.getElementById('cmp'+x+'-badge').innerHTML =
-      '<div style="font-size:.65rem;color:rgba(255,255,255,.35)">'+similarMovieEscape(nm)+'\'s peak: <span style="color:'+col+';font-weight:600">'+(s.topFF?s.topFF.ff+'M footfalls ('+similarMovieEscape(s.topFF.n)+')':'—')+'</span></div>';  });
+   document.getElementById('cmpA-badge').textContent = '';
+  document.getElementById('cmpB-badge').textContent = '';
 
-  // Bars
-  var fmtCr = function(v){return v?'₹'+Math.round(v)+' Cr':'—';};
-  var fmtM  = function(v){return v?Math.round(v*10)/10+'M':'—';};
-  var fmtN  = function(v){return v||'0';};
-  var fmtLb = function(v){return v?(Math.round(v*100)/100)+'/5':'—';};
-  var fmtYr = function(v){return v||'—';};
+  var fmtCr = function (v) { return v ? peopleProfileFormat(v, 'Cr') : '—'; };
+  var fmtM = function (v) { return v ? Math.round(v * 10) / 10 + 'M' : '—'; };
+  var fmtN = function (v) { return v || '0'; };
+  var fmtLb = function (v) { return v ? Math.round(v * 100) / 100 + '/5' : '—'; };
+
   document.getElementById('cmp-bars').innerHTML =
     cmpBar('Career Footfalls (Total)', sA.totalFF, sB.totalFF, a, b, fmtM, colA, colB) +
-    cmpBar('Peak Footfalls (Single Film)', sA.topFF?sA.topFF.ff:0, sB.topFF?sB.topFF.ff:0, a, b, fmtM, colA, colB) +
-    cmpBar('Biggest Grosser (WW ₹ Cr)', sA.topBO?sA.topBO.bo:0, sB.topBO?sB.topBO.bo:0, a, b, fmtCr, colA, colB) +
-    cmpBar('Avg Footfalls Per Film', sA.withFF.length?(sA.totalFF/sA.withFF.length):0, sB.withFF.length?(sB.totalFF/sB.withFF.length):0, a, b, fmtM, colA, colB) +
+    cmpBar('Biggest Grosser (WW ₹ Cr)', sA.topBO?.bo || 0, sB.topBO?.bo || 0, a, b, fmtCr, colA, colB) +
+    cmpBar('Avg Footfalls Per Film', sA.withFF.length ? sA.totalFF / sA.withFF.length : 0,
+      sB.withFF.length ? sB.totalFF / sB.withFF.length : 0, a, b, fmtM, colA, colB) +
     cmpBar('Films with 300 Cr+ WW', sA.hits300, sB.hits300, a, b, fmtN, colA, colB) +
     cmpBar('Films with 2 Cr+ Footfalls', sA.hits2crFF, sB.hits2crFF, a, b, fmtN, colA, colB) +
     cmpBar('Avg Letterboxd Rating', sA.avgLB, sB.avgLB, a, b, fmtLb, colA, colB) +
-    cmpBar('Career Span (Years)', sA.span, sB.span, a, b, fmtN, colA, colB);
-
+    cmpBar('Average opening weekend · India net', sA.avgOW, sB.avgOW, a, b, fmtCr, colA, colB) +
+    cmpBar('Average opening weekend · last 5 theatrical films',
+      sA.avgOWLastFive, sB.avgOWLastFive, a, b, fmtCr, colA, colB);
     // Film tables
   document.getElementById('cmpA-films-lbl').textContent = a + ' · Top Films by Footfalls';
   document.getElementById('cmpB-films-lbl').textContent = b + ' · Top Films by Footfalls';
@@ -27929,16 +28053,14 @@ function renderCompare() {
   // Verdict
   var verdictLines = [];
   var ffWinner = sA.totalFF > sB.totalFF ? a : sB.totalFF > sA.totalFF ? b : null;
-  var peakWinner = (sA.topFF?sA.topFF.ff:0) > (sB.topFF?sB.topFF.ff:0) ? a : (sB.topFF?sB.topFF.ff:0) > (sA.topFF?sA.topFF.ff:0) ? b : null;
   var lbWinner = sA.avgLB > sB.avgLB ? a : sB.avgLB > sA.avgLB ? b : null;
   var boWinner = sA.hits300 > sB.hits300 ? a : sB.hits300 > sA.hits300 ? b : null;
    if(ffWinner) verdictLines.push('<strong style="color:'+(ffWinner===a?colA:colB)+'">'+similarMovieEscape(ffWinner)+'</strong> has higher cumulative career footfalls.');
-  if(peakWinner) verdictLines.push('<strong style="color:'+(peakWinner===a?colA:colB)+'">'+similarMovieEscape(peakWinner)+'</strong> holds the single-film footfall record between the two.');
   if(boWinner) verdictLines.push('<strong style="color:'+(boWinner===a?colA:colB)+'">'+similarMovieEscape(boWinner)+'</strong> has more 300 Cr+ worldwide blockbusters.');
   if(lbWinner) verdictLines.push('<strong style="color:'+(lbWinner===a?colA:colB)+'">'+similarMovieEscape(lbWinner)+'</strong> scores higher on average Letterboxd rating.');
   if(!verdictLines.length) verdictLines.push('Both actors are closely matched across all tracked metrics.');
   document.getElementById('cmp-verdict').innerHTML =
-    '<div style="font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:.75rem">Summary</div>' +
+    '<div class="compare-section-heading">Summary</div>' +
     verdictLines.map(function(l){return '<div style="font-size:.78rem;color:rgba(255,255,255,.55);line-height:1.7;padding:.2rem 0;border-bottom:0.5px solid rgba(255,255,255,.04)">'+l+'</div>';}).join('');
 }
 </script>
