@@ -606,6 +606,9 @@
               byId.set(id, film);
               FILMS.push(film);
             }
+                          if (!film.release && /^\d{4}-\d{2}-\d{2}$/.test(credit.release || '')) {
+              film.release = credit.release;
+            }
 
             if (profile.role === 'director') {
               var directors = peopleGrossDirectorNames(film.director);
