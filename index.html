@@ -3267,8 +3267,8 @@ body.light .data-calendar-card .period-down { color: #a12b22; }
       Promise.all(state.films.map(function (film) {
         return new Promise(function (resolve) {
           tmdbSearch(film.title, film.year, function (result) {
-            var url = result && (result.backdrop || result.poster);
-            if (!/^https:\/\/image\.tmdb\.org\/t\/p\/[A-Za-z0-9_./-]+$/.test(url || '')) {
+                       var url = result && (result.backdrop || result.poster);
+            if (!isFilmArtworkUrl(url)) {
               resolve(null);
               return;
             }
@@ -4255,7 +4255,8 @@ var FILMS = [
 {n:'Manasantha Nuvve',y:2001,l:'Telugu',director:'V.N. Aditya',actors:['Uday Kiran','Reema Sen','Tanikella Bharani'],studio:null,india:null,ww:null,ow:null,ff:15,lb:null,budget:null},
 {n:'Indian',y:1996,l:'Tamil',director:'Shankar Shanmugham',actors:['Kamal Haasan','Sukanya','Manisha Koirala'],studio:null,india:null,ww:null,ow:null,ff:34,lb:null,budget:null},
 {n:'Chandra',y:1948,l:'Tamil',director:'S.S. Vasan',actors:['Rajkumari','M.K. Radha','Ranjan'],studio:null,india:null,ww:null,ow:null,ff:30.4,lb:null,budget:null},
-{n:'Enthiran',y:2010,l:'Tamil',director:'Shankar Shanmugham',actors:['Rajinikanth','Aishwarya Rai Bachchan','Danny Denzongpa'],studio:null,india:null,ww:null,ow:null,ff:30.1,lb:null,budget:null},
+
+  {n:'Enthiran',y:2010,l:'Tamil',director:'Shankar Shanmugham',actors:['Rajinikanth','Aishwarya Rai Bachchan','Danny Denzongpa'],studio:null,india:null,ww:null,ow:null,ff:30.1,lb:null,budget:null},
 {n:'Baasha',y:1995,l:'Tamil',director:'Suresh Krishna',actors:['Rajinikanth','Nagma','Raghuvaran'],studio:null,india:null,ww:null,ow:null,ff:25,lb:null,budget:null},
 {n:'Padayappa',y:1999,l:'Tamil',director:'K.S. Ravikumar',actors:['Sivaji Ganesan','Rajinikanth','Ramya Krishnan'],studio:null,india:null,ww:null,ow:null,ff:24.8,lb:null,budget:null},
 {n:'Chandramukhi',y:2005,l:'Tamil',director:'P. Vasu',actors:['Rajinikanth','Jyotika','Prabhu'],studio:null,india:null,ww:null,ow:null,ff:23.8,lb:null,budget:null},
@@ -4398,7 +4399,10 @@ var FILMS = [
 {n:'Mr. Bachchan - The Only Hope',y:2024,l:'Telugu',director:'Harish Shankar',actors:['Ravi Teja','Bhagyashri Borse','Jagapathi Babu','Sachin Khedekar'],studio:'People Media Factory',india:10.73,ww:14.38,ow:null,ff:null,lb:null,budget:null,os:2.15},
 {n:'Tiger Nageswara Rao',y:2023,l:'Telugu',director:'Vamsi Krishna Naidu',actors:['Ravi Teja','Nupur Sanon','Gayatri Bhardwaj','Anupam Kher','Jisshu Sengupta'],studio:'Abhishek Agarwal Arts',india:37.74,ww:49,ow:null,ff:null,lb:null,budget:null,os:4.50},
 {n:'Khiladi',y:2022,l:'Telugu',director:'Ramesh Varma',actors:['Ravi Teja','Meenakshi Chaudhary','Dimple Hayathi','Arjun Sarja','Unni Mukundan'],studio:'A Studios / Pen India',india:21.53,ww:23.50,ow:null,ff:null,lb:null,budget:40,os:1.80},
-{n:'Vivegam',y:2017,l:'Tamil',director:'Siva',actors:['Ajith Kumar','Vivek Oberoi','Kajal Aggarwal','Akshara Haasan'],studio:'Sathya Jyothi Films',india:null,ww:null,ow:null,ff:null,lb:null,budget:null},
+
+  
+  
+  {n:'Vivegam',y:2017,l:'Tamil',director:'Siva',actors:['Ajith Kumar','Vivek Oberoi','Kajal Aggarwal','Akshara Haasan'],studio:'Sathya Jyothi Films',india:null,ww:null,ow:null,ff:null,lb:null,budget:null},
 {n:'Vedalam',y:2015,l:'Tamil',director:'Siva',actors:['Ajith Kumar','Shruti Haasan','Lakshmi Menon','Rahul Dev','Kabir Duhan Singh'],studio:'Shri Sai Raam Creations',india:null,ww:null,ow:null,ff:null,lb:null,budget:null},
 {n:'Veeram',y:2014,l:'Tamil',director:'Siva',actors:['Ajith Kumar','Tamannaah Bhatia','Vidharth','Bala','Santhanam'],studio:'Vijaya Productions',india:null,ww:null,ow:null,ff:null,lb:null,budget:null},
 {n:'Yennai Arindhaal',y:2015,l:'Tamil',director:'Gautham Vasudev Menon',actors:['Ajith Kumar','Arun Vijay','Trisha Krishnan','Anushka Shetty','Vivek'],studio:'Shri Sai Raam Creations',india:null,ww:null,ow:null,ff:null,lb:null,budget:null},
@@ -4414,6 +4418,49 @@ var FILMS = [
 {n:'Rorschach',y:2022,l:'Malayalam',director:'Nissam Basheer',actors:['Mammootty','Bindu Panicker','Grace Antony','Sharaf U Dheen','Jagadish'],studio:'Mammootty Kampany',india:19,ww:39.13,ow:null,ff:null,lb:null,budget:15,os:16.71},
 {n:'Bheeshma Parvam',y:2022,l:'Malayalam',director:'Amal Neerad',actors:['Mammootty','Soubin Shahir','Sreenath Bhasi','Shine Tom Chacko','Farhaan Faasil'],studio:'Amal Neerad Productions',india:43.78,ww:88.20,ow:null,ff:null,lb:null,budget:15,os:36.50},
 {n:'Kalamkaval',y:2025,l:'Malayalam',director:'Jithin K. Jose',actors:['Mammootty','Vinayakan','Gayatri Arun','Rajisha Vijayan','Gibin Gopinath'],studio:'Mammootty Kampany',india:37.39,ww:82.75,ow:null,ff:null,lb:null,budget:null,os:38.70},
+
+  var FILMS = [
+  {n:'Pyaar Ka Punchnama',y:2011,l:'Hindi',director:'Luv Ranjan',actors:['Kartik Aaryan','Nushrratt Bharuccha','Divyenndu'],studio:null,india:9,ww:17.30,ow:null,ff:null,lb:null,budget:null,release:'2011-05-20'},
+  {n:'Akaash Vani',y:2013,l:'Hindi',director:'Luv Ranjan',actors:['Kartik Aaryan','Nushrratt Bharuccha','Sunny Singh'],studio:null,india:2.13,ww:3.05,ow:null,ff:null,lb:null,budget:null,release:'2013-01-25'},
+  {n:'Kaanchi: The Unbreakable',y:2014,l:'Hindi',director:'Subhash Ghai',actors:['Mishti','Kartik Aaryan','Rishi Kapoor','Mithun Chakraborty'],studio:null,india:3.78,ww:5.13,ow:null,ff:null,lb:null,budget:null,release:'2014-04-25'},
+  {n:'Pyaar Ka Punchnama 2',y:2015,l:'Hindi',director:'Luv Ranjan',actors:['Kartik Aaryan','Nushrratt Bharuccha','Sunny Singh','Omkar Kapoor','Ishita Raj Sharma','Sonnalli Seygall'],studio:null,india:64.21,ww:88.20,ow:22.90,ff:null,lb:null,budget:null,release:'2015-10-16'},
+  {n:'Silvat',y:2016,l:'Hindi',director:'Tanuja Chandra',actors:['Kartik Aaryan','Meher Mistry'],studio:null,india:null,ww:null,ow:null,ff:null,lb:null,budget:null,theatrical:false},
+  {n:'Guest iin London',y:2017,l:'Hindi',director:'Ashwni Dhir',actors:['Kartik Aaryan','Kriti Kharbanda','Paresh Rawal','Tanvi Azmi'],studio:null,india:10.64,ww:11.90,ow:null,ff:null,lb:null,budget:null},
+  {n:'Sonu Ke Titu Ki Sweety',y:2018,l:'Hindi',director:'Luv Ranjan',actors:['Kartik Aaryan','Nushrratt Bharuccha','Sunny Singh','Alok Nath'],studio:null,india:108.95,ww:156.46,ow:26.57,ff:null,lb:null,budget:null,release:'2018-02-23'},
+  {n:'Luka Chuppi',y:2019,l:'Hindi',director:'Laxman Utekar',actors:['Kartik Aaryan','Kriti Sanon','Aparshakti Khurana','Pankaj Tripathi'],studio:'Maddock Films',india:94.09,ww:128,ow:32.13,ff:null,lb:null,budget:null,release:'2019-03-01'},
+  {n:'Pati Patni Aur Woh',y:2019,l:'Hindi',director:'Mudassar Aziz',actors:['Kartik Aaryan','Bhumi Pednekar','Ananya Panday','Aparshakti Khurana'],studio:null,india:84.56,ww:109,ow:null,ff:null,lb:null,budget:null,release:'2019-12-06'},
+  {n:'Love Aaj Kal',y:2020,l:'Hindi',director:'Imtiaz Ali',actors:['Kartik Aaryan','Sara Ali Khan','Randeep Hooda','Arushi Sharma'],studio:null,india:39.76,ww:56.90,ow:28.51,ff:null,lb:null,budget:null,release:'2020-02-14'},
+  {n:'Dhamaka',y:2021,l:'Hindi',director:'Ram Madhvani',actors:['Kartik Aaryan','Amruta Subhash','Mrunal Thakur','Vishwajeet Pradhan'],studio:null,india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2021-11-19',theatrical:false},
+  {n:'Freddy',y:2022,l:'Hindi',director:'Shashanka Ghosh',actors:['Kartik Aaryan','Alaya F','Karan Pandit','Sajjad Delafrooz'],studio:null,india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2022-12-02',theatrical:false},
+  {n:'Shehzada',y:2023,l:'Hindi',director:'Rohit Dhawan',actors:['Kartik Aaryan','Kriti Sanon','Paresh Rawal','Manisha Koirala','Ronit Roy'],studio:null,india:32.02,ww:47.80,ow:20.20,ff:null,lb:null,budget:null,release:'2023-02-17'},
+  {n:'Satyaprem Ki Katha',y:2023,l:'Hindi',director:'Sameer Vidwans',actors:['Kartik Aaryan','Kiara Advani','Gajraj Rao','Supriya Pathak'],studio:null,india:77.04,ww:118.50,ow:25.85,ff:null,lb:null,budget:null,release:'2023-06-29'},
+  {n:'Chandu Champion',y:2024,l:'Hindi',director:'Kabir Khan',actors:['Kartik Aaryan','Vijay Raaz','Bhuvan Arora','Rajpal Yadav'],studio:'Kabir Khan Films / Nadiadwala Grandson Entertainment',india:63.57,ww:89.24,ow:21.50,ff:null,lb:null,budget:null,release:'2024-06-14'},
+  {n:'Tu Meri Main Tera Main Tera Tu Meri',y:2025,l:'Hindi',director:'Sameer Vidwans',actors:['Kartik Aaryan','Ananya Panday','Jackie Shroff','Neena Gupta'],studio:null,india:32.95,ww:49.50,ow:15.75,ff:null,lb:null,budget:null,release:'2025-12-25',ow4:23.50},
+
+  {n:'Shimla Mirchi',y:2020,l:'Hindi',director:'Ramesh Sippy',actors:['Rajkummar Rao','Hema Malini','Rakul Preet Singh'],studio:null,india:0.30,ww:0.34,ow:null,ff:null,lb:null,budget:null,release:'2020-01-03'},
+  {n:'Ludo',y:2020,l:'Hindi',director:'Anurag Basu',actors:['Rajkummar Rao','Abhishek Bachchan','Aditya Roy Kapur','Fatima Sana Shaikh','Sanya Malhotra','Pankaj Tripathi'],studio:null,india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2020-11-12',theatrical:false},
+  {n:'Chhalaang',y:2020,l:'Hindi',director:'Hansal Mehta',actors:['Rajkummar Rao','Nushrratt Bharuccha','Mohammed Zeeshan Ayyub','Saurabh Shukla'],studio:null,india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2020-11-13',theatrical:false},
+  {n:'Roohi',y:2021,l:'Hindi',director:'Hardik Mehta',actors:['Rajkummar Rao','Janhvi Kapoor','Varun Sharma'],studio:null,india:21.93,ww:28.70,ow:null,ff:null,lb:null,budget:null,release:'2021-03-11'},
+  {n:'Hum Do Hamare Do',y:2021,l:'Hindi',director:'Abhishek Jain',actors:['Rajkummar Rao','Kriti Sanon','Paresh Rawal','Ratna Pathak Shah'],studio:null,india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2021-10-29',theatrical:false},
+  {n:'Badhaai Do',y:2022,l:'Hindi',director:'Harshavardhan Kulkarni',actors:['Rajkummar Rao','Bhumi Pednekar','Chum Darang','Gulshan Devaiah'],studio:null,india:21.29,ww:28.15,ow:7.82,ff:null,lb:null,budget:null,release:'2022-02-11'},
+  {n:'Monica, O My Darling',y:2022,l:'Hindi',director:'Vasan Bala',actors:['Rajkummar Rao','Huma Qureshi','Radhika Apte','Sikandar Kher'],studio:null,india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2022-11-11',theatrical:false},
+  {n:'Srikanth',y:2024,l:'Hindi',director:'Tushar Hiranandani',actors:['Rajkummar Rao','Jyotika','Alaya F','Sharad Kelkar'],studio:null,india:48.07,ww:60.59,ow:11.70,ff:null,lb:null,budget:null,release:'2024-05-10'},
+  {n:'Mr. & Mrs. Mahi',y:2024,l:'Hindi',director:'Sharan Sharma',actors:['Rajkummar Rao','Janhvi Kapoor','Kumud Mishra','Rajesh Sharma'],studio:null,india:36.34,ww:51.95,ow:16.85,ff:null,lb:null,budget:null,release:'2024-05-31'},
+  {n:'Vicky Vidya Ka Woh Wala Video',y:2024,l:'Hindi',director:'Raaj Shaandilyaa',actors:['Rajkummar Rao','Triptii Dimri','Vijay Raaz','Mallika Sherawat'],studio:null,india:42.09,ww:58.21,ow:18.80,ff:null,lb:null,budget:null,release:'2024-10-11'},
+  {n:'Bhool Chuk Maaf',y:2025,l:'Hindi',director:'Karan Sharma',actors:['Rajkummar Rao','Wamiqa Gabbi','Sanjay Mishra','Seema Pahwa'],studio:null,india:72.73,ww:88.95,ow:28,ff:null,lb:null,budget:null,release:'2025-05-23'},
+  {n:'Maalik',y:2025,l:'Hindi',director:'Pulkit',actors:['Rajkummar Rao','Manushi Chhillar','Prosenjit Chatterjee','Saurabh Shukla'],studio:null,india:25.04,ww:29.51,ow:null,ff:null,lb:null,budget:null,release:'2025-07-11'},
+  {n:'Toaster',y:2026,l:'Hindi',director:'Vivek Das Chaudhary',actors:['Rajkummar Rao','Sanya Malhotra','Abhishek Banerjee','Archana Puran Singh'],studio:'Kampa Film',india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2026-04-15',theatrical:false},
+  {n:'Prahaar: The Untold Story of Ujjwal Nikam',y:2026,l:'Hindi',director:'Avinash Arun',actors:['Rajkummar Rao','Wamiqa Gabbi','Jaideep Ahlawat','Sikandar Kher'],studio:'Maddock Films',india:24.04,ww:31.07,ow:9.15,ff:null,lb:null,budget:null,release:'2026-10-16'},
+
+  {n:'Mungaru Male',y:2006,l:'Kannada',director:'Yogaraj Bhat',actors:['Ganesh','Pooja Gandhi','Anant Nag'],studio:null,india:null,ww:null,ow:null,ff:17.3,lb:null,budget:null},
+  {n:'Jogi',y:2005,l:'Kannada',director:'Prem',actors:['Shiva Rajkumar','Jennifer Kotwal','Arundhati Nag'],studio:null,india:null,ww:null,ow:null,ff:14,lb:null,budget:null},
+  {n:'Apthamitra',y:2004,l:'Kannada',director:'P. Vasu',actors:['Vishnuvardhan','Soundarya','Ramesh Aravind','Prema'],studio:null,india:null,ww:null,ow:null,ff:10.8,lb:null,budget:null},
+  {n:'Yajamana',y:2019,l:'Kannada',director:'V. Harikrishna & P. Kumar',actors:['Darshan','Rashmika Mandanna','Tanya Hope'],studio:null,india:null,ww:null,ow:null,ff:10,lb:null,budget:null},
+  {n:'Sanadhi Appanna',y:1977,l:'Kannada',director:'Vijay',actors:['Dr. Rajkumar','Jaya Prada'],studio:null,india:null,ww:null,ow:null,ff:18.5,lb:null,budget:null},
+  {n:'Kasturi Nivasa',y:1971,l:'Kannada',director:'Dorai–Bhagavan',actors:['Dr. Rajkumar','Jayanthi','Aarathi'],studio:null,india:null,ww:null,ow:null,ff:16.7,lb:null,budget:null},
+  {n:'Janumada Jodi',y:1996,l:'Kannada',director:'T. S. Nagabharana',actors:['Shiva Rajkumar','Shilpa'],studio:null,india:null,ww:null,ow:null,ff:11.5,lb:null,budget:null},
+  {n:'Bedara Kannappa',y:1954,l:'Kannada',director:'H. L. N. Simha',actors:['Dr. Rajkumar','Pandari Bai'],studio:null,india:null,ww:null,ow:null,ff:10,lb:null,budget:null},
+  {n:'Bhakta Vijaya',y:1956,l:'Kannada',director:'Aroor Pattabhi',actors:['Dr. Rajkumar','Pandari Bai','Mynavathi'],studio:null,india:null,ww:null,ow:null,ff:10,lb:null,budget:null},
   
   // Classic era
   {n:'Sholay',                  y:1975,l:'Hindi',  actors:['Amitabh Bachchan','Dharmendra','Hema Malini','Rishi Kapoor'],             studio:'Sippy Films',         india:null, ww:null, ow:null, ff:127.3,lb:4.2},
@@ -10488,9 +10535,10 @@ var FILM_PAGES = {
   release:'2018-11-29',
   runtime:148,
   budget:543,
-  india:407.05,
+   india:407.05,
   indiaGross:519,
   ow:155,
+  ow4:215.25,
   ww:691,
   overseasGross:172,
   ff:42.5,
@@ -10532,22 +10580,21 @@ var FILM_PAGES = {
     {date:'Mon Dec 17',day:'Mon',gross:2.50,chgDay:null,chgWeek:null,total:392.30,shows:null,occupancy:null},
     {date:'Tue Dec 18',day:'Tue',gross:2.40,chgDay:null,chgWeek:null,total:394.70,shows:null,occupancy:null},
     {date:'Wed Dec 19',day:'Wed',gross:2.30,chgDay:null,chgWeek:null,total:397.00,shows:null,occupancy:null},
-    {date:'Thu Dec 20',day:'Thu',gross:2.20,chgDay:null,chgWeek:null,total:399.20,shows:null,occupancy:null}
-  ],
+       {date:'Thu Dec 20',day:'Thu',gross:2.20,chgDay:null,chgWeek:null,total:399.20,shows:null,occupancy:null}
+  ].map(function (row, index, rows) {
+    function change(previous) {
+      return previous?.gross > 0
+        ? Math.round((row.gross / previous.gross - 1) * 1000) / 10
+        : null;
+    }
+
+    return Object.assign({}, row, {
+      chgDay: change(rows[index - 1]),
+      chgWeek: change(rows[index - 7])
+    });
+  }),
   wwCum:[
-    {d:1,v:120},
-    {d:2,v:212},
-    {d:3,v:319},
-    {d:4,v:379},
-    {d:5,v:440},
-    {d:6,v:490},
-    {d:7,v:521},
-    {d:8,v:546},
-    {d:10,v:581},
-    {d:11,v:624},
-    {d:12,v:633},
-    {d:13,v:641},
-    {d:14,v:647}
+    {d:57,v:691,source:'sacnilk-report',reportUrl:'https://www.sacnilk.com/movie/2.0?hl=en'}
   ],
   ffDaily:[],
   timeline:[
@@ -10560,14 +10607,7 @@ var FILM_PAGES = {
     {label:'Week 7',value:0.15},
     {label:'Week 8',value:0.03}
   ],
-  overseas:[
-    {market:'China',value:185},
-    {market:'USA/Canada',value:45},
-    {market:'Gulf',value:52},
-    {market:'UK',value:30},
-    {market:'Australia',value:15},
-    {market:'Other',value:18}
-  ],
+    overseas:[],
   comparable:[
     {n:'Enthiran (2010)',ww:291,col:'#22c55e'},
     {n:'2.0 (2018)',ww:691,col:'#f5c518',highlight:true},
@@ -24298,9 +24338,9 @@ function scheduleFeatureImage(film) {
       var urls = result ? [result.backdrop, result.poster] : [];
 
       function tryNextImage() {
-        var url = urls.shift();
+              var url = urls.shift();
         if (!url && !urls.length) return resolve(null);
-        if (!/^https:\/\/image\.tmdb\.org\/t\/p\/[A-Za-z0-9_./-]+$/.test(url || '')) {
+        if (!isFilmArtworkUrl(url)) {
           return tryNextImage();
         }
 
@@ -26800,8 +26840,7 @@ function trajCardPoster(film) {
   poster.setAttribute('aria-hidden', 'true');
 
   tmdbSearch(film.title, film.year, function (result) {
-    if (!/^https:\/\/image\.tmdb\.org\/t\/p\//.test(result?.poster || '')) return;
-
+    if (!isFilmArtworkUrl(result?.poster)) return;
     var image = document.createElement('img');
     image.alt = '';
     image.loading = 'lazy';
@@ -28199,8 +28238,7 @@ window.addEventListener('load', function () {
       backdrop.appendChild(pane);
       tmdbSearch(film.title, film.year, function (result) {
         var url = result && (result.backdrop || result.poster);
-        if (pane.isConnected &&
-            /^https:\/\/image\.tmdb\.org\/t\/p\/[A-Za-z0-9_./-]+$/.test(url || '')) {
+               if (pane.isConnected && isFilmArtworkUrl(url)) {
           pane.style.backgroundImage = 'url("' + url + '")';
         }
       });
