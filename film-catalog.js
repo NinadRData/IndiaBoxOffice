@@ -45,6 +45,16 @@
        '2017:baahubali2theconclusion': 'baahubali2',
     '2023:rockyaurranikiipremkahaani': 'rockyaurranikipremkahani',
     '2023:rockyaurranikipremkahaani': 'rockyaurranikipremkahani'
+        '2011:pyarkapunchnama': 'pyaarkapunchnama',
+    '2014:kaanchi': 'kaanchitheunbreakable',
+    '2019:lukkachuppi': 'lukachuppi',
+    '2023:satyanarayankikatha': 'satyapremkikatha',
+    '2026:prahaartheujjwalnikamstory': 'prahaartheuntoldstoryofujjwalnikam',
+    '2026:vvanforceoftheforrest': 'vvaan',
+    '2026:vvaanforceoftheforrest': 'vvaan',
+    '2026:thevvaanforceoftheforrest': 'vvaan',
+    '2026:vvaanforceoftheforest': 'vvaan',
+    '2026:vvanforceoftheforest': 'vvaan'
   };
 
     var verifiedPartOne = new Map();
