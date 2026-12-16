@@ -158,6 +158,28 @@ def collect_filmographies(films, previous, today, key):
         ("actor", 1072750): "Fahadh Faasil",
         ("actor", 82732): "Mohanlal",
     }
+    for name, imdb_id in (
+        ("Kartik Aaryan", "nm4449711"),
+        ("Rajkummar Rao", "nm3822770"),
+    ):
+        existing = next(
+            (row for row in saved.values()
+             if row["role"] == "actor" and row.get("name") == name),
+            None,
+        )
+        if existing:
+            people[("actor", existing["id"])] = name
+            continue
+
+        try:
+            matches = get_json(
+                f"/find/{imdb_id}", {"external_source": "imdb_id"}, key
+            ).get("person_results", [])
+            ids = {row["id"] for row in matches if type(row.get("id")) is int}
+            if len(ids) == 1:
+                people[("actor", next(iter(ids)))] = name
+        except (OSError, ValueError) as error:
+            print(f"Could not resolve {name}: {error}")
 
     for name, imdb_id in (
         ("Samantha Ruth Prabhu", "nm3606487"),
@@ -209,7 +231,7 @@ def collect_filmographies(films, previous, today, key):
     due.sort(key=lambda item: (
                item[1] not in (
             "Akshay Kumar", "Ajay Devgn", "Bobby Deol",
-            "Mohanlal", "Sandeep Reddy Vanga",
+            "Mohanlal", "Sandeep Reddy Vanga",  "Kartik Aaryan", "Rajkummar Rao",
         ),
         saved.get(item[0], {}).get("checked", ""),
         item[1],
