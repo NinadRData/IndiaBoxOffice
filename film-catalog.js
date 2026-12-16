@@ -44,8 +44,8 @@
     '2015:baahubalithebeginning': 'baahubali',
        '2017:baahubali2theconclusion': 'baahubali2',
     '2023:rockyaurranikiipremkahaani': 'rockyaurranikipremkahani',
-    '2023:rockyaurranikipremkahaani': 'rockyaurranikipremkahani'
-        '2011:pyarkapunchnama': 'pyaarkapunchnama',
+      '2023:rockyaurranikipremkahaani': 'rockyaurranikipremkahani',
+    '2011:pyarkapunchnama': 'pyaarkapunchnama',
     '2014:kaanchi': 'kaanchitheunbreakable',
     '2019:lukkachuppi': 'lukachuppi',
     '2023:satyanarayankikatha': 'satyapremkikatha',
