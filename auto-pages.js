@@ -524,8 +524,30 @@
     ]).then(function (results) {
       var tracker = results[0][0];
       var data = results[0][1];
-    var reception = results[1];
+       var reception = results[1];
+    var personGenders = window.peopleGenderByName = new Map();
+    var cameoCredits = window.peopleCameoCredits = new Map();
+    var castBilling = window.peopleCastBilling = new Map();
 
+    function saveGender(name, gender) {
+      if (!name || ![1, 2].includes(gender)) return;
+      var canonical = recordCreditName(name);
+      var key = actorIndustryKey(canonical);
+      var previous = personGenders.get(key);
+      personGenders.set(key, previous && previous.gender !== gender
+        ? {name: canonical, gender: 0}
+        : {name: canonical, gender: gender});
+    }
+
+    function saveCameo(title, year, name) {
+      var id = FilmCatalog.identity(title, year);
+      if (!cameoCredits.has(id)) cameoCredits.set(id, new Set());
+      cameoCredits.get(id).add(actorIndustryKey(recordCreditName(name)));
+    }
+
+    function isCameo(value) {
+      return /\b(?:cameo|special appearance|guest appearance|guest role)\b/i.test(value || '');
+    }
       if (reception?.source === 'TMDB' && Array.isArray(reception.filmographies)) {
         var byId = new Map();
         var languages = {
@@ -549,11 +571,16 @@
           if (!profile?.name || !['actor', 'director'].includes(profile.role) ||
               !Array.isArray(profile.films)) return;
 
+                   if (profile.role === 'actor') saveGender(profile.name, profile.gender);
+
           profile.films.forEach(function (credit) {
             if (typeof credit?.title !== 'string' || !credit.title.trim() ||
                 /[<>"`\\]/.test(credit.title) || !Number.isInteger(credit.year)) return;
-                          var cameo = /\b(?:cameo|special appearance|guest appearance)\b/i.test(credit.character);
-            if (profile.role === 'actor' && cameo) return;
+
+            if (profile.role === 'actor' && isCameo(credit.character)) {
+              saveCameo(credit.title, credit.year, profile.name);
+              return;
+            }
 
             if (credit.release && credit.release > today) {
               upcomingCredits.push({
@@ -608,10 +635,58 @@
               !Number.isInteger(film.year) || !Number.isInteger(film.tmdbId)) return;
 
           var key = film.url + '|' + film.year;
-          filmPageCredits[key] = Object.prototype.hasOwnProperty.call(filmPageCredits, key)
+                   filmPageCredits[key] = Object.prototype.hasOwnProperty.call(filmPageCredits, key)
             ? null
             : film;
+
+          var id = FilmCatalog.identity(film.title, film.year);
+          var matches = FILMS.filter(function (entry) {
+            return FilmCatalog.identity(entry.n, entry.y) === id;
+          });
+          if (matches.length !== 1) return;
+
+          var master = matches[0];
+          var sourceUrl = master.sourceUrl || master.sacnilkUrl;
+          if (sourceUrl && sourceUrl !== film.url) return;
+
+          var cast = (Array.isArray(film.actors) ? film.actors : []).filter(function (person) {
+            return typeof person?.name === 'string' && person.name.trim() &&
+              !/[<>"`\\]/.test(person.name);
+          });
+
+          cast.forEach(function (person) {
+            saveGender(person.name, person.gender);
+            if (isCameo(person.character)) saveCameo(film.title, film.year, person.name);
+          });
+
+          master.actors = Array.from(new Set((master.actors || []).concat(
+            cast.map(function (person) { return recordCreditName(person.name); })
+          )));
+
+          if (cast.some(function (person) { return Number.isInteger(person.order); })) {
+            castBilling.set(id, cast.filter(function (person) {
+              return Number.isInteger(person.order) && person.order >= 0 &&
+                person.order < 5 && !isCameo(person.character);
+            }).map(function (person) { return recordCreditName(person.name); }));
+          }
         });
+      }
+
+      var actressSelect = document.getElementById('actressSelect');
+      if (actressSelect) {
+        var selectedActress = actressSelect.value;
+        var names = new Set(Object.keys(ACTRESS_DATA).map(recordCreditName));
+        personGenders.forEach(function (person) {
+          if (person.gender === 1) names.add(person.name);
+        });
+
+        while (actressSelect.options.length > 1) actressSelect.remove(1);
+        Array.from(names).filter(isRecordActress).sort().forEach(function (name) {
+          actressSelect.add(new Option(name, name));
+        });
+        if (Array.from(actressSelect.options).some(function (option) {
+          return option.value === selectedActress;
+        })) actressSelect.value = selectedActress;
       }
       if (
         !data ||
