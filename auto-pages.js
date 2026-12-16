@@ -525,7 +525,8 @@
       var tracker = results[0][0];
       var data = results[0][1];
        var reception = results[1];
-    var personGenders = window.peopleGenderByName = new Map();
+       var personGenders = window.peopleGenderByName = new Map();
+    var personIds = window.peopleTmdbIdsByName = new Map();
     var cameoCredits = window.peopleCameoCredits = new Map();
     var castBilling = window.peopleCastBilling = new Map();
 
@@ -657,11 +658,17 @@
               !/[<>"`\\]/.test(person.name);
           });
 
-          cast.forEach(function (person) {
+                   cast.forEach(function (person) {
             saveGender(person.name, person.gender);
+
+            if (Number.isInteger(person.id) && person.id > 0) {
+              var personKey = actorIndustryKey(recordCreditName(person.name));
+              if (!personIds.has(personKey)) personIds.set(personKey, new Set());
+              personIds.get(personKey).add(person.id);
+            }
+
             if (isCameo(person.character)) saveCameo(film.title, film.year, person.name);
           });
-
           master.actors = Array.from(new Set((master.actors || []).concat(
             cast.map(function (person) { return recordCreditName(person.name); })
           )));
