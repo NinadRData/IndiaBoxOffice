@@ -20088,8 +20088,7 @@ function homeHeroEscape(value) {
 function getHomeHeroSlides() {
   var currentYear = new Date().getFullYear();
 
-  var allTimeTop = getTopGrossers().slice(0, 3);
-
+  var allTimeTop = getTopGrossers().filter(allowInFilmListings).slice(0, 3);
   var yearTop = FILMS.filter(function (film) {
     return Number(film.y) === currentYear &&
       film.ww != null &&
