@@ -109,7 +109,7 @@ def choose_match(film, results):
 
 
 def refresh_due(record, film, today):
-    if record.get("tmdbId") and "runtime" not in record:
+    if record.get("tmdbId") and ("runtime" not in record or record.get("castVersion") != 2):
         return True
 
     checked = str(record.get("checkedAt") or "")[:10]
@@ -146,12 +146,43 @@ def collect_filmographies(films, previous, today, key):
         if isinstance(row, dict) and row.get("role") and type(row.get("id")) is int
     }
 
-    people = {
+        people = {
         ("director", 1879517): "Sandeep Reddy Vanga",
         ("actor", 35070): "Akshay Kumar",
         ("actor", 42803): "Ajay Devgn",
         ("actor", 77235): "Bobby Deol",
+        ("actor", 146935): "Ravi Teja",
+        ("actor", 1343007): "Shiva Rajkumar",
+        ("actor", 1054336): "Upendra",
+        ("actor", 124111): "Mammootty",
+        ("actor", 1072750): "Fahadh Faasil",
+        ("actor", 82732): "Mohanlal",
     }
+
+    for name, imdb_id in (
+        ("Samantha Ruth Prabhu", "nm3606487"),
+        ("Puneeth Rajkumar", "nm2500160"),
+        ("Dr. Rajkumar", "nm0004660"),
+    ):
+        existing = next(
+            (row for row in saved.values()
+             if row["role"] == "actor" and row.get("name") == name),
+            None,
+        )
+        if existing:
+            people[("actor", existing["id"])] = name
+            continue
+
+        try:
+            found = get_json(f"/find/{imdb_id}", {"external_source": "imdb_id"}, key)
+            matches = [
+                row for row in found.get("person_results", [])
+                if type(row.get("id")) is int
+            ]
+            if len(matches) == 1:
+                people[("actor", matches[0]["id"])] = name
+        except (OSError, ValueError) as error:
+            print(f"Could not resolve {name}: {error}")
     for film in films:
         person_id = film.get("directorId")
         if type(person_id) is int and film.get("director"):
@@ -173,7 +204,8 @@ def collect_filmographies(films, previous, today, key):
 
     cutoff = (today - dt.timedelta(days=30)).isoformat()
     due = [item for item in people.items()
-           if saved.get(item[0], {}).get("checked", "") <= cutoff]
+           if saved.get(item[0], {}).get("checked", "") <= cutoff
+           or (item[0][0] == "actor" and "gender" not in saved.get(item[0], {}))]
     due.sort(key=lambda item: (
                item[1] not in (
             "Akshay Kumar", "Ajay Devgn", "Bobby Deol",
@@ -185,8 +217,12 @@ def collect_filmographies(films, previous, today, key):
 
     for (role, person_id), name in due[:8]:
         try:
-            response = get_json(f"/person/{person_id}/movie_credits", {}, key)
-            credits = response.get("crew" if role == "director" else "cast", [])
+            response = get_json(
+                f"/person/{person_id}", {"append_to_response": "movie_credits"}, key
+            )
+            credits = response.get("movie_credits", {}).get(
+                "crew" if role == "director" else "cast", []
+            )
             movies = {}
             for credit in credits:
                 if role == "director" and credit.get("job") != "Director":
@@ -211,6 +247,7 @@ def collect_filmographies(films, previous, today, key):
                 saved[(role, person_id)] = {
                     "role": role, "id": person_id, "name": name,
                     "checked": today.isoformat(), "films": list(movies.values()),
+                    "gender": response.get("gender"),
                 }
         except (OSError, ValueError) as error:
             print(f"Could not refresh filmography for {name}: {error}")
@@ -293,7 +330,11 @@ def main():
                     "director": director.get("name", ""),
                     "directorId": director.get("id"),
                     "actors": [
-                        {"name": p["name"], "id": p.get("id")}
+                                                {
+                            "name": p["name"], "id": p.get("id"),
+                            "gender": p.get("gender"), "order": p.get("order"),
+                            "character": p.get("character", ""),
+                        }
                         for p in credits.get("cast", [])[:10]
                         if p.get("name")
                     ],
@@ -319,6 +360,7 @@ def main():
                     "directorId": observation["directorId"],
                     "actors": observation["actors"],
                     "runtime": runtime if details.get("id") else record.get("runtime"),
+                    "castVersion": 2 if details.get("id") else record.get("castVersion"),
                 })
             except Exception as error:
                 failures += 1
