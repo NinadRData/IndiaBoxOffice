@@ -21652,7 +21652,7 @@ function loadActorSearchGender(name, films) {
   return lookup;
 }
 
-function queueActorSearchGenderLookups(input, query, industry) {
+function queueActorSearchGenderLookups(input, query, industry, onReady) {
   clearTimeout(actorSearchTimer);
   if (query.length < 3) return;
 
@@ -21667,7 +21667,8 @@ function queueActorSearchGenderLookups(input, query, industry) {
           name = recordCreditName(name);
           var key = actorIndustryKey(name);
 
-          if (!name.toLowerCase().includes(query) || isRecordActress(name) ||
+                 if (!name.toLowerCase().includes(query) ||
+              (!onReady && isRecordActress(name)) ||
               window.peopleGenderByName?.has(key) ||
               (industry && primaryActorIndustry(name) !== industry)) return;
 
@@ -21680,8 +21681,9 @@ function queueActorSearchGenderLookups(input, query, industry) {
       return Promise.all(next.map(function (person) {
         return loadActorSearchGender(person.name, person.films);
       })).then(function () {
-        if (input.value.trim().toLowerCase() === query && document.activeElement === input) {
-          filterActorSearch(true);
+               if (input.value.trim().toLowerCase() === query && document.activeElement === input) {
+          if (onReady) onReady();
+          else filterActorSearch(true);
         }
       });
     });
@@ -25543,7 +25545,7 @@ document.addEventListener('click', function (event) {
   if (menu) menu.classList.remove('open');
   if (link) link.setAttribute('aria-expanded', 'false');
 });
-  function filterPeopleSelect(type) {
+  function filterPeopleSelect(type, skipLookup) {
   var isActress = type === 'actress';
   var input = document.getElementById(type + 'Search-input');
   var drop = document.getElementById(type + 'Search-drop');
@@ -25552,7 +25554,27 @@ document.addEventListener('click', function (event) {
   if (!input || !drop || !select) return;
 
   var query = input.value.trim().toLowerCase();
- var names = Array.prototype.slice.call(select.options, 1)
+
+  if (isActress) {
+    var existing = new Set(Array.from(select.options, function (option) {
+      return actorIndustryKey(recordCreditName(option.value));
+    }));
+
+    window.peopleGenderByName?.forEach(function (person, key) {
+      if (person.gender === 1 && isRecordActress(person.name) && !existing.has(key)) {
+        select.add(new Option(person.name, person.name));
+        existing.add(key);
+      }
+    });
+
+    if (!skipLookup) {
+      queueActorSearchGenderLookups(input, query, '', function () {
+        filterPeopleSelect('actress', true);
+      });
+    }
+  }
+
+  var names = Array.prototype.slice.call(select.options, 1)
   .map(function (option) {
     return option.value;
   })
