@@ -21502,13 +21502,20 @@ var ALLOWED_ACTORS = ['Akshay Kumar','Amitabh Bachchan','Allu Arjun','Chiranjeev
     });
   }
 
-  return Object.keys(names)
-    .filter(function (name) {
-      return !actressNames[name.trim().toLowerCase()];
-    })
-    .sort(function (a, b) {
-      return a.localeCompare(b);
-    });
+    var eligible = new Set(ALLOWED_ACTORS.concat([
+    'Ravi Teja', 'Shiva Rajkumar', 'Upendra', 'Puneeth Rajkumar',
+    'Dr. Rajkumar', 'Mammootty', 'Mohanlal', 'Fahadh Faasil'
+  ]));
+
+  window.peopleGenderByName?.forEach(function (person) {
+    if (person.gender === 2) eligible.add(person.name);
+  });
+
+  return Array.from(eligible).filter(function (name) {
+    return !isRecordActress(name);
+  }).sort(function (a, b) {
+    return a.localeCompare(b);
+  });
 }
   function filterActorSearch() {
   var inp = document.getElementById('actorSearch-input');
@@ -22157,7 +22164,18 @@ function countsAsActingCredit(film, name) {
     '2024:vedaa': ['shraddhakapoor'],
     '2025:sikandar': ['shraddhakapoor']  };
 
-  if ((excluded[FilmCatalog.identity(title, year)] || []).includes(person)) return false;
+   var id = FilmCatalog.identity(title, year);
+  var mohanlalGuestCredits = [
+    '2018:kayamkulamkochunni',
+    '2024:aayanterandammoshanamarm',
+    '2024:armajayanterandammoshanam',
+    '2024:ajayanterandammoshanam',
+    '2024:arm'
+  ];
+
+  if ((excluded[id] || []).includes(person)) return false;
+  if (person === 'mohanlal' && mohanlalGuestCredits.includes(id)) return false;
+  if (window.peopleCameoCredits?.get(id)?.has(person)) return false;
 
   var page = FilmCatalog.current?.find(title, year)?.page;
   var credits = (Array.isArray(film.cast) ? film.cast : [])
@@ -22178,7 +22196,9 @@ function countsTowardCareerGross(film, name) {
   var year = Number(film.y || film.year);
   var record = FilmCatalog.current?.find(title, year);
   var source = record?.master || film;
-  var ordered = source.billedActors || record?.page?.cast || source.actors || [];
+    var id = FilmCatalog.identity(title, year);
+  var ordered = window.peopleCastBilling?.get(id) ||
+    source.billedActors || record?.page?.cast || source.actors || [];
   var wanted = actorIndustryKey(recordCreditName(name));
 
   var billed = Array.from(new Set(ordered.map(function (credit) {
@@ -22192,6 +22212,9 @@ function countsTowardCareerGross(film, name) {
 function isRecordActress(name) {
   var key = actorIndustryKey(recordCreditName(name));
   if (['ahaanpanday', 'sanjaydutt', 'vickykaushal', 'ranadaggubati'].includes(key)) return false;
+
+  var known = window.peopleGenderByName?.get(key);
+  if (known?.gender === 1 || known?.gender === 2) return known.gender === 1;
 
   var names = typeof ACTRESS_LIST === 'undefined' ? [] : ACTRESS_LIST;
   var profiles = typeof ACTRESS_DATA === 'undefined' ? [] : Object.keys(ACTRESS_DATA);
@@ -28097,7 +28120,7 @@ window.addEventListener('load', function () {
 <script src="daily-page-sync.js?v=6" defer></script>
 <script src="sourced-history-conflicts.js?v=1" defer></script>
   <script src="forecast-source-dates.js?v=1" defer></script>
-    <script src="auto-pages.js?v=15" defer></script>
+    <script src="auto-pages.js?v=16" defer></script>
   <script src="worldwide-sync.js?v=6" defer></script>
  <script src="daily-chart.js?v=8" defer></script>
   <script>
