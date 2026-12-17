@@ -32,8 +32,11 @@ jobs:
           python -m pip install playwright beautifulsoup4
           python -m playwright install --with-deps chromium
 
-      - name: Check predictor functions
-        run: python -c "import opening_lab; opening_lab.retrospective([], 4)"
+      - name: Check predictor files
+        run: |
+          python -m py_compile opening_lab.py record_forecasts.py build_monthly_preview.py
+          node --check backtest_site_opening.cjs
+          python -c "import opening_lab; opening_lab.retrospective([], 4)"
 
       - name: Capture forecasts and calculate errors
         run: python record_forecasts.py
