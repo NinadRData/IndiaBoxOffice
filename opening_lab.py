@@ -903,8 +903,9 @@ def retrospective(history, release_weekday=4):
             "note": (
                 "Retrospective test; metadata may postdate release. "
                 "This is not a live forecast."
-            ),
+                        ),
         },
+        "holidayExperiment": {
             "matchedFilms": len(holiday_pairs),
             "baselineMae": mae(holiday_pairs, 1),
             "holidayMae": mae(holiday_pairs, 2),
