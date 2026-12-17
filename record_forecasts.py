@@ -36,6 +36,383 @@ async () => {
     window.upcomingDiscoveryReady
   ]);
 
+  if (
+    !window.FilmCatalog?.current ||
+    typeof window.getLiveForecastRecords !== 'function' ||
+    typeof window.getUpcomingAutoPrediction !== 'function' ||
+    !Array.isArray(window.UPCOMING)
+  ) {
+    throw new Error('Forecast scripts did not initialize');
+  }
+
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+
+  const oneDay = 86400000;
+
+  function validDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) {
+      return null;
+    }
+
+    const date = new Date(
+      value + 'T00:00:00Z'
+    );
+
+    if (
+      isNaN(date.getTime()) ||
+      date.toISOString().slice(0, 10) !== value
+    ) {
+      return null;
+    }
+
+    return date;
+  }
+
+  function stringList(value) {
+    if (!Array.isArray(value)) {
+      return null;
+    }
+
+    const list = value
+      .filter(function (item) {
+        return (
+          typeof item === 'string' &&
+          item.trim()
+        );
+      })
+      .map(function (item) {
+        return item.trim();
+      });
+
+    return list.length ? list : null;
+  }
+
+  // A missing holiday calendar should not stop forecast capture.
+  let calendar = null;
+
+  try {
+    const response = await fetch(
+      'data/forecast_holidays.json',
+      {cache: 'no-cache'}
+    );
+
+    if (response.ok) {
+      calendar = await response.json();
+    }
+  } catch (error) {
+    console.warn(
+      'Forecast holiday metadata unavailable:',
+      error
+    );
+  }
+
+  function releaseInfo(film, details, release) {
+    const day = release.getUTCDay();
+
+    // Monday–Thursday releases group with the coming Friday.
+    // Saturday and Sunday releases group with the prior Friday.
+    const offset = day === 0
+      ? -2
+      : day === 6
+        ? -1
+        : 5 - day;
+
+    const friday = new Date(
+      release.getTime() + offset * oneDay
+    );
+
+    const monday = new Date(
+      friday.getTime() - 4 * oneDay
+    );
+
+    const sunday = new Date(
+      friday.getTime() + 2 * oneDay
+    );
+
+    const seen = new Set();
+    const otherReleases = [];
+
+    window.UPCOMING.forEach(function (other) {
+      if (
+        !other ||
+        other === film ||
+        !other.n ||
+        !other.l
+      ) {
+        return;
+      }
+
+      const otherDate = validDate(
+        String(other.date || '')
+      );
+
+      if (
+        !otherDate ||
+        otherDate < monday ||
+        otherDate > sunday
+      ) {
+        return;
+      }
+
+      const otherTitle = schedulePredictionKey(
+        other.n
+      );
+
+      const key = [
+        otherTitle,
+        String(other.l).toLowerCase(),
+        other.date
+      ].join('|');
+
+      if (
+        otherTitle === schedulePredictionKey(film.n) ||
+        seen.has(key)
+      ) {
+        return;
+      }
+
+      seen.add(key);
+
+      otherReleases.push({
+        title: other.n,
+        language: other.l,
+        date: other.date
+      });
+    });
+
+    const language = String(film.l || '')
+      .trim()
+      .toLowerCase();
+
+    const events =
+      calendar &&
+      calendar.languages &&
+      calendar.languages[language];
+
+    const years = calendar && calendar.years;
+
+    let holidays = null;
+
+    const first = release < friday
+      ? release
+      : friday;
+
+    const period = [];
+
+    for (
+      let ms = first.getTime();
+      ms <= sunday.getTime();
+      ms += oneDay
+    ) {
+      period.push(new Date(ms));
+    }
+
+    if (
+      events &&
+      Array.isArray(years) &&
+      period.every(function (date) {
+        return years.includes(date.getUTCFullYear());
+      })
+    ) {
+      const names = new Set();
+
+      period.forEach(function (date) {
+        const dateKey = date
+          .toISOString()
+          .slice(0, 10);
+
+        const found = events[dateKey];
+
+        if (!Array.isArray(found)) return;
+
+        found.forEach(function (name) {
+          if (
+            typeof name === 'string' &&
+            name.trim()
+          ) {
+            names.add(name.trim());
+          }
+        });
+      });
+
+      holidays = [...names];
+    }
+
+    const weekdayNames = [
+      'Sunday',
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday'
+    ];
+
+    return {
+      releaseWeekday: weekdayNames[day],
+
+      actorField:
+        film.leadActor ||
+        details.leadActor ||
+        film.actor ||
+        details.actor ||
+        null,
+
+      explicitLeads:
+        stringList(film.leadActors) ||
+        stringList(details.leadActors),
+
+      castListed: stringList(film.actors),
+
+      director:
+        film.director ||
+        details.director ||
+        null,
+
+      sequelOf:
+        film.sequelOf ||
+        details.sequelOf ||
+        null,
+
+      sequelFlag:
+        typeof film.sequel === 'boolean'
+          ? film.sequel
+          : null,
+
+      collectionId: film.collectionId || null,
+
+      genreNames: stringList(film.genres),
+
+      otherReleasesSameWeek: otherReleases,
+
+      otherReleasesNote:
+        'Only releases present in the schedule at capture; ' +
+        'not a complete clash list.',
+
+      holidayNames: holidays,
+
+      holidayNote:
+        'Null means the language/year calendar was unavailable; ' +
+        'an empty array means none were listed for the ' +
+        'release-to-Sunday period.'
+    };
+  }
+
+  const upcoming = window.UPCOMING.flatMap(function (film) {
+    if (
+      !film ||
+      typeof film.n !== 'string' ||
+      typeof film.l !== 'string'
+    ) {
+      return [];
+    }
+
+    const date = String(film.date || '');
+    const release = validDate(date);
+
+    if (
+      !release ||
+      date <= today ||
+      !film.n ||
+      !film.l
+    ) {
+      return [];
+    }
+
+    const titleKey = schedulePredictionKey(
+      film.n
+    );
+
+    const duplicate = window.UPCOMING.filter(
+      function (other) {
+        return (
+          other &&
+          schedulePredictionKey(other.n) === titleKey &&
+          other.l === film.l &&
+          other.date === date
+        );
+      }
+    ).length !== 1;
+
+    if (duplicate) return [];
+
+    const prediction =
+      window.getUpcomingAutoPrediction(film);
+
+    if (!prediction?.ow) return [];
+
+    const matchingMetadata = (
+      typeof PREDS !== 'undefined' &&
+      Array.isArray(PREDS)
+        ? PREDS
+        : []
+    ).filter(function (entry) {
+      return (
+        entry &&
+        schedulePredictionKey(entry.title) === titleKey &&
+        (
+          !entry.lang ||
+          entry.lang.toLowerCase() === film.l.toLowerCase()
+        )
+      );
+    });
+
+    const details = matchingMetadata.length === 1
+      ? matchingMetadata[0]
+      : {};
+
+    return [{
+      kind: 'upcoming',
+
+      director:
+        film.director ||
+        details.director ||
+        '',
+
+      collectionId: film.collectionId || null,
+
+      filmKey: [
+        titleKey,
+        film.l.toLowerCase(),
+        date
+      ].join('|'),
+
+      title: film.n,
+      language: film.l,
+      stage: 'Pre-release',
+      releaseDate: date,
+
+      low: prediction.ow.low,
+      mid: prediction.ow.mid,
+      high: prediction.ow.high,
+
+      comparisons:
+        prediction.autoComparableFilms || [],
+
+      inputMetadata:
+        releaseInfo(film, details, release)
+    }];
+  });
+
+  return upcoming.concat(
+    window.getLiveForecastRecords()
+  );
+}
+"""
+async () => {
+  await Promise.all([
+    window.autoFilmPagesReady,
+    window.filmCatalogReady,
+    window.liveForecastReady,
+    window.upcomingReceptionReady,
+    window.upcomingDiscoveryReady
+  ]);
+
   if (!window.FilmCatalog?.current ||
       typeof window.getLiveForecastRecords !== 'function' ||
       typeof window.getUpcomingAutoPrediction !== 'function' ||
