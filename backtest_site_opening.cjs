@@ -287,6 +287,106 @@ if (
   );
 }
 
+// Shadow test only: when there are one or two direct actor or
+// director comparisons, try adding similar same-language films.
+const sitePredictorSource = source.slice(begin, end);
+
+const poolMarker = 'var actorPeers = peers';
+const guardMarker = 'if (peers.length < 3) return null;';
+
+if (
+  sitePredictorSource.split(poolMarker).length !== 2 ||
+  sitePredictorSource.split(guardMarker).length !== 2
+) {
+  throw new Error(
+    'Predictor structure changed; fallback test not run'
+  );
+}
+
+const candidateSource = sitePredictorSource
+  .replace(
+    poolMarker,
+    'var fallbackPool = peers.slice();\n  ' + poolMarker
+  )
+  .replace(
+    guardMarker,
+    `
+    if (
+      peers.length < 3 &&
+      language &&
+      peers.some(function (peer) {
+        return peer.actorMatch || peer.directorMatch;
+      })
+    ) {
+      var openings = peers
+        .map(function (peer) {
+          return peer.ow;
+        })
+        .sort(function (a, b) {
+          return a - b;
+        });
+
+      var middle = Math.floor(openings.length / 2);
+
+      var anchor = openings.length % 2
+        ? openings[middle]
+        : (openings[middle - 1] + openings[middle]) / 2;
+
+      var extras = fallbackPool
+        .filter(function (peer) {
+          return (
+            norm(peer.film.l) === language &&
+            peers.indexOf(peer) === -1
+          );
+        })
+        .sort(function (a, b) {
+          // Prefer openings closest in scale to the direct
+          // actor/director comparisons.
+          var distance =
+            Math.abs(Math.log(a.ow / anchor)) -
+            Math.abs(Math.log(b.ow / anchor));
+
+          if (distance) return distance;
+
+          var years =
+            Number(b.film.y) - Number(a.film.y);
+
+          if (years) return years;
+
+          return String(b.film.release || '')
+            .localeCompare(
+              String(a.film.release || '')
+            );
+        });
+
+      for (
+        var i = 0;
+        i < extras.length && peers.length < 3;
+        i++
+      ) {
+        peers.push(extras[i]);
+      }
+    }
+
+    ${guardMarker}
+    `
+  );
+
+const shadowContext = vm.createContext({
+  FILMS: [],
+  Intl,
+  Date,
+  Number,
+  Math,
+  isFinite
+});
+
+vm.runInContext(
+  candidateSource,
+  shadowContext,
+  {timeout: 2000}
+);
+
 // Determine today's calendar date in India.
 const today = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Kolkata',
@@ -324,6 +424,7 @@ const films = [...byId.entries()]
   });
 
 const cases = [];
+const fallbackCases = [];
 let attempted = 0;
 
 for (const target of films) {
@@ -378,6 +479,71 @@ for (const target of films) {
       ': ' +
       error.message
     );
+  }
+
+   // Test in a separate sandbox. This does not change
+  // the predictor shown to visitors.
+  shadowContext.FILMS = context.FILMS;
+
+  let fallback;
+
+  try {
+    fallback = shadowContext.autoForecastFromFilmData({
+      title: target.title,
+      date: target.release,
+      lang: target.language,
+      leadActor: target.actor,
+      director: target.director
+    });
+  } catch (error) {
+    throw new Error(
+      'Fallback test failed for ' +
+      target.title +
+      ': ' +
+      error.message
+    );
+  }
+
+  const baselineAvailable =
+    prediction &&
+    prediction.ow &&
+    Number.isFinite(prediction.ow.mid) &&
+    prediction.ow.mid > 0;
+
+  if (
+    !baselineAvailable &&
+    fallback &&
+    fallback.ow &&
+    Number.isFinite(fallback.ow.mid) &&
+    fallback.ow.mid > 0
+  ) {
+    const error = Math.abs(
+      fallback.ow.mid - target.actual
+    );
+
+    fallbackCases.push({
+      title: target.title,
+      release: target.release,
+      language: target.language,
+
+      actual:
+        Math.round(target.actual * 100) / 100,
+
+      estimate: fallback.ow.mid,
+
+      absoluteError:
+        Math.round(error * 100) / 100,
+
+      percentageError:
+        Math.round(
+          error / target.actual * 1000
+        ) / 10,
+
+      comparisons:
+        Array.isArray(fallback.autoComparableFilms)
+          ? fallback.autoComparableFilms
+          : []
+    });
   }
 
   if (
@@ -468,7 +634,31 @@ const output = {
     'Only films with a known language and first-billed actor are evaluated; the sample may not represent all releases.'
   ],
 
-  cases: cases
+   cases: cases,
+
+  fallbackExperiment: {
+    description:
+      'Same-language films supplement one or two direct ' +
+      'actor/director matches; test only.',
+
+    additionalFilms: fallbackCases.length,
+
+    meanAbsoluteErrorCr: fallbackCases.length
+      ? Math.round(
+          fallbackCases.reduce(function (sum, item) {
+            return sum + item.absoluteError;
+          }, 0) / fallbackCases.length * 100
+        ) / 100
+      : null,
+
+    medianAbsolutePercentageError: median(
+      fallbackCases.map(function (item) {
+        return item.percentageError;
+      })
+    ),
+
+    cases: fallbackCases
+  }
 };
 
 fs.writeFileSync(
