@@ -24696,8 +24696,35 @@ function predictorEligibleFilm(film, targetDate) {
         predecessorLabel: predecessorLabel,
         recentActorLabel: recentActorLabel,
         recentDirectorLabel: recentDirectorLabel,
-    autoComparableFilms: peers.slice(0, 5).map(function (p) {
+       // Keep every selected comparison in the record.
+    autoComparableFilms: peers.map(function (p) {
       return p.film.n + ' (' + p.film.y + ')';
+    }),
+
+    // Explain why each film entered the comparison pool.
+    autoComparableReasons: peers.map(function (p) {
+      var reasons = [];
+
+      if (p.actorMatch) {
+        reasons.push('first-billed actor match');
+      }
+
+      if (p.directorMatch) {
+        reasons.push('director match');
+      }
+
+      if (p === predecessor) {
+        reasons.push('identified predecessor');
+      }
+
+      if (!reasons.length) {
+        reasons.push('other selected comparison');
+      }
+
+      return (
+        p.film.n + ' (' + p.film.y + '): ' +
+        reasons.join(', ')
+      );
     })
   };
 
@@ -25294,9 +25321,20 @@ function renderPreds(restartFeature) {
           Array.isArray(prediction.autoComparableFilms) &&
           prediction.autoComparableFilms.length
         ) {
-          context.push(
-            'Comparisons: ' + prediction.autoComparableFilms.join(', ')
+                   context.push(
+            'Comparisons: ' +
+            prediction.autoComparableFilms.join(', ')
           );
+
+          if (
+            Array.isArray(prediction.autoComparableReasons) &&
+            prediction.autoComparableReasons.length
+          ) {
+            context.push(
+              'Why selected: ' +
+              prediction.autoComparableReasons.join('; ')
+            );
+          }
         }
 
                       var opening = getOpeningDisplay(film, prediction);
