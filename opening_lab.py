@@ -535,57 +535,112 @@ def metadata_estimate(baseline, director, language, collection, history, as_of):
     return (mix(values), evidence) if evidence else (None, [])
 
 
-def scored(rows, actuals, horizon, before, weekday):
+def retrospective(history, release_weekday=4):
+    """
+    Compare opening estimates using films released since 2021.
+
+    Wednesday, Thursday and Friday targets are reported separately.
+    Comparisons can come from films released on any weekday.
+    """
+
     target_films = [
-        film for film in history
-        if film["release"].weekday() == release_weekday
+        film
+        for film in history
+        if film["release"].year >= 2021
+        and film["release"].weekday() == release_weekday
     ]
+
     rows = []
     actor_baselines = 0
     language_baselines = 0
 
     for film in target_films:
         cutoff = film["release"] - timedelta(days=7)
-        prior = [
-            peer for peer in history
-            if peer["weekendEnd"] + timedelta(days=1) < cutoff
-        ]
+
+        prior = sorted(
+            [
+                peer
+                for peer in history
+                if peer["release"].year >= 2021
+                and peer["weekendEnd"] + timedelta(days=1) < cutoff
+            ],
+            key=lambda peer: peer["release"],
+            reverse=True,
+        )
+
         lead = film["cast"][0] if film["cast"] else None
-        peers = [peer for peer in prior if lead and lead in peer["cast"]][:4]
+
+        peers = [
+            peer
+            for peer in prior
+            if lead
+            and peer["cast"]
+            and peer["cast"][0] == lead
+        ][:4]
 
         if len(peers) >= 3:
             actor_baselines += 1
+
         else:
             peers = [
-                peer for peer in prior
-                if film["language"] and peer["language"] == film["language"]
+                peer
+                for peer in prior
+                if film["language"]
+                and peer["language"] == film["language"]
             ][:8]
+
             if len(peers) < 3:
                 continue
+
             language_baselines += 1
 
-        baseline = median(peer["actual"] for peer in peers)
-        estimate, _ = metadata_estimate(
-            baseline, film["director"], film["language"],
-            film["collection"], history, cutoff,
+        baseline = median(
+            peer["actual"]
+            for peer in peers
         )
-        rows.append((film["actual"], baseline, estimate))
 
-    matched = [row for row in rows if row[2] is not None]
+        estimate, _ = metadata_estimate(
+            baseline,
+            film["director"],
+            film["language"],
+            film["collection"],
+            history,
+            cutoff,
+        )
+
+        rows.append(
+            (film["actual"], baseline, estimate)
+        )
+
+    matched = [
+        row
+        for row in rows
+        if row[2] is not None
+    ]
+
+    def mae(pairs, position):
+        if not pairs:
+            return None
+
+        return round(
+            sum(
+                abs(row[0] - row[position])
+                for row in pairs
+            ) / len(pairs),
+            2,
+        )
+
     return {
         "targetFilms": len(target_films),
         "actorBaselineFilms": actor_baselines,
         "languageBaselineFilms": language_baselines,
-        "allBaselineMae": round(
-            sum(abs(actual - baseline) for actual, baseline, _ in rows) / len(rows), 2
-        ) if rows else None,
+        "allBaselineMae": mae(rows, 1),
         "matchedFilms": len(matched),
-        "baselineMae": round(
-            sum(abs(actual - baseline) for actual, baseline, _ in matched) / len(matched), 2
-        ) if matched else None,
-        "candidateMae": round(
-            sum(abs(actual - estimate) for actual, _, estimate in matched) / len(matched), 2
-        ) if matched else None,
+        "baselineMae": mae(matched, 1),
+        "candidateMae": mae(matched, 2),
+        "historyStartYear": 2021,
+        "actorMatching": "first billed only",
+        "comparisonReleaseDays": "all weekdays",
     }
 
 
