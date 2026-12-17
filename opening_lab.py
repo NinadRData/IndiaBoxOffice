@@ -601,7 +601,7 @@ def retrospective(history, release_weekday=4):
         and film["release"].weekday() == release_weekday
     ]
 
-        rows = []
+    rows = []
     actor_baselines = 0
     language_baselines = 0
 
@@ -640,6 +640,51 @@ def retrospective(history, release_weekday=4):
         )
 
         return genre_index.get(identity, set())
+
+        holiday_pairs = []
+
+    holiday_data = load("forecast_holidays.json", {})
+
+    holiday_languages = holiday_data.get(
+        "languages",
+        {}
+    )
+
+    holiday_years = set(
+        holiday_data.get("years", [])
+    )
+
+    def weekend_holidays(film):
+        language = film.get("language")
+
+        if language not in holiday_languages:
+            return set()
+
+        release = film["release"]
+
+        # The experiment measures the first Friday–Sunday weekend.
+        friday = release + timedelta(
+            days=4 - release.weekday()
+        )
+
+        days = [
+            friday + timedelta(days=i)
+            for i in range(3)
+        ]
+
+        # Do not assume a holiday is absent if the calendar
+        # doesn't cover one of the weekend's years.
+        if any(day.year not in holiday_years for day in days):
+            return set()
+
+        events = holiday_languages[language]
+
+        return {
+            name
+            for day in days
+            for name in events.get(day.isoformat(), [])
+            if isinstance(name, str) and name
+        }
 
     for film in target_films:
         cutoff = film["release"] - timedelta(days=7)
@@ -681,7 +726,7 @@ def retrospective(history, release_weekday=4):
 
             language_baselines += 1
 
-                baseline = median(
+        baseline = median(
             peer["actual"]
             for peer in peers
         )
@@ -709,6 +754,33 @@ def retrospective(history, release_weekday=4):
                         film["actual"],
                         baseline,
                         genre_estimate
+                    )
+                )
+                # Compare with earlier films in the same language whose
+        # opening weekend included at least one of the same holidays.
+        holidays = weekend_holidays(film)
+
+        if holidays and film["language"]:
+            holiday_peers = [
+                peer
+                for peer in prior
+                if peer["language"] == film["language"]
+                and holidays.intersection(
+                    weekend_holidays(peer)
+                )
+            ][:8]
+
+            if len(holiday_peers) >= 3:
+                holiday_estimate = median(
+                    peer["actual"]
+                    for peer in holiday_peers
+                )
+
+                holiday_pairs.append(
+                    (
+                        film["actual"],
+                        baseline,
+                        holiday_estimate
                     )
                 )
 
@@ -753,6 +825,11 @@ def retrospective(history, release_weekday=4):
         "candidateMae": mae(matched, 2),
         "historyStartYear": 2021,
         "actorMatching": "first billed only",
+        "holidayExperiment": {
+            "matchedFilms": len(holiday_pairs),
+            "baselineMae": mae(holiday_pairs, 1),
+            "holidayMae": mae(holiday_pairs, 2),
+        },
                "genreExperiment": {
             "matchedFilms": len(genre_pairs),
             "baselineMae": mae(genre_pairs, 1),
