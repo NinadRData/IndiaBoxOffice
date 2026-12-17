@@ -24458,13 +24458,56 @@ function predictorEligibleFilm(film, targetDate) {
 
   var leadCounts = Object.create(null);
 
-  actorPeers = actorPeers.filter(function (peer) {
-    var count = leadCounts[peer.matchedLead] || 0;
+   // Experimental: balance total comparison weight between
+  // represented co-leads when each has at least two films.
+  var multiLeadBalanced = false;
+  var leadGroups = Object.create(null);
 
-    leadCounts[peer.matchedLead] = count + 1;
+  actorPeers.forEach(function (peer) {
+    if (!leadGroups[peer.matchedLead]) {
+      leadGroups[peer.matchedLead] = [];
+    }
 
-    return count < 4;
+    leadGroups[peer.matchedLead].push(peer);
   });
+
+  var representedLeads = Object.keys(leadGroups);
+
+  var enoughForBalance =
+    leadKeys.length > 1 &&
+    representedLeads.length > 1 &&
+    representedLeads.every(function (id) {
+      return leadGroups[id].length >= 2;
+    });
+
+  if (enoughForBalance) {
+    var totalActorWeight = actorPeers.reduce(
+      function (sum, peer) {
+        return sum + peer.weight;
+      },
+      0
+    );
+
+    var targetWeight =
+      totalActorWeight / representedLeads.length;
+
+    representedLeads.forEach(function (id) {
+      var group = leadGroups[id];
+
+      var groupWeight = group.reduce(
+        function (sum, peer) {
+          return sum + peer.weight;
+        },
+        0
+      );
+
+      group.forEach(function (peer) {
+        peer.weight *= targetWeight / groupWeight;
+      });
+    });
+
+    multiLeadBalanced = true;
+  }
 
       var directorPeers;
 
@@ -24735,6 +24778,7 @@ function predictorEligibleFilm(film, targetDate) {
 
   var result = {
     ow: {low: round(owLow), mid: round(owMid), high: round(owHigh)},
+        multiLeadBalanced: multiLeadBalanced,
     india: india,
        bo:
       wwLowLegs != null &&
@@ -25465,6 +25509,11 @@ function renderPreds(restartFeature) {
           groupKey.replace(/[^a-z0-9]/gi, '') + '-' + index;
                 var prediction = getUpcomingAutoPrediction(film);
         var context = upcomingForecastContext(film);
+          if (prediction && prediction.multiLeadBalanced) {
+          context.push(
+            'Experimental: comparison weight balanced between co-leads'
+          );
+        }
           if (
           prediction &&
           prediction.releaseDateUnconfirmed
