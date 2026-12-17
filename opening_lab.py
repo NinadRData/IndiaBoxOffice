@@ -641,7 +641,7 @@ def retrospective(history, release_weekday=4):
 
         return genre_index.get(identity, set())
 
-        holiday_pairs = []
+    holiday_pairs = []
 
     holiday_data = load("forecast_holidays.json", {})
 
