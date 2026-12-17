@@ -24296,7 +24296,29 @@ function predictorEligibleFilm(film, targetDate) {
       : name;
   }
 
-     var leadActor = norm(target.leadActor);
+      // Use explicitly supplied co-leads when available.
+  // Otherwise, retain the existing single-lead behavior.
+  var leadKeys = [];
+
+  var providedLeads =
+    Array.isArray(target.leadActors) &&
+    target.leadActors.length
+      ? target.leadActors
+      : [target.leadActor];
+
+  providedLeads.forEach(function (name) {
+    var id = typeof name === 'string'
+      ? norm(name)
+      : '';
+
+    if (
+      id &&
+      leadKeys.indexOf(id) === -1 &&
+      leadKeys.length < 3
+    ) {
+      leadKeys.push(id);
+    }
+  });
   var collectionPrior = target.sequelOf ? null : target.collectionPredecessor;
   var director = norm(target.director);
   var language = norm(target.lang);
@@ -24327,7 +24349,12 @@ function predictorEligibleFilm(film, targetDate) {
       ? firstCredit
       : (firstCredit && firstCredit.name) || '';
 
-    var actorMatch = leadActor && norm(firstName) === leadActor;
+       var matchedLead = norm(firstName);
+
+    var actorMatch = Boolean(
+      matchedLead &&
+      leadKeys.indexOf(matchedLead) !== -1
+    );
     var directorMatch = director && norm(film.director) === director;
     var languageMatch = language && norm(film.l) === language;
     var collectionMatch = film === collectionPrior;
@@ -24341,7 +24368,8 @@ function predictorEligibleFilm(film, targetDate) {
     return {
            film: film,
       actorMatch: Boolean(actorMatch),
-            directorMatch: Boolean(directorMatch),
+      matchedLead: actorMatch ? matchedLead : '',
+  directorMatch: Boolean(directorMatch),
       collectionMatch: collectionMatch,
       weight: score / (1 + (year - filmYear) / 8),
       ow: ow,
@@ -24401,21 +24429,42 @@ function predictorEligibleFilm(film, targetDate) {
     })
     .filter(Boolean);
 
-  var actorPeers = peers
+   var actorPeers = peers
     .filter(function (peer) {
       return peer.actorMatch;
     })
     .sort(function (a, b) {
-      var yearDifference = Number(b.film.y) - Number(a.film.y);
+      var yearDifference =
+        Number(b.film.y) - Number(a.film.y);
 
-      if (yearDifference) return yearDifference;
+      if (yearDifference) {
+        return yearDifference;
+      }
 
-      var aDate = String(a.film.release || a.film.releaseDate || '');
-      var bDate = String(b.film.release || b.film.releaseDate || '');
+      var aDate = String(
+        a.film.release ||
+        a.film.releaseDate ||
+        ''
+      );
+
+      var bDate = String(
+        b.film.release ||
+        b.film.releaseDate ||
+        ''
+      );
 
       return bDate.localeCompare(aDate);
-    })
-    .slice(0, 4);
+    });
+
+  var leadCounts = Object.create(null);
+
+  actorPeers = actorPeers.filter(function (peer) {
+    var count = leadCounts[peer.matchedLead] || 0;
+
+    leadCounts[peer.matchedLead] = count + 1;
+
+    return count < 4;
+  });
 
       var directorPeers;
 
@@ -24616,7 +24665,11 @@ function predictorEligibleFilm(film, targetDate) {
   );
   var recentActorLabel = '';
 
-  if (actorPeers.length >= 2 && !predecessorLabel) {
+  if (
+    leadKeys.length === 1 &&
+    actorPeers.length >= 2 &&
+    !predecessorLabel
+  ) {
     var latestYear = Number(actorPeers[0].film.y);
 
     // If there are several eligible actor films in the same
@@ -24882,7 +24935,15 @@ function getUpcomingAutoPrediction(film) {
       (metadata && metadata.lang) ||
       '',
 
-    leadActor: actor,
+      leadActor: actor,
+
+    leadActors: Array.isArray(film.leadActors)
+      ? film.leadActors
+      : (
+          metadata && Array.isArray(metadata.leadActors)
+            ? metadata.leadActors
+            : []
+        ),
 
     director: director,
 
