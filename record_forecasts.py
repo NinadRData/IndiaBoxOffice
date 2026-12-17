@@ -143,32 +143,119 @@ def valid_number(value):
 def add_forecasts(ledger, records, version):
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec="seconds")
-    today_india = now.astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat()
-    known = {entry["id"] for entry in ledger}
+
+    today_india = now.astimezone(
+        ZoneInfo("Asia/Kolkata")
+    ).date().isoformat()
+
+    known = {
+        entry["id"]
+        for entry in ledger
+    }
+
     recorded_live_days = {
-        (row["actualKey"], row.get("lastReportedDay")) for row in ledger
+        (
+            row["actualKey"],
+            row.get("lastReportedDay")
+        )
+        for row in ledger
         if row.get("kind") == "live"
     }
+
+    # Include both old and new ledger entries when checking
+    # whether today's upcoming snapshot already exists.
+    recorded_upcoming_days = set()
+
+    for entry in ledger:
+        if entry.get("kind") != "upcoming":
+            continue
+
+        try:
+            saved_at = dt.datetime.fromisoformat(
+                entry["recordedAt"]
+            )
+
+            if saved_at.tzinfo is None:
+                continue
+
+            saved_day = saved_at.astimezone(
+                ZoneInfo("Asia/Kolkata")
+            ).date().isoformat()
+
+        except (KeyError, ValueError, TypeError):
+            continue
+
+        recorded_upcoming_days.add(
+            (
+                entry.get("actualKey"),
+                entry.get("stage"),
+                saved_day
+            )
+        )
+
     added = 0
 
     for row in records:
-        if not all(valid_number(row.get(key)) for key in ("low", "mid", "high")):
-            continue
-        if not 0 < row["low"] <= row["mid"] <= row["high"]:
-            continue
-        if not row.get("comparisons"):
-            continue
-        if row["kind"] == "upcoming" and row["releaseDate"] <= today_india:
+        if not all(
+            valid_number(row.get(key))
+            for key in ("low", "mid", "high")
+        ):
             continue
 
-        actual_key = row["kind"] + "|" + row["filmKey"]
-        forecast_id = actual_key + "|" + row["stage"]
+        if not 0 < row["low"] <= row["mid"] <= row["high"]:
+            continue
+
+        if not row.get("comparisons"):
+            continue
+
+        if (
+            row["kind"] == "upcoming"
+            and row["releaseDate"] <= today_india
+        ):
+            continue
+
+        actual_key = (
+            row["kind"] + "|" + row["filmKey"]
+        )
+
+        forecast_id = (
+            actual_key + "|" + row["stage"]
+        )
+
+        if row["kind"] == "upcoming":
+            day_key = (
+                actual_key,
+                row["stage"],
+                today_india
+            )
+
+            if day_key in recorded_upcoming_days:
+                continue
+
+            forecast_id += (
+                "|snapshot:" + today_india
+            )
+
+            recorded_upcoming_days.add(day_key)
+
         if row["kind"] == "live":
             day = row.get("lastReportedDay")
-            if type(day) is not int or day < 1 or (actual_key, day) in recorded_live_days:
+
+            if (
+                type(day) is not int
+                or day < 1
+                or (actual_key, day) in recorded_live_days
+            ):
                 continue
-            forecast_id = actual_key + "|day " + str(day)
-            recorded_live_days.add((actual_key, day))
+
+            forecast_id = (
+                actual_key + "|day " + str(day)
+            )
+
+            recorded_live_days.add(
+                (actual_key, day)
+            )
+
         if forecast_id in known:
             continue
 
@@ -179,11 +266,11 @@ def add_forecasts(ledger, records, version):
             "recordedAt": stamp,
             "modelCommit": version,
         })
+
         known.add(forecast_id)
         added += 1
 
     return added
-
 
 def verified_actual(row, actuals):
     result = actuals.get(row["actualKey"])
@@ -218,20 +305,77 @@ def render_report(ledger, actuals):
     escape = lambda value: html.escape(str(value), quote=True)
     groups = defaultdict(list)
     rows = []
-    pending = defaultdict(int)
+      pending = defaultdict(int)
+
+    # Keep all snapshot detail rows, but use only the latest
+    # upcoming snapshot per film and stage in the summary.
+    latest_upcoming = {}
+
+    for row in ledger:
+        if row.get("kind") != "upcoming":
+            continue
+
+        group_key = (
+            row["actualKey"],
+            row["stage"]
+        )
+
+        saved_at = dt.datetime.fromisoformat(
+            row["recordedAt"]
+        )
+
+        current = latest_upcoming.get(group_key)
+
+        if current is None or saved_at > current[0]:
+            latest_upcoming[group_key] = (
+                saved_at,
+                row["id"]
+            )
 
     for row in reversed(ledger):
         actual = verified_actual(row, actuals)
-        error = None if actual is None else row["mid"] - actual
-        group = (row["kind"], row["stage"])
-        groups[group]
+
+        error = (
+            None
+            if actual is None
+            else row["mid"] - actual
+        )
+
+        group = (
+            row["kind"],
+            row["stage"]
+        )
+
+        include_in_summary = (
+            row["kind"] != "upcoming"
+            or latest_upcoming[
+                (row["actualKey"], row["stage"])
+            ][1] == row["id"]
+        )
+
+        if include_in_summary:
+            groups[group]
 
         if actual is not None:
-            groups[group].append((error, row["low"] <= actual <= row["high"]))
+            if include_in_summary:
+                groups[group].append(
+                    (
+                        error,
+                        row["low"] <= actual <= row["high"]
+                    )
+                )
+
             source = actuals[row["actualKey"]]["source"]
-            actual_cell = f'<a href="{escape(source)}">{actual:,.2f}</a>'
+
+            actual_cell = (
+                f'<a href="{escape(source)}">'
+                f'{actual:,.2f}</a>'
+            )
+
         else:
-            pending[group] += 1
+            if include_in_summary:
+                pending[group] += 1
+
             actual_cell = "Pending"
 
         error_cell = "—" if error is None else f"{error:+,.2f}"
@@ -296,9 +440,11 @@ def render_report(ledger, actuals):
 <h1>Forecast record</h1>
 <p>All figures are India net in ₹ crore. Upcoming forecasts predict opening
 weekend collections. Live forecasts predict lifetime collections.</p>
-<p>Each row keeps the first saved forecast for an upcoming release or a reported
-live day. A positive midpoint error means the estimate was high. Range coverage
-counts scored outcomes between the saved low and high estimates.</p>
+<p>Upcoming forecasts are saved at most once per India calendar day. The accuracy
+summary uses the latest saved upcoming forecast per film and stage; the table lists
+all snapshots. Live forecasts are saved once per reported day. A positive midpoint
+error means the estimate was high. Range coverage counts scored outcomes between
+the saved low and high estimates.</p>
 <h2>Accuracy by forecast and stage</h2>
 <div class="table"><table>
 <thead><tr><th>Forecast</th><th>Scored</th><th>Pending</th><th>Mean absolute error</th>
