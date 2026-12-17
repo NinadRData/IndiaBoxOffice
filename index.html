@@ -8416,6 +8416,29 @@ function tmdbSearch(title, year, cb) {
   };
   title = searchTitles[identity] || title;
   var cacheKey = title + '|' + (year || '');
+    // Reuse successful, validated artwork on later visits for up to seven days.
+  if (tmdbCache[cacheKey] === undefined) {
+    try {
+      var saved = JSON.parse(
+        localStorage.getItem('ibo-artwork-v1:' + cacheKey)
+      );
+
+      if (
+        saved &&
+        saved.time <= Date.now() &&
+        Date.now() - saved.time < 7 * 86400000 &&
+        saved.value &&
+        saved.value.poster &&
+        isFilmArtworkUrl(saved.value.poster) &&
+        (!saved.value.backdrop ||
+          isFilmArtworkUrl(saved.value.backdrop))
+      ) {
+        tmdbCache[cacheKey] = saved.value;
+      }
+    } catch (error) {
+      // Continue normally if browser storage is unavailable.
+    }
+  }
 
   if (tmdbCache[cacheKey] !== undefined) {
     cb(tmdbCache[cacheKey]);
@@ -8432,8 +8455,28 @@ function tmdbSearch(title, year, cb) {
   tmdbPending[cacheKey] = [cb];
 
   function finish(value, cache) {
-    if (cache) tmdbCache[cacheKey] = value;
+    if (cache) {
+      tmdbCache[cacheKey] = value;
 
+      if (
+        value &&
+        value.poster &&
+        isFilmArtworkUrl(value.poster) &&
+        (!value.backdrop || isFilmArtworkUrl(value.backdrop))
+      ) {
+        try {
+          localStorage.setItem(
+            'ibo-artwork-v1:' + cacheKey,
+            JSON.stringify({
+              time: Date.now(),
+              value: value
+            })
+          );
+        } catch (error) {
+          // Continue normally if browser storage is unavailable.
+        }
+      }
+    }
     var callbacks = tmdbPending[cacheKey] || [];
     delete tmdbPending[cacheKey];
 
@@ -24251,11 +24294,16 @@ function predictorEligibleFilm(film, targetDate) {
     ) {
       return null;
     }
+    // First billing is a cautious proxy for the lead until
+    // verified lead and supporting roles are available.
+    var credits = Array.isArray(film.actors) ? film.actors : [];
+    var firstCredit = credits.length ? credits[0] : '';
 
-         var topBilled = (Array.isArray(film.actors) ? film.actors : [])
-      .slice(0, 2)
-      .map(norm);
-    var actorMatch = leadActor && topBilled.indexOf(leadActor) !== -1;
+    var firstName = typeof firstCredit === 'string'
+      ? firstCredit
+      : (firstCredit && firstCredit.name) || '';
+
+    var actorMatch = leadActor && norm(firstName) === leadActor;
     var directorMatch = director && norm(film.director) === director;
     var languageMatch = language && norm(film.l) === language;
     var collectionMatch = film === collectionPrior;
