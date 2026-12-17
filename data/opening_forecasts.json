@@ -13,6 +13,12 @@
     "candidateMae": 36.9,
     "historyStartYear": 2021,
     "actorMatching": "first billed only",
+    "genreBlendExperiment": {
+      "matchedFilms": 44,
+      "baselineMae": 41.9,
+      "blendMae": 42.99,
+      "note": "Retrospective test; metadata may postdate release. This is not a live forecast."
+    },
     "holidayExperiment": {
       "matchedFilms": 0,
       "baselineMae": null,
@@ -36,6 +42,12 @@
       "candidateMae": null,
       "historyStartYear": 2021,
       "actorMatching": "first billed only",
+      "genreBlendExperiment": {
+        "matchedFilms": 0,
+        "baselineMae": null,
+        "blendMae": null,
+        "note": "Retrospective test; metadata may postdate release. This is not a live forecast."
+      },
       "holidayExperiment": {
         "matchedFilms": 0,
         "baselineMae": null,
@@ -58,6 +70,12 @@
       "candidateMae": 67.59,
       "historyStartYear": 2021,
       "actorMatching": "first billed only",
+      "genreBlendExperiment": {
+        "matchedFilms": 23,
+        "baselineMae": 39.43,
+        "blendMae": 42.19,
+        "note": "Retrospective test; metadata may postdate release. This is not a live forecast."
+      },
       "holidayExperiment": {
         "matchedFilms": 0,
         "baselineMae": null,
@@ -80,6 +98,12 @@
       "candidateMae": 36.9,
       "historyStartYear": 2021,
       "actorMatching": "first billed only",
+      "genreBlendExperiment": {
+        "matchedFilms": 44,
+        "baselineMae": 41.9,
+        "blendMae": 42.99,
+        "note": "Retrospective test; metadata may postdate release. This is not a live forecast."
+      },
       "holidayExperiment": {
         "matchedFilms": 0,
         "baselineMae": null,
