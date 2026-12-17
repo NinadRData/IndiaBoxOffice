@@ -35,10 +35,13 @@ jobs:
       - name: Capture forecasts and calculate errors
         run: python record_forecasts.py
 
+      - name: Build next-month preview
+        run: python build_monthly_preview.py
+
       - name: Publish the forecast record
         run: |
           git add data/forecast_log.json data/forecast_actuals.json data/opening-outcome-sources.json forecast-record.html
-          git add data/opening_history.json data/opening_snapshots.json data/opening_forecasts.json
+          git add data/opening_history.json data/opening_snapshots.json data/opening_forecasts.json previews/next-month.html
           if git diff --cached --quiet; then
             exit 0
           fi
