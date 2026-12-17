@@ -28,5 +28,35 @@
     "booking": null,
     "evidence": [],
     "sameLanguageClashes": []
+  },
+  {
+    "method": "opening-v2",
+    "commit": "8699b4d98db61abd398a8e3e5e26b5fcc822c99b",
+    "filmKey": "dada|telugu|2026-12-24",
+    "title": "Dada",
+    "releaseDate": "2026-12-24",
+    "daysToRelease": 7,
+    "recordedAt": "2026-12-17T08:27:15+05:30",
+    "baseline": 36,
+    "metadata": null,
+    "bookings": null,
+    "booking": null,
+    "evidence": [],
+    "sameLanguageClashes": []
+  },
+  {
+    "method": "opening-v2",
+    "commit": "8699b4d98db61abd398a8e3e5e26b5fcc822c99b",
+    "filmKey": "athimanoharam|malayalam|2026-12-24",
+    "title": "Athimanoharam",
+    "releaseDate": "2026-12-24",
+    "daysToRelease": 7,
+    "recordedAt": "2026-12-17T08:27:15+05:30",
+    "baseline": 27.9,
+    "metadata": null,
+    "bookings": null,
+    "booking": null,
+    "evidence": [],
+    "sameLanguageClashes": []
   }
 ]

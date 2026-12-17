@@ -3,42 +3,54 @@
   "metric": "Friday–Sunday India net, crore",
   "historicalFilms": 225,
   "retrospective": {
-    "fridayFilms": 151,
-    "targetFilms": 151,
-    "actorBaselineFilms": 10,
-    "languageBaselineFilms": 66,
-    "allBaselineMae": 40.22,
+    "fridayFilms": 143,
+    "targetFilms": 143,
+    "actorBaselineFilms": 6,
+    "languageBaselineFilms": 68,
+    "allBaselineMae": 39.54,
     "matchedFilms": 2,
     "baselineMae": 24.66,
-    "candidateMae": 14.45
+    "candidateMae": 14.45,
+    "historyStartYear": 2021,
+    "actorMatching": "first billed only",
+    "comparisonReleaseDays": "all weekdays"
   },
   "retrospectiveByReleaseDay": {
     "Wednesday": {
-      "targetFilms": 11,
+      "targetFilms": 10,
       "actorBaselineFilms": 0,
       "languageBaselineFilms": 6,
       "allBaselineMae": 34.03,
       "matchedFilms": 0,
       "baselineMae": null,
-      "candidateMae": null
+      "candidateMae": null,
+      "historyStartYear": 2021,
+      "actorMatching": "first billed only",
+      "comparisonReleaseDays": "all weekdays"
     },
     "Thursday": {
       "targetFilms": 63,
-      "actorBaselineFilms": 11,
-      "languageBaselineFilms": 32,
-      "allBaselineMae": 33.31,
+      "actorBaselineFilms": 8,
+      "languageBaselineFilms": 33,
+      "allBaselineMae": 34.73,
       "matchedFilms": 5,
       "baselineMae": 66.5,
-      "candidateMae": 66.19
+      "candidateMae": 66.19,
+      "historyStartYear": 2021,
+      "actorMatching": "first billed only",
+      "comparisonReleaseDays": "all weekdays"
     },
     "Friday": {
-      "targetFilms": 151,
-      "actorBaselineFilms": 10,
-      "languageBaselineFilms": 66,
-      "allBaselineMae": 40.22,
+      "targetFilms": 143,
+      "actorBaselineFilms": 6,
+      "languageBaselineFilms": 68,
+      "allBaselineMae": 39.54,
       "matchedFilms": 2,
       "baselineMae": 24.66,
-      "candidateMae": 14.45
+      "candidateMae": 14.45,
+      "historyStartYear": 2021,
+      "actorMatching": "first billed only",
+      "comparisonReleaseDays": "all weekdays"
     }
   },
   "prospective": {
