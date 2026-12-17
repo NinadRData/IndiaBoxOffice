@@ -146,7 +146,7 @@ def collect_filmographies(films, previous, today, key):
         if isinstance(row, dict) and row.get("role") and type(row.get("id")) is int
     }
 
-           people = {
+    people = {
         ("director", 1879517): "Sandeep Reddy Vanga",
         ("actor", 35070): "Akshay Kumar",
         ("actor", 42803): "Ajay Devgn",
