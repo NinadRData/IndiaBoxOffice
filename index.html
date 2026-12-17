@@ -24746,56 +24746,163 @@ function predictorEligibleFilm(film, targetDate) {
 function getUpcomingAutoPrediction(film) {
   var filmKey = schedulePredictionKey(film.n);
 
-  var metadata = (PREDS || []).find(function (entry) {
+  var metadata = (
+    typeof PREDS !== 'undefined' && Array.isArray(PREDS)
+      ? PREDS
+      : []
+  ).find(function (entry) {
     return schedulePredictionKey(entry.title) === filmKey;
   });
 
-  var noteKey = schedulePredictionKey(film.note);
-  var actor = film.actor || (metadata && metadata.actor) || '';
-  var director = film.director || (metadata && metadata.director) || '';
+  // Use the first credited name as a proxy when an explicit lead
+  // has not been supplied.
+  function firstCredit(value) {
+    if (Array.isArray(value)) {
+      value = value[0];
+    }
 
-  if (!actor) {
-    var knownActors = {};
+    if (value && typeof value === 'object') {
+      value = value.name;
+    }
+
+    if (typeof value !== 'string') {
+      return '';
+    }
+
+    var name = value
+      .split(/\s*[·,;/]\s*/)[0]
+      .trim();
+
+    if (
+      /^(?:tba|tbd|unknown|not announced|n\/a)$/i.test(name)
+    ) {
+      return '';
+    }
+
+    return name;
+  }
+
+  // An explicitly supplied lead takes priority.
+  var actor =
+    firstCredit(film.leadActor) ||
+    firstCredit(metadata && metadata.leadActor) ||
+    firstCredit(film.actor) ||
+    firstCredit(metadata && metadata.actor) ||
+    firstCredit(film.actors);
+
+  var director =
+    film.director ||
+    (metadata && metadata.director) ||
+    '';
+
+  // Infer from notes only when exactly one known actor name
+  // appears. Notes mentioning several actors are ambiguous.
+  if (!actor && film.note) {
+    var noteKey = schedulePredictionKey(film.note);
+    var names = Object.create(null);
 
     FILMS.forEach(function (entry) {
-      (entry.actors || []).forEach(function (name) {
-        knownActors[name] = true;
+      var actors = Array.isArray(entry.actors)
+        ? entry.actors
+        : [];
+
+      actors.forEach(function (name) {
+        if (typeof name !== 'string') return;
+
+        var id = schedulePredictionKey(name);
+
+        if (
+          id.length >= 5 &&
+          noteKey.indexOf(id) !== -1
+        ) {
+          names[id] = name;
+        }
       });
     });
 
-    var names = Object.keys(knownActors).sort(function (a, b) {
-      return b.length - a.length;
-    });
+    var matches = Object.keys(names);
 
-    for (var i = 0; i < names.length; i++) {
-      if (noteKey.indexOf(schedulePredictionKey(names[i])) !== -1) {
-        actor = names[i];
-        break;
-      }
-    }
-
-    if (!actor && noteKey.indexOf('ntr') !== -1) {
-      actor = 'N. T. Rama Rao Jr.';
-    }
-    if (!actor && noteKey.indexOf('srk') !== -1) {
-      actor = 'Shah Rukh Khan';
+    if (matches.length === 1) {
+      actor = names[matches[0]];
     }
   }
 
-   var target = {
+  function validDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) {
+      return false;
+    }
+
+    var parsed = new Date(
+      value + 'T00:00:00Z'
+    );
+
+    return (
+      !isNaN(parsed.getTime()) &&
+      parsed.toISOString().slice(0, 10) === value
+    );
+  }
+
+  var proposedDate =
+    film.date ||
+    (metadata && metadata.date) ||
+    '';
+
+  var dateKnown = validDate(proposedDate);
+
+  // Use the current calendar date in India when a complete
+  // release date isn't available.
+  var pieces = {};
+
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  })
+    .formatToParts(new Date())
+    .forEach(function (part) {
+      pieces[part.type] = part.value;
+    });
+
+  var today =
+    pieces.year + '-' +
+    pieces.month + '-' +
+    pieces.day;
+
+  var target = {
     title: film.n,
-    sequelOf: film.sequelOf || (metadata && metadata.sequelOf) || '',
-    lang: film.l || (metadata && metadata.lang) || '',
-          leadActor: actor,
+
+    sequelOf:
+      film.sequelOf ||
+      (metadata && metadata.sequelOf) ||
+      '',
+
+    lang:
+      film.l ||
+      (metadata && metadata.lang) ||
+      '',
+
+    leadActor: actor,
+
     director: director,
-    collectionPredecessor: film.collectionPredecessor || null,
-    date: film.date ||
-      (metadata && metadata.date) ||
-      (String(film.y || '') + '-06-15')
+
+    collectionPredecessor:
+      film.collectionPredecessor ||
+      null,
+
+    date: dateKnown
+      ? proposedDate
+      : today
   };
 
-  return autoForecastFromFilmData(target);
-} 
+  var prediction = autoForecastFromFilmData(target);
+
+  if (prediction && !dateKnown) {
+    prediction.releaseDateUnconfirmed = true;
+  }
+
+  return prediction;
+}
   function upcomingForecastContext(film) {
   var items = [];
   var dateText = String(film.date || '');
@@ -25297,6 +25404,15 @@ function renderPreds(restartFeature) {
           groupKey.replace(/[^a-z0-9]/gi, '') + '-' + index;
                 var prediction = getUpcomingAutoPrediction(film);
         var context = upcomingForecastContext(film);
+          if (
+          prediction &&
+          prediction.releaseDateUnconfirmed
+        ) {
+          context.push(
+            'Release date unconfirmed. Comparisons use ' +
+            'films released before today in India.'
+          );
+        }
                 if (prediction && prediction.recentActorLabel) {
           context.push(
             'Experimental recent-actor signal: ' +
