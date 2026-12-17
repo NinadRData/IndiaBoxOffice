@@ -19,7 +19,7 @@ DATA = Path(__file__).resolve().parent / "data"
 INDIA = ZoneInfo("Asia/Kolkata")
 HOST = "https://www.sacnilk.com"
 ADVANCE_URL = HOST + "/advance-booking-live"
-METHOD = "opening-v2"
+METHOD = "opening-v3"
 HORIZONS = {7, 3, 1}
 RELEASE_WEEKDAYS = {2: "Wednesday", 3: "Thursday", 4: "Friday"}
 MIN_BOOKING_HISTORY = 8
@@ -147,21 +147,69 @@ def build_history(today):
     discovered = load("discovered.json", {}).get("films", [])
     historical = load("historical.json", {}).get("films", [])
     reception = load("reception.json", {}).get("films", [])
-    metadata = {film_id(row): row for row in reception}
-    language_by_film = {
-        film_id(row): row["industry"]
-        for row in load("historical_totals.json", {}).get("industryFilms", [])
-        if isinstance(row, dict) and row.get("industry")
+        metadata = {
+        film_id(row): row
+        for row in reception
     }
-    seeds = {film_id(row): row for row in SEEDS}
-    discovery = {film_id(row): row for row in discovered}
+
+    seeds = {
+        film_id(row): row
+        for row in SEEDS
+    }
 
     saved = {
         film_id(row): row
-        for row in load("opening_history.json", {"films": []})["films"]
+        for row in load(
+            "opening_history.json",
+            {"films": []}
+        )["films"]
     }
+
+    # Combine language labels already stored in the site's data.
+    # The Sacnilk URL and release year identify the film.
+    language_votes = defaultdict(set)
+
+    language_sources = [
+        *discovered,
+        *historical,
+        *saved.values(),
+        *SEEDS,
+        *load(
+            "historical_totals.json",
+            {}
+        ).get("industryFilms", []),
+    ]
+
+    allowed_languages = {
+        "hindi",
+        "tamil",
+        "telugu",
+        "malayalam",
+        "kannada",
+    }
+
+    for item in language_sources:
+        if not isinstance(item, dict):
+            continue
+
+        url, year = film_id(item)
+
+        if not url or not year:
+            continue
+
+        for field in ("language", "industry"):
+            language_key = key(item.get(field))
+
+            if language_key in allowed_languages:
+                language_votes[(url, year)].add(language_key)
+
     known = {
-        film_id(row) for row in [*discovered, *historical, *saved.values()]
+        film_id(row)
+        for row in [
+            *discovered,
+            *historical,
+            *saved.values()
+        ]
         if first_weekend(row)
     }
 
@@ -219,10 +267,13 @@ def build_history(today):
         cast = seed.get("cast") or [
             person.get("name") for person in tmdb.get("actors", []) if person
         ]
+                # Use the language only when the available labels agree.
+        labels = language_votes.get(identity, set())
+
         language = (
-            seed.get("language")
-            or discovery.get(identity, {}).get("language")
-            or language_by_film.get(identity)
+            next(iter(labels))
+            if len(labels) == 1
+            else ""
         )
         history[identity] = {
             "title": row["title"], "url": row["url"], "release": released,
