@@ -24435,44 +24435,101 @@ function predictorEligibleFilm(film, targetDate) {
   var priorKey = schedulePredictionKey(priorName);
   var predecessorLabel = '';
 
-   var priorCandidates = collectionPrior && peers.some(function (peer) {
+     // Match the predecessor from the eligible, deduplicated pool.
+  // Identical duplicate entries will no longer hide a sequel link.
+  var priorCandidates = collectionPrior && peers.some(function (peer) {
     return peer.film === collectionPrior;
-  }) ? [collectionPrior] : priorKey
-    ? FILMS.filter(function (film) {
-        return (
-          schedulePredictionKey(film.n) === priorKey &&
-          Number(film.y) >= 2021 &&
-                  Number(film.y) <= year &&
-          norm(film.l) === language &&
-          predictorEligibleFilm(film, target.date) &&
-          Number.isFinite(Number(film.ow)) &&
-          Number(film.ow) > 0
-        );
-      })
-    : [];
+  })
+    ? [collectionPrior]
+    : priorKey
+      ? peers
+          .filter(function (peer) {
+            return (
+              schedulePredictionKey(peer.film.n) === priorKey &&
+              norm(peer.film.l) === language
+            );
+          })
+          .map(function (peer) {
+            return peer.film;
+          })
+      : [];
 
-    var predecessor = priorCandidates.length === 1
+  var predecessor = priorCandidates.length === 1
     ? peers.find(function (peer) {
         return peer.film === priorCandidates[0];
       })
     : null;
 
+  // Keep up to two recent same-language films by the director
+  // as additional comparisons.
+  var directorCandidates = peers
+    .filter(function (peer) {
+      return (
+        peer.directorMatch &&
+        language &&
+        norm(peer.film.l) === language
+      );
+    })
+    .sort(function (a, b) {
+      var yearDifference =
+        Number(b.film.y) - Number(a.film.y);
+
+      if (yearDifference) {
+        return yearDifference;
+      }
+
+      var aDate = String(
+        a.film.release ||
+        a.film.releaseDate ||
+        ''
+      );
+
+      var bDate = String(
+        b.film.release ||
+        b.film.releaseDate ||
+        ''
+      );
+
+      return bDate.localeCompare(aDate);
+    })
+    .slice(0, 2);
+
   var hasLeadHistory = actorPeers.length >= 3;
 
   if (hasLeadHistory) {
     peers = actorPeers.slice();
-    if (predecessor && peers.indexOf(predecessor) === -1) {
+
+    directorCandidates.forEach(function (peer) {
+      if (peers.indexOf(peer) === -1) {
+        peers.push(peer);
+      }
+    });
+
+    if (
+      predecessor &&
+      peers.indexOf(predecessor) === -1
+    ) {
       peers.push(predecessor);
     }
   } else {
-    peers = peers.filter(function (peer) {
-      return peer.actorMatch || peer.directorMatch || peer === predecessor;
-    }).sort(function (a, b) {
-      return Number(b === predecessor) - Number(a === predecessor) ||
-        b.weight - a.weight;
-    }).slice(0, 8);
+    peers = peers
+      .filter(function (peer) {
+        return (
+          peer.actorMatch ||
+          peer.directorMatch ||
+          peer === predecessor
+        );
+      })
+      .sort(function (a, b) {
+        return (
+          Number(b === predecessor) -
+          Number(a === predecessor)
+        ) || (
+          b.weight - a.weight
+        );
+      })
+      .slice(0, 8);
   }
-
   if (peers.length < 3) return null;
 
   directorPeers = peers.filter(function (peer) {
