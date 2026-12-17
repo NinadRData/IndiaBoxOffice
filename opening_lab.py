@@ -601,6 +601,15 @@ def retrospective(history, release_weekday=4):
         and film["release"].weekday() == release_weekday
     ]
 
+        # Test films in release order, so each blend can learn
+    # only from earlier completed openings.
+    target_films.sort(
+        key=lambda film: film["release"]
+    )
+
+    genre_training = []
+    genre_blend_pairs = []
+
     rows = []
     actor_baselines = 0
     language_baselines = 0
@@ -749,6 +758,68 @@ def retrospective(history, release_weekday=4):
                     for peer in genre_peers
                 )
 
+                                # Use only training openings that had completed
+                # before this film's forecast cutoff.
+                known = [
+                    item
+                    for item in genre_training
+                    if item[0] + timedelta(days=1) < cutoff
+                ]
+
+                if len(known) >= 10:
+                    weights = (
+                        0.0,
+                        0.25,
+                        0.5,
+                        0.75,
+                        1.0
+                    )
+
+                    def training_error(weight):
+                        errors = []
+
+                        for _, actual, base, genre in known:
+                            prediction = (
+                                base * (1 - weight)
+                                + genre * weight
+                            )
+
+                            errors.append(
+                                abs(actual - prediction)
+                            )
+
+                        return sum(errors) / len(errors)
+
+                    # Pick the weight that performed best on
+                    # earlier films, then test it on this film.
+                    weight = min(
+                        weights,
+                        key=training_error
+                    )
+
+                    blend = (
+                        baseline * (1 - weight)
+                        + genre_estimate * weight
+                    )
+
+                    genre_blend_pairs.append(
+                        (
+                            film["actual"],
+                            baseline,
+                            blend
+                        )
+                    )
+
+                # Save this film for later historical tests.
+                genre_training.append(
+                    (
+                        film["weekendEnd"],
+                        film["actual"],
+                        baseline,
+                        genre_estimate
+                    )
+                )
+
                 genre_pairs.append(
                     (
                         film["actual"],
@@ -825,7 +896,15 @@ def retrospective(history, release_weekday=4):
         "candidateMae": mae(matched, 2),
         "historyStartYear": 2021,
         "actorMatching": "first billed only",
-        "holidayExperiment": {
+        "genreBlendExperiment": {
+            "matchedFilms": len(genre_blend_pairs),
+            "baselineMae": mae(genre_blend_pairs, 1),
+            "blendMae": mae(genre_blend_pairs, 2),
+            "note": (
+                "Retrospective test; metadata may postdate release. "
+                "This is not a live forecast."
+            ),
+        },
             "matchedFilms": len(holiday_pairs),
             "baselineMae": mae(holiday_pairs, 1),
             "holidayMae": mae(holiday_pairs, 2),
