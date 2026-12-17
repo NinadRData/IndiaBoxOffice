@@ -1,6 +1,6 @@
 {
   "kind": "historical",
-  "updatedAt": "2026-12-16T20:59:34.535689+00:00",
+  "updatedAt": "2026-12-17T21:58:32.212684+00:00",
   "films": [
     {
       "title": "Lokah: Chapter 1 – Chandra",
@@ -51469,6 +51469,80 @@
       "worldwideGrossSource": null,
       "worldwideChecked": true,
       "fetchedAt": "2026-12-16T20:59:33.099317+00:00"
+    },
+    {
+      "title": "Avengers: Doomsday",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Avengers_Doomsday_2026",
+      "release": "2026-12-17",
+      "language": "English",
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-17",
+          "indiaNet": 131.5
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-17T21:58:29.835440+00:00"
+    },
+    {
+      "title": "Pabbar",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Pabbar_2026",
+      "release": "2026-12-11",
+      "language": "Kannada",
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-11",
+          "indiaNet": 0.19
+        },
+        {
+          "day": 2,
+          "date": "2026-12-12",
+          "indiaNet": 0.22
+        },
+        {
+          "day": 3,
+          "date": "2026-12-13",
+          "indiaNet": 0.2
+        },
+        {
+          "day": 4,
+          "date": "2026-12-14",
+          "indiaNet": 0.12
+        },
+        {
+          "day": 5,
+          "date": "2026-12-15",
+          "indiaNet": 0.12
+        },
+        {
+          "day": 6,
+          "date": "2026-12-16",
+          "indiaNet": 0.11
+        },
+        {
+          "day": 7,
+          "date": "2026-12-17",
+          "indiaNet": 0.04
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-17T21:58:30.775551+00:00"
     }
   ]
 }
