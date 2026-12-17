@@ -24276,9 +24276,24 @@ function predictorEligibleFilm(film, targetDate) {
   var year = Number(String(target.date || '').slice(0, 4));
   if (!year) return null;
 
-  function norm(value) {
-    var name = String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    return name.indexOf('ntr') !== -1 ? 'ntr' : name;
+   function norm(value) {
+    var name = String(value || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
+
+    // Match known NTR name variants explicitly. Do not treat every
+    // unrelated name containing the letters "ntr" as the same actor.
+    var ntrAliases = [
+      'ntr',
+      'jrntr',
+      'ntrjr',
+      'ntaramaraojr',
+      'nandamuritarakaramaraojr'
+    ];
+
+    return ntrAliases.indexOf(name) !== -1
+      ? 'ntr'
+      : name;
   }
 
      var leadActor = norm(target.leadActor);
@@ -24344,7 +24359,47 @@ function predictorEligibleFilm(film, targetDate) {
           ? Number(film.ff) / india
           : null
     };
-    }).filter(Boolean);
+      }).filter(Boolean);
+
+  // Group records with the same normalized title, year and language.
+  // A duplicate should not count as a second comparison.
+  var peerGroups = Object.create(null);
+
+  peers.forEach(function (peer) {
+    var film = peer.film;
+    var titleKey = schedulePredictionKey(film.n);
+
+    if (!titleKey) return;
+
+    var id =
+      titleKey + '|' +
+      String(film.y) + '|' +
+      norm(film.l);
+
+    if (!peerGroups[id]) {
+      peerGroups[id] = [];
+    }
+
+    peerGroups[id].push(peer);
+  });
+
+  peers = Object.keys(peerGroups)
+    .map(function (id) {
+      var group = peerGroups[id];
+
+      // If duplicate entries disagree about opening weekend,
+      // omit this comparison until the data can be corrected.
+      var conflictingOpening = group.some(function (peer) {
+        return peer.ow !== group[0].ow;
+      });
+
+      if (conflictingOpening) return null;
+
+      // Keep the first database entry. This prevents an additional
+      // supplementary entry from counting as another film.
+      return group[0];
+    })
+    .filter(Boolean);
 
   var actorPeers = peers
     .filter(function (peer) {
@@ -24477,14 +24532,31 @@ function predictorEligibleFilm(film, targetDate) {
     return value == null ? null : Math.round(value * 10) / 10;
   }
 
-      var openingValues = peers.map(function (peer) { return peer.ow; });
-  var owLow = hasLeadHistory
-    ? Math.min.apply(null, openingValues)
-    : quantile(function (peer) { return peer.ow; }, 0.2, true);
-  var owMid = quantile(function (peer) { return peer.ow; }, 0.5, true);
-  var owHigh = hasLeadHistory
-    ? Math.max.apply(null, openingValues)
-    : quantile(function (peer) { return peer.ow; }, 0.8, true);
+   // Use the same weighted-quantile method for every comparison pool.
+  // The results are scenarios based on selected films, not probabilities.
+  var owLow = quantile(
+    function (peer) {
+      return peer.ow;
+    },
+    0.2,
+    true
+  );
+
+  var owMid = quantile(
+    function (peer) {
+      return peer.ow;
+    },
+    0.5,
+    true
+  );
+
+  var owHigh = quantile(
+    function (peer) {
+      return peer.ow;
+    },
+    0.8,
+    true
+  );
   var recentActorLabel = '';
 
   if (actorPeers.length >= 2 && !predecessorLabel) {
