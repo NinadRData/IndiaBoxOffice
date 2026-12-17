@@ -601,9 +601,45 @@ def retrospective(history, release_weekday=4):
         and film["release"].weekday() == release_weekday
     ]
 
-    rows = []
+        rows = []
     actor_baselines = 0
     language_baselines = 0
+
+    # Results for films where both the existing baseline and
+    # the experimental genre estimate can be calculated.
+    genre_pairs = []
+
+    # Match genres using the film's Sacnilk URL and release year.
+    genre_index = {}
+
+    for item in load("film_genres.json", {}).get("films", []):
+        if not isinstance(item, dict):
+            continue
+
+        if not isinstance(item.get("genres"), list):
+            continue
+
+        identity = (
+            item.get("url"),
+            item.get("year")
+        )
+
+        tags = {
+            tag.strip().lower()
+            for tag in item["genres"]
+            if isinstance(tag, str) and tag.strip()
+        }
+
+        if identity[0] and identity[1] and tags:
+            genre_index[identity] = tags
+
+    def genres_for(film):
+        identity = (
+            film.get("url"),
+            film["release"].year
+        )
+
+        return genre_index.get(identity, set())
 
     for film in target_films:
         cutoff = film["release"] - timedelta(days=7)
@@ -645,10 +681,36 @@ def retrospective(history, release_weekday=4):
 
             language_baselines += 1
 
-        baseline = median(
+                baseline = median(
             peer["actual"]
             for peer in peers
         )
+
+        # Experimental comparison: use earlier films in the same
+        # language that share at least one genre with the target.
+        tags = genres_for(film)
+
+        if tags and film["language"]:
+            genre_peers = [
+                peer
+                for peer in prior
+                if peer["language"] == film["language"]
+                and tags.intersection(genres_for(peer))
+            ][:8]
+
+            if len(genre_peers) >= 3:
+                genre_estimate = median(
+                    peer["actual"]
+                    for peer in genre_peers
+                )
+
+                genre_pairs.append(
+                    (
+                        film["actual"],
+                        baseline,
+                        genre_estimate
+                    )
+                )
 
         estimate, _ = metadata_estimate(
             baseline,
@@ -691,7 +753,15 @@ def retrospective(history, release_weekday=4):
         "candidateMae": mae(matched, 2),
         "historyStartYear": 2021,
         "actorMatching": "first billed only",
-        "comparisonReleaseDays": "all weekdays",
+               "genreExperiment": {
+            "matchedFilms": len(genre_pairs),
+            "baselineMae": mae(genre_pairs, 1),
+            "genreMae": mae(genre_pairs, 2),
+            "note": (
+                "Retrospective only; genre metadata may have "
+                "been collected after release."
+            ),
+        },
     }
 
 
