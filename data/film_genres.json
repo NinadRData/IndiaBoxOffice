@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-17T01:46:36.886081+00:00",
+  "updatedAt": "2026-12-17T09:38:27.540088+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -1441,6 +1441,30 @@
         "drama"
       ],
       "fetchedAt": "2026-12-17T01:46:36.886081+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Article_370_2024",
+      "year": 2024,
+      "title": "Article 370",
+      "tmdbId": 1233531,
+      "genres": [
+        "action",
+        "drama",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-17T09:38:27.540088+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Bazooka_2025",
+      "year": 2025,
+      "title": "Bazooka",
+      "tmdbId": 983219,
+      "genres": [
+        "action",
+        "crime",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-17T09:38:27.540088+00:00"
     }
   ]
 }
