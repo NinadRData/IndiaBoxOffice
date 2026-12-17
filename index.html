@@ -24302,8 +24302,11 @@ function predictorEligibleFilm(film, targetDate) {
     }
     // First billing is a cautious proxy for the lead until
     // verified lead and supporting roles are available.
-    var credits = Array.isArray(film.actors) ? film.actors : [];
-    var firstCredit = credits.length ? credits[0] : '';
+    // Prefer the original billing order. The actors list can also
+    // contain names added later from supplementary filmographies.
+    var credits = Array.isArray(film.billedActors)
+      ? film.billedActors
+      : (Array.isArray(film.actors) ? film.actors : []);    var firstCredit = credits.length ? credits[0] : '';
 
     var firstName = typeof firstCredit === 'string'
       ? firstCredit
@@ -24384,7 +24387,7 @@ function predictorEligibleFilm(film, targetDate) {
         return (
           schedulePredictionKey(film.n) === priorKey &&
           Number(film.y) >= 2021 &&
-          Number(film.y) < year &&
+                  Number(film.y) <= year &&
           norm(film.l) === language &&
           predictorEligibleFilm(film, target.date) &&
           Number.isFinite(Number(film.ow)) &&
@@ -25966,11 +25969,16 @@ ACTRESS_DATA['Kareena Kapoor'] = ACTRESS_DATA_OVERRIDE_KAREENA;
     var film = filmsByKey[key];
 
     if (!film) {
-      film = {
+            film = {
         n: row.n,
         y: Number(row.y),
         l: row.l || '',
         actors: [],
+
+        // This film came from a supplementary filmography.
+        // We do not know its original billing order yet.
+        billedActors: [],
+
         ww: null,
         india: null,
         ow: null,
