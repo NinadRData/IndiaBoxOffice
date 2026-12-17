@@ -24714,54 +24714,205 @@ function getUpcomingAutoPrediction(film) {
 } 
   function upcomingForecastContext(film) {
   var items = [];
-  var date = String(film.date || '');
+  var dateText = String(film.date || '');
   var titleKey = schedulePredictionKey(film.n);
+  var oneDay = 86400000;
 
-  var parsed = /^\d{4}-\d{2}-\d{2}$/.test(date)
-    ? new Date(date + 'T00:00:00Z')
-    : null;
+  function parseDate(text) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(text || '')) {
+      return null;
+    }
 
-  if (
-    parsed &&
-    !isNaN(parsed.getTime()) &&
-    parsed.toISOString().slice(0, 10) === date
-  ) {
-    var seen = {};
+    var value = new Date(text + 'T00:00:00Z');
 
-    var clashes = (Array.isArray(UPCOMING) ? UPCOMING : [])
+    if (
+      isNaN(value.getTime()) ||
+      value.toISOString().slice(0, 10) !== text
+    ) {
+      return null;
+    }
+
+    return value;
+  }
+
+  // Load the existing holiday calendar once.
+  // If it is unavailable, forecasts continue to work.
+  if (!window.forecastHolidayRequested) {
+    window.forecastHolidayRequested = true;
+
+    fetch('data/forecast_holidays.json')
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error('Holiday calendar unavailable');
+        }
+
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || !data.languages) return;
+
+        window.forecastHolidayCalendar = data;
+
+        // Refresh the schedule so holiday information appears
+        // after the calendar has loaded.
+        if (typeof renderPreds === 'function') {
+          renderPreds();
+        }
+      })
+      .catch(function (error) {
+        console.warn(
+          'Forecast holiday context unavailable:',
+          error
+        );
+      });
+  }
+
+  var release = parseDate(dateText);
+
+  if (release) {
+    var day = release.getUTCDay();
+
+    // Monday–Thursday releases group with the coming Friday.
+    // Saturday and Sunday releases group with the previous Friday.
+    var offset = day === 0
+      ? -2
+      : day === 6
+        ? -1
+        : 5 - day;
+
+    var friday = new Date(
+      release.getTime() + offset * oneDay
+    );
+
+    var monday = new Date(
+      friday.getTime() - 4 * oneDay
+    );
+
+    var sunday = new Date(
+      friday.getTime() + 2 * oneDay
+    );
+
+    var seen = Object.create(null);
+
+    var clashes = (
+      Array.isArray(UPCOMING) ? UPCOMING : []
+    )
       .filter(function (other) {
-        if (!other || other === film || other.date !== date) {
+        if (!other || other === film) return false;
+
+        var otherDate = parseDate(
+          String(other.date || '')
+        );
+
+        var otherKey = schedulePredictionKey(other.n);
+
+        if (
+          !otherDate ||
+          !otherKey ||
+          otherKey === titleKey ||
+          seen[otherKey]
+        ) {
           return false;
         }
 
-        var key = schedulePredictionKey(other.n);
-
-        if (!key || key === titleKey || seen[key]) {
+        if (otherDate < monday || otherDate > sunday) {
           return false;
         }
 
-        seen[key] = true;
+        seen[otherKey] = true;
         return true;
       })
       .map(function (other) {
-        return other.n;
+        return other.n + ' (' + other.date + ')';
       });
 
     if (clashes.length) {
-            items.push('Same-day competition: ' + clashes.join(', '));
+      items.push(
+        'Other releases that week: ' + clashes.join(', ')
+      );
+    }
+
+    var calendar = window.forecastHolidayCalendar;
+
+    var lang = String(film.l || '')
+      .trim()
+      .toLowerCase();
+
+    var events =
+      calendar &&
+      calendar.languages &&
+      calendar.languages[lang];
+
+    var years = calendar && calendar.years;
+
+    if (events && Array.isArray(years)) {
+      var first = release < friday
+        ? release
+        : friday;
+
+      var holidayNames = Object.create(null);
+
+      for (
+        var ms = first.getTime();
+        ms <= sunday.getTime();
+        ms += oneDay
+      ) {
+        var current = new Date(ms);
+
+        if (
+          years.indexOf(current.getUTCFullYear()) === -1
+        ) {
+          continue;
+        }
+
+        var dateKey = current
+          .toISOString()
+          .slice(0, 10);
+
+        var names = events[dateKey];
+
+        if (!Array.isArray(names)) continue;
+
+        names.forEach(function (name) {
+          if (
+            typeof name === 'string' &&
+            name.trim()
+          ) {
+            holidayNames[name.trim()] = true;
+          }
+        });
+      }
+
+      var holidayList = Object.keys(holidayNames);
+
+      if (holidayList.length) {
+        items.push(
+          'Holiday during release period: ' +
+          holidayList.join(', ')
+        );
+      }
     }
   }
 
-  if (typeof film.sequelOf === 'string' && film.sequelOf.trim()) {
-    items.push('Sequel to: ' + film.sequelOf.trim());
+  if (
+    typeof film.sequelOf === 'string' &&
+    film.sequelOf.trim()
+  ) {
+    items.push(
+      'Sequel to: ' + film.sequelOf.trim()
+    );
   } else if (film.sequel === true) {
     items.push('Marked as a sequel');
   }
-    if (
+
+  if (
     typeof film.collectionName === 'string' &&
     film.collectionName.trim()
   ) {
-    items.push('TMDB collection: ' + film.collectionName.trim());
+    items.push(
+      'TMDB collection: ' +
+      film.collectionName.trim()
+    );
   }
 
   return items;
