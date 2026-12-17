@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-17T05:55:45.569Z",
+  "generatedAt": "2026-12-17T14:26:50.838Z",
   "method": "site-js-historical-approximation-v1",
   "metric": "first Friday–Sunday India net, ₹ crore",
   "attemptedFilms": 170,
   "predictedFilms": 16,
-  "meanAbsoluteErrorCr": 32.42,
+  "meanAbsoluteErrorCr": 32.08,
   "medianAbsolutePercentageError": 41.25,
   "caveats": [
     "Retrospective approximation: current TMDB credits and languages may not have been known at the forecast date.",
@@ -161,15 +161,14 @@
       "release": "2026-07-23",
       "language": "tamil",
       "actual": 82.05,
-      "estimate": 59,
-      "absoluteError": 23.05,
-      "percentageError": 28.1,
+      "estimate": 60,
+      "absoluteError": 22.05,
+      "percentageError": 26.9,
       "comparisons": [
         "The Greatest of All Time (2024)",
         "Leo (2023)",
         "Varisu (2023)",
         "Beast (2022)",
-        "Master (2021)",
         "Thunivu (2023)",
         "Valimai (2022)"
       ]
@@ -224,15 +223,14 @@
       "release": "2026-11-20",
       "language": "tamil",
       "actual": 49.75,
-      "estimate": 44.6,
-      "absoluteError": 5.15,
-      "percentageError": 10.4,
+      "estimate": 49,
+      "absoluteError": 0.75,
+      "percentageError": 1.5,
       "comparisons": [
         "Tere Ishk Mein (2025)",
         "Kuberaa (2025)",
         "Raayan (2024)",
         "Captain Miller (2024)",
-        "Thiruchitrambalam (2022)",
         "Amaran (2024)"
       ]
     },

@@ -4137,5 +4137,59 @@
     "actualKey": "upcoming|vransi|telugu|2027-08-12",
     "recordedAt": "2026-12-17T05:45:05+00:00",
     "modelCommit": "95b6e7ddadb43b2073b4ef33130123df23ed61e6"
+  },
+  {
+    "kind": "upcoming",
+    "director": "Aditya Nimbalkar",
+    "collectionId": null,
+    "filmKey": "raftaar|hindi|2027-02-26",
+    "title": "RaftaaR",
+    "language": "Hindi",
+    "stage": "Pre-release",
+    "releaseDate": "2027-02-26",
+    "low": 9.2,
+    "mid": 16.4,
+    "high": 131.2,
+    "comparisons": [
+      "Prahaar: The Untold Story of Ujjwal Nikam (2026)",
+      "Bhool Chuk Maaf (2025)",
+      "Vicky Vidya Ka Woh Wala Video (2024)",
+      "Stree 2 (2024)"
+    ],
+    "inputMetadata": {
+      "releaseWeekday": "Friday",
+      "actorField": "Rajkummar Rao",
+      "explicitLeads": null,
+      "castListed": [
+        "Rajkummar Rao",
+        "Keerthy Suresh",
+        "Tanya Maniktala",
+        "Anurag Thakur",
+        "Rohan Verma",
+        "Rajat Kapoor",
+        "Naman Arora",
+        "Gitanjali Rao",
+        "Anjuman Saxena"
+      ],
+      "director": "Aditya Nimbalkar",
+      "sequelOf": null,
+      "sequelFlag": null,
+      "collectionId": null,
+      "genreNames": null,
+      "otherReleasesSameWeek": [
+        {
+          "title": "Ghattada Bhoota",
+          "language": "Kannada",
+          "date": "2027-02-26"
+        }
+      ],
+      "otherReleasesNote": "Only releases present in the schedule at capture; not a complete clash list.",
+      "holidayNames": [],
+      "holidayNote": "Null means the language/year calendar was unavailable; an empty array means none were listed for the release-to-Sunday period."
+    },
+    "id": "upcoming|raftaar|hindi|2027-02-26|Pre-release|snapshot:2026-12-17",
+    "actualKey": "upcoming|raftaar|hindi|2027-02-26",
+    "recordedAt": "2026-12-17T14:26:40+00:00",
+    "modelCommit": "2e9eefdaddbb55e5902d077ab76b6a9aa8cc10dc"
   }
 ]
