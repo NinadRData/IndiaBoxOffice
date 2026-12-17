@@ -305,7 +305,7 @@ def render_report(ledger, actuals):
     escape = lambda value: html.escape(str(value), quote=True)
     groups = defaultdict(list)
     rows = []
-      pending = defaultdict(int)
+    pending = defaultdict(int)
 
     # Keep all snapshot detail rows, but use only the latest
     # upcoming snapshot per film and stage in the summary.
