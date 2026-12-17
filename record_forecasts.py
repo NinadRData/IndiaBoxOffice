@@ -404,71 +404,7 @@ async () => {
   );
 }
 """
-async () => {
-  await Promise.all([
-    window.autoFilmPagesReady,
-    window.filmCatalogReady,
-    window.liveForecastReady,
-    window.upcomingReceptionReady,
-    window.upcomingDiscoveryReady
-  ]);
 
-  if (!window.FilmCatalog?.current ||
-      typeof window.getLiveForecastRecords !== 'function' ||
-      typeof window.getUpcomingAutoPrediction !== 'function' ||
-      !Array.isArray(window.UPCOMING)) {
-    throw new Error('Forecast scripts did not initialize');
-  }
-
-
-  const today = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Kolkata',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
-  }).format(new Date());
-
-  const upcoming = window.UPCOMING.flatMap(film => {
-    const date = String(film.date || '');
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date <= today ||
-        !film.n || !film.l) return [];
-
-    const titleKey = schedulePredictionKey(film.n);
-    const duplicate = window.UPCOMING.filter(other =>
-      schedulePredictionKey(other.n) === titleKey &&
-      other.l === film.l && other.date === date
-    ).length !== 1;
-    if (duplicate) return [];
-
-    const prediction = window.getUpcomingAutoPrediction(film);
-    if (!prediction?.ow) return [];
-
-    const matchingMetadata = (typeof PREDS !== 'undefined' ? PREDS : [])
-      .filter(entry =>
-        schedulePredictionKey(entry.title) === titleKey &&
-        (!entry.lang || entry.lang.toLowerCase() === film.l.toLowerCase())
-      );
-    const details = matchingMetadata.length === 1 ? matchingMetadata[0] : {};
-
-    return [{
-      kind: 'upcoming',
-      director: film.director || details.director || '',
-      collectionId: film.collectionId || null,
-      filmKey: [titleKey, film.l.toLowerCase(), date].join('|'),
-      title: film.n,
-      language: film.l,
-      stage: 'Pre-release',
-      releaseDate: date,
-      low: prediction.ow.low,
-      mid: prediction.ow.mid,
-      high: prediction.ow.high,
-      comparisons: prediction.autoComparableFilms || []
-    }];
-  });
-
-  return upcoming.concat(window.getLiveForecastRecords());
-}
-"""
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
