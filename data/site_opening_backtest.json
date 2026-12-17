@@ -1,0 +1,1130 @@
+{
+  "generatedAt": "2026-12-17T05:27:58.512Z",
+  "method": "site-js-historical-approximation-v1",
+  "metric": "first Friday–Sunday India net, ₹ crore",
+  "attemptedFilms": 170,
+  "predictedFilms": 16,
+  "meanAbsoluteErrorCr": 32.42,
+  "medianAbsolutePercentageError": 41.25,
+  "caveats": [
+    "Retrospective approximation: current TMDB credits and languages may not have been known at the forecast date.",
+    "Only earlier Friday–Sunday daily totals are used. Historical India and worldwide lifetime totals are omitted to prevent future-result leakage, so sequel weighting and lifetime estimates differ from the live predictor.",
+    "Only films with a known language and first-billed actor are evaluated; the sample may not represent all releases."
+  ],
+  "cases": [
+    {
+      "title": "Leo",
+      "release": "2023-10-19",
+      "language": "tamil",
+      "actual": 112.35,
+      "estimate": 44.7,
+      "absoluteError": 67.65,
+      "percentageError": 60.2,
+      "comparisons": [
+        "Varisu (2023)",
+        "Beast (2022)",
+        "Master (2021)",
+        "Vikram (2022)"
+      ]
+    },
+    {
+      "title": "The Greatest of All Time",
+      "release": "2024-09-05",
+      "language": "tamil",
+      "actual": 93,
+      "estimate": 56.9,
+      "absoluteError": 36.1,
+      "percentageError": 38.8,
+      "comparisons": [
+        "Leo (2023)",
+        "Varisu (2023)",
+        "Beast (2022)",
+        "Master (2021)"
+      ]
+    },
+    {
+      "title": "Good Bad Ugly",
+      "release": "2025-04-10",
+      "language": "tamil",
+      "actual": 57.05,
+      "estimate": 31.2,
+      "absoluteError": 25.85,
+      "percentageError": 45.3,
+      "comparisons": [
+        "Thunivu (2023)",
+        "Valimai (2022)",
+        "Mark Antony (2023)"
+      ]
+    },
+    {
+      "title": "Bazooka",
+      "release": "2025-04-10",
+      "language": "malayalam",
+      "actual": 5.8,
+      "estimate": 10.9,
+      "absoluteError": 5.1,
+      "percentageError": 87.9,
+      "comparisons": [
+        "Turbo (2024)",
+        "Kannur Squad (2023)",
+        "Rorschach (2022)"
+      ]
+    },
+    {
+      "title": "Kuberaa",
+      "release": "2025-06-20",
+      "language": "telugu",
+      "actual": 48.6,
+      "estimate": 30.5,
+      "absoluteError": 18.1,
+      "percentageError": 37.2,
+      "comparisons": [
+        "Raayan (2024)",
+        "Captain Miller (2024)",
+        "Thiruchitrambalam (2022)"
+      ]
+    },
+    {
+      "title": "Coolie",
+      "release": "2025-08-14",
+      "language": "tamil",
+      "actual": 129.5,
+      "estimate": 89.3,
+      "absoluteError": 40.2,
+      "percentageError": 31,
+      "comparisons": [
+        "Vettaiyan (2024)",
+        "Jailer (2023)",
+        "Annaatthe (2021)",
+        "Leo (2023)",
+        "Vikram (2022)"
+      ]
+    },
+    {
+      "title": "War 2",
+      "release": "2025-08-14",
+      "language": "hindi",
+      "actual": 123.75,
+      "estimate": 160.6,
+      "absoluteError": 36.85,
+      "percentageError": 29.8,
+      "comparisons": [
+        "Devara - Part 1 (2024)",
+        "Brahmastra Part One: Shiva (2022)",
+        "RRR (2022)"
+      ]
+    },
+    {
+      "title": "Hridayapoorvam",
+      "release": "2025-08-28",
+      "language": "malayalam",
+      "actual": 9.2,
+      "estimate": 26.1,
+      "absoluteError": 16.9,
+      "percentageError": 183.7,
+      "comparisons": [
+        "Thudarum (2025)",
+        "L2: Empuraan (2025)",
+        "Malaikottai Vaaliban (2024)"
+      ]
+    },
+    {
+      "title": "Akhanda 2: Thaandavam",
+      "release": "2025-12-12",
+      "language": "telugu",
+      "actual": 53.1,
+      "estimate": 29.9,
+      "absoluteError": 23.2,
+      "percentageError": 43.7,
+      "comparisons": [
+        "Bhagavanth Kesari (2023)",
+        "Veera Simha Reddy (2023)",
+        "Akhanda (2021)"
+      ]
+    },
+    {
+      "title": "Ustaad Bhagat Singh",
+      "release": "2026-03-19",
+      "language": "telugu",
+      "actual": 25.6,
+      "estimate": 68.8,
+      "absoluteError": 43.2,
+      "percentageError": 168.7,
+      "comparisons": [
+        "They Call Him OG (2025)",
+        "Bheemla Nayak (2022)",
+        "Vakeel Saab (2021)"
+      ]
+    },
+    {
+      "title": "Jana Nayagan",
+      "release": "2026-07-23",
+      "language": "tamil",
+      "actual": 82.05,
+      "estimate": 59,
+      "absoluteError": 23.05,
+      "percentageError": 28.1,
+      "comparisons": [
+        "The Greatest of All Time (2024)",
+        "Leo (2023)",
+        "Varisu (2023)",
+        "Beast (2022)",
+        "Master (2021)",
+        "Thunivu (2023)",
+        "Valimai (2022)"
+      ]
+    },
+    {
+      "title": "Irumudi",
+      "release": "2026-08-21",
+      "language": "telugu",
+      "actual": 50.5,
+      "estimate": 16,
+      "absoluteError": 34.5,
+      "percentageError": 68.3,
+      "comparisons": [
+        "Eagle (2024)",
+        "Ravanasura (2023)",
+        "Dhamaka (2022)"
+      ]
+    },
+    {
+      "title": "Jailer 2",
+      "release": "2026-10-15",
+      "language": "tamil",
+      "actual": 140.2,
+      "estimate": 109.1,
+      "absoluteError": 31.1,
+      "percentageError": 22.2,
+      "comparisons": [
+        "Coolie (2025)",
+        "Vettaiyan (2024)",
+        "Jailer (2023)",
+        "Annaatthe (2021)",
+        "Beast (2022)"
+      ]
+    },
+    {
+      "title": "Scene",
+      "release": "2026-11-06",
+      "language": "tamil",
+      "actual": 63.15,
+      "estimate": 39.2,
+      "absoluteError": 23.95,
+      "percentageError": 37.9,
+      "comparisons": [
+        "Karuppu (2026)",
+        "Kanguva (2024)",
+        "Aavesham (2024)",
+        "Romancham (2023)"
+      ]
+    },
+    {
+      "title": "O.M Operation Mole",
+      "release": "2026-11-20",
+      "language": "tamil",
+      "actual": 49.75,
+      "estimate": 44.6,
+      "absoluteError": 5.15,
+      "percentageError": 10.4,
+      "comparisons": [
+        "Tere Ishk Mein (2025)",
+        "Kuberaa (2025)",
+        "Raayan (2024)",
+        "Captain Miller (2024)",
+        "Thiruchitrambalam (2022)",
+        "Amaran (2024)"
+      ]
+    },
+    {
+      "title": "Eetha",
+      "release": "2026-12-04",
+      "language": "hindi",
+      "actual": 28.75,
+      "estimate": 116.5,
+      "absoluteError": 87.75,
+      "percentageError": 305.2,
+      "comparisons": [
+        "Stree 2 (2024)",
+        "Chhaava (2025)",
+        "Zara Hatke Zara Bachke (2023)"
+      ]
+    }
+  ],
+  "fallbackExperiment": {
+    "description": "Same-language films supplement one or two direct actor/director matches; test only.",
+    "additionalFilms": 62,
+    "meanAbsoluteErrorCr": 33.35,
+    "medianAbsolutePercentageError": 54.1,
+    "cases": [
+      {
+        "title": "Bheemla Nayak",
+        "release": "2022-02-25",
+        "language": "telugu",
+        "actual": 77.22,
+        "estimate": 73.3,
+        "absoluteError": 3.92,
+        "percentageError": 5.1,
+        "comparisons": [
+          "Vakeel Saab (2021)",
+          "Pushpa: The Rise (Part 1) (2021)",
+          "Akhanda (2021)"
+        ]
+      },
+      {
+        "title": "Beast",
+        "release": "2022-04-13",
+        "language": "tamil",
+        "actual": 42.05,
+        "estimate": 43.3,
+        "absoluteError": 1.25,
+        "percentageError": 3,
+        "comparisons": [
+          "Master (2021)",
+          "Valimai (2022)",
+          "Annaatthe (2021)"
+        ]
+      },
+      {
+        "title": "Vikram",
+        "release": "2022-06-03",
+        "language": "tamil",
+        "actual": 94.65,
+        "estimate": 43.3,
+        "absoluteError": 51.35,
+        "percentageError": 54.3,
+        "comparisons": [
+          "Master (2021)",
+          "Beast (2022)",
+          "Valimai (2022)"
+        ]
+      },
+      {
+        "title": "Thunivu",
+        "release": "2023-01-11",
+        "language": "tamil",
+        "actual": 31.2,
+        "estimate": 47.6,
+        "absoluteError": 16.4,
+        "percentageError": 52.6,
+        "comparisons": [
+          "Valimai (2022)",
+          "Master (2021)",
+          "Annaatthe (2021)"
+        ]
+      },
+      {
+        "title": "Varisu",
+        "release": "2023-01-11",
+        "language": "tamil",
+        "actual": 49,
+        "estimate": 43,
+        "absoluteError": 6,
+        "percentageError": 12.2,
+        "comparisons": [
+          "Beast (2022)",
+          "Master (2021)",
+          "Valimai (2022)"
+        ]
+      },
+      {
+        "title": "Veera Simha Reddy",
+        "release": "2023-01-12",
+        "language": "telugu",
+        "actual": 30.8,
+        "estimate": 33.5,
+        "absoluteError": 2.7,
+        "percentageError": 8.8,
+        "comparisons": [
+          "Akhanda (2021)",
+          "Godfather (2022)",
+          "Dhamaka (2022)"
+        ]
+      },
+      {
+        "title": "Waltair Veerayya",
+        "release": "2023-01-13",
+        "language": "telugu",
+        "actual": 70.2,
+        "estimate": 27.9,
+        "absoluteError": 42.3,
+        "percentageError": 60.3,
+        "comparisons": [
+          "Godfather (2022)",
+          "Akhanda (2021)",
+          "Dhamaka (2022)"
+        ]
+      },
+      {
+        "title": "Ravanasura",
+        "release": "2023-04-07",
+        "language": "telugu",
+        "actual": 12.9,
+        "estimate": 21,
+        "absoluteError": 8.1,
+        "percentageError": 62.8,
+        "comparisons": [
+          "Dhamaka (2022)",
+          "Godfather (2022)",
+          "Veera Simha Reddy (2023)"
+        ]
+      },
+      {
+        "title": "2018",
+        "release": "2023-05-05",
+        "language": "malayalam",
+        "actual": 8.95,
+        "estimate": 10.1,
+        "absoluteError": 1.15,
+        "percentageError": 12.8,
+        "comparisons": [
+          "Thallumaala (2022)",
+          "Rorschach (2022)",
+          "Jaya Jaya Jaya Jaya Hey (2022)"
+        ]
+      },
+      {
+        "title": "Maaveeran",
+        "release": "2023-07-14",
+        "language": "tamil",
+        "actual": 27.65,
+        "estimate": 31.3,
+        "absoluteError": 3.65,
+        "percentageError": 13.2,
+        "comparisons": [
+          "Don (2022)",
+          "Thunivu (2023)",
+          "Thiruchitrambalam (2022)"
+        ]
+      },
+      {
+        "title": "Bro",
+        "release": "2023-07-28",
+        "language": "telugu",
+        "actual": 64,
+        "estimate": 25.8,
+        "absoluteError": 38.2,
+        "percentageError": 59.7,
+        "comparisons": [
+          "Virupaksha (2023)",
+          "Godfather (2022)",
+          "Veera Simha Reddy (2023)"
+        ]
+      },
+      {
+        "title": "Jailer",
+        "release": "2023-08-10",
+        "language": "tamil",
+        "actual": 102.25,
+        "estimate": 47.6,
+        "absoluteError": 54.65,
+        "percentageError": 53.4,
+        "comparisons": [
+          "Annaatthe (2021)",
+          "Beast (2022)",
+          "Valimai (2022)"
+        ]
+      },
+      {
+        "title": "Sapta Sagaradaache Ello (Side A)",
+        "release": "2023-09-01",
+        "language": "kannada",
+        "actual": 8.05,
+        "estimate": 24.2,
+        "absoluteError": 16.15,
+        "percentageError": 200.6,
+        "comparisons": [
+          "777 Charlie (2022)",
+          "Vikrant Rona (2022)",
+          "Kantara (2022)"
+        ]
+      },
+      {
+        "title": "Jawan",
+        "release": "2023-09-07",
+        "language": "hindi",
+        "actual": 211.16,
+        "estimate": 153.3,
+        "absoluteError": 57.86,
+        "percentageError": 27.4,
+        "comparisons": [
+          "Pathaan (2023)",
+          "Gadar 2 (2023)",
+          "Brahmastra Part One: Shiva (2022)"
+        ]
+      },
+      {
+        "title": "Kannur Squad",
+        "release": "2023-09-28",
+        "language": "malayalam",
+        "actual": 10.45,
+        "estimate": 8.8,
+        "absoluteError": 1.65,
+        "percentageError": 15.8,
+        "comparisons": [
+          "Rorschach (2022)",
+          "2018 (2023)",
+          "Thallumaala (2022)"
+        ]
+      },
+      {
+        "title": "Bhagavanth Kesari",
+        "release": "2023-10-19",
+        "language": "telugu",
+        "actual": 23.4,
+        "estimate": 32.8,
+        "absoluteError": 9.4,
+        "percentageError": 40.2,
+        "comparisons": [
+          "Veera Simha Reddy (2023)",
+          "Akhanda (2021)",
+          "Dasara (2023)"
+        ]
+      },
+      {
+        "title": "Sapta Sagaradaache Ello (Side B)",
+        "release": "2023-11-17",
+        "language": "kannada",
+        "actual": 5.9,
+        "estimate": 8.1,
+        "absoluteError": 2.2,
+        "percentageError": 37.3,
+        "comparisons": [
+          "Sapta Sagaradaache Ello (Side A) (2023)",
+          "777 Charlie (2022)",
+          "Kantara (2022)"
+        ]
+      },
+      {
+        "title": "Animal",
+        "release": "2023-12-01",
+        "language": "hindi",
+        "actual": 201.53,
+        "estimate": 124.5,
+        "absoluteError": 77.03,
+        "percentageError": 38.2,
+        "comparisons": [
+          "Brahmastra Part One: Shiva (2022)",
+          "Gadar 2 (2023)",
+          "Pathaan (2023)"
+        ]
+      },
+      {
+        "title": "Sam Bahadur",
+        "release": "2023-12-01",
+        "language": "hindi",
+        "actual": 25.55,
+        "estimate": 22.6,
+        "absoluteError": 2.95,
+        "percentageError": 11.5,
+        "comparisons": [
+          "Zara Hatke Zara Bachke (2023)",
+          "The Kashmir Files (2022)",
+          "The Kerala Story (2023)"
+        ]
+      },
+      {
+        "title": "Dunki",
+        "release": "2023-12-21",
+        "language": "hindi",
+        "actual": 76.43,
+        "estimate": 196.7,
+        "absoluteError": 120.27,
+        "percentageError": 157.4,
+        "comparisons": [
+          "Pathaan (2023)",
+          "Jawan (2023)",
+          "Animal (2023)"
+        ]
+      },
+      {
+        "title": "Guntur Kaaram",
+        "release": "2024-01-12",
+        "language": "telugu",
+        "actual": 69.15,
+        "estimate": 56.9,
+        "absoluteError": 12.25,
+        "percentageError": 17.7,
+        "comparisons": [
+          "Sarkaru Vaari Paata (2022)",
+          "Bro (2023)",
+          "Waltair Veerayya (2023)"
+        ]
+      },
+      {
+        "title": "Captain Miller",
+        "release": "2024-01-12",
+        "language": "tamil",
+        "actual": 23.95,
+        "estimate": 29.5,
+        "absoluteError": 5.55,
+        "percentageError": 23.2,
+        "comparisons": [
+          "Thiruchitrambalam (2022)",
+          "Mark Antony (2023)",
+          "Thunivu (2023)"
+        ]
+      },
+      {
+        "title": "Fighter",
+        "release": "2024-01-25",
+        "language": "hindi",
+        "actual": 96,
+        "estimate": 153.3,
+        "absoluteError": 57.3,
+        "percentageError": 59.7,
+        "comparisons": [
+          "Pathaan (2023)",
+          "Gadar 2 (2023)",
+          "Brahmastra Part One: Shiva (2022)"
+        ]
+      },
+      {
+        "title": "Eagle",
+        "release": "2024-02-09",
+        "language": "telugu",
+        "actual": 16.05,
+        "estimate": 14.4,
+        "absoluteError": 1.65,
+        "percentageError": 10.3,
+        "comparisons": [
+          "Ravanasura (2023)",
+          "Dhamaka (2022)",
+          "Baby (2023)"
+        ]
+      },
+      {
+        "title": "Lover",
+        "release": "2024-02-09",
+        "language": "tamil",
+        "actual": 2.79,
+        "estimate": 1.6,
+        "absoluteError": 1.19,
+        "percentageError": 42.7,
+        "comparisons": [
+          "Good Night (2023)",
+          "Parking (2023)",
+          "Chithha (2023)"
+        ]
+      },
+      {
+        "title": "Manjummel Boys",
+        "release": "2024-02-22",
+        "language": "malayalam",
+        "actual": 12.2,
+        "estimate": 2.7,
+        "absoluteError": 9.5,
+        "percentageError": 77.9,
+        "comparisons": [
+          "Romancham (2023)",
+          "Falimy (2023)",
+          "Jaya Jaya Jaya Jaya Hey (2022)"
+        ]
+      },
+      {
+        "title": "Aavesham",
+        "release": "2024-04-11",
+        "language": "malayalam",
+        "actual": 12.35,
+        "estimate": 2.7,
+        "absoluteError": 9.65,
+        "percentageError": 78.1,
+        "comparisons": [
+          "Romancham (2023)",
+          "Falimy (2023)",
+          "Jaya Jaya Jaya Jaya Hey (2022)"
+        ]
+      },
+      {
+        "title": "Guruvayoorambala Nadayil",
+        "release": "2024-05-16",
+        "language": "malayalam",
+        "actual": 15.1,
+        "estimate": 3.9,
+        "absoluteError": 11.2,
+        "percentageError": 74.2,
+        "comparisons": [
+          "Jaya Jaya Jaya Jaya Hey (2022)",
+          "Malaikottai Vaaliban (2024)",
+          "Romancham (2023)"
+        ]
+      },
+      {
+        "title": "Turbo",
+        "release": "2024-05-23",
+        "language": "malayalam",
+        "actual": 12.1,
+        "estimate": 9.9,
+        "absoluteError": 2.2,
+        "percentageError": 18.2,
+        "comparisons": [
+          "Kannur Squad (2023)",
+          "Rorschach (2022)",
+          "Bramayugam (2024)"
+        ]
+      },
+      {
+        "title": "Chandu Champion",
+        "release": "2024-06-14",
+        "language": "hindi",
+        "actual": 21.5,
+        "estimate": 47,
+        "absoluteError": 25.5,
+        "percentageError": 118.6,
+        "comparisons": [
+          "Bhool Bhulaiyaa 2 (2022)",
+          "83 (2021)",
+          "Rocky Aur Rani Ki Prem Kahani (2023)"
+        ]
+      },
+      {
+        "title": "Raayan",
+        "release": "2024-07-26",
+        "language": "tamil",
+        "actual": 42.65,
+        "estimate": 26.7,
+        "absoluteError": 15.95,
+        "percentageError": 37.4,
+        "comparisons": [
+          "Captain Miller (2024)",
+          "Thiruchitrambalam (2022)",
+          "Maaveeran (2023)"
+        ]
+      },
+      {
+        "title": "Devara - Part 1",
+        "release": "2024-09-27",
+        "language": "telugu",
+        "actual": 160.6,
+        "estimate": 324,
+        "absoluteError": 163.4,
+        "percentageError": 101.7,
+        "comparisons": [
+          "RRR (2022)",
+          "Kalki 2898 AD (2024)",
+          "Salaar: Cease Fire - Part 1 (2023)"
+        ]
+      },
+      {
+        "title": "Vettaiyan",
+        "release": "2024-10-10",
+        "language": "tamil",
+        "actual": 73.05,
+        "estimate": 85.9,
+        "absoluteError": 12.85,
+        "percentageError": 17.6,
+        "comparisons": [
+          "Jailer (2023)",
+          "Annaatthe (2021)",
+          "Ponniyin Selvan - Part 2 (2023)"
+        ]
+      },
+      {
+        "title": "Amaran",
+        "release": "2024-10-31",
+        "language": "tamil",
+        "actual": 61.7,
+        "estimate": 29,
+        "absoluteError": 32.7,
+        "percentageError": 53,
+        "comparisons": [
+          "Maaveeran (2023)",
+          "Don (2022)",
+          "Thiruchitrambalam (2022)"
+        ]
+      },
+      {
+        "title": "Bhool Bhulaiyaa 3",
+        "release": "2024-11-01",
+        "language": "hindi",
+        "actual": 106,
+        "estimate": 34.7,
+        "absoluteError": 71.3,
+        "percentageError": 67.3,
+        "comparisons": [
+          "Bhool Bhulaiyaa 2 (2022)",
+          "Chandu Champion (2024)",
+          "Gangubai Kathiawadi (2022)"
+        ]
+      },
+      {
+        "title": "Singham Again",
+        "release": "2024-11-01",
+        "language": "hindi",
+        "actual": 121.75,
+        "estimate": 54,
+        "absoluteError": 67.75,
+        "percentageError": 55.6,
+        "comparisons": [
+          "Shaitaan (2024)",
+          "Sooryavanshi (2021)",
+          "Dunki (2023)"
+        ]
+      },
+      {
+        "title": "Kanguva",
+        "release": "2024-11-14",
+        "language": "tamil",
+        "actual": 29.6,
+        "estimate": 52.9,
+        "absoluteError": 23.3,
+        "percentageError": 78.7,
+        "comparisons": [
+          "Annaatthe (2021)",
+          "Varisu (2023)",
+          "Valimai (2022)"
+        ]
+      },
+      {
+        "title": "Bhairathi Ranagal",
+        "release": "2024-11-15",
+        "language": "kannada",
+        "actual": 8.4,
+        "estimate": 5.8,
+        "absoluteError": 2.6,
+        "percentageError": 31,
+        "comparisons": [
+          "Ghost (2023)",
+          "Sapta Sagaradaache Ello (Side B) (2023)",
+          "Sapta Sagaradaache Ello (Side A) (2023)"
+        ]
+      },
+      {
+        "title": "Max",
+        "release": "2024-12-25",
+        "language": "kannada",
+        "actual": 15.1,
+        "estimate": 34.1,
+        "absoluteError": 19,
+        "percentageError": 125.8,
+        "comparisons": [
+          "Vikrant Rona (2022)",
+          "777 Charlie (2022)",
+          "Bheema (2024)"
+        ]
+      },
+      {
+        "title": "Chhaava",
+        "release": "2025-02-14",
+        "language": "hindi",
+        "actual": 116.5,
+        "estimate": 23,
+        "absoluteError": 93.5,
+        "percentageError": 80.3,
+        "comparisons": [
+          "Zara Hatke Zara Bachke (2023)",
+          "Sam Bahadur (2023)",
+          "Article 370 (2024)"
+        ]
+      },
+      {
+        "title": "L2: Empuraan",
+        "release": "2025-03-27",
+        "language": "malayalam",
+        "actual": 38,
+        "estimate": 5.2,
+        "absoluteError": 32.8,
+        "percentageError": 86.3,
+        "comparisons": [
+          "Malaikottai Vaaliban (2024)",
+          "Premalu (2024)",
+          "Jaya Jaya Jaya Jaya Hey (2022)"
+        ]
+      },
+      {
+        "title": "Jaat",
+        "release": "2025-04-10",
+        "language": "hindi",
+        "actual": 30.75,
+        "estimate": 134.9,
+        "absoluteError": 104.15,
+        "percentageError": 338.7,
+        "comparisons": [
+          "Gadar 2 (2023)",
+          "Veera Simha Reddy (2023)",
+          "Dunki (2023)"
+        ]
+      },
+      {
+        "title": "Thudarum",
+        "release": "2025-04-25",
+        "language": "malayalam",
+        "actual": 24.35,
+        "estimate": 26.5,
+        "absoluteError": 2.15,
+        "percentageError": 8.8,
+        "comparisons": [
+          "L2: Empuraan (2025)",
+          "Malaikottai Vaaliban (2024)",
+          "Aadujeevitham - The Goat Life (2024)"
+        ]
+      },
+      {
+        "title": "Housefull 5",
+        "release": "2025-06-06",
+        "language": "hindi",
+        "actual": 87.5,
+        "estimate": 76.4,
+        "absoluteError": 11.1,
+        "percentageError": 12.7,
+        "comparisons": [
+          "Sooryavanshi (2021)",
+          "Dunki (2023)",
+          "Sky Force (2025)"
+        ]
+      },
+      {
+        "title": "Mirai",
+        "release": "2025-09-12",
+        "language": "telugu",
+        "actual": 44.6,
+        "estimate": 16,
+        "absoluteError": 28.6,
+        "percentageError": 64.1,
+        "comparisons": [
+          "Eagle (2024)",
+          "Baby (2023)",
+          "Ravanasura (2023)"
+        ]
+      },
+      {
+        "title": "They Call Him OG",
+        "release": "2025-09-25",
+        "language": "telugu",
+        "actual": 55.45,
+        "estimate": 74.2,
+        "absoluteError": 18.75,
+        "percentageError": 33.8,
+        "comparisons": [
+          "Bheemla Nayak (2022)",
+          "Vakeel Saab (2021)",
+          "Waltair Veerayya (2023)"
+        ]
+      },
+      {
+        "title": "Kantara: A Legend Chapter-1",
+        "release": "2025-10-02",
+        "language": "kannada",
+        "actual": 163.4,
+        "estimate": 9.5,
+        "absoluteError": 153.9,
+        "percentageError": 94.2,
+        "comparisons": [
+          "Kantara (2022)",
+          "Bagheera (2024)",
+          "Bhairathi Ranagal (2024)"
+        ]
+      },
+      {
+        "title": "Dhurandhar",
+        "release": "2025-12-05",
+        "language": "hindi",
+        "actual": 103,
+        "estimate": 47,
+        "absoluteError": 56,
+        "percentageError": 54.4,
+        "comparisons": [
+          "83 (2021)",
+          "Rocky Aur Rani Ki Prem Kahani (2023)",
+          "Gangubai Kathiawadi (2022)"
+        ]
+      },
+      {
+        "title": "Border 2",
+        "release": "2026-01-23",
+        "language": "hindi",
+        "actual": 121,
+        "estimate": 70.1,
+        "absoluteError": 50.9,
+        "percentageError": 42.1,
+        "comparisons": [
+          "Jaat (2025)",
+          "Gadar 2 (2023)",
+          "Saiyaara (2025)"
+        ]
+      },
+      {
+        "title": "Karuppu",
+        "release": "2026-05-15",
+        "language": "tamil",
+        "actual": 68,
+        "estimate": 29.6,
+        "absoluteError": 38.4,
+        "percentageError": 56.5,
+        "comparisons": [
+          "Kanguva (2024)",
+          "Thiruchitrambalam (2022)",
+          "Mark Antony (2023)"
+        ]
+      },
+      {
+        "title": "Bethlehem Kudumba Unit",
+        "release": "2026-08-21",
+        "language": "malayalam",
+        "actual": 20.85,
+        "estimate": 14.6,
+        "absoluteError": 6.25,
+        "percentageError": 30,
+        "comparisons": [
+          "Sarvam Maya (2025)",
+          "Premalu (2024)",
+          "Thallumaala (2022)"
+        ]
+      },
+      {
+        "title": "Toxic",
+        "release": "2026-08-26",
+        "language": "kannada",
+        "actual": 75.35,
+        "estimate": 264.2,
+        "absoluteError": 188.85,
+        "percentageError": 250.6,
+        "comparisons": [
+          "KGF Chapter 2 (2022)",
+          "Kantara: A Legend Chapter-1 (2025)",
+          "Vikrant Rona (2022)"
+        ]
+      },
+      {
+        "title": "Mirzapur The Movie",
+        "release": "2026-09-04",
+        "language": "hindi",
+        "actual": 93.75,
+        "estimate": 43.1,
+        "absoluteError": 50.65,
+        "percentageError": 54,
+        "comparisons": [
+          "OMG 2 (2023)",
+          "Rocky Aur Rani Ki Prem Kahani (2023)",
+          "Gangubai Kathiawadi (2022)"
+        ]
+      },
+      {
+        "title": "Udta Teer",
+        "release": "2026-10-23",
+        "language": "hindi",
+        "actual": 19.55,
+        "estimate": 40.7,
+        "absoluteError": 21.15,
+        "percentageError": 108.2,
+        "comparisons": [
+          "Dream Girl 2 (2023)",
+          "Gangubai Kathiawadi (2022)",
+          "Rocky Aur Rani Ki Prem Kahani (2023)"
+        ]
+      },
+      {
+        "title": "Aadarsha Kutumbam House No: 47 (AK 47)",
+        "release": "2026-10-30",
+        "language": "telugu",
+        "actual": 31.4,
+        "estimate": 69.1,
+        "absoluteError": 37.7,
+        "percentageError": 120.1,
+        "comparisons": [
+          "Guntur Kaaram (2024)",
+          "Waltair Veerayya (2023)",
+          "Vakeel Saab (2021)"
+        ]
+      },
+      {
+        "title": "Aakasamlo Oka Tara",
+        "release": "2026-11-20",
+        "language": "telugu",
+        "actual": 13.1,
+        "estimate": 22.1,
+        "absoluteError": 9,
+        "percentageError": 68.7,
+        "comparisons": [
+          "Lucky Baskhar (2024)",
+          "Dhamaka (2022)",
+          "Bhagavanth Kesari (2023)"
+        ]
+      },
+      {
+        "title": "Gunmaaster G9",
+        "release": "2026-11-27",
+        "language": "hindi",
+        "actual": 13,
+        "estimate": 81.8,
+        "absoluteError": 68.8,
+        "percentageError": 529.2,
+        "comparisons": [
+          "Awarapan 2 (2026)",
+          "Saiyaara (2025)",
+          "Dunki (2023)"
+        ]
+      },
+      {
+        "title": "Yeh Prem Mol Liya",
+        "release": "2026-11-27",
+        "language": "hindi",
+        "actual": 14.65,
+        "estimate": 19.5,
+        "absoluteError": 4.85,
+        "percentageError": 33.1,
+        "comparisons": [
+          "Udta Teer (2026)",
+          "Dream Girl 2 (2023)",
+          "Jaat (2025)"
+        ]
+      },
+      {
+        "title": "Makkal Kaavalan",
+        "release": "2026-12-04",
+        "language": "tamil",
+        "actual": 4.8,
+        "estimate": 2.2,
+        "absoluteError": 2.6,
+        "percentageError": 54.2,
+        "comparisons": [
+          "Lover (2024)",
+          "Good Night (2023)",
+          "Chithha (2023)"
+        ]
+      },
+      {
+        "title": "Train",
+        "release": "2026-12-04",
+        "language": "tamil",
+        "actual": 6.3,
+        "estimate": 22.3,
+        "absoluteError": 16,
+        "percentageError": 254,
+        "comparisons": [
+          "Maharaja (2024)",
+          "Captain Miller (2024)",
+          "Maaveeran (2023)"
+        ]
+      },
+      {
+        "title": "Vrushakarma",
+        "release": "2026-12-04",
+        "language": "telugu",
+        "actual": 28.05,
+        "estimate": 25.8,
+        "absoluteError": 2.25,
+        "percentageError": 8,
+        "comparisons": [
+          "Virupaksha (2023)",
+          "Ustaad Bhagat Singh (2026)",
+          "Bholaa Shankar (2023)"
+        ]
+      },
+      {
+        "title": "Idupu Kayitham",
+        "release": "2026-12-11",
+        "language": "telugu",
+        "actual": 9.85,
+        "estimate": 2.7,
+        "absoluteError": 7.15,
+        "percentageError": 72.6,
+        "comparisons": [
+          "Balagam (2023)",
+          "Mr. Bachchan - The Only Hope (2024)",
+          "Aay (2024)"
+        ]
+      }
+    ]
+  }
+}
