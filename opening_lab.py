@@ -19,7 +19,7 @@ DATA = Path(__file__).resolve().parent / "data"
 INDIA = ZoneInfo("Asia/Kolkata")
 HOST = "https://www.sacnilk.com"
 ADVANCE_URL = HOST + "/advance-booking-live"
-METHOD = "opening-v1"
+METHOD = "opening-v2"
 HORIZONS = {7, 3, 1}
 RELEASE_WEEKDAYS = {2: "Wednesday", 3: "Thursday", 4: "Friday"}
 MIN_BOOKING_HISTORY = 8
@@ -510,7 +510,8 @@ def mix(values):
 def metadata_estimate(baseline, director, language, collection, history, as_of):
     prior = [
         film for film in history
-        if film["weekendEnd"] + timedelta(days=1) < as_of
+        if film["release"].year >= 2021
+        and film["weekendEnd"] + timedelta(days=1) < as_of
     ]
     director_peers = [
         film for film in prior
@@ -534,7 +535,7 @@ def metadata_estimate(baseline, director, language, collection, history, as_of):
     return (mix(values), evidence) if evidence else (None, [])
 
 
-def retrospective(history, release_weekday=4):
+def scored(rows, actuals, horizon, before, weekday):
     target_films = [
         film for film in history
         if film["release"].weekday() == release_weekday
