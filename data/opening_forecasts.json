@@ -13,7 +13,17 @@
     "candidateMae": 36.9,
     "historyStartYear": 2021,
     "actorMatching": "first billed only",
-    "comparisonReleaseDays": "all weekdays"
+    "holidayExperiment": {
+      "matchedFilms": 0,
+      "baselineMae": null,
+      "holidayMae": null
+    },
+    "genreExperiment": {
+      "matchedFilms": 54,
+      "baselineMae": 44.3,
+      "genreMae": 42.25,
+      "note": "Retrospective only; genre metadata may have been collected after release."
+    }
   },
   "retrospectiveByReleaseDay": {
     "Wednesday": {
@@ -26,7 +36,17 @@
       "candidateMae": null,
       "historyStartYear": 2021,
       "actorMatching": "first billed only",
-      "comparisonReleaseDays": "all weekdays"
+      "holidayExperiment": {
+        "matchedFilms": 0,
+        "baselineMae": null,
+        "holidayMae": null
+      },
+      "genreExperiment": {
+        "matchedFilms": 6,
+        "baselineMae": 23.49,
+        "genreMae": 20.77,
+        "note": "Retrospective only; genre metadata may have been collected after release."
+      }
     },
     "Thursday": {
       "targetFilms": 63,
@@ -38,7 +58,17 @@
       "candidateMae": 67.59,
       "historyStartYear": 2021,
       "actorMatching": "first billed only",
-      "comparisonReleaseDays": "all weekdays"
+      "holidayExperiment": {
+        "matchedFilms": 0,
+        "baselineMae": null,
+        "holidayMae": null
+      },
+      "genreExperiment": {
+        "matchedFilms": 33,
+        "baselineMae": 40.22,
+        "genreMae": 39.68,
+        "note": "Retrospective only; genre metadata may have been collected after release."
+      }
     },
     "Friday": {
       "targetFilms": 143,
@@ -50,7 +80,17 @@
       "candidateMae": 36.9,
       "historyStartYear": 2021,
       "actorMatching": "first billed only",
-      "comparisonReleaseDays": "all weekdays"
+      "holidayExperiment": {
+        "matchedFilms": 0,
+        "baselineMae": null,
+        "holidayMae": null
+      },
+      "genreExperiment": {
+        "matchedFilms": 54,
+        "baselineMae": 44.3,
+        "genreMae": 42.25,
+        "note": "Retrospective only; genre metadata may have been collected after release."
+      }
     }
   },
   "prospective": {
