@@ -147,7 +147,7 @@ def build_history(today):
     discovered = load("discovered.json", {}).get("films", [])
     historical = load("historical.json", {}).get("films", [])
     reception = load("reception.json", {}).get("films", [])
-        metadata = {
+    metadata = {
         film_id(row): row
         for row in reception
     }
