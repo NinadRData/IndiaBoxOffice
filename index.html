@@ -24456,7 +24456,16 @@ function predictorEligibleFilm(film, targetDate) {
       return bDate.localeCompare(aDate);
     });
 
-  var leadCounts = Object.create(null);
+   var leadCounts = Object.create(null);
+
+  // Keep at most four recent first-billed films per lead.
+  actorPeers = actorPeers.filter(function (peer) {
+    var count = leadCounts[peer.matchedLead] || 0;
+
+    leadCounts[peer.matchedLead] = count + 1;
+
+    return count < 4;
+  });
 
    // Experimental: balance total comparison weight between
   // represented co-leads when each has at least two films.
