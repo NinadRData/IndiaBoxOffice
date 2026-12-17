@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T05:27:58.512Z",
+  "generatedAt": "2026-12-17T05:37:27.948Z",
   "method": "site-js-historical-approximation-v1",
   "metric": "first Friday–Sunday India net, ₹ crore",
   "attemptedFilms": 170,
@@ -254,10 +254,16 @@
   "fallbackExperiment": {
     "description": "Same-language films supplement one or two direct actor/director matches; test only.",
     "additionalFilms": 62,
+    "matchedReferenceFilms": 62,
+    "referenceMethod": "Median of up to eight most recent same-language openings, minimum three.",
+    "referenceMaeCr": 34.47,
+    "fallbackMaeOnSameFilmsCr": 33.35,
     "meanAbsoluteErrorCr": 33.35,
     "medianAbsolutePercentageError": 54.1,
     "cases": [
       {
+        "referenceEstimate": 73.25,
+        "referenceAbsoluteError": 3.969999999999999,
         "title": "Bheemla Nayak",
         "release": "2022-02-25",
         "language": "telugu",
@@ -272,6 +278,8 @@
         ]
       },
       {
+        "referenceEstimate": 47.6,
+        "referenceAbsoluteError": 5.550000000000004,
         "title": "Beast",
         "release": "2022-04-13",
         "language": "tamil",
@@ -286,6 +294,8 @@
         ]
       },
       {
+        "referenceEstimate": 43.3,
+        "referenceAbsoluteError": 51.35000000000001,
         "title": "Vikram",
         "release": "2022-06-03",
         "language": "tamil",
@@ -300,6 +310,8 @@
         ]
       },
       {
+        "referenceEstimate": 45.45,
+        "referenceAbsoluteError": 14.25,
         "title": "Thunivu",
         "release": "2023-01-11",
         "language": "tamil",
@@ -314,6 +326,8 @@
         ]
       },
       {
+        "referenceEstimate": 45.45,
+        "referenceAbsoluteError": 3.549999999999997,
         "title": "Varisu",
         "release": "2023-01-11",
         "language": "tamil",
@@ -328,6 +342,8 @@
         ]
       },
       {
+        "referenceEstimate": 65.08,
+        "referenceAbsoluteError": 34.28,
         "title": "Veera Simha Reddy",
         "release": "2023-01-12",
         "language": "telugu",
@@ -342,6 +358,8 @@
         ]
       },
       {
+        "referenceEstimate": 65.08,
+        "referenceAbsoluteError": 5.1200000000000045,
         "title": "Waltair Veerayya",
         "release": "2023-01-13",
         "language": "telugu",
@@ -356,6 +374,8 @@
         ]
       },
       {
+        "referenceEstimate": 43.85,
+        "referenceAbsoluteError": 30.950000000000003,
         "title": "Ravanasura",
         "release": "2023-04-07",
         "language": "telugu",
@@ -370,6 +390,8 @@
         ]
       },
       {
+        "referenceEstimate": 6.3,
+        "referenceAbsoluteError": 2.6499999999999995,
         "title": "2018",
         "release": "2023-05-05",
         "language": "malayalam",
@@ -384,6 +406,8 @@
         ]
       },
       {
+        "referenceEstimate": 32.28,
+        "referenceAbsoluteError": 4.630000000000003,
         "title": "Maaveeran",
         "release": "2023-07-14",
         "language": "tamil",
@@ -398,6 +422,8 @@
         ]
       },
       {
+        "referenceEstimate": 20.3,
+        "referenceAbsoluteError": 43.7,
         "title": "Bro",
         "release": "2023-07-28",
         "language": "telugu",
@@ -412,6 +438,8 @@
         ]
       },
       {
+        "referenceEstimate": 32.28,
+        "referenceAbsoluteError": 69.97,
         "title": "Jailer",
         "release": "2023-08-10",
         "language": "tamil",
@@ -426,6 +454,8 @@
         ]
       },
       {
+        "referenceEstimate": 29.13,
+        "referenceAbsoluteError": 21.08,
         "title": "Sapta Sagaradaache Ello (Side A)",
         "release": "2023-09-01",
         "language": "kannada",
@@ -440,6 +470,8 @@
         ]
       },
       {
+        "referenceEstimate": 85.2,
+        "referenceAbsoluteError": 125.96,
         "title": "Jawan",
         "release": "2023-09-07",
         "language": "hindi",
@@ -454,6 +486,8 @@
         ]
       },
       {
+        "referenceEstimate": 8.75,
+        "referenceAbsoluteError": 1.6999999999999993,
         "title": "Kannur Squad",
         "release": "2023-09-28",
         "language": "malayalam",
@@ -468,6 +502,8 @@
         ]
       },
       {
+        "referenceEstimate": 20.3,
+        "referenceAbsoluteError": 3.099999999999998,
         "title": "Bhagavanth Kesari",
         "release": "2023-10-19",
         "language": "telugu",
@@ -482,6 +518,8 @@
         ]
       },
       {
+        "referenceEstimate": 16.83,
+        "referenceAbsoluteError": 10.929999999999998,
         "title": "Sapta Sagaradaache Ello (Side B)",
         "release": "2023-11-17",
         "language": "kannada",
@@ -496,6 +534,8 @@
         ]
       },
       {
+        "referenceEstimate": 40.87,
+        "referenceAbsoluteError": 160.65999999999997,
         "title": "Animal",
         "release": "2023-12-01",
         "language": "hindi",
@@ -510,6 +550,8 @@
         ]
       },
       {
+        "referenceEstimate": 40.87,
+        "referenceAbsoluteError": 15.319999999999997,
         "title": "Sam Bahadur",
         "release": "2023-12-01",
         "language": "hindi",
@@ -524,6 +566,8 @@
         ]
       },
       {
+        "referenceEstimate": 90.39,
+        "referenceAbsoluteError": 13.959999999999994,
         "title": "Dunki",
         "release": "2023-12-21",
         "language": "hindi",
@@ -538,6 +582,8 @@
         ]
       },
       {
+        "referenceEstimate": 24.58,
+        "referenceAbsoluteError": 44.56999999999999,
         "title": "Guntur Kaaram",
         "release": "2024-01-12",
         "language": "telugu",
@@ -552,6 +598,8 @@
         ]
       },
       {
+        "referenceEstimate": 16.93,
+        "referenceAbsoluteError": 7.02,
         "title": "Captain Miller",
         "release": "2024-01-12",
         "language": "tamil",
@@ -566,6 +614,8 @@
         ]
       },
       {
+        "referenceEstimate": 105.66,
+        "referenceAbsoluteError": 9.659999999999997,
         "title": "Fighter",
         "release": "2024-01-25",
         "language": "hindi",
@@ -580,6 +630,8 @@
         ]
       },
       {
+        "referenceEstimate": 24.9,
+        "referenceAbsoluteError": 8.850000000000001,
         "title": "Eagle",
         "release": "2024-02-09",
         "language": "telugu",
@@ -594,6 +646,8 @@
         ]
       },
       {
+        "referenceEstimate": 25.8,
+        "referenceAbsoluteError": 23.01,
         "title": "Lover",
         "release": "2024-02-09",
         "language": "tamil",
@@ -608,6 +662,8 @@
         ]
       },
       {
+        "referenceEstimate": 5.33,
+        "referenceAbsoluteError": 6.869999999999999,
         "title": "Manjummel Boys",
         "release": "2024-02-22",
         "language": "malayalam",
@@ -622,6 +678,8 @@
         ]
       },
       {
+        "referenceEstimate": 9.3,
+        "referenceAbsoluteError": 3.049999999999999,
         "title": "Aavesham",
         "release": "2024-04-11",
         "language": "malayalam",
@@ -636,6 +694,8 @@
         ]
       },
       {
+        "referenceEstimate": 10.05,
+        "referenceAbsoluteError": 5.050000000000001,
         "title": "Guruvayoorambala Nadayil",
         "release": "2024-05-16",
         "language": "malayalam",
@@ -650,6 +710,8 @@
         ]
       },
       {
+        "referenceEstimate": 10.05,
+        "referenceAbsoluteError": 2.049999999999999,
         "title": "Turbo",
         "release": "2024-05-23",
         "language": "malayalam",
@@ -664,6 +726,8 @@
         ]
       },
       {
+        "referenceEstimate": 25,
+        "referenceAbsoluteError": 3.5,
         "title": "Chandu Champion",
         "release": "2024-06-14",
         "language": "hindi",
@@ -678,6 +742,8 @@
         ]
       },
       {
+        "referenceEstimate": 23.1,
+        "referenceAbsoluteError": 19.549999999999997,
         "title": "Raayan",
         "release": "2024-07-26",
         "language": "tamil",
@@ -692,6 +758,8 @@
         ]
       },
       {
+        "referenceEstimate": 28.65,
+        "referenceAbsoluteError": 131.95,
         "title": "Devara - Part 1",
         "release": "2024-09-27",
         "language": "telugu",
@@ -706,6 +774,8 @@
         ]
       },
       {
+        "referenceEstimate": 23.1,
+        "referenceAbsoluteError": 49.949999999999996,
         "title": "Vettaiyan",
         "release": "2024-10-10",
         "language": "tamil",
@@ -720,6 +790,8 @@
         ]
       },
       {
+        "referenceEstimate": 32.45,
+        "referenceAbsoluteError": 29.25,
         "title": "Amaran",
         "release": "2024-10-31",
         "language": "tamil",
@@ -734,6 +806,8 @@
         ]
       },
       {
+        "referenceEstimate": 15.48,
+        "referenceAbsoluteError": 90.52,
         "title": "Bhool Bhulaiyaa 3",
         "release": "2024-11-01",
         "language": "hindi",
@@ -748,6 +822,8 @@
         ]
       },
       {
+        "referenceEstimate": 15.48,
+        "referenceAbsoluteError": 106.27,
         "title": "Singham Again",
         "release": "2024-11-01",
         "language": "hindi",
@@ -762,6 +838,8 @@
         ]
       },
       {
+        "referenceEstimate": 50.9,
+        "referenceAbsoluteError": 21.299999999999997,
         "title": "Kanguva",
         "release": "2024-11-14",
         "language": "tamil",
@@ -776,6 +854,8 @@
         ]
       },
       {
+        "referenceEstimate": 9.68,
+        "referenceAbsoluteError": 1.2799999999999994,
         "title": "Bhairathi Ranagal",
         "release": "2024-11-15",
         "language": "kannada",
@@ -790,6 +870,8 @@
         ]
       },
       {
+        "referenceEstimate": 8.95,
+        "referenceAbsoluteError": 6.15,
         "title": "Max",
         "release": "2024-12-25",
         "language": "kannada",
@@ -804,6 +886,8 @@
         ]
       },
       {
+        "referenceEstimate": 41.88,
+        "referenceAbsoluteError": 74.62,
         "title": "Chhaava",
         "release": "2025-02-14",
         "language": "hindi",
@@ -818,6 +902,8 @@
         ]
       },
       {
+        "referenceEstimate": 12.23,
+        "referenceAbsoluteError": 25.77,
         "title": "L2: Empuraan",
         "release": "2025-03-27",
         "language": "malayalam",
@@ -832,6 +918,8 @@
         ]
       },
       {
+        "referenceEstimate": 84.13,
+        "referenceAbsoluteError": 53.379999999999995,
         "title": "Jaat",
         "release": "2025-04-10",
         "language": "hindi",
@@ -846,6 +934,8 @@
         ]
       },
       {
+        "referenceEstimate": 11.83,
+        "referenceAbsoluteError": 12.520000000000001,
         "title": "Thudarum",
         "release": "2025-04-25",
         "language": "malayalam",
@@ -860,6 +950,8 @@
         ]
       },
       {
+        "referenceEstimate": 84.13,
+        "referenceAbsoluteError": 3.3700000000000045,
         "title": "Housefull 5",
         "release": "2025-06-06",
         "language": "hindi",
@@ -874,6 +966,8 @@
         ]
       },
       {
+        "referenceEstimate": 24.9,
+        "referenceAbsoluteError": 19.700000000000003,
         "title": "Mirai",
         "release": "2025-09-12",
         "language": "telugu",
@@ -888,6 +982,8 @@
         ]
       },
       {
+        "referenceEstimate": 24.9,
+        "referenceAbsoluteError": 30.550000000000004,
         "title": "They Call Him OG",
         "release": "2025-09-25",
         "language": "telugu",
@@ -902,6 +998,8 @@
         ]
       },
       {
+        "referenceEstimate": 10.6,
+        "referenceAbsoluteError": 152.8,
         "title": "Kantara: A Legend Chapter-1",
         "release": "2025-10-02",
         "language": "kannada",
@@ -916,6 +1014,8 @@
         ]
       },
       {
+        "referenceEstimate": 70.7,
+        "referenceAbsoluteError": 32.3,
         "title": "Dhurandhar",
         "release": "2025-12-05",
         "language": "hindi",
@@ -930,6 +1030,8 @@
         ]
       },
       {
+        "referenceEstimate": 70.7,
+        "referenceAbsoluteError": 50.3,
         "title": "Border 2",
         "release": "2026-01-23",
         "language": "hindi",
@@ -944,6 +1046,8 @@
         ]
       },
       {
+        "referenceEstimate": 59.38,
+        "referenceAbsoluteError": 8.619999999999997,
         "title": "Karuppu",
         "release": "2026-05-15",
         "language": "tamil",
@@ -958,6 +1062,8 @@
         ]
       },
       {
+        "referenceEstimate": 18.88,
+        "referenceAbsoluteError": 1.9700000000000024,
         "title": "Bethlehem Kudumba Unit",
         "release": "2026-08-21",
         "language": "malayalam",
@@ -972,6 +1078,8 @@
         ]
       },
       {
+        "referenceEstimate": 13.23,
+        "referenceAbsoluteError": 62.11999999999999,
         "title": "Toxic",
         "release": "2026-08-26",
         "language": "kannada",
@@ -986,6 +1094,8 @@
         ]
       },
       {
+        "referenceEstimate": 85.38,
+        "referenceAbsoluteError": 8.370000000000005,
         "title": "Mirzapur The Movie",
         "release": "2026-09-04",
         "language": "hindi",
@@ -1000,6 +1110,8 @@
         ]
       },
       {
+        "referenceEstimate": 98.38,
+        "referenceAbsoluteError": 78.83,
         "title": "Udta Teer",
         "release": "2026-10-23",
         "language": "hindi",
@@ -1014,6 +1126,8 @@
         ]
       },
       {
+        "referenceEstimate": 46.6,
+        "referenceAbsoluteError": 15.200000000000003,
         "title": "Aadarsha Kutumbam House No: 47 (AK 47)",
         "release": "2026-10-30",
         "language": "telugu",
@@ -1028,6 +1142,8 @@
         ]
       },
       {
+        "referenceEstimate": 46.6,
+        "referenceAbsoluteError": 33.5,
         "title": "Aakasamlo Oka Tara",
         "release": "2026-11-20",
         "language": "telugu",
@@ -1042,6 +1158,8 @@
         ]
       },
       {
+        "referenceEstimate": 98.38,
+        "referenceAbsoluteError": 85.38,
         "title": "Gunmaaster G9",
         "release": "2026-11-27",
         "language": "hindi",
@@ -1056,6 +1174,8 @@
         ]
       },
       {
+        "referenceEstimate": 98.38,
+        "referenceAbsoluteError": 83.72999999999999,
         "title": "Yeh Prem Mol Liya",
         "release": "2026-11-27",
         "language": "hindi",
@@ -1070,6 +1190,8 @@
         ]
       },
       {
+        "referenceEstimate": 56.45,
+        "referenceAbsoluteError": 51.650000000000006,
         "title": "Makkal Kaavalan",
         "release": "2026-12-04",
         "language": "tamil",
@@ -1084,6 +1206,8 @@
         ]
       },
       {
+        "referenceEstimate": 56.45,
+        "referenceAbsoluteError": 50.150000000000006,
         "title": "Train",
         "release": "2026-12-04",
         "language": "tamil",
@@ -1098,6 +1222,8 @@
         ]
       },
       {
+        "referenceEstimate": 28.5,
+        "referenceAbsoluteError": 0.45000000000000284,
         "title": "Vrushakarma",
         "release": "2026-12-04",
         "language": "telugu",
@@ -1112,6 +1238,8 @@
         ]
       },
       {
+        "referenceEstimate": 19.35,
+        "referenceAbsoluteError": 9.500000000000002,
         "title": "Idupu Kayitham",
         "release": "2026-12-11",
         "language": "telugu",
