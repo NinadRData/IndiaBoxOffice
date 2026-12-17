@@ -521,7 +521,34 @@ for (const target of films) {
       fallback.ow.mid - target.actual
     );
 
+       // Reference: the median opening of up to eight recent
+    // same-language films available before the forecast cutoff.
+    const referenceFilms = prior
+      .filter(function (film) {
+        return film.language === target.language;
+      })
+      .sort(function (a, b) {
+        return b.release.localeCompare(a.release);
+      })
+      .slice(0, 8);
+
+    const referenceEstimate = referenceFilms.length >= 3
+      ? median(
+          referenceFilms.map(function (film) {
+            return film.actual;
+          })
+        )
+      : null;
+
     fallbackCases.push({
+      referenceEstimate: referenceEstimate,
+
+      referenceAbsoluteError:
+        referenceEstimate === null
+          ? null
+          : Math.abs(
+              referenceEstimate - target.actual
+            ),
       title: target.title,
       release: target.release,
       language: target.language,
@@ -601,6 +628,28 @@ function median(values) {
   return Math.round(value * 100) / 100;
 }
 
+// Compare both methods only where a reference estimate exists.
+const matchedFallback = fallbackCases.filter(
+  function (item) {
+    return Number.isFinite(item.referenceEstimate);
+  }
+);
+
+function meanError(items, field) {
+  if (!items.length) return null;
+
+  const total = items.reduce(
+    function (sum, item) {
+      return sum + item[field];
+    },
+    0
+  );
+
+  return Math.round(
+    total / items.length * 100
+  ) / 100;
+}
+
 const output = {
   generatedAt: new Date().toISOString(),
 
@@ -641,7 +690,23 @@ const output = {
       'Same-language films supplement one or two direct ' +
       'actor/director matches; test only.',
 
-    additionalFilms: fallbackCases.length,
+      additionalFilms: fallbackCases.length,
+
+    matchedReferenceFilms: matchedFallback.length,
+
+    referenceMethod:
+      'Median of up to eight most recent same-language ' +
+      'openings, minimum three.',
+
+    referenceMaeCr: meanError(
+      matchedFallback,
+      'referenceAbsoluteError'
+    ),
+
+    fallbackMaeOnSameFilmsCr: meanError(
+      matchedFallback,
+      'absoluteError'
+    ),
 
     meanAbsoluteErrorCr: fallbackCases.length
       ? Math.round(
