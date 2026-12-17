@@ -22527,8 +22527,10 @@ function renderMiscRecords() {
     chart.append(item);
   });
 
-  host.replaceChildren(heading, chart, note);
-  function setRecSection(sec, btn) {
+    host.replaceChildren(heading, chart, note);
+}
+
+function setRecSection(sec, btn) {
   document.querySelectorAll('[id^="rec-sec-"]').forEach(function (el) {
     el.style.display = 'none';
   });
