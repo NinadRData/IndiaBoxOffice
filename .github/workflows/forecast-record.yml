@@ -44,6 +44,12 @@ jobs:
       - name: Test site opening predictor
         run: node backtest_site_opening.cjs
         continue-on-error: true
+      - name: Test research opening model
+        continue-on-error: true
+        run: |
+          python -m pip install "scikit-learn>=1.4,<2"
+          python train_opening_model.py
+
 
       - name: Build next-month preview
         run: python build_monthly_preview.py
@@ -52,6 +58,9 @@ jobs:
         run: |
           git add data/forecast_log.json data/forecast_actuals.json data/opening-outcome-sources.json forecast-record.html
           git add data/opening_history.json data/opening_snapshots.json data/opening_forecasts.json previews/next-month.html
+                    if [ -f data/opening_research.json ]; then
+            git add data/opening_research.json
+          fi
                     if [ -f data/site_opening_backtest.json ]; then
             git add data/site_opening_backtest.json
           fi
