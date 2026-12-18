@@ -157,6 +157,13 @@ def collect_filmographies(films, previous, today, key):
         ("actor", 124111): "Mammootty",
         ("actor", 1072750): "Fahadh Faasil",
         ("actor", 82732): "Mohanlal",
+        ("actor", 35793): "Abhishek Bachchan",
+        ("actor", 84957): "Riteish Deshmukh",
+        ("actor", 85889): "Arshad Warsi",
+        ("actor", 87328): "Akshaye Khanna",
+        ("actor", 85033): "Paresh Rawal",
+        ("actor", 97546): "Govinda",
+        ("actor", 35747): "Saif Ali Khan",
     }
     for name, imdb_id in (
         ("Kartik Aaryan", "nm4449711"),
@@ -256,10 +263,31 @@ def collect_filmographies(films, previous, today, key):
     due = [item for item in people.items()
            if saved.get(item[0], {}).get("checked", "") <= cutoff
            or (item[0][0] == "actor" and "gender" not in saved.get(item[0], {}))]
+        # Refresh the seven requested actors before the general queue.
+    # Once refreshed, they follow the normal 30-day schedule.
+    requested_actor_ids = {
+        35793,  # Abhishek Bachchan
+        84957,  # Riteish Deshmukh
+        85889,  # Arshad Warsi
+        87328,  # Akshaye Khanna
+        85033,  # Paresh Rawal
+        97546,  # Govinda
+        35747,  # Saif Ali Khan
+    }
+
     due.sort(key=lambda item: (
-               item[1] not in (
-            "Akshay Kumar", "Ajay Devgn", "Bobby Deol",
-            "Mohanlal", "Sandeep Reddy Vanga",  "Kartik Aaryan", "Rajkummar Rao",
+        not (
+            item[0][0] == "actor"
+            and item[0][1] in requested_actor_ids
+        ),
+        item[1] not in (
+            "Akshay Kumar",
+            "Ajay Devgn",
+            "Bobby Deol",
+            "Mohanlal",
+            "Sandeep Reddy Vanga",
+            "Kartik Aaryan",
+            "Rajkummar Rao",
         ),
         saved.get(item[0], {}).get("checked", ""),
         item[1],
