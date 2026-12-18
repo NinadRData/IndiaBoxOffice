@@ -68,6 +68,144 @@ SEEDS = [
     },
 ]
 
+# Additional post-2020 films from the site's ₹100 Cr worldwide list.
+#
+# These URLs identify the Sacnilk movie pages. The existing backfill
+# checks whether complete Friday–Sunday India-net daily data exists
+# before saving a film for the historical predictor.
+#
+# A year inside a Sacnilk URL can differ from the actual release year.
+
+SEEDS.extend([
+    {
+        "title": "Kesari Chapter 2",
+        "year": 2025,
+        "language": "Hindi",
+        "url": HOST + "/movie/Kesari_Chapter_2_2025",
+        "cast": ["Akshay Kumar", "R. Madhavan"],
+        "director": "Karan Singh Tyagi",
+    },
+    {
+        "title": "Sam Bahadur",
+        "year": 2023,
+        "language": "Hindi",
+        "url": HOST + "/movie/Sam_Bahadur_2022",
+        "cast": ["Vicky Kaushal", "Sanya Malhotra"],
+        "director": "Meghna Gulzar",
+    },
+    {
+        "title": "Fukrey 3",
+        "year": 2023,
+        "language": "Hindi",
+        "url": HOST + "/movie/Fukrey_3_2021",
+        "cast": ["Pulkit Samrat", "Varun Sharma"],
+        "director": "Mrighdeep Singh Lamba",
+    },
+    {
+        "title": "Bholaa",
+        "year": 2023,
+        "language": "Hindi",
+        "url": HOST + "/movie/Bholaa_2023",
+        "cast": ["Ajay Devgn", "Tabu"],
+        "director": "Ajay Devgn",
+    },
+    {
+        "title": "HIT: The Third Case",
+        "year": 2025,
+        "language": "Telugu",
+        "url": HOST + "/movie/HIT_The_Third_Case_2025",
+        "cast": ["Nani", "Srinidhi Shetty"],
+        "director": "Sailesh Kolanu",
+    },
+    {
+        "title": "Dasara",
+        "year": 2023,
+        "language": "Telugu",
+        "url": HOST + "/movie/Dasara_2022",
+        "cast": ["Nani", "Keerthy Suresh"],
+        "director": "Srikanth Odela",
+    },
+    {
+        "title": "Karthikeya 2",
+        "year": 2022,
+        "language": "Telugu",
+        "url": HOST + "/movie/Karthikeya_2_2021",
+        "cast": ["Nikhil Siddhartha", "Anupama Parameswaran"],
+        "director": "Chandoo Mondeti",
+    },
+    {
+        "title": "Zara Hatke Zara Bachke",
+        "year": 2023,
+        "language": "Hindi",
+        "url": HOST + "/movie/Zara_Hatke_Zara_Bachke_2023",
+        "cast": ["Vicky Kaushal", "Sara Ali Khan"],
+        "director": "Laxman Utekar",
+    },
+    {
+        "title": "Bad Newz",
+        "year": 2024,
+        "language": "Hindi",
+        "url": HOST + "/movie/Bad_Newz_2024",
+        "cast": ["Vicky Kaushal", "Triptii Dimri"],
+        "director": "Anand Tiwari",
+    },
+    {
+        "title": "Lucky Baskhar",
+        "year": 2024,
+        "language": "Telugu",
+        "url": HOST + "/movie/Lucky_Baskhar_2024",
+        "cast": ["Dulquer Salmaan", "Meenakshi Chaudhary"],
+        "director": "Venky Atluri",
+    },
+    {
+        "title": "De De Pyaar De 2",
+        "year": 2025,
+        "language": "Hindi",
+        "url": HOST + "/movie/De_De_Pyaar_De_2_2025",
+        "cast": ["Ajay Devgn", "Rakul Preet Singh"],
+        "director": "Anshul Sharma",
+    },
+    {
+        "title": "Ek Deewane Ki Deewaniyat",
+        "year": 2025,
+        "language": "Hindi",
+        "url": HOST + "/movie/Ek_Deewane_Ki_Deewaniyat_2025",
+        "cast": ["Harshvardhan Rane", "Sonam Bajwa"],
+        "director": "Milap Zaveri",
+    },
+    {
+        "title": "Aayante Randam Moshanam (ARM)",
+        "year": 2024,
+        "language": "Malayalam",
+        "url": HOST + "/movie/ARM_2024",
+        "cast": ["Tovino Thomas", "Krithi Shetty"],
+        "director": "Jithin Laal",
+    },
+    {
+        "title": "Article 370",
+        "year": 2024,
+        "language": "Hindi",
+        "url": HOST + "/movie/Article_370_2024",
+        "cast": ["Yami Gautam", "Priyamani"],
+        "director": "Aditya Suhas Jambhale",
+    },
+    {
+        "title": "Mark Antony",
+        "year": 2023,
+        "language": "Tamil",
+        "url": HOST + "/movie/Mark_Antony_2022",
+        "cast": ["Vishal Krishna", "S. J. Suryah"],
+        "director": "Adhik Ravichandran",
+    },
+    {
+        "title": "Marco",
+        "year": 2024,
+        "language": "Malayalam",
+        "url": HOST + "/movie/Marco_2024",
+        "cast": ["Unni Mukundan", "Siddique"],
+        "director": "Haneef Adeni",
+    },
+])
 
 def load(name, default):
     path = DATA / name
