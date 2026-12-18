@@ -555,6 +555,11 @@
           hi: 'Hindi', te: 'Telugu', ta: 'Tamil', ml: 'Malayalam', kn: 'Kannada',
           bn: 'Bengali', mr: 'Marathi', pa: 'Punjabi', en: 'English'
         };
+          FILMS.forEach(function (film) {
+          if (!film?.n || !film.y) return;
+          var id = FilmCatalog.identity(film.n, film.y);
+          byId.set(id, byId.has(id) ? null : film);
+        });
                   // Link a TMDB movie ID only when it identifies one existing film.
         // Ambiguous matches are skipped instead of merged.
         var byTmdbId = new Map();
@@ -607,11 +612,7 @@
           rememberTmdb(entry.tmdbId, match);
         });
 
-        FILMS.forEach(function (film) {
-          if (!film?.n || !film.y) return;
-          var id = FilmCatalog.identity(film.n, film.y);
-          byId.set(id, byId.has(id) ? null : film);
-        });
+        
 
              var today = new Intl.DateTimeFormat('sv-SE', {
           timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
@@ -631,6 +632,36 @@
 
             if (profile.role === 'actor' && isCameo(credit.character)) {
               saveCameo(credit.title, credit.year, profile.name);
+              return;
+            }
+                          if (profile.role === 'actor' && isCameo(credit.character)) {
+              // If TMDB uses a title variant, record the cameo
+              // against the matched film in the site database.
+              var cameoId = Number.isInteger(credit.tmdbId)
+                ? credit.tmdbId
+                : null;
+
+              var cameoFilm = cameoId
+                ? byTmdbId.get(cameoId)
+                : null;
+
+              if (
+                cameoFilm &&
+                Number(cameoFilm.y) === credit.year
+              ) {
+                saveCameo(
+                  cameoFilm.n,
+                  cameoFilm.y,
+                  profile.name
+                );
+              } else {
+                saveCameo(
+                  credit.title,
+                  credit.year,
+                  profile.name
+                );
+              }
+
               return;
             }
 
