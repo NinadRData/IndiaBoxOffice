@@ -555,6 +555,57 @@
           hi: 'Hindi', te: 'Telugu', ta: 'Tamil', ml: 'Malayalam', kn: 'Kannada',
           bn: 'Bengali', mr: 'Marathi', pa: 'Punjabi', en: 'English'
         };
+                  // Link a TMDB movie ID only when it identifies one existing film.
+        // Ambiguous matches are skipped instead of merged.
+        var byTmdbId = new Map();
+
+        function rememberTmdb(id, film) {
+          if (!Number.isInteger(id) || id <= 0 || !film) return;
+
+          if (!byTmdbId.has(id)) {
+            byTmdbId.set(id, film);
+          } else if (byTmdbId.get(id) !== film) {
+            byTmdbId.set(id, null);
+          }
+        }
+
+        FILMS.forEach(function (film) {
+          rememberTmdb(film && film.tmdbId, film);
+        });
+
+        (
+          Array.isArray(reception.films)
+            ? reception.films
+            : []
+        ).forEach(function (entry) {
+          if (
+            !entry ||
+            !entry.title ||
+            !entry.year ||
+            !entry.tmdbId
+          ) {
+            return;
+          }
+
+          var titleId = FilmCatalog.identity(
+            entry.title,
+            entry.year
+          );
+
+          var match = byId.get(titleId);
+
+          if (!match || Number(match.y) !== Number(entry.year)) {
+            return;
+          }
+
+          var source = match.sourceUrl || match.sacnilkUrl;
+
+          if (source && entry.url && source !== entry.url) {
+            return;
+          }
+
+          rememberTmdb(entry.tmdbId, match);
+        });
 
         FILMS.forEach(function (film) {
           if (!film?.n || !film.y) return;
@@ -595,16 +646,78 @@
               return;
             }
 
-            var id = FilmCatalog.identity(credit.title, credit.year);
+                        var id = FilmCatalog.identity(
+              credit.title,
+              credit.year
+            );
+
+            // Do not guess when a title-and-year match is ambiguous.
             if (byId.has(id) && !byId.get(id)) return;
 
-            var film = byId.get(id);
+            var byTitle = byId.get(id);
+
+            var hasTmdb =
+              Number.isInteger(credit.tmdbId) &&
+              credit.tmdbId > 0;
+
+            // Do not merge an ID that maps to multiple films.
+            if (
+              hasTmdb &&
+              byTmdbId.has(credit.tmdbId) &&
+              !byTmdbId.get(credit.tmdbId)
+            ) {
+              return;
+            }
+
+            var byStableId = hasTmdb
+              ? byTmdbId.get(credit.tmdbId)
+              : null;
+
+            // Keep conflicting movie IDs separate.
+            if (
+              hasTmdb &&
+              byTitle &&
+              Number.isInteger(byTitle.tmdbId) &&
+              byTitle.tmdbId !== credit.tmdbId
+            ) {
+              return;
+            }
+
+            // A differing release year needs review rather than
+            // an automatic merge.
+            if (
+              byStableId &&
+              Number(byStableId.y) !== credit.year
+            ) {
+              return;
+            }
+
+            if (
+              byStableId &&
+              byTitle &&
+              byStableId !== byTitle
+            ) {
+              return;
+            }
+
+            var film = byStableId || byTitle;
+
             if (!film) {
               film = {
-                n: credit.title, y: credit.year, l: languages[credit.language] || '',
-                actors: [], billedActors: []
+                n: credit.title,
+                y: credit.year,
+                l: languages[credit.language] || '',
+                actors: [],
+                billedActors: []
               };
+
               byId.set(id, film);
+
+              if (hasTmdb) {
+                film.tmdbId = credit.tmdbId;
+                rememberTmdb(credit.tmdbId, film);
+              }
+
               FILMS.push(film);
             }
                           if (!film.release && /^\d{4}-\d{2}-\d{2}$/.test(credit.release || '')) {
