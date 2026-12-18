@@ -31412,8 +31412,36 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
       '</table>' +
     '</div>';
 
-  container.prepend(section);
+  // Add Crore Clubs as the first Records tab.
+  var firstTab = container.querySelector(
+    'button[onclick*="setRecSection"]'
+  );
 
+  if (!firstTab || typeof setRecSection !== 'function') return;
+
+  var tabs = firstTab.parentElement;
+
+  var clubTab = document.createElement('button');
+  clubTab.type = 'button';
+  clubTab.className = 'rec-tab';
+  clubTab.textContent = 'Crore Clubs';
+
+  clubTab.setAttribute(
+    'onclick',
+    "setRecSection('clubs',this)"
+  );
+
+  tabs.insertBefore(clubTab, firstTab);
+
+  // Put the club section in its own Records panel.
+  var clubPanel = document.createElement('div');
+  clubPanel.id = 'rec-sec-clubs';
+
+  tabs.after(clubPanel);
+  clubPanel.appendChild(section);
+
+  // Select Crore Clubs when the page first loads.
+  setRecSection('clubs', clubTab);
   var level = section.querySelector('#club-level');
   var yearSelect = section.querySelector('#club-year');
   var filmsBody = section.querySelector('#club-films');
