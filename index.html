@@ -31168,5 +31168,510 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
   };
 })();
 </script>
+  <style>
+  /* Crore clubs on Top Grossers */
+  .crore-club {
+    margin: 0 0 2rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(249, 115, 22, .25);
+    border-radius: 10px;
+    background: linear-gradient(
+      135deg,
+      rgba(249, 115, 22, .08),
+      rgba(255, 255, 255, .025)
+    );
+  }
+
+  .crore-club .club-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .crore-club h2 {
+    margin: 0;
+    color: var(--orange);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+  }
+
+  .crore-club h3 {
+    margin: 1.75rem 0 .35rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem;
+    color: var(--text);
+  }
+
+  .crore-club .club-heading p,
+  .crore-club .club-note {
+    margin: .35rem 0;
+    color: var(--text-dim);
+    font-size: .76rem;
+    line-height: 1.5;
+  }
+
+  .crore-club .club-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+  }
+
+  .crore-club label {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    color: var(--text-dim);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+
+  .crore-club select {
+    min-width: 140px;
+    padding: .55rem .7rem;
+    border: 1px solid rgba(249, 115, 22, .35);
+    border-radius: 5px;
+    background: var(--bg3);
+    color: var(--text);
+    font: inherit;
+    font-size: .78rem;
+    letter-spacing: normal;
+    text-transform: none;
+    cursor: pointer;
+  }
+
+  .crore-club .club-count {
+    margin: 1rem 0 .5rem;
+    color: var(--orange);
+    font-weight: 700;
+    font-size: .82rem;
+  }
+
+  .crore-club .club-scroll {
+    overflow-x: auto;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 6px;
+  }
+
+  .crore-club .club-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: .8rem;
+  }
+
+  .crore-club .club-table th,
+  .crore-club .club-table td {
+    padding: .65rem .7rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+  }
+
+  .crore-club .club-table th {
+    color: var(--text-dim);
+    background: rgba(255, 255, 255, .035);
+    font-size: .65rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .crore-club .club-table td {
+    color: var(--text);
+  }
+
+  .crore-club .club-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .crore-club .club-table th:last-child,
+  .crore-club .club-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .crore-club .club-table a {
+    color: var(--text);
+    text-decoration-color: rgba(249, 115, 22, .65);
+    text-underline-offset: .18em;
+  }
+
+  .crore-club .club-table a:hover {
+    color: var(--orange);
+  }
+
+  body.light .crore-club {
+    background: #fff8ee;
+    border-color: #dfc2a7;
+  }
+
+  body.light .crore-club .club-scroll {
+    border-color: #ddd0c3;
+  }
+
+  body.light .crore-club .club-table th,
+  body.light .crore-club .club-table td {
+    border-bottom-color: #e8ddd3;
+  }
+
+  body.light .crore-club .club-table th {
+    background: #f5e8da;
+  }
+
+  @media (max-width: 600px) {
+    .crore-club {
+      padding: .9rem;
+    }
+
+    .crore-club .club-table {
+      min-width: 540px;
+    }
+
+    .crore-club .club-filters {
+      width: 100%;
+    }
+
+    .crore-club label {
+      flex: 1;
+    }
+
+    .crore-club select {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  var page = document.getElementById('page-topgrossers');
+  var hero = page && page.querySelector('.page-hero');
+  var container = hero && hero.nextElementSibling;
+
+  if (!container || document.getElementById('crore-club')) return;
+
+  var section = document.createElement('section');
+  section.id = 'crore-club';
+  section.className = 'crore-club';
+
+  section.innerHTML =
+    '<div class="club-heading">' +
+      '<div>' +
+        '<h2>Crore clubs</h2>' +
+        '<p>Indian films · lifetime India net · ₹ crore</p>' +
+      '</div>' +
+      '<div class="club-filters">' +
+        '<label>Club <select id="club-level"></select></label>' +
+        '<label>Release year <select id="club-year"></select></label>' +
+      '</div>' +
+    '</div>' +
+
+    '<p class="club-note">' +
+      'A film appears in every club whose threshold it reaches. ' +
+      'Counts use films in this site’s database; unknown figures are excluded.' +
+    '</p>' +
+
+    '<p id="club-count" class="club-count" aria-live="polite"></p>' +
+
+    '<div class="club-scroll">' +
+      '<table class="club-table">' +
+        '<thead>' +
+          '<tr>' +
+            '<th scope="col">#</th>' +
+            '<th scope="col">Film</th>' +
+            '<th scope="col">Year</th>' +
+            '<th scope="col">Language</th>' +
+            '<th scope="col">India net</th>' +
+          '</tr>' +
+        '</thead>' +
+        '<tbody id="club-films"></tbody>' +
+      '</table>' +
+    '</div>' +
+
+    '<h3>Breakdown by release year</h3>' +
+
+    '<p class="club-note">' +
+      'All years for the selected club, regardless of the year filter above.' +
+    '</p>' +
+
+    '<div class="club-scroll">' +
+      '<table class="club-table">' +
+        '<thead>' +
+          '<tr>' +
+            '<th scope="col">Year</th>' +
+            '<th scope="col">Films</th>' +
+            '<th scope="col">Highest India net</th>' +
+          '</tr>' +
+        '</thead>' +
+        '<tbody id="club-years"></tbody>' +
+      '</table>' +
+    '</div>';
+
+  container.prepend(section);
+
+  var level = section.querySelector('#club-level');
+  var yearSelect = section.querySelector('#club-year');
+  var filmsBody = section.querySelector('#club-films');
+  var yearsBody = section.querySelector('#club-years');
+  var count = section.querySelector('#club-count');
+
+  for (var amount = 100; amount <= 800; amount += 100) {
+    var option = document.createElement('option');
+
+    option.value = String(amount);
+    option.textContent = '₹' + amount + ' Cr club';
+
+    level.appendChild(option);
+  }
+
+  function cell(row, text) {
+    var td = document.createElement('td');
+    td.textContent = text;
+    row.appendChild(td);
+    return td;
+  }
+
+  function money(value) {
+    return '₹' + Number(value).toLocaleString('en-IN', {
+      maximumFractionDigits: 2
+    }) + ' Cr';
+  }
+
+  function filmYear(film) {
+    var year = Number(film.y);
+
+    if (
+      Number.isInteger(year) &&
+      year >= 1900 &&
+      year <= 2100
+    ) {
+      return String(year);
+    }
+
+    return 'unknown';
+  }
+
+  function render() {
+    var threshold = Number(level.value) || 100;
+    var previousYear = yearSelect.value || 'all';
+    var seen = new Set();
+
+    var rows = (
+      Array.isArray(window.FILMS)
+        ? window.FILMS
+        : []
+    ).filter(function (film) {
+      if (
+        !film ||
+        typeof film.n !== 'string' ||
+        !film.n.trim()
+      ) {
+        return false;
+      }
+
+      if (
+        film.india === null ||
+        film.india === undefined ||
+        film.india === ''
+      ) {
+        return false;
+      }
+
+      var net = Number(film.india);
+
+      if (!Number.isFinite(net) || net < threshold) {
+        return false;
+      }
+
+      if (
+        typeof allowInFilmListings === 'function' &&
+        !allowInFilmListings(film)
+      ) {
+        return false;
+      }
+
+      var key;
+
+      if (
+        typeof FilmCatalog !== 'undefined' &&
+        typeof FilmCatalog.identity === 'function'
+      ) {
+        key = FilmCatalog.identity(film.n, film.y);
+      } else {
+        key =
+          String(film.y || '') + ':' +
+          film.n.trim().toLowerCase();
+      }
+
+      if (seen.has(key)) return false;
+
+      seen.add(key);
+      return true;
+    });
+
+    rows.sort(function (a, b) {
+      return (
+        Number(b.india) - Number(a.india) ||
+        a.n.localeCompare(b.n)
+      );
+    });
+
+    var byYear = new Map();
+
+    rows.forEach(function (film) {
+      var year = filmYear(film);
+
+      if (!byYear.has(year)) {
+        byYear.set(year, {
+          count: 0,
+          highest: 0
+        });
+      }
+
+      var item = byYear.get(year);
+
+      item.count += 1;
+      item.highest = Math.max(
+        item.highest,
+        Number(film.india)
+      );
+    });
+
+    var years = Array.from(byYear.keys());
+
+    years.sort(function (a, b) {
+      if (a === 'unknown') return 1;
+      if (b === 'unknown') return -1;
+      return Number(b) - Number(a);
+    });
+
+    yearSelect.replaceChildren();
+
+    var all = document.createElement('option');
+    all.value = 'all';
+    all.textContent = 'All years';
+    yearSelect.appendChild(all);
+
+    years.forEach(function (year) {
+      var option = document.createElement('option');
+
+      option.value = year;
+      option.textContent =
+        year === 'unknown'
+          ? 'Year unknown'
+          : year;
+
+      yearSelect.appendChild(option);
+    });
+
+    yearSelect.value =
+      years.indexOf(previousYear) >= 0
+        ? previousYear
+        : 'all';
+
+    var selected = yearSelect.value;
+
+    var visible = rows.filter(function (film) {
+      return (
+        selected === 'all' ||
+        selected === filmYear(film)
+      );
+    });
+
+    var yearLabel = '';
+
+    if (selected !== 'all') {
+      yearLabel =
+        ' · ' +
+        (selected === 'unknown' ? 'year unknown' : selected);
+    }
+
+    count.textContent =
+      visible.length +
+      (visible.length === 1 ? ' film' : ' films') +
+      ' in the ₹' + threshold + ' Cr club' +
+      yearLabel;
+
+    filmsBody.replaceChildren();
+
+    if (!visible.length) {
+      var emptyRow = document.createElement('tr');
+      var emptyCell = cell(
+        emptyRow,
+        'No matching films in the database.'
+      );
+
+      emptyCell.colSpan = 5;
+      filmsBody.appendChild(emptyRow);
+    }
+
+    visible.forEach(function (film, index) {
+      var row = document.createElement('tr');
+
+      cell(row, String(index + 1));
+
+      var titleCell = cell(row, '');
+
+      if (
+        typeof filmTitleHref === 'function' &&
+        Number.isInteger(Number(film.y)) &&
+        Number(film.y) > 0
+      ) {
+        var link = document.createElement('a');
+
+        link.href = filmTitleHref(film.n, Number(film.y));
+        link.textContent = film.n;
+
+        titleCell.appendChild(link);
+      } else {
+        titleCell.textContent = film.n;
+      }
+
+      cell(row, film.y ? String(film.y) : '—');
+      cell(row, film.l || '—');
+      cell(row, money(film.india));
+
+      filmsBody.appendChild(row);
+    });
+
+    yearsBody.replaceChildren();
+
+    years.forEach(function (year) {
+      var row = document.createElement('tr');
+      var info = byYear.get(year);
+
+      cell(row, year === 'unknown' ? 'Unknown' : year);
+      cell(row, String(info.count));
+      cell(row, money(info.highest));
+
+      yearsBody.appendChild(row);
+    });
+
+    if (!years.length) {
+      var noYearsRow = document.createElement('tr');
+      var noYearsCell = cell(
+        noYearsRow,
+        'No matching years in the database.'
+      );
+
+      noYearsCell.colSpan = 3;
+      yearsBody.appendChild(noYearsRow);
+    }
+  }
+
+  level.addEventListener('change', render);
+  yearSelect.addEventListener('change', render);
+
+  document.addEventListener('film-catalog-ready', render);
+  document.addEventListener('opening-weekend-data-ready', render);
+
+  render();
+})();
+</script>
 </body>
 </html>
