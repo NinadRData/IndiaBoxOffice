@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-18T05:23:04.880Z",
+  "generatedAt": "2026-12-18T05:46:09.007Z",
   "method": "site-js-historical-approximation-v1",
   "metric": "first Friday–Sunday India net, ₹ crore",
-  "attemptedFilms": 172,
-  "predictedFilms": 16,
-  "meanAbsoluteErrorCr": 32.08,
-  "medianAbsolutePercentageError": 41.25,
+  "attemptedFilms": 181,
+  "predictedFilms": 19,
+  "meanAbsoluteErrorCr": 36.3,
+  "medianAbsolutePercentageError": 45.3,
   "caveats": [
     "Retrospective approximation: current TMDB credits and languages may not have been known at the forecast date.",
     "Only earlier Friday–Sunday daily totals are used. Historical India and worldwide lifetime totals are omitted to prevent future-result leakage, so sequel weighting and lifetime estimates differ from the live predictor.",
@@ -40,6 +40,34 @@
         "Varisu (2023)",
         "Beast (2022)",
         "Master (2021)"
+      ]
+    },
+    {
+      "title": "Singham Again",
+      "release": "2024-11-01",
+      "language": "hindi",
+      "actual": 121.75,
+      "estimate": 54,
+      "absoluteError": 67.75,
+      "percentageError": 55.6,
+      "comparisons": [
+        "Bholaa (2023)",
+        "Shaitaan (2024)",
+        "Sooryavanshi (2021)"
+      ]
+    },
+    {
+      "title": "Chhaava",
+      "release": "2025-02-14",
+      "language": "hindi",
+      "actual": 116.5,
+      "estimate": 26.6,
+      "absoluteError": 89.9,
+      "percentageError": 77.2,
+      "comparisons": [
+        "Bad Newz (2024)",
+        "Sam Bahadur (2023)",
+        "Zara Hatke Zara Bachke (2023)"
       ]
     },
     {
@@ -126,6 +154,21 @@
         "Thudarum (2025)",
         "L2: Empuraan (2025)",
         "Malaikottai Vaaliban (2024)"
+      ]
+    },
+    {
+      "title": "De De Pyaar De 2",
+      "release": "2025-11-14",
+      "language": "hindi",
+      "actual": 34.75,
+      "estimate": 53.5,
+      "absoluteError": 18.75,
+      "percentageError": 54,
+      "comparisons": [
+        "Raid 2 (2025)",
+        "Singham Again (2024)",
+        "Shaitaan (2024)",
+        "Bholaa (2023)"
       ]
     },
     {
@@ -251,12 +294,12 @@
   ],
   "fallbackExperiment": {
     "description": "Same-language films supplement one or two direct actor/director matches; test only.",
-    "additionalFilms": 62,
-    "matchedReferenceFilms": 62,
+    "additionalFilms": 66,
+    "matchedReferenceFilms": 66,
     "referenceMethod": "Median of up to eight most recent same-language openings, minimum three.",
-    "referenceMaeCr": 34.81,
-    "fallbackMaeOnSameFilmsCr": 33.35,
-    "meanAbsoluteErrorCr": 33.35,
+    "referenceMaeCr": 35.79,
+    "fallbackMaeOnSameFilmsCr": 33.99,
+    "meanAbsoluteErrorCr": 33.99,
     "medianAbsolutePercentageError": 54.1,
     "cases": [
       {
@@ -340,8 +383,8 @@
         ]
       },
       {
-        "referenceEstimate": 65.08,
-        "referenceAbsoluteError": 34.28,
+        "referenceEstimate": 67.06,
+        "referenceAbsoluteError": 36.260000000000005,
         "title": "Veera Simha Reddy",
         "release": "2023-01-12",
         "language": "telugu",
@@ -356,8 +399,8 @@
         ]
       },
       {
-        "referenceEstimate": 65.08,
-        "referenceAbsoluteError": 5.1200000000000045,
+        "referenceEstimate": 67.06,
+        "referenceAbsoluteError": 3.1400000000000006,
         "title": "Waltair Veerayya",
         "release": "2023-01-13",
         "language": "telugu",
@@ -369,6 +412,22 @@
           "Godfather (2022)",
           "Akhanda (2021)",
           "Dhamaka (2022)"
+        ]
+      },
+      {
+        "referenceEstimate": 81.81,
+        "referenceAbsoluteError": 37.64,
+        "title": "Tu Jhoothi Main Makkar",
+        "release": "2023-03-08",
+        "language": "hindi",
+        "actual": 44.17,
+        "estimate": 124.5,
+        "absoluteError": 80.33,
+        "percentageError": 181.9,
+        "comparisons": [
+          "Brahmastra Part One: Shiva (2022)",
+          "Pathaan (2023)",
+          "Gangubai Kathiawadi (2022)"
         ]
       },
       {
@@ -401,6 +460,22 @@
           "Thallumaala (2022)",
           "Rorschach (2022)",
           "Jaya Jaya Jaya Jaya Hey (2022)"
+        ]
+      },
+      {
+        "referenceEstimate": 34.46,
+        "referenceAbsoluteError": 186.64,
+        "title": "Adipurush",
+        "release": "2023-06-16",
+        "language": "hindi",
+        "actual": 221.1,
+        "estimate": 90,
+        "absoluteError": 131.1,
+        "percentageError": 59.3,
+        "comparisons": [
+          "Radhe Shyam (2022)",
+          "Brahmastra Part One: Shiva (2022)",
+          "Pathaan (2023)"
         ]
       },
       {
@@ -468,8 +543,8 @@
         ]
       },
       {
-        "referenceEstimate": 85.2,
-        "referenceAbsoluteError": 125.96,
+        "referenceEstimate": 40,
+        "referenceAbsoluteError": 171.16,
         "title": "Jawan",
         "release": "2023-09-07",
         "language": "hindi",
@@ -538,13 +613,13 @@
         "release": "2023-12-01",
         "language": "hindi",
         "actual": 201.53,
-        "estimate": 124.5,
-        "absoluteError": 77.03,
-        "percentageError": 38.2,
+        "estimate": 104.4,
+        "absoluteError": 97.13,
+        "percentageError": 48.2,
         "comparisons": [
+          "Tu Jhoothi Main Makkar (2023)",
           "Brahmastra Part One: Shiva (2022)",
-          "Gadar 2 (2023)",
-          "Pathaan (2023)"
+          "Gadar 2 (2023)"
         ]
       },
       {
@@ -560,7 +635,7 @@
         "comparisons": [
           "Zara Hatke Zara Bachke (2023)",
           "The Kashmir Files (2022)",
-          "Fukrey 3 (2023)"
+          "Bholaa (2023)"
         ]
       },
       {
@@ -740,6 +815,22 @@
         ]
       },
       {
+        "referenceEstimate": 15.48,
+        "referenceAbsoluteError": 14.220000000000002,
+        "title": "Bad Newz",
+        "release": "2024-07-19",
+        "language": "hindi",
+        "actual": 29.7,
+        "estimate": 23.2,
+        "absoluteError": 6.5,
+        "percentageError": 21.9,
+        "comparisons": [
+          "Zara Hatke Zara Bachke (2023)",
+          "Sam Bahadur (2023)",
+          "Article 370 (2024)"
+        ]
+      },
+      {
         "referenceEstimate": 23.1,
         "referenceAbsoluteError": 19.549999999999997,
         "title": "Raayan",
@@ -753,6 +844,22 @@
           "Captain Miller (2024)",
           "Thiruchitrambalam (2022)",
           "Maaveeran (2023)"
+        ]
+      },
+      {
+        "referenceEstimate": 12.15,
+        "referenceAbsoluteError": 0.5999999999999996,
+        "title": "Aayante Randam Moshanam (ARM)",
+        "release": "2024-09-12",
+        "language": "malayalam",
+        "actual": 11.55,
+        "estimate": 9.5,
+        "absoluteError": 2.05,
+        "percentageError": 17.7,
+        "comparisons": [
+          "2018 (2023)",
+          "Thallumaala (2022)",
+          "Bramayugam (2024)"
         ]
       },
       {
@@ -804,8 +911,8 @@
         ]
       },
       {
-        "referenceEstimate": 15.48,
-        "referenceAbsoluteError": 90.52,
+        "referenceEstimate": 20.38,
+        "referenceAbsoluteError": 85.62,
         "title": "Bhool Bhulaiyaa 3",
         "release": "2024-11-01",
         "language": "hindi",
@@ -817,22 +924,6 @@
           "Bhool Bhulaiyaa 2 (2022)",
           "Chandu Champion (2024)",
           "Gangubai Kathiawadi (2022)"
-        ]
-      },
-      {
-        "referenceEstimate": 15.48,
-        "referenceAbsoluteError": 106.27,
-        "title": "Singham Again",
-        "release": "2024-11-01",
-        "language": "hindi",
-        "actual": 121.75,
-        "estimate": 54,
-        "absoluteError": 67.75,
-        "percentageError": 55.6,
-        "comparisons": [
-          "Shaitaan (2024)",
-          "Sooryavanshi (2021)",
-          "Dunki (2023)"
         ]
       },
       {
@@ -884,22 +975,6 @@
         ]
       },
       {
-        "referenceEstimate": 41.88,
-        "referenceAbsoluteError": 74.62,
-        "title": "Chhaava",
-        "release": "2025-02-14",
-        "language": "hindi",
-        "actual": 116.5,
-        "estimate": 23,
-        "absoluteError": 93.5,
-        "percentageError": 80.3,
-        "comparisons": [
-          "Zara Hatke Zara Bachke (2023)",
-          "Sam Bahadur (2023)",
-          "Article 370 (2024)"
-        ]
-      },
-      {
         "referenceEstimate": 12.23,
         "referenceAbsoluteError": 25.77,
         "title": "L2: Empuraan",
@@ -932,6 +1007,22 @@
         ]
       },
       {
+        "referenceEstimate": 84.13,
+        "referenceAbsoluteError": 54.629999999999995,
+        "title": "Kesari Chapter 2",
+        "release": "2025-04-18",
+        "language": "hindi",
+        "actual": 29.5,
+        "estimate": 76.4,
+        "absoluteError": 46.9,
+        "percentageError": 159,
+        "comparisons": [
+          "Sooryavanshi (2021)",
+          "Dunki (2023)",
+          "Sky Force (2025)"
+        ]
+      },
+      {
         "referenceEstimate": 11.83,
         "referenceAbsoluteError": 12.520000000000001,
         "title": "Thudarum",
@@ -948,19 +1039,35 @@
         ]
       },
       {
+        "referenceEstimate": 19.05,
+        "referenceAbsoluteError": 12.099999999999998,
+        "title": "HIT: The Third Case",
+        "release": "2025-05-01",
+        "language": "telugu",
+        "actual": 31.15,
+        "estimate": 34.5,
+        "absoluteError": 3.35,
+        "percentageError": 10.8,
+        "comparisons": [
+          "Dasara (2023)",
+          "Tillu Square (2024)",
+          "Akhanda (2021)"
+        ]
+      },
+      {
         "referenceEstimate": 84.13,
         "referenceAbsoluteError": 3.3700000000000045,
         "title": "Housefull 5",
         "release": "2025-06-06",
         "language": "hindi",
         "actual": 87.5,
-        "estimate": 76.4,
-        "absoluteError": 11.1,
-        "percentageError": 12.7,
+        "estimate": 29.5,
+        "absoluteError": 58,
+        "percentageError": 66.3,
         "comparisons": [
+          "Kesari Chapter 2 (2025)",
           "Sooryavanshi (2021)",
-          "Dunki (2023)",
-          "Sky Force (2025)"
+          "Rocky Aur Rani Ki Prem Kahani (2023)"
         ]
       },
       {
@@ -1012,8 +1119,8 @@
         ]
       },
       {
-        "referenceEstimate": 70.7,
-        "referenceAbsoluteError": 32.3,
+        "referenceEstimate": 46.45,
+        "referenceAbsoluteError": 56.55,
         "title": "Dhurandhar",
         "release": "2025-12-05",
         "language": "hindi",
@@ -1024,7 +1131,7 @@
         "comparisons": [
           "83 (2021)",
           "Rocky Aur Rani Ki Prem Kahani (2023)",
-          "Gangubai Kathiawadi (2022)"
+          "Tu Jhoothi Main Makkar (2023)"
         ]
       },
       {
@@ -1092,8 +1199,8 @@
         ]
       },
       {
-        "referenceEstimate": 85.38,
-        "referenceAbsoluteError": 8.370000000000005,
+        "referenceEstimate": 70.7,
+        "referenceAbsoluteError": 23.049999999999997,
         "title": "Mirzapur The Movie",
         "release": "2026-09-04",
         "language": "hindi",
@@ -1103,8 +1210,8 @@
         "percentageError": 54,
         "comparisons": [
           "OMG 2 (2023)",
-          "Rocky Aur Rani Ki Prem Kahani (2023)",
-          "Gangubai Kathiawadi (2022)"
+          "Tu Jhoothi Main Makkar (2023)",
+          "Rocky Aur Rani Ki Prem Kahani (2023)"
         ]
       },
       {
@@ -1120,7 +1227,7 @@
         "comparisons": [
           "Dream Girl 2 (2023)",
           "Gangubai Kathiawadi (2022)",
-          "Rocky Aur Rani Ki Prem Kahani (2023)"
+          "Tu Jhoothi Main Makkar (2023)"
         ]
       },
       {
@@ -1184,7 +1291,7 @@
         "comparisons": [
           "Udta Teer (2026)",
           "Dream Girl 2 (2023)",
-          "Jaat (2025)"
+          "Bad Newz (2024)"
         ]
       },
       {

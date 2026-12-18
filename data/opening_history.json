@@ -131,6 +131,107 @@
       "worldwideGrossSource": "https://www.sacnilk.com/movie/HIT_The_Third_Case_2025",
       "worldwideChecked": true,
       "fetchedAt": "2026-12-18T05:22:59.318402+00:00"
+    },
+    {
+      "title": "Bad Newz",
+      "year": 2024,
+      "url": "https://www.sacnilk.com/movie/Bad_Newz_2024",
+      "release": "2024-07-19",
+      "language": "Hindi",
+      "days": [
+        {
+          "day": 1,
+          "date": "2024-07-19",
+          "indiaNet": 8.3
+        },
+        {
+          "day": 2,
+          "date": "2024-07-20",
+          "indiaNet": 10.25
+        },
+        {
+          "day": 3,
+          "date": "2024-07-21",
+          "indiaNet": 11.15
+        }
+      ],
+      "completedIndiaNet": 64.53,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": 113.77,
+      "worldwideGrossDay": 31,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Bad_Newz_2024",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-18T05:46:01.158154+00:00"
+    },
+    {
+      "title": "Bholaa",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Bholaa_2023",
+      "release": "2023-03-30",
+      "language": "Hindi",
+      "days": [
+        {
+          "day": 1,
+          "date": "2023-03-30",
+          "indiaNet": 11.2
+        },
+        {
+          "day": 2,
+          "date": "2023-03-31",
+          "indiaNet": 7.4
+        },
+        {
+          "day": 3,
+          "date": "2023-04-01",
+          "indiaNet": 12.2
+        },
+        {
+          "day": 4,
+          "date": "2023-04-02",
+          "indiaNet": 13.48
+        }
+      ],
+      "completedIndiaNet": 90.31,
+      "budget": 100.0,
+      "budgetSource": "https://www.sacnilk.com/movie/Bholaa_2023",
+      "worldwideGross": 123.0,
+      "worldwideGrossDay": 57,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Bholaa_2023",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-18T05:46:03.138796+00:00"
+    },
+    {
+      "title": "De De Pyaar De 2",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/De_De_Pyaar_De_2_2025",
+      "release": "2025-11-14",
+      "language": "Hindi",
+      "days": [
+        {
+          "day": 1,
+          "date": "2025-11-14",
+          "indiaNet": 8.75
+        },
+        {
+          "day": 2,
+          "date": "2025-11-15",
+          "indiaNet": 12.25
+        },
+        {
+          "day": 3,
+          "date": "2025-11-16",
+          "indiaNet": 13.75
+        }
+      ],
+      "completedIndiaNet": 74.23,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": 111.77,
+      "worldwideGrossDay": 45,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/De_De_Pyaar_De_2_2025",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-18T05:46:05.026354+00:00"
     }
   ]
 }
