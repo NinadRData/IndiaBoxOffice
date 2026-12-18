@@ -1,279 +1,286 @@
 {
-  "updatedAt": "2026-12-18T21:27:42+05:30",
+  "updatedAt": "2026-12-19T02:19:18+05:30",
   "films": [
     {
       "title": "King",
       "releaseDate": "2026-12-24",
-      "grossCr": 5.08,
+      "grossCr": 5.48,
       "source": "https://www.sacnilk.com/livetracker/King_2026_Advance-Booking-Live",
       "metric": "india_total_advance_gross_without_blocks"
     },
     {
-      "title": "Dune: Part Three",
-      "releaseDate": "2026-12-18",
-      "grossCr": 4.63,
-      "source": "https://www.sacnilk.com/livetracker/Dune_Part_Three_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
-    },
-    {
-      "title": "Love Bite",
-      "releaseDate": "2026-12-18",
-      "grossCr": 0.3814,
-      "source": "https://www.sacnilk.com/livetracker/Love_Bite_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
-    },
-    {
-      "title": "The Maze",
-      "releaseDate": "2026-12-18",
-      "grossCr": 0.0053523,
-      "source": "https://www.sacnilk.com/livetracker/The_Maze_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
-    },
-    {
-      "title": "Ravenn",
-      "releaseDate": "2026-12-18",
-      "grossCr": 0.0042156,
-      "source": "https://www.sacnilk.com/livetracker/Ravenn_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
-    },
-    {
-      "title": "Pyaar",
-      "releaseDate": "2026-12-18",
-      "grossCr": 0.00314,
-      "source": "https://www.sacnilk.com/livetracker/Pyaar_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
-    },
-    {
-      "title": "Tholi Prema Katha",
-      "releaseDate": "2026-12-18",
-      "grossCr": 0.0022655,
-      "source": "https://www.sacnilk.com/livetracker/Tholi_Prema_Katha_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
-    },
-    {
-      "title": "Columbus",
-      "releaseDate": "2026-12-18",
-      "grossCr": 0.002181,
-      "source": "https://www.sacnilk.com/livetracker/Columbus_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
-    },
-    {
-      "title": "Yadhbhavam Thadhbhavati",
-      "releaseDate": "2026-12-18",
-      "grossCr": 0.0021266,
-      "source": "https://www.sacnilk.com/livetracker/Yadhbhavam_Thadhbhavati_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
-    },
-    {
-      "title": "Mohabbat",
-      "releaseDate": "2026-12-18",
-      "grossCr": 0.0016249,
-      "source": "https://www.sacnilk.com/livetracker/Mohabbat_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
-    },
-    {
-      "title": "Navu Tumba Olleyavaru",
-      "releaseDate": "2026-12-18",
-      "grossCr": 0.001097,
-      "source": "https://www.sacnilk.com/livetracker/Navu_Tumba_Olleyavaru_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
-    },
-    {
-      "title": "Tarangaantaranga",
-      "releaseDate": "2026-12-18",
-      "grossCr": 0.000701,
-      "source": "https://www.sacnilk.com/livetracker/Tarangaantaranga_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
-    },
-    {
-      "title": "606",
-      "releaseDate": "2026-12-18",
-      "grossCr": 0.0003467,
-      "source": "https://www.sacnilk.com/livetracker/606_2026_Advance-Booking-Live",
+      "title": "Athimanoharam",
+      "releaseDate": "2026-12-24",
+      "grossCr": 0.33759999999999996,
+      "source": "https://www.sacnilk.com/livetracker/Athimanoharam_2026_Advance-Booking-Live",
       "metric": "india_total_advance_gross_without_blocks"
     }
   ],
   "inRelease": [
     {
       "title": "Avengers: Doomsday",
-      "grossCr": 119.58,
+      "grossCr": 62.38,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Avengers_Doomsday_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
+      "title": "Dune: Part Three",
+      "grossCr": 5.01,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Dune_Part_Three_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
       "title": "Idupu Kayitham",
-      "grossCr": 3.59,
+      "grossCr": 2.81,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Idupu_Kayitham_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
+      "title": "Love Bite",
+      "grossCr": 1.27,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Love_Bite_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
       "title": "Eetha",
-      "grossCr": 2.11,
+      "grossCr": 1.25,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Eetha_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
       "title": "Vrushakarma",
-      "grossCr": 0.966,
+      "grossCr": 1.05,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Vrushakarma_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
-      "title": "Hubballi Hunters",
-      "grossCr": 0.336,
-      "windowDays": 5,
-      "source": "https://www.sacnilk.com/livetracker/Hubballi_Hunters_2026_Advance-Booking-Live",
-      "withoutBlocks": true
-    },
-    {
-      "title": "Amba",
-      "grossCr": 0.3336,
-      "windowDays": 5,
-      "source": "https://www.sacnilk.com/livetracker/Amba_2026_Advance-Booking-Live",
-      "withoutBlocks": true
-    },
-    {
-      "title": "Ramayana",
-      "grossCr": 0.3206,
-      "windowDays": 5,
-      "source": "https://www.sacnilk.com/livetracker/ramayana_part_1_2026_Advance-Booking-Live",
-      "withoutBlocks": true
-    },
-    {
       "title": "Maatrubhumi",
-      "grossCr": 0.31,
+      "grossCr": 0.24600000000000002,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Battle_of_Galwan_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
+      "title": "Hubballi Hunters",
+      "grossCr": 0.22089999999999999,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Hubballi_Hunters_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
+      "title": "Awarapan 2",
+      "grossCr": 0.18789999999999998,
+      "windowDays": 4,
+      "source": "https://www.sacnilk.com/livetracker/Awarapan_2_2026_Advance-Booking-Live",
+      "withoutBlocks": false
+    },
+    {
+      "title": "Ramayana",
+      "grossCr": 0.1623,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/ramayana_part_1_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
+      "title": "Amba",
+      "grossCr": 0.1505,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Amba_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
+      "title": "A2A2A",
+      "grossCr": 0.10279999999999999,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/A2A2A_2026_Advance-Booking-Live",
+      "withoutBlocks": false
+    },
+    {
       "title": "Sadhak Bamakhyapa",
-      "grossCr": 0.1575,
+      "grossCr": 0.08650000000000001,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Sadhak_Bamakhyapa_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
+      "title": "Ravenn",
+      "grossCr": 0.085,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Ravenn_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
+      "title": "Mirzapur The Movie",
+      "grossCr": 0.0741,
+      "windowDays": 4,
+      "source": "https://www.sacnilk.com/livetracker/Mirzapur_The_Movie_2026_Advance-Booking-Live",
+      "withoutBlocks": false
+    },
+    {
+      "title": "Irumudi",
+      "grossCr": 0.0687,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Irumudi_2026_Advance-Booking-Live",
+      "withoutBlocks": false
+    },
+    {
       "title": "Mr Bhaarath",
-      "grossCr": 0.127,
+      "grossCr": 0.0605,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Mr_Bhaarath_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
-      "title": "Mayan - Beyond The Shadows",
-      "grossCr": 0.10300000000000001,
-      "windowDays": 5,
-      "source": "https://www.sacnilk.com/livetracker/Mayan__Beyond_The_Shadows_2026_Advance-Booking-Live",
-      "withoutBlocks": true
-    },
-    {
-      "title": "Arivu",
-      "grossCr": 0.0653,
-      "windowDays": 5,
-      "source": "https://www.sacnilk.com/livetracker/Arivu_2026_Advance-Booking-Live",
-      "withoutBlocks": true
-    },
-    {
       "title": "Sanjog",
-      "grossCr": 0.0526,
+      "grossCr": 0.052000000000000005,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Sanjog_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
-      "title": "Maitri",
-      "grossCr": 0.049699999999999994,
-      "windowDays": 3,
-      "source": "https://www.sacnilk.com/livetracker/Maitri_2026_Advance-Booking-Live",
-      "withoutBlocks": false
+      "title": "Mayan - Beyond The Shadows",
+      "grossCr": 0.041299999999999996,
+      "windowDays": 4,
+      "source": "https://www.sacnilk.com/livetracker/Mayan__Beyond_The_Shadows_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
+      "title": "Pabbar",
+      "grossCr": 0.0364,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Pabbar_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
+      "title": "Arivu",
+      "grossCr": 0.032,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Arivu_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
+      "title": "Mohabbat",
+      "grossCr": 0.0167,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Mohabbat_2026_Advance-Booking-Live",
+      "withoutBlocks": true
     },
     {
       "title": "Makkal Kaavalan",
-      "grossCr": 0.0425,
+      "grossCr": 0.0125,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Makkal_Kaavalan_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
       "title": "King of Salangpur",
-      "grossCr": 0.021099999999999997,
+      "grossCr": 0.008511,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/King_of_Salangpur_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
+      "title": "The Maze",
+      "grossCr": 0.0072889,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/The_Maze_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
       "title": "Gunmaaster G9",
-      "grossCr": 0.0096778,
+      "grossCr": 0.0058252,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Gunmaaster_G9_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
-      "title": "Hail Mary",
-      "grossCr": 0.0082885,
-      "windowDays": 5,
-      "source": "https://www.sacnilk.com/livetracker/Hail_Mary_2026_Advance-Booking-Live",
-      "withoutBlocks": true
-    },
-    {
       "title": "Aakasamlo Oka Tara",
-      "grossCr": 0.0079793,
+      "grossCr": 0.0042009,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Aakasamlo_Oka_Tara_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
-      "title": "Yeh Prem Mol Liya",
-      "grossCr": 0.0066324,
-      "windowDays": 5,
-      "source": "https://www.sacnilk.com/livetracker/yeh_prem_mol_liya_2026_Advance-Booking-Live",
-      "withoutBlocks": true
-    },
-    {
       "title": "Alias Rukmini",
-      "grossCr": 0.0062216,
+      "grossCr": 0.0040145,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Alias_Rukmini_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
-      "title": "Aadarsha Kutumbam House No: 47 (AK 47)",
-      "grossCr": 0.005135,
-      "windowDays": 3,
-      "source": "https://www.sacnilk.com/livetracker/Aadarsha_Kutumbam_House_No_47_2026_Advance-Booking-Live",
-      "withoutBlocks": false
-    },
-    {
-      "title": "Upendra",
-      "grossCr": 0.0033954,
+      "title": "Yadhbhavam Thadhbhavati",
+      "grossCr": 0.0039984,
       "windowDays": 5,
-      "source": "https://www.sacnilk.com/livetracker/Upendra_1999_Advance-Booking-Live",
+      "source": "https://www.sacnilk.com/livetracker/Yadhbhavam_Thadhbhavati_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
-      "title": "Train",
-      "grossCr": 0.0026614,
+      "title": "Hail Mary",
+      "grossCr": 0.003737,
       "windowDays": 5,
-      "source": "https://www.sacnilk.com/livetracker/Train_2026_Advance-Booking-Live",
+      "source": "https://www.sacnilk.com/livetracker/Hail_Mary_2026_Advance-Booking-Live",
       "withoutBlocks": true
     },
     {
-      "title": "Irumudi",
-      "grossCr": 3e-05,
+      "title": "Abeer",
+      "grossCr": 0.003112,
       "windowDays": 5,
-      "source": "https://www.sacnilk.com/livetracker/Irumudi_2026_Advance-Booking-Live",
+      "source": "https://www.sacnilk.com/livetracker/Abeer_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
+      "title": "Tholi Prema Katha",
+      "grossCr": 0.0023,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Tholi_Prema_Katha_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
+      "title": "Mohra",
+      "grossCr": 0.00216,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Mohra1994_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
+      "title": "Miss Kaalika Missing",
+      "grossCr": 0.00192,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Miss_Kaalika_Missing_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
+      "title": "Pyaar",
+      "grossCr": 0.001199,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Pyaar_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
+      "title": "Navu Tumba Olleyavaru",
+      "grossCr": 0.001079,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Navu_Tumba_Olleyavaru_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    {
+      "title": "606",
+      "grossCr": 0.0002718,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/606_2026_Advance-Booking-Live",
       "withoutBlocks": true
     }
   ],
   "archive": {
     "Vrushakarma_2026_Advance-Booking-Live": {
       "title": "Vrushakarma",
-      "grossCr": 0.966,
+      "grossCr": 1.05,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Vrushakarma_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -335,11 +342,11 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Eetha_2026_Advance-Booking-Live": {
       "title": "Eetha",
-      "grossCr": 2.11,
+      "grossCr": 1.25,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Eetha_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -410,11 +417,11 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Idupu_Kayitham_2026_Advance-Booking-Live": {
       "title": "Idupu Kayitham",
-      "grossCr": 3.59,
+      "grossCr": 2.81,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Idupu_Kayitham_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -476,11 +483,11 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Mr_Bhaarath_2026_Advance-Booking-Live": {
       "title": "Mr Bhaarath",
-      "grossCr": 0.127,
+      "grossCr": 0.0605,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Mr_Bhaarath_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -542,11 +549,11 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "ramayana_part_1_2026_Advance-Booking-Live": {
       "title": "Ramayana",
-      "grossCr": 0.3206,
+      "grossCr": 0.1623,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/ramayana_part_1_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -617,11 +624,11 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Battle_of_Galwan_2026_Advance-Booking-Live": {
       "title": "Maatrubhumi",
-      "grossCr": 0.31,
+      "grossCr": 0.24600000000000002,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Battle_of_Galwan_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -683,11 +690,11 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Alias_Rukmini_2026_Advance-Booking-Live": {
       "title": "Alias Rukmini",
-      "grossCr": 0.0062216,
+      "grossCr": 0.0040145,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Alias_Rukmini_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -758,11 +765,11 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Makkal_Kaavalan_2026_Advance-Booking-Live": {
       "title": "Makkal Kaavalan",
-      "grossCr": 0.0425,
+      "grossCr": 0.0125,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Makkal_Kaavalan_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -824,11 +831,11 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Aakasamlo_Oka_Tara_2026_Advance-Booking-Live": {
       "title": "Aakasamlo Oka Tara",
-      "grossCr": 0.0079793,
+      "grossCr": 0.0042009,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Aakasamlo_Oka_Tara_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -899,11 +906,11 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Amba_2026_Advance-Booking-Live": {
       "title": "Amba",
-      "grossCr": 0.3336,
+      "grossCr": 0.1505,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Amba_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -965,11 +972,11 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "King_of_Salangpur_2026_Advance-Booking-Live": {
       "title": "King of Salangpur",
-      "grossCr": 0.021099999999999997,
+      "grossCr": 0.008511,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/King_of_Salangpur_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -1031,11 +1038,11 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Pabbar_2026_Advance-Booking-Live": {
       "title": "Pabbar",
-      "grossCr": 0.001551,
+      "grossCr": 0.0364,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Pabbar_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -1106,7 +1113,7 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-17T20:09:48+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Train_2026_Advance-Booking-Live": {
       "title": "Train",
@@ -1176,8 +1183,8 @@
     },
     "Mayan__Beyond_The_Shadows_2026_Advance-Booking-Live": {
       "title": "Mayan - Beyond The Shadows",
-      "grossCr": 0.10300000000000001,
-      "windowDays": 5,
+      "grossCr": 0.041299999999999996,
+      "windowDays": 4,
       "source": "https://www.sacnilk.com/livetracker/Mayan__Beyond_The_Shadows_2026_Advance-Booking-Live",
       "withoutBlocks": true,
       "movieUrl": "https://www.sacnilk.com/movie/Mayan__Beyond_The_Shadows_2026",
@@ -1238,7 +1245,7 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "yeh_prem_mol_liya_2026_Advance-Booking-Live": {
       "title": "Yeh Prem Mol Liya",
@@ -1308,7 +1315,7 @@
     },
     "Arivu_2026_Advance-Booking-Live": {
       "title": "Arivu",
-      "grossCr": 0.0653,
+      "grossCr": 0.032,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Arivu_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -1370,11 +1377,11 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Hubballi_Hunters_2026_Advance-Booking-Live": {
       "title": "Hubballi Hunters",
-      "grossCr": 0.336,
+      "grossCr": 0.22089999999999999,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Hubballi_Hunters_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -1445,7 +1452,7 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Chandramukhi_2005_Advance-Booking-Live": {
       "title": "Chandramukhi",
@@ -1456,7 +1463,7 @@
     },
     "Sadhak_Bamakhyapa_2026_Advance-Booking-Live": {
       "title": "Sadhak Bamakhyapa",
-      "grossCr": 0.1575,
+      "grossCr": 0.08650000000000001,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Sadhak_Bamakhyapa_2026_Advance-Booking-Live",
       "withoutBlocks": true
@@ -1529,7 +1536,7 @@
     },
     "Gunmaaster_G9_2026_Advance-Booking-Live": {
       "title": "Gunmaaster G9",
-      "grossCr": 0.0096778,
+      "grossCr": 0.0058252,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Gunmaaster_G9_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -1600,7 +1607,7 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Mr__Mrs_Grey_2026_Advance-Booking-Live": {
       "title": "Mr & Mrs Grey",
@@ -1625,7 +1632,7 @@
     },
     "Hail_Mary_2026_Advance-Booking-Live": {
       "title": "Hail Mary",
-      "grossCr": 0.0082885,
+      "grossCr": 0.003737,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Hail_Mary_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -1687,7 +1694,7 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Club_Kid_2026_Advance-Booking-Live": {
       "title": "Club Kid",
@@ -1996,7 +2003,7 @@
     "Avengers_Doomsday_2026_Advance-Booking-Live": {
       "title": "Avengers: Doomsday",
       "releaseDate": "2026-12-17",
-      "grossCr": 119.58,
+      "grossCr": 62.38,
       "source": "https://www.sacnilk.com/livetracker/Avengers_Doomsday_2026_Advance-Booking-Live",
       "metric": "india_total_advance_gross_without_blocks",
       "movieUrl": "https://www.sacnilk.com/movie/Avengers_Doomsday_2026",
@@ -2065,14 +2072,14 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30",
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30",
       "windowDays": 5,
       "withoutBlocks": true
     },
     "Dune_Part_Three_2026_Advance-Booking-Live": {
       "title": "Dune: Part Three",
       "releaseDate": "2026-12-18",
-      "grossCr": 4.63,
+      "grossCr": 5.01,
       "source": "https://www.sacnilk.com/livetracker/Dune_Part_Three_2026_Advance-Booking-Live",
       "metric": "india_total_advance_gross_without_blocks",
       "movieUrl": "https://www.sacnilk.com/movie/Dune_Part_Three_2026",
@@ -2141,7 +2148,9 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30",
+      "windowDays": 5,
+      "withoutBlocks": true
     },
     "Gentleman_1993_Advance-Booking-Live": {
       "title": "Gentleman",
@@ -2167,7 +2176,7 @@
     "Love_Bite_2026_Advance-Booking-Live": {
       "title": "Love Bite",
       "releaseDate": "2026-12-18",
-      "grossCr": 0.3814,
+      "grossCr": 1.27,
       "source": "https://www.sacnilk.com/livetracker/Love_Bite_2026_Advance-Booking-Live",
       "metric": "india_total_advance_gross_without_blocks",
       "movieUrl": "https://www.sacnilk.com/movie/Love_Bite_2026",
@@ -2227,7 +2236,9 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30",
+      "windowDays": 5,
+      "withoutBlocks": true
     },
     "Paradox_Harikatha_2026_Advance-Booking-Live": {
       "title": "Paradox Harikatha",
@@ -2380,7 +2391,7 @@
     "King_2026_Advance-Booking-Live": {
       "title": "King",
       "releaseDate": "2026-12-24",
-      "grossCr": 5.08,
+      "grossCr": 5.48,
       "source": "https://www.sacnilk.com/livetracker/King_2026_Advance-Booking-Live",
       "metric": "india_total_advance_gross_without_blocks",
       "movieUrl": "https://www.sacnilk.com/movie/King_2026",
@@ -2388,49 +2399,59 @@
         {
           "date": "2026-12-24",
           "day": "Day 1",
-          "grossCr": 6.03,
-          "withoutBlocksCr": 3.99,
-          "tickets": "1.45 Lac [95,259]",
-          "shows": "5,509",
+          "grossCr": 7.59,
+          "withoutBlocksCr": 5.36,
+          "tickets": "1.88 Lac [1.33 Lac]",
+          "shows": "6,076",
           "status": "Open"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "The_Maze_2026_Advance-Booking-Live": {
       "title": "The Maze",
       "releaseDate": "2026-12-18",
-      "grossCr": 0.0053523,
+      "grossCr": 0.0072889,
       "source": "https://www.sacnilk.com/livetracker/The_Maze_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
+      "metric": "india_total_advance_gross_without_blocks",
+      "windowDays": 5,
+      "withoutBlocks": true
     },
     "Ravenn_2026_Advance-Booking-Live": {
       "title": "Ravenn",
       "releaseDate": "2026-12-18",
-      "grossCr": 0.0042156,
+      "grossCr": 0.085,
       "source": "https://www.sacnilk.com/livetracker/Ravenn_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
+      "metric": "india_total_advance_gross_without_blocks",
+      "windowDays": 5,
+      "withoutBlocks": true
     },
     "Pyaar_2026_Advance-Booking-Live": {
       "title": "Pyaar",
       "releaseDate": "2026-12-18",
-      "grossCr": 0.00314,
+      "grossCr": 0.001199,
       "source": "https://www.sacnilk.com/livetracker/Pyaar_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
+      "metric": "india_total_advance_gross_without_blocks",
+      "windowDays": 5,
+      "withoutBlocks": true
     },
     "Tholi_Prema_Katha_2026_Advance-Booking-Live": {
       "title": "Tholi Prema Katha",
       "releaseDate": "2026-12-18",
-      "grossCr": 0.0022655,
+      "grossCr": 0.0023,
       "source": "https://www.sacnilk.com/livetracker/Tholi_Prema_Katha_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
+      "metric": "india_total_advance_gross_without_blocks",
+      "windowDays": 5,
+      "withoutBlocks": true
     },
     "Yadhbhavam_Thadhbhavati_2026_Advance-Booking-Live": {
       "title": "Yadhbhavam Thadhbhavati",
       "releaseDate": "2026-12-18",
-      "grossCr": 0.0021266,
+      "grossCr": 0.0039984,
       "source": "https://www.sacnilk.com/livetracker/Yadhbhavam_Thadhbhavati_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
+      "metric": "india_total_advance_gross_without_blocks",
+      "windowDays": 5,
+      "withoutBlocks": true
     },
     "Columbus_2026_Advance-Booking-Live": {
       "title": "Columbus",
@@ -2442,16 +2463,20 @@
     "Mohabbat_2026_Advance-Booking-Live": {
       "title": "Mohabbat",
       "releaseDate": "2026-12-18",
-      "grossCr": 0.0016249,
+      "grossCr": 0.0167,
       "source": "https://www.sacnilk.com/livetracker/Mohabbat_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
+      "metric": "india_total_advance_gross_without_blocks",
+      "windowDays": 5,
+      "withoutBlocks": true
     },
     "Navu_Tumba_Olleyavaru_2026_Advance-Booking-Live": {
       "title": "Navu Tumba Olleyavaru",
       "releaseDate": "2026-12-18",
-      "grossCr": 0.001097,
+      "grossCr": 0.001079,
       "source": "https://www.sacnilk.com/livetracker/Navu_Tumba_Olleyavaru_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
+      "metric": "india_total_advance_gross_without_blocks",
+      "windowDays": 5,
+      "withoutBlocks": true
     },
     "Tarangaantaranga_2026_Advance-Booking-Live": {
       "title": "Tarangaantaranga",
@@ -2463,20 +2488,22 @@
     "606_2026_Advance-Booking-Live": {
       "title": "606",
       "releaseDate": "2026-12-18",
-      "grossCr": 0.0003467,
+      "grossCr": 0.0002718,
       "source": "https://www.sacnilk.com/livetracker/606_2026_Advance-Booking-Live",
-      "metric": "india_total_advance_gross_without_blocks"
+      "metric": "india_total_advance_gross_without_blocks",
+      "windowDays": 5,
+      "withoutBlocks": true
     },
     "Irumudi_2026_Advance-Booking-Live": {
       "title": "Irumudi",
-      "grossCr": 3e-05,
+      "grossCr": 0.0687,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Irumudi_2026_Advance-Booking-Live",
-      "withoutBlocks": true
+      "withoutBlocks": false
     },
     "Sanjog_2026_Advance-Booking-Live": {
       "title": "Sanjog",
-      "grossCr": 0.0526,
+      "grossCr": 0.052000000000000005,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Sanjog_2026_Advance-Booking-Live",
       "withoutBlocks": true,
@@ -2538,7 +2565,7 @@
           "status": "At release"
         }
       ],
-      "splitUpdatedAt": "2026-12-18T21:27:42+05:30"
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
     },
     "Maitri_2026_Advance-Booking-Live": {
       "title": "Maitri",
@@ -2684,6 +2711,68 @@
       "grossCr": 0.0033954,
       "windowDays": 5,
       "source": "https://www.sacnilk.com/livetracker/Upendra_1999_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    "Athimanoharam_2026_Advance-Booking-Live": {
+      "title": "Athimanoharam",
+      "releaseDate": "2026-12-24",
+      "grossCr": 0.33759999999999996,
+      "source": "https://www.sacnilk.com/livetracker/Athimanoharam_2026_Advance-Booking-Live",
+      "metric": "india_total_advance_gross_without_blocks",
+      "movieUrl": "https://www.sacnilk.com/movie/Athimanoharam_2026",
+      "days": [
+        {
+          "date": "2026-12-24",
+          "day": "Day 1",
+          "grossCr": 0.0215,
+          "withoutBlocksCr": 0.0,
+          "tickets": "1,146 [0]",
+          "shows": "509",
+          "status": "Open"
+        }
+      ],
+      "splitUpdatedAt": "2026-12-19T02:19:18+05:30"
+    },
+    "Awarapan_2_2026_Advance-Booking-Live": {
+      "title": "Awarapan 2",
+      "grossCr": 0.18789999999999998,
+      "windowDays": 4,
+      "source": "https://www.sacnilk.com/livetracker/Awarapan_2_2026_Advance-Booking-Live",
+      "withoutBlocks": false
+    },
+    "A2A2A_2026_Advance-Booking-Live": {
+      "title": "A2A2A",
+      "grossCr": 0.10279999999999999,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/A2A2A_2026_Advance-Booking-Live",
+      "withoutBlocks": false
+    },
+    "Mirzapur_The_Movie_2026_Advance-Booking-Live": {
+      "title": "Mirzapur The Movie",
+      "grossCr": 0.0741,
+      "windowDays": 4,
+      "source": "https://www.sacnilk.com/livetracker/Mirzapur_The_Movie_2026_Advance-Booking-Live",
+      "withoutBlocks": false
+    },
+    "Abeer_2026_Advance-Booking-Live": {
+      "title": "Abeer",
+      "grossCr": 0.003112,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Abeer_2026_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    "Mohra1994_Advance-Booking-Live": {
+      "title": "Mohra",
+      "grossCr": 0.00216,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Mohra1994_Advance-Booking-Live",
+      "withoutBlocks": true
+    },
+    "Miss_Kaalika_Missing_2026_Advance-Booking-Live": {
+      "title": "Miss Kaalika Missing",
+      "grossCr": 0.00192,
+      "windowDays": 5,
+      "source": "https://www.sacnilk.com/livetracker/Miss_Kaalika_Missing_2026_Advance-Booking-Live",
       "withoutBlocks": true
     }
   }
