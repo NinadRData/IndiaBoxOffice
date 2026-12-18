@@ -624,16 +624,48 @@
           if (!profile?.name || !['actor', 'director'].includes(profile.role) ||
               !Array.isArray(profile.films)) return;
 
-                   if (profile.role === 'actor') saveGender(profile.name, profile.gender);
+          if (profile.role === 'actor') {
+            saveGender(profile.name, profile.gender);
 
+            // Retain the verified TMDB person ID from the profile.
+            // If a name maps to multiple IDs, the existing search
+            // logic treats it as ambiguous.
+            if (
+              Number.isInteger(profile.id) &&
+              profile.id > 0
+            ) {
+              var profileKey = actorIndustryKey(
+                recordCreditName(profile.name)
+              );
+
+              if (profileKey) {
+                if (!personIds.has(profileKey)) {
+                  personIds.set(profileKey, new Set());
+                }
+
+                personIds.get(profileKey).add(profile.id);
+              }
+            }
+          }
           profile.films.forEach(function (credit) {
-            if (typeof credit?.title !== 'string' || !credit.title.trim() ||
-                /[<>"`\\]/.test(credit.title) || !Number.isInteger(credit.year)) return;
+                      // Exclude a behind-the-scenes item only when TMDB also
+            // identifies it as documentary or TV content.
+            var genres = Array.isArray(credit.genreIds)
+              ? credit.genreIds
+              : [];
 
-            if (profile.role === 'actor' && isCameo(credit.character)) {
-              saveCameo(credit.title, credit.year, profile.name);
+            var behindTheScenes =
+              /\b(?:behind[ -]the[ -]scenes|behind\s*(?:and|&)\s*beyond|making[ -]of)\b/i
+                .test(credit.title);
+
+            if (
+              (genres.includes(99) || genres.includes(10770)) &&
+              behindTheScenes
+            ) {
               return;
             }
+
+           
                           if (profile.role === 'actor' && isCameo(credit.character)) {
               // If TMDB uses a title variant, record the cameo
               // against the matched film in the site database.
