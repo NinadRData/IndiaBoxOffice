@@ -22910,8 +22910,44 @@ function recordCreditName(name) {
     rishabshetty: 'Rishab Shetty'
   };
 
-  return aliases[actorIndustryKey(name)] || String(name || '').trim();
-}
+  var raw = String(name || '').trim();
+
+  // Some film credits include the character after the actor's name.
+  var candidate = raw
+    .replace(/\s+\([^()]+\)\s*$/, '')
+    .trim();
+
+  if (candidate !== raw && candidate) {
+    var candidateKey = actorIndustryKey(candidate);
+    var known = [];
+
+    if (typeof ACTOR_SUPP !== 'undefined' && ACTOR_SUPP) {
+      known = known.concat(Object.keys(ACTOR_SUPP));
+    }
+
+    if (typeof ACTRESS_DATA !== 'undefined' && ACTRESS_DATA) {
+      known = known.concat(Object.keys(ACTRESS_DATA));
+    }
+
+    if (
+      typeof ALLOWED_ACTORS !== 'undefined' &&
+      Array.isArray(ALLOWED_ACTORS)
+    ) {
+      known = known.concat(ALLOWED_ACTORS);
+    }
+
+    var ids = window.peopleTmdbIdsByName?.get(candidateKey);
+
+    var knownName = known.some(function (person) {
+      return actorIndustryKey(person) === candidateKey;
+    });
+
+    if (knownName || ids?.size === 1) {
+      raw = candidate;
+    }
+  }
+
+  return aliases[actorIndustryKey(raw)] || raw;}
 
 function countsAsActingCredit(film, name) {
   if (!allowInFilmListings(film)) return false;
