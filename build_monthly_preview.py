@@ -135,7 +135,7 @@ def build(now=None, root=ROOT):
         cards = []
 
         # Show up to five films for each weekend.
-        for _, row, release, values in entries[:5]:
+        for recorded_at, row, release, values in entries[:5]:
             formatted = [
                 f"{value:,.1f}".rstrip("0").rstrip(".")
                 for value in values
@@ -144,6 +144,42 @@ def build(now=None, root=ROOT):
             low, mid, high = formatted
 
             language = row.get("language") or "Language unavailable"
+                        info = row.get("inputMetadata")
+            info = info if isinstance(info, dict) else {}
+
+            details = []
+
+            actor = info.get("actorField")
+            director = info.get("director") or row.get("director")
+            predecessor = info.get("sequelOf")
+
+            if isinstance(actor, str) and actor.strip():
+                details.append("Listed actor: " + actor.strip())
+
+            if isinstance(director, str) and director.strip():
+                details.append("Director: " + director.strip())
+
+            if isinstance(predecessor, str) and predecessor.strip():
+                details.append("Sequel to: " + predecessor.strip())
+
+            holiday = info.get("holidayNames")
+            if isinstance(holiday, list):
+                names = [
+                    x.strip()
+                    for x in holiday
+                    if isinstance(x, str) and x.strip()
+                ]
+                if names:
+                    details.append("Calendar: " + ", ".join(names[:3]))
+
+            detail_text = " · ".join(esc(x) for x in details)
+
+            note = (
+                f'<p class="film-details">{detail_text}</p>'
+                if detail_text else ''
+            )
+
+            captured = recorded_at.astimezone(IST).strftime('%d %b %Y')
 
             cards.append(
                 f"""
@@ -153,12 +189,13 @@ def build(now=None, root=ROOT):
                   </span>
 
                   <h3>{esc(row['title'])}</h3>
+                                    {note}
 
                   <p>
                     Opening weekend estimate
                     <strong>₹{low}–{high} Cr</strong>
-                    <small>Central estimate ₹{mid} Cr</small>
-                  </p>
+                    <small>Central estimate ₹{mid} Cr · saved {captured}</small>
+                    </p>
                 </article>
                 """
             )
@@ -169,11 +206,22 @@ def build(now=None, root=ROOT):
             f"{friday.strftime('%d %b')} – "
             f"{sunday.strftime('%d %b')}"
         )
+                lead = entries[0]
+        lead_mid = f"{lead[3][1]:,.1f}".rstrip('0').rstrip('.')
+
+        section_intro = (
+            f"{esc(lead[1]['title'])} leads the available estimates "
+            f"for this weekend at ₹{lead_mid} Cr India net. "
+            f"{len(entries)} release"
+            f"{'s have' if len(entries) != 1 else ' has'} "
+            "a saved forecast in this preview."
+        )
 
         sections.append(
             f"""
             <section>
               <h2>Weekend of {weekend_label}</h2>
+                <p class="week-intro">{section_intro}</p>
               <div class="grid">
                 {''.join(cards)}
               </div>
@@ -286,6 +334,15 @@ def build(now=None, root=ROOT):
 
     article p {{
       color: #becbd0;
+    }}
+    .week-intro {{
+      color: #c8d4d9;
+      max-width: 75ch;
+    }}
+
+    article .film-details {{
+      color: #b6c7ce;
+      font-size: .88rem;
     }}
 
     strong {{
