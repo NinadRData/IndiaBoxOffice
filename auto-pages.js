@@ -658,8 +658,16 @@
               /\b(?:behind[ -]the[ -]scenes|behind\s*(?:and|&)\s*beyond|making[ -]of)\b/i
                 .test(credit.title);
 
+                       var selfCredit =
+              /^\s*(?:self|himself|herself|themselves)(?:\s*[-(].*)?\s*$/i
+                .test(credit.character || '');
+
             if (
-              (genres.includes(99) || genres.includes(10770)) &&
+              (
+                genres.includes(99) ||
+                genres.includes(10770) ||
+                selfCredit
+              ) &&
               behindTheScenes
             ) {
               return;
@@ -845,8 +853,13 @@
 
             if (isCameo(person.character)) saveCameo(film.title, film.year, person.name);
           });
-          master.actors = Array.from(new Set((master.actors || []).concat(
-            cast.map(function (person) { return recordCreditName(person.name); })
+                   master.actors = Array.from(new Set((master.actors || []).concat(
+            // Preserve the existing first-ten import behavior.
+            // The expanded cast is also available for explicitly
+            // labelled cameo evidence and filmography discovery.
+            cast.slice(0, 10).map(function (person) {
+              return recordCreditName(person.name);
+            })
           )));
 
           if (cast.some(function (person) { return Number.isInteger(person.order); })) {
