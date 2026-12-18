@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-18T06:58:41.327020+00:00",
+  "updatedAt": "2026-12-18T12:31:34.174028+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -1646,6 +1646,51 @@
         "thriller"
       ],
       "fetchedAt": "2026-12-18T06:58:41.327020+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Bramayugam_2024",
+      "year": 2024,
+      "title": "Bramayugam",
+      "tmdbId": 1166133,
+      "genres": [
+        "drama",
+        "horror",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-18T12:31:34.174028+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Captain_Miller_2022",
+      "year": 2024,
+      "title": "Captain Miller",
+      "tmdbId": 962074,
+      "genres": [
+        "action",
+        "war"
+      ],
+      "fetchedAt": "2026-12-18T12:31:34.174028+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Chandu_Champion_2024",
+      "year": 2024,
+      "title": "Chandu Champion",
+      "tmdbId": 1020951,
+      "genres": [
+        "drama"
+      ],
+      "fetchedAt": "2026-12-18T12:31:34.174028+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Chitta_2023",
+      "year": 2023,
+      "title": "Chithha",
+      "tmdbId": 1115253,
+      "genres": [
+        "drama",
+        "mystery",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-18T12:31:34.174028+00:00"
     }
   ]
 }
