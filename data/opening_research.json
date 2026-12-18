@@ -1,0 +1,744 @@
+{
+  "generatedAt": "2026-12-18T05:23:13.711262+00:00",
+  "method": "ridge-opening-research-v1",
+  "metric": "Friday–Sunday India net, crore",
+  "status": "Research only; not used for live forecasts",
+  "limitations": [
+    "Historical credits, genre and collection metadata may have been collected after release.",
+    "Competing releases, advance bookings, buzz, verified lead roles and predecessor lifetime totals are not included.",
+    "Only films with complete Friday–Sunday data and sufficient actor or language history are evaluated.",
+    "The chronological test is exploratory and is not a prospective trial."
+  ],
+  "result": {
+    "available": true,
+    "trainFilms": 108,
+    "testFilms": 78,
+    "baselineMaeCr": 32.79,
+    "modelMaeCr": 24.44,
+    "weightedModelMaeCr": 29.3,
+    "scaleGroups": {
+      "under20Cr": {
+        "films": 38,
+        "baselineMaeCr": 33.22,
+        "modelMaeCr": 15.98,
+        "weightedModelMaeCr": 20.08
+      },
+      "20to75Cr": {
+        "films": 26,
+        "baselineMaeCr": 21.85,
+        "modelMaeCr": 17.86,
+        "weightedModelMaeCr": 23.6
+      },
+      "75CrPlus": {
+        "films": 14,
+        "baselineMaeCr": 51.92,
+        "modelMaeCr": 59.61,
+        "weightedModelMaeCr": 64.92
+      }
+    },
+    "cases": [
+      {
+        "title": "Sky Force",
+        "release": "2025-01-24",
+        "language": "hindi",
+        "actual": 62.25,
+        "baseline": 25.5,
+        "model": 14.5,
+        "weightedModel": 30.57
+      },
+      {
+        "title": "Chhaava",
+        "release": "2025-02-14",
+        "language": "hindi",
+        "actual": 116.5,
+        "baseline": 41.88,
+        "model": 105.11,
+        "weightedModel": 211.85
+      },
+      {
+        "title": "L2: Empuraan",
+        "release": "2025-03-27",
+        "language": "malayalam",
+        "actual": 38.0,
+        "baseline": 12.22,
+        "model": 10.69,
+        "weightedModel": 10.05
+      },
+      {
+        "title": "Jaat",
+        "release": "2025-04-10",
+        "language": "hindi",
+        "actual": 30.75,
+        "baseline": 84.12,
+        "model": 116.1,
+        "weightedModel": 120.9
+      },
+      {
+        "title": "Good Bad Ugly",
+        "release": "2025-04-10",
+        "language": "tamil",
+        "actual": 57.05,
+        "baseline": 50.9,
+        "model": 83.26,
+        "weightedModel": 89.01
+      },
+      {
+        "title": "Bazooka",
+        "release": "2025-04-10",
+        "language": "malayalam",
+        "actual": 5.8,
+        "baseline": 10.45,
+        "model": 22.51,
+        "weightedModel": 17.51
+      },
+      {
+        "title": "Kesari Chapter 2",
+        "release": "2025-04-18",
+        "language": "hindi",
+        "actual": 29.5,
+        "baseline": 84.12,
+        "model": 57.0,
+        "weightedModel": 63.55
+      },
+      {
+        "title": "Thudarum",
+        "release": "2025-04-25",
+        "language": "malayalam",
+        "actual": 24.35,
+        "baseline": 11.82,
+        "model": 25.66,
+        "weightedModel": 14.26
+      },
+      {
+        "title": "HIT: The Third Case",
+        "release": "2025-05-01",
+        "language": "telugu",
+        "actual": 31.15,
+        "baseline": 19.05,
+        "model": 30.76,
+        "weightedModel": 52.17
+      },
+      {
+        "title": "Housefull 5",
+        "release": "2025-06-06",
+        "language": "hindi",
+        "actual": 87.5,
+        "baseline": 84.12,
+        "model": 50.18,
+        "weightedModel": 29.28
+      },
+      {
+        "title": "Sitaare Zameen Par",
+        "release": "2025-06-20",
+        "language": "hindi",
+        "actual": 58.15,
+        "baseline": 96.75,
+        "model": 31.69,
+        "weightedModel": 29.62
+      },
+      {
+        "title": "Kuberaa",
+        "release": "2025-06-20",
+        "language": "telugu",
+        "actual": 48.6,
+        "baseline": 29.51,
+        "model": 29.88,
+        "weightedModel": 44.54
+      },
+      {
+        "title": "Saiyaara",
+        "release": "2025-07-18",
+        "language": "hindi",
+        "actual": 83.25,
+        "baseline": 74.88,
+        "model": 34.07,
+        "weightedModel": 35.72
+      },
+      {
+        "title": "Hari Hara Veera Mallu",
+        "release": "2025-07-24",
+        "language": "telugu",
+        "actual": 27.75,
+        "baseline": 26.6,
+        "model": 16.47,
+        "weightedModel": 37.36
+      },
+      {
+        "title": "Mahavatar Narsimha",
+        "release": "2025-07-25",
+        "language": "kannada",
+        "actual": 15.85,
+        "baseline": 9.12,
+        "model": 8.37,
+        "weightedModel": 9.21
+      },
+      {
+        "title": "Su From So",
+        "release": "2025-07-25",
+        "language": "kannada",
+        "actual": 6.45,
+        "baseline": 9.12,
+        "model": 8.37,
+        "weightedModel": 9.21
+      },
+      {
+        "title": "Coolie",
+        "release": "2025-08-14",
+        "language": "tamil",
+        "actual": 129.5,
+        "baseline": 73.05,
+        "model": 97.51,
+        "weightedModel": 87.29
+      },
+      {
+        "title": "War 2",
+        "release": "2025-08-14",
+        "language": "hindi",
+        "actual": 123.75,
+        "baseline": 72.75,
+        "model": 190.81,
+        "weightedModel": 174.12
+      },
+      {
+        "title": "Lokah: Chapter 1 – Chandra",
+        "release": "2025-08-28",
+        "language": "malayalam",
+        "actual": 21.7,
+        "baseline": 11.82,
+        "model": 19.21,
+        "weightedModel": 41.9
+      },
+      {
+        "title": "Hridayapoorvam",
+        "release": "2025-08-28",
+        "language": "malayalam",
+        "actual": 9.2,
+        "baseline": 24.35,
+        "model": 14.5,
+        "weightedModel": 12.91
+      },
+      {
+        "title": "Baaghi 4",
+        "release": "2025-09-05",
+        "language": "hindi",
+        "actual": 31.25,
+        "baseline": 72.75,
+        "model": 36.5,
+        "weightedModel": 48.52
+      },
+      {
+        "title": "Mirai",
+        "release": "2025-09-12",
+        "language": "telugu",
+        "actual": 44.6,
+        "baseline": 24.9,
+        "model": 44.24,
+        "weightedModel": 158.41
+      },
+      {
+        "title": "They Call Him OG",
+        "release": "2025-09-25",
+        "language": "telugu",
+        "actual": 55.45,
+        "baseline": 29.45,
+        "model": 54.15,
+        "weightedModel": 71.06
+      },
+      {
+        "title": "Kantara: A Legend Chapter-1",
+        "release": "2025-10-02",
+        "language": "kannada",
+        "actual": 163.4,
+        "baseline": 10.6,
+        "model": 41.64,
+        "weightedModel": 43.96
+      },
+      {
+        "title": "Dhurandhar",
+        "release": "2025-12-05",
+        "language": "hindi",
+        "actual": 103.0,
+        "baseline": 70.7,
+        "model": 74.05,
+        "weightedModel": 97.02
+      },
+      {
+        "title": "Kalamkaval",
+        "release": "2025-12-05",
+        "language": "malayalam",
+        "actual": 16.5,
+        "baseline": 11.68,
+        "model": 6.41,
+        "weightedModel": 8.11
+      },
+      {
+        "title": "Akhanda 2: Thaandavam",
+        "release": "2025-12-12",
+        "language": "telugu",
+        "actual": 53.1,
+        "baseline": 30.8,
+        "model": 48.99,
+        "weightedModel": 58.98
+      },
+      {
+        "title": "Sarvam Maya",
+        "release": "2025-12-25",
+        "language": "malayalam",
+        "actual": 14.55,
+        "baseline": 15.32,
+        "model": 6.78,
+        "weightedModel": 8.3
+      },
+      {
+        "title": "Border 2",
+        "release": "2026-01-23",
+        "language": "hindi",
+        "actual": 121.0,
+        "baseline": 70.7,
+        "model": 43.84,
+        "weightedModel": 54.43
+      },
+      {
+        "title": "Ustaad Bhagat Singh",
+        "release": "2026-03-19",
+        "language": "telugu",
+        "actual": 25.6,
+        "baseline": 73.25,
+        "model": 33.77,
+        "weightedModel": 39.26
+      },
+      {
+        "title": "Vaazha 2: Biopic of a Billion Bros",
+        "release": "2026-04-02",
+        "language": "malayalam",
+        "actual": 21.25,
+        "baseline": 15.52,
+        "model": 8.54,
+        "weightedModel": 8.83
+      },
+      {
+        "title": "Karuppu",
+        "release": "2026-05-15",
+        "language": "tamil",
+        "actual": 68.0,
+        "baseline": 59.38,
+        "model": 32.87,
+        "weightedModel": 38.16
+      },
+      {
+        "title": "Jana Nayagan",
+        "release": "2026-07-23",
+        "language": "tamil",
+        "actual": 82.05,
+        "baseline": 71.0,
+        "model": 50.6,
+        "weightedModel": 45.17
+      },
+      {
+        "title": "Hanuman Ansh",
+        "release": "2026-08-07",
+        "language": "hindi",
+        "actual": 0.6,
+        "baseline": 85.38,
+        "model": 24.73,
+        "weightedModel": 43.63
+      },
+      {
+        "title": "Irumudi",
+        "release": "2026-08-21",
+        "language": "telugu",
+        "actual": 50.5,
+        "baseline": 16.05,
+        "model": 46.52,
+        "weightedModel": 51.46
+      },
+      {
+        "title": "Bethlehem Kudumba Unit",
+        "release": "2026-08-21",
+        "language": "malayalam",
+        "actual": 20.85,
+        "baseline": 18.88,
+        "model": 19.55,
+        "weightedModel": 15.2
+      },
+      {
+        "title": "Toxic",
+        "release": "2026-08-26",
+        "language": "kannada",
+        "actual": 75.35,
+        "baseline": 13.23,
+        "model": 60.18,
+        "weightedModel": 36.49
+      },
+      {
+        "title": "Mirzapur The Movie",
+        "release": "2026-09-04",
+        "language": "hindi",
+        "actual": 93.75,
+        "baseline": 85.38,
+        "model": 48.42,
+        "weightedModel": 65.77
+      },
+      {
+        "title": "Premada Oorali",
+        "release": "2026-09-25",
+        "language": "kannada",
+        "actual": 0.87,
+        "baseline": 15.48,
+        "model": 10.88,
+        "weightedModel": 6.71
+      },
+      {
+        "title": "Drishyam 3: The Conclusion",
+        "release": "2026-10-02",
+        "language": "hindi",
+        "actual": 176.5,
+        "baseline": 88.5,
+        "model": 21.49,
+        "weightedModel": 40.0
+      },
+      {
+        "title": "Jailer 2",
+        "release": "2026-10-15",
+        "language": "tamil",
+        "actual": 140.2,
+        "baseline": 87.65,
+        "model": 130.83,
+        "weightedModel": 92.77
+      },
+      {
+        "title": "Udta Teer",
+        "release": "2026-10-23",
+        "language": "hindi",
+        "actual": 19.55,
+        "baseline": 98.38,
+        "model": 76.57,
+        "weightedModel": 94.4
+      },
+      {
+        "title": "Pyre",
+        "release": "2026-10-30",
+        "language": "hindi",
+        "actual": 0.73,
+        "baseline": 98.38,
+        "model": 29.12,
+        "weightedModel": 36.21
+      },
+      {
+        "title": "Aadarsha Kutumbam House No: 47 (AK 47)",
+        "release": "2026-10-30",
+        "language": "telugu",
+        "actual": 31.4,
+        "baseline": 46.6,
+        "model": 24.47,
+        "weightedModel": 42.49
+      },
+      {
+        "title": "Ramayana",
+        "release": "2026-11-05",
+        "language": "hindi",
+        "actual": 174.0,
+        "baseline": 98.38,
+        "model": 20.64,
+        "weightedModel": 38.46
+      },
+      {
+        "title": "Scene",
+        "release": "2026-11-06",
+        "language": "tamil",
+        "actual": 63.15,
+        "baseline": 70.53,
+        "model": 55.63,
+        "weightedModel": 66.17
+      },
+      {
+        "title": "Bouma",
+        "release": "2026-11-12",
+        "language": "malayalam",
+        "actual": 3.65,
+        "baseline": 18.68,
+        "model": 7.55,
+        "weightedModel": 4.98
+      },
+      {
+        "title": "Donga Naa Koduku",
+        "release": "2026-11-13",
+        "language": "telugu",
+        "actual": 5.8,
+        "baseline": 46.6,
+        "model": 14.37,
+        "weightedModel": 31.09
+      },
+      {
+        "title": "John Doe",
+        "release": "2026-11-13",
+        "language": "tamil",
+        "actual": 1.12,
+        "baseline": 70.53,
+        "model": 22.03,
+        "weightedModel": 30.56
+      },
+      {
+        "title": "ENE Repeat",
+        "release": "2026-11-19",
+        "language": "telugu",
+        "actual": 12.15,
+        "baseline": 46.6,
+        "model": 16.87,
+        "weightedModel": 22.27
+      },
+      {
+        "title": "Bachelor Party D'eux",
+        "release": "2026-11-19",
+        "language": "malayalam",
+        "actual": 1.3,
+        "baseline": 18.68,
+        "model": 14.74,
+        "weightedModel": 19.11
+      },
+      {
+        "title": "O.M Operation Mole",
+        "release": "2026-11-20",
+        "language": "tamil",
+        "actual": 49.75,
+        "baseline": 45.62,
+        "model": 71.61,
+        "weightedModel": 65.3
+      },
+      {
+        "title": "Aakasamlo Oka Tara",
+        "release": "2026-11-20",
+        "language": "telugu",
+        "actual": 13.1,
+        "baseline": 46.6,
+        "model": 36.07,
+        "weightedModel": 36.23
+      },
+      {
+        "title": "Brindavihari",
+        "release": "2026-11-20",
+        "language": "kannada",
+        "actual": 2.07,
+        "baseline": 15.48,
+        "model": 9.85,
+        "weightedModel": 6.18
+      },
+      {
+        "title": "Appakutty",
+        "release": "2026-11-20",
+        "language": "tamil",
+        "actual": 1.5,
+        "baseline": 65.58,
+        "model": 17.27,
+        "weightedModel": 18.87
+      },
+      {
+        "title": "Sathyavan Savithiri",
+        "release": "2026-11-20",
+        "language": "tamil",
+        "actual": 1.02,
+        "baseline": 65.58,
+        "model": 20.48,
+        "weightedModel": 29.7
+      },
+      {
+        "title": "Kaali Kheti",
+        "release": "2026-11-20",
+        "language": "hindi",
+        "actual": 0.78,
+        "baseline": 98.38,
+        "model": 25.48,
+        "weightedModel": 41.33
+      },
+      {
+        "title": "Shankarabharanna",
+        "release": "2026-11-20",
+        "language": "kannada",
+        "actual": 0.59,
+        "baseline": 15.48,
+        "model": 7.12,
+        "weightedModel": 7.76
+      },
+      {
+        "title": "Hail Mary",
+        "release": "2026-11-26",
+        "language": "malayalam",
+        "actual": 5.4,
+        "baseline": 18.68,
+        "model": 14.03,
+        "weightedModel": 15.72
+      },
+      {
+        "title": "Yeh Prem Mol Liya",
+        "release": "2026-11-27",
+        "language": "hindi",
+        "actual": 14.65,
+        "baseline": 98.38,
+        "model": 51.12,
+        "weightedModel": 36.15
+      },
+      {
+        "title": "Gunmaaster G9",
+        "release": "2026-11-27",
+        "language": "hindi",
+        "actual": 13.0,
+        "baseline": 98.38,
+        "model": 81.06,
+        "weightedModel": 72.92
+      },
+      {
+        "title": "Bhogi",
+        "release": "2026-11-27",
+        "language": "telugu",
+        "actual": 4.25,
+        "baseline": 38.0,
+        "model": 28.68,
+        "weightedModel": 59.5
+      },
+      {
+        "title": "Cosmic Samson",
+        "release": "2026-11-27",
+        "language": "malayalam",
+        "actual": 2.69,
+        "baseline": 18.68,
+        "model": 14.36,
+        "weightedModel": 21.05
+      },
+      {
+        "title": "Lakshmiputhra",
+        "release": "2026-11-27",
+        "language": "kannada",
+        "actual": 1.86,
+        "baseline": 15.48,
+        "model": 8.66,
+        "weightedModel": 4.59
+      },
+      {
+        "title": "Prempaatta",
+        "release": "2026-11-27",
+        "language": "malayalam",
+        "actual": 0.66,
+        "baseline": 18.68,
+        "model": 8.17,
+        "weightedModel": 5.34
+      },
+      {
+        "title": "Mayan - Beyond The Shadows",
+        "release": "2026-12-03",
+        "language": "malayalam",
+        "actual": 12.35,
+        "baseline": 15.52,
+        "model": 6.8,
+        "weightedModel": 8.3
+      },
+      {
+        "title": "Vrushakarma",
+        "release": "2026-12-04",
+        "language": "telugu",
+        "actual": 28.05,
+        "baseline": 28.5,
+        "model": 19.81,
+        "weightedModel": 27.57
+      },
+      {
+        "title": "Maatrubhumi",
+        "release": "2026-12-04",
+        "language": "hindi",
+        "actual": 21.5,
+        "baseline": 56.65,
+        "model": 17.9,
+        "weightedModel": 35.83
+      },
+      {
+        "title": "Eetha",
+        "release": "2026-12-04",
+        "language": "hindi",
+        "actual": 28.75,
+        "baseline": 56.65,
+        "model": 97.86,
+        "weightedModel": 73.35
+      },
+      {
+        "title": "Alias Rukmini",
+        "release": "2026-12-04",
+        "language": "telugu",
+        "actual": 7.95,
+        "baseline": 28.5,
+        "model": 17.12,
+        "weightedModel": 24.16
+      },
+      {
+        "title": "Train",
+        "release": "2026-12-04",
+        "language": "tamil",
+        "actual": 6.3,
+        "baseline": 56.45,
+        "model": 37.77,
+        "weightedModel": 41.51
+      },
+      {
+        "title": "Makkal Kaavalan",
+        "release": "2026-12-04",
+        "language": "tamil",
+        "actual": 4.8,
+        "baseline": 56.45,
+        "model": 34.91,
+        "weightedModel": 59.26
+      },
+      {
+        "title": "Marriage Party",
+        "release": "2026-12-04",
+        "language": "kannada",
+        "actual": 0.43,
+        "baseline": 10.78,
+        "model": 7.61,
+        "weightedModel": 4.91
+      },
+      {
+        "title": "Idupu Kayitham",
+        "release": "2026-12-11",
+        "language": "telugu",
+        "actual": 9.85,
+        "baseline": 19.35,
+        "model": 17.56,
+        "weightedModel": 20.71
+      },
+      {
+        "title": "Mr Bhaarath",
+        "release": "2026-12-11",
+        "language": "telugu",
+        "actual": 3.84,
+        "baseline": 19.35,
+        "model": 11.55,
+        "weightedModel": 29.83
+      },
+      {
+        "title": "Hubballi Hunters",
+        "release": "2026-12-11",
+        "language": "kannada",
+        "actual": 1.48,
+        "baseline": 4.26,
+        "model": 6.96,
+        "weightedModel": 10.17
+      },
+      {
+        "title": "Arivu",
+        "release": "2026-12-11",
+        "language": "tamil",
+        "actual": 1.11,
+        "baseline": 56.45,
+        "model": 16.75,
+        "weightedModel": 20.59
+      },
+      {
+        "title": "Pabbar",
+        "release": "2026-12-11",
+        "language": "kannada",
+        "actual": 0.61,
+        "baseline": 4.26,
+        "model": 6.76,
+        "weightedModel": 7.87
+      }
+    ]
+  }
+}

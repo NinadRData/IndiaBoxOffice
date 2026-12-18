@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-17T14:26:50.838Z",
+  "generatedAt": "2026-12-18T05:23:04.880Z",
   "method": "site-js-historical-approximation-v1",
   "metric": "first Friday–Sunday India net, ₹ crore",
-  "attemptedFilms": 170,
+  "attemptedFilms": 172,
   "predictedFilms": 16,
   "meanAbsoluteErrorCr": 32.08,
   "medianAbsolutePercentageError": 41.25,
@@ -254,7 +254,7 @@
     "additionalFilms": 62,
     "matchedReferenceFilms": 62,
     "referenceMethod": "Median of up to eight most recent same-language openings, minimum three.",
-    "referenceMaeCr": 34.47,
+    "referenceMaeCr": 34.81,
     "fallbackMaeOnSameFilmsCr": 33.35,
     "meanAbsoluteErrorCr": 33.35,
     "medianAbsolutePercentageError": 54.1,
@@ -560,7 +560,7 @@
         "comparisons": [
           "Zara Hatke Zara Bachke (2023)",
           "The Kashmir Files (2022)",
-          "The Kerala Story (2023)"
+          "Fukrey 3 (2023)"
         ]
       },
       {
@@ -612,8 +612,8 @@
         ]
       },
       {
-        "referenceEstimate": 105.66,
-        "referenceAbsoluteError": 9.659999999999997,
+        "referenceEstimate": 61.17,
+        "referenceAbsoluteError": 34.83,
         "title": "Fighter",
         "release": "2024-01-25",
         "language": "hindi",
@@ -980,8 +980,8 @@
         ]
       },
       {
-        "referenceEstimate": 24.9,
-        "referenceAbsoluteError": 30.550000000000004,
+        "referenceEstimate": 29.45,
+        "referenceAbsoluteError": 26.000000000000004,
         "title": "They Call Him OG",
         "release": "2025-09-25",
         "language": "telugu",

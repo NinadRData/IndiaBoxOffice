@@ -57,6 +57,80 @@
         }
       ],
       "fetchedAt": "2026-12-05T04:54:17.823326+00:00"
+    },
+    {
+      "title": "Fukrey 3",
+      "year": 2023,
+      "url": "https://www.sacnilk.com/movie/Fukrey_3_2021",
+      "release": "2023-09-28",
+      "language": "Hindi",
+      "days": [
+        {
+          "day": 1,
+          "date": "2023-09-28",
+          "indiaNet": 8.82
+        },
+        {
+          "day": 2,
+          "date": "2023-09-29",
+          "indiaNet": 7.81
+        },
+        {
+          "day": 3,
+          "date": "2023-09-30",
+          "indiaNet": 11.67
+        },
+        {
+          "day": 4,
+          "date": "2023-10-01",
+          "indiaNet": 15.18
+        }
+      ],
+      "completedIndiaNet": 95.95,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": 127.75,
+      "worldwideGrossDay": 39,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Fukrey_3_2021",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-18T05:22:58.271573+00:00"
+    },
+    {
+      "title": "HIT: The Third Case",
+      "year": 2025,
+      "url": "https://www.sacnilk.com/movie/HIT_The_Third_Case_2025",
+      "release": "2025-05-01",
+      "language": "Telugu",
+      "days": [
+        {
+          "day": 1,
+          "date": "2025-05-01",
+          "indiaNet": 21.0
+        },
+        {
+          "day": 2,
+          "date": "2025-05-02",
+          "indiaNet": 10.5
+        },
+        {
+          "day": 3,
+          "date": "2025-05-03",
+          "indiaNet": 10.4
+        },
+        {
+          "day": 4,
+          "date": "2025-05-04",
+          "indiaNet": 10.25
+        }
+      ],
+      "completedIndiaNet": 80.97,
+      "budget": 70.0,
+      "budgetSource": "https://www.sacnilk.com/movie/HIT_The_Third_Case_2025",
+      "worldwideGross": 119.48,
+      "worldwideGrossDay": 54,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/HIT_The_Third_Case_2025",
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-18T05:22:59.318402+00:00"
     }
   ]
 }
