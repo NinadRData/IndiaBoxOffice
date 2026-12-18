@@ -205,6 +205,34 @@ def collect_filmographies(films, previous, today, key):
                 people[("actor", matches[0]["id"])] = name
         except (OSError, ValueError) as error:
             print(f"Could not resolve {name}: {error}")
+        # Discover actors from the TMDB cast of collected films.
+    # Each person is identified by their TMDB person ID.
+    for film in films:
+        if not isinstance(film, dict):
+            continue
+
+        cast = film.get("actors")
+
+        if not isinstance(cast, list):
+            continue
+
+        for person in cast:
+            if not isinstance(person, dict):
+                continue
+
+            person_id = person.get("id")
+            name = person.get("name")
+
+            if (
+                type(person_id) is int
+                and person_id > 0
+                and isinstance(name, str)
+                and name.strip()
+            ):
+                people.setdefault(
+                    ("actor", person_id),
+                    name.strip(),
+                )
     for film in films:
         person_id = film.get("directorId")
         if type(person_id) is int and film.get("director"):
@@ -258,6 +286,7 @@ def collect_filmographies(films, previous, today, key):
                 except ValueError:
                     continue
                 movies[film_id] = {
+                    "tmdbId": film_id,
                     "title": title,
                     "year": release.year,
                     "release": release.isoformat(),
