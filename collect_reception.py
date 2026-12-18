@@ -287,6 +287,11 @@ def collect_filmographies(films, previous, today, key):
                     continue
                 movies[film_id] = {
                     "tmdbId": film_id,
+                    "genreIds": [
+                        value
+                        for value in (credit.get("genre_ids") or [])
+                        if type(value) is int
+                    ],
                     "title": title,
                     "year": release.year,
                     "release": release.isoformat(),
