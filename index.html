@@ -5604,8 +5604,9 @@ function getActorFilms(actor) {
         getFilmPageForYear(film.n, film.y)?.release || '',
       theatrical: film.theatrical,
       ow4: film.ow4,
-      india: countsForGross ? film.india : null,
-      ff: film.ff,
+      india: film.india != null
+        ? film.india
+        : (FilmCatalog.current?.find(film.n, film.y)?.indiaNet ?? null),      ff: film.ff,
       lb: film.lb
     };
 
@@ -31350,69 +31351,11 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
   'use strict';
 
   var page = document.getElementById('page-records');
-      var hero = page && page.querySelector('.page-hero');
+  var hero = page && page.querySelector('.page-hero');
   var container = hero && hero.nextElementSibling;
 
   if (!container || document.getElementById('crore-club')) return;
 
-  var section = document.createElement('section');
-  section.id = 'crore-club';
-  section.className = 'crore-club';
-
-  section.innerHTML =
-    '<div class="club-heading">' +
-      '<div>' +
-        '<h2>Crore clubs</h2>' +
-        '<p>Indian films · lifetime India net · ₹ crore</p>' +
-      '</div>' +
-      '<div class="club-filters">' +
-        '<label>Club <select id="club-level"></select></label>' +
-        '<label>Release year <select id="club-year"></select></label>' +
-      '</div>' +
-    '</div>' +
-
-    '<p class="club-note">' +
-      'A film appears in every club whose threshold it reaches. ' +
-      'Counts use films in this site’s database; unknown figures are excluded.' +
-    '</p>' +
-
-    '<p id="club-count" class="club-count" aria-live="polite"></p>' +
-
-    '<div class="club-scroll">' +
-      '<table class="club-table">' +
-        '<thead>' +
-          '<tr>' +
-            '<th scope="col">#</th>' +
-            '<th scope="col">Film</th>' +
-            '<th scope="col">Year</th>' +
-            '<th scope="col">Language</th>' +
-            '<th scope="col">India net</th>' +
-          '</tr>' +
-        '</thead>' +
-        '<tbody id="club-films"></tbody>' +
-      '</table>' +
-    '</div>' +
-
-    '<h3>Breakdown by release year</h3>' +
-
-    '<p class="club-note">' +
-      'All years for the selected club, regardless of the year filter above.' +
-    '</p>' +
-
-    '<div class="club-scroll">' +
-      '<table class="club-table">' +
-        '<thead>' +
-          '<tr>' +
-            '<th scope="col">Year</th>' +
-            '<th scope="col">Films</th>' +
-            '<th scope="col">Highest India net</th>' +
-          '</tr>' +
-        '</thead>' +
-        '<tbody id="club-years"></tbody>' +
-      '</table>' +
-    '</div>';
-
-  // Add Crore Clubs as the first Records tab.
   var firstTab = container.querySelector(
     'button[onclick*="setRecSection"]'
   );
@@ -31433,20 +31376,116 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
 
   tabs.insertBefore(clubTab, firstTab);
 
-  // Put the club section in its own Records panel.
-  var clubPanel = document.createElement('div');
-  clubPanel.id = 'rec-sec-clubs';
+  var panel = document.createElement('div');
+  panel.id = 'rec-sec-clubs';
 
-  tabs.after(clubPanel);
-  clubPanel.appendChild(section);
+  tabs.after(panel);
 
-  // Select Crore Clubs when the page first loads.
+  var section = document.createElement('section');
+  section.id = 'crore-club';
+  section.className = 'crore-club';
+
+  section.innerHTML =
+    '<div class="club-heading">' +
+      '<div>' +
+        '<h2>Crore clubs</h2>' +
+        '<p>Indian films · lifetime India net · ₹ crore</p>' +
+      '</div>' +
+      '<div class="club-filters">' +
+        '<label>Club <select id="club-level"></select></label>' +
+        '<label>Release year <select id="club-year"></select></label>' +
+      '</div>' +
+    '</div>' +
+
+    '<p class="club-note">' +
+      'Films belong to every club they reach. Counts reflect ' +
+      'this site’s database; unknown figures are excluded.' +
+    '</p>' +
+
+    '<p id="club-count" class="club-count" aria-live="polite"></p>' +
+
+    '<div class="club-scroll">' +
+      '<table class="club-table">' +
+        '<thead>' +
+          '<tr>' +
+            '<th scope="col">#</th>' +
+            '<th scope="col">Film</th>' +
+            '<th scope="col">Year</th>' +
+            '<th scope="col">Language</th>' +
+            '<th scope="col">India net</th>' +
+          '</tr>' +
+        '</thead>' +
+        '<tbody id="club-films"></tbody>' +
+      '</table>' +
+    '</div>' +
+
+    '<div id="club-pages" ' +
+      'style="display:flex;gap:.7rem;align-items:center;' +
+      'flex-wrap:wrap;margin:.8rem 0">' +
+      '<button type="button" class="rec-tab" id="club-prev">' +
+        'Previous' +
+      '</button>' +
+      '<span id="club-page-label" aria-live="polite"></span>' +
+      '<button type="button" class="rec-tab" id="club-next">' +
+        'Next' +
+      '</button>' +
+    '</div>' +
+
+    '<h3>Breakdown by release year</h3>' +
+
+    '<p class="club-note">' +
+      'All years for the selected club. Select a year to see its films.' +
+    '</p>' +
+
+    '<div class="club-scroll">' +
+      '<table class="club-table">' +
+        '<thead>' +
+          '<tr>' +
+            '<th scope="col">Year</th>' +
+            '<th scope="col">Films</th>' +
+            '<th scope="col">Highest India net</th>' +
+          '</tr>' +
+        '</thead>' +
+        '<tbody id="club-years"></tbody>' +
+      '</table>' +
+    '</div>' +
+
+    '<h3>Breakdown by language</h3>' +
+
+    '<p class="club-note">' +
+      'For the selected club and release year.' +
+    '</p>' +
+
+    '<div class="club-scroll">' +
+      '<table class="club-table">' +
+        '<thead>' +
+          '<tr>' +
+            '<th scope="col">Language</th>' +
+            '<th scope="col">Films</th>' +
+            '<th scope="col">Highest India net</th>' +
+          '</tr>' +
+        '</thead>' +
+        '<tbody id="club-languages"></tbody>' +
+      '</table>' +
+    '</div>';
+
+  panel.appendChild(section);
+
+  // Make Crore Clubs the selected Records tab on load.
   setRecSection('clubs', clubTab);
+
   var level = section.querySelector('#club-level');
   var yearSelect = section.querySelector('#club-year');
   var filmsBody = section.querySelector('#club-films');
   var yearsBody = section.querySelector('#club-years');
+  var languageBody = section.querySelector('#club-languages');
   var count = section.querySelector('#club-count');
+  var prev = section.querySelector('#club-prev');
+  var next = section.querySelector('#club-next');
+  var pageLabel = section.querySelector('#club-page-label');
+
+  var currentPage = 1;
+  var pageSize = 30;
 
   for (var amount = 100; amount <= 800; amount += 100) {
     var option = document.createElement('option');
@@ -31482,6 +31521,33 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
     }
 
     return 'unknown';
+  }
+
+  function filmLink(target, film) {
+    if (
+      typeof filmTitleHref === 'function' &&
+      filmYear(film) !== 'unknown'
+    ) {
+      var link = document.createElement('a');
+
+      link.href = filmTitleHref(
+        film.n,
+        Number(film.y)
+      );
+
+      link.textContent = film.n;
+      target.appendChild(link);
+    } else {
+      target.textContent = film.n;
+    }
+  }
+
+  function emptyRow(body, columns, message) {
+    var row = document.createElement('tr');
+    var td = cell(row, message);
+
+    td.colSpan = columns;
+    body.appendChild(row);
   }
 
   function render() {
@@ -31549,6 +31615,10 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
       );
     });
 
+    /*
+     * The year breakdown always covers all years
+     * for the selected club.
+     */
     var byYear = new Map();
 
     rows.forEach(function (film) {
@@ -31557,17 +31627,11 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
       if (!byYear.has(year)) {
         byYear.set(year, {
           count: 0,
-          highest: 0
+          top: film
         });
       }
 
-      var item = byYear.get(year);
-
-      item.count += 1;
-      item.highest = Math.max(
-        item.highest,
-        Number(film.india)
-      );
+      byYear.get(year).count++;
     });
 
     var years = Array.from(byYear.keys());
@@ -31586,15 +31650,15 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
     yearSelect.appendChild(all);
 
     years.forEach(function (year) {
-      var option = document.createElement('option');
+      var opt = document.createElement('option');
 
-      option.value = year;
-      option.textContent =
+      opt.value = year;
+      opt.textContent =
         year === 'unknown'
           ? 'Year unknown'
           : year;
 
-      yearSelect.appendChild(option);
+      yearSelect.appendChild(opt);
     });
 
     yearSelect.value =
@@ -31625,78 +31689,191 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
       ' in the ₹' + threshold + ' Cr club' +
       yearLabel;
 
+    /*
+     * Limit the film list to 30 entries per page.
+     */
+    var pageCount = Math.max(
+      1,
+      Math.ceil(visible.length / pageSize)
+    );
+
+    currentPage = Math.max(
+      1,
+      Math.min(currentPage, pageCount)
+    );
+
+    prev.disabled = currentPage <= 1;
+    next.disabled = currentPage >= pageCount;
+
+    pageLabel.textContent =
+      'Page ' + currentPage + ' of ' + pageCount;
+
     filmsBody.replaceChildren();
 
     if (!visible.length) {
-      var emptyRow = document.createElement('tr');
-      var emptyCell = cell(
-        emptyRow,
+      emptyRow(
+        filmsBody,
+        5,
         'No matching films in the database.'
       );
-
-      emptyCell.colSpan = 5;
-      filmsBody.appendChild(emptyRow);
     }
 
-    visible.forEach(function (film, index) {
-      var row = document.createElement('tr');
+    visible
+      .slice(
+        (currentPage - 1) * pageSize,
+        currentPage * pageSize
+      )
+      .forEach(function (film, index) {
+        var row = document.createElement('tr');
 
-      cell(row, String(index + 1));
+        cell(
+          row,
+          String((currentPage - 1) * pageSize + index + 1)
+        );
 
-      var titleCell = cell(row, '');
+        filmLink(cell(row, ''), film);
+        cell(row, film.y ? String(film.y) : '—');
+        cell(row, film.l || '—');
+        cell(row, money(film.india));
 
-      if (
-        typeof filmTitleHref === 'function' &&
-        Number.isInteger(Number(film.y)) &&
-        Number(film.y) > 0
-      ) {
-        var link = document.createElement('a');
+        filmsBody.appendChild(row);
+      });
 
-        link.href = filmTitleHref(film.n, Number(film.y));
-        link.textContent = film.n;
-
-        titleCell.appendChild(link);
-      } else {
-        titleCell.textContent = film.n;
-      }
-
-      cell(row, film.y ? String(film.y) : '—');
-      cell(row, film.l || '—');
-      cell(row, money(film.india));
-
-      filmsBody.appendChild(row);
-    });
-
+    /*
+     * Year breakdown: each year is a button.
+     */
     yearsBody.replaceChildren();
 
     years.forEach(function (year) {
       var row = document.createElement('tr');
       var info = byYear.get(year);
+      var yearCell = cell(row, '');
 
-      cell(row, year === 'unknown' ? 'Unknown' : year);
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'rec-tab';
+
+      button.textContent =
+        year === 'unknown'
+          ? 'Unknown'
+          : year;
+
+      button.addEventListener('click', function () {
+        yearSelect.value = year;
+        currentPage = 1;
+        render();
+      });
+
+      yearCell.appendChild(button);
+
       cell(row, String(info.count));
-      cell(row, money(info.highest));
+
+      var highest = cell(row, '');
+
+      filmLink(highest, info.top);
+
+      highest.appendChild(
+        document.createTextNode(
+          ' · ' + money(info.top.india)
+        )
+      );
 
       yearsBody.appendChild(row);
     });
 
     if (!years.length) {
-      var noYearsRow = document.createElement('tr');
-      var noYearsCell = cell(
-        noYearsRow,
+      emptyRow(
+        yearsBody,
+        3,
         'No matching years in the database.'
       );
+    }
 
-      noYearsCell.colSpan = 3;
-      yearsBody.appendChild(noYearsRow);
+    /*
+     * Language breakdown follows the selected year.
+     * Languages without matching films are not shown.
+     */
+    var languages = new Map();
+
+    visible.forEach(function (film) {
+      var name = String(film.l || '').trim() || 'Unknown';
+
+      if (!languages.has(name)) {
+        languages.set(name, {
+          count: 0,
+          top: film
+        });
+      }
+
+      languages.get(name).count++;
+    });
+
+    languageBody.replaceChildren();
+
+    Array.from(languages.entries())
+      .sort(function (a, b) {
+        return (
+          b[1].count - a[1].count ||
+          a[0].localeCompare(b[0])
+        );
+      })
+      .forEach(function (entry) {
+        var row = document.createElement('tr');
+
+        cell(row, entry[0]);
+        cell(row, String(entry[1].count));
+
+        var highest = cell(row, '');
+
+        filmLink(highest, entry[1].top);
+
+        highest.appendChild(
+          document.createTextNode(
+            ' · ' + money(entry[1].top.india)
+          )
+        );
+
+        languageBody.appendChild(row);
+      });
+
+    if (!languages.size) {
+      emptyRow(
+        languageBody,
+        3,
+        'No matching languages in the database.'
+      );
     }
   }
 
-  level.addEventListener('change', render);
-  yearSelect.addEventListener('change', render);
+  level.addEventListener('change', function () {
+    currentPage = 1;
+    render();
+  });
 
-  document.addEventListener('film-catalog-ready', render);
-  document.addEventListener('opening-weekend-data-ready', render);
+  yearSelect.addEventListener('change', function () {
+    currentPage = 1;
+    render();
+  });
+
+  prev.addEventListener('click', function () {
+    currentPage--;
+    render();
+  });
+
+  next.addEventListener('click', function () {
+    currentPage++;
+    render();
+  });
+
+  document.addEventListener(
+    'film-catalog-ready',
+    render
+  );
+
+  document.addEventListener(
+    'opening-weekend-data-ready',
+    render
+  );
 
   render();
 })();
