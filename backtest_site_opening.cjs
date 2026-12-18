@@ -4,7 +4,7 @@
 const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
-
+const { execFileSync } = require('child_process');
 const root = __dirname;
 
 function read(name) {
@@ -116,6 +116,28 @@ const discovered = read('discovered.json').films || [];
 const saved = read('opening_history.json').films || [];
 const reception = read('reception.json').films || [];
 
+// Read the verified film seeds used by opening_lab.py.
+// These provide cast, director and language information for
+// historical films that may not have reception metadata yet.
+const seeds = JSON.parse(
+  execFileSync(
+    'python',
+    [
+      '-c',
+      'import json, opening_lab; print(json.dumps(opening_lab.SEEDS))'
+    ],
+    {
+      cwd: root,
+      encoding: 'utf8'
+    }
+  )
+);
+
+const seedById = new Map(
+  seeds.map(function (row) {
+    return [id(row), row];
+  })
+);
 const industries =
   read('historical_totals.json').industryFilms || [];
 
@@ -131,10 +153,11 @@ const eligibleLanguages = new Set([
 const languages = new Map();
 
 for (
-  const row of [
+    const row of [
     ...history,
     ...discovered,
     ...saved,
+    ...seeds,
     ...industries
   ]
 ) {
@@ -208,10 +231,12 @@ for (
   }
 
   const meta = metadata.get(key) || {};
+  const seed = seedById.get(key) || {};
 
-  const cast = Array.isArray(meta.actors)
-    ? meta.actors
-    : [];
+  const cast =
+    Array.isArray(seed.cast) && seed.cast.length
+      ? seed.cast
+      : (Array.isArray(meta.actors) ? meta.actors : []);
 
   const first = cast[0];
 
@@ -234,9 +259,9 @@ for (
     actual: result.amount,
     actor: actor,
 
-    director: typeof meta.director === 'string'
-      ? meta.director
-      : '',
+    director: typeof seed.director === 'string' && seed.director
+      ? seed.director
+      : (typeof meta.director === 'string' ? meta.director : ''),
 
     language: language,
     collectionId: meta.collectionId || null
