@@ -144,7 +144,7 @@ def build(now=None, root=ROOT):
             low, mid, high = formatted
 
             language = row.get("language") or "Language unavailable"
-                        info = row.get("inputMetadata")
+            info = row.get("inputMetadata")
             info = info if isinstance(info, dict) else {}
 
             details = []
@@ -206,7 +206,7 @@ def build(now=None, root=ROOT):
             f"{friday.strftime('%d %b')} – "
             f"{sunday.strftime('%d %b')}"
         )
-                lead = entries[0]
+        lead = entries[0]
         lead_mid = f"{lead[3][1]:,.1f}".rstrip('0').rstrip('.')
 
         section_intro = (
