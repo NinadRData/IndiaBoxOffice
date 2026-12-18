@@ -1,10 +1,11 @@
-F<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en"> 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Box Office India</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   .compare-category-heading {
@@ -3780,6 +3781,104 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
 }
 </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2310181c'/%3E%3Ctext%20x='32'%20y='43'%20text-anchor='middle'%20font-family='Arial,sans-serif'%20font-weight='900'%20font-size='26'%20fill='%23f5c518'%3EBO%3C/text%3E%3C/svg%3E">
+<style>
+/* Schedule and home box-office results */
+.schedule-central {
+  display: block;
+  color: var(--text-dim);
+  font-size: .72rem;
+  margin-top: .2rem;
+}
+
+#page-predictions .schedule-date-heading {
+  color: #f3c45d;
+  border-bottom-color: #526170;
+  letter-spacing: .02em;
+}
+
+#page-predictions .schedule-date-films > .schedule-row {
+  background: linear-gradient(110deg, #1d3038, #171f28 70%);
+  border: 1px solid #3b5461;
+  border-left: 3px solid #e1ac48;
+  border-radius: 10px;
+  padding: .8rem;
+  margin: .55rem 0;
+}
+
+#page-predictions .schedule-film-title {
+  color: #fff;
+}
+
+#page-predictions .schedule-film-meta {
+  color: #d3dce0;
+}
+
+#page-predictions .schedule-forecast {
+  color: #d2dce1;
+  white-space: normal;
+}
+
+#page-predictions .schedule-forecast strong {
+  color: #ffd163;
+}
+
+#page-predictions .schedule-central {
+  color: #c7d9dd;
+}
+
+#page-main #box-office-results {
+  background: linear-gradient(130deg, #192a31, #141c23);
+  border: 1px solid #344a55;
+  border-radius: 12px;
+  margin: 1.5rem 2rem 0;
+  padding: 1.4rem !important;
+}
+
+#page-main #box-office-results h2 {
+  color: #f9fbfc;
+}
+
+/* Light theme */
+body.light #page-predictions .schedule-date-films > .schedule-row {
+  background: linear-gradient(110deg, #f1f8fa, #fff9ed);
+  border-color: #a2bfc5;
+  border-left-color: #ad7513;
+}
+
+body.light #page-predictions .schedule-film-title {
+  color: #18292f;
+}
+
+body.light #page-predictions .schedule-film-meta,
+body.light #page-predictions .schedule-forecast,
+body.light #page-predictions .schedule-central {
+  color: #324e58;
+}
+
+body.light #page-predictions .schedule-forecast strong {
+  color: #774b00;
+}
+
+body.light #page-main #box-office-results {
+  background: #f4f9fa;
+  border-color: #9fb9c1;
+}
+
+body.light #page-main #box-office-results h2 {
+  color: #19323b;
+}
+
+@media (max-width: 600px) {
+  #page-main #box-office-results {
+    margin: 1rem 1rem 0;
+    padding: .85rem !important;
+  }
+
+  #page-predictions .schedule-date-films > .schedule-row {
+    padding: .65rem;
+  }
+}
+</style>
 </head>
 <body>
 
@@ -6170,6 +6269,7 @@ function openHomeWeekendTable() {
           var film = item.film;
           var card = node('a', null, 'display:block;text-decoration:none;color:inherit');
           card.className = 'pcard';
+          card.setAttribute('data-film-year', film.year || '');
                    card.href = filmTitleHref(film.title, film.year);
 
           var image = node('div', null, 'background:#28333b');
@@ -6199,12 +6299,7 @@ function openHomeWeekendTable() {
           function loadPoster() {
             if (typeof tmdbSearch !== 'function') return;
 
-            tmdbSearch(film.title, film.year, function (result) {
-              if (!card.isConnected || !result || !result.poster) return;
-              image.style.backgroundImage = 'url("' + result.poster + '")';
-              image.style.backgroundSize = 'cover';
-              image.style.backgroundPosition = 'center top';
-            });
+                        observeFilmArtwork(image, film.title, film.year);
           }
 
           if (document.readyState === 'loading') {
@@ -8704,32 +8799,100 @@ var peoplePosterMutationObserver = new MutationObserver(function (records) {
   loadPeopleFilmPosters(table);
 });
 
+// Load posters shortly before they come into view.
+var filmArtworkObserver = window.IntersectionObserver
+  ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+
+        filmArtworkObserver.unobserve(entry.target);
+        loadObservedFilmArtwork(entry.target);
+      });
+    }, { rootMargin: '300px' })
+  : null;
+
+function loadObservedFilmArtwork(element) {
+  var job = element && element._filmArtworkJob;
+
+  if (!job || job.started || !element.isConnected) return;
+
+  job.started = true;
+
+  tmdbSearch(job.title, job.year, function (result) {
+    if (element._filmArtworkJob !== job || !element.isConnected) return;
+
+    if (!result || !isFilmArtworkUrl(result.poster)) {
+      job.started = false;
+      return;
+    }
+
+    var image = new Image();
+
+    image.onerror = function () {
+      if (element._filmArtworkJob === job) {
+        job.started = false;
+      }
+    };
+
+    image.onload = function () {
+      if (element._filmArtworkJob !== job || !element.isConnected) return;
+
+      element.style.backgroundImage = 'url("' + result.poster + '")';
+      element.style.backgroundSize = 'cover';
+      element.style.backgroundPosition = 'center top';
+      element.classList.add('has-poster');
+
+      var fallback = element.querySelector('.pcard-bg');
+      if (fallback) fallback.style.display = 'none';
+
+      var text = element.querySelector('.pcard-bg-text');
+      if (text) text.style.opacity = '0';
+    };
+
+    image.src = result.poster;
+  });
+}
+
+function observeFilmArtwork(element, title, year) {
+  if (!element || !title) return;
+
+  var key = String(title) + '|' + String(year || '');
+
+  if (element._filmArtworkJob && element._filmArtworkJob.key === key) {
+    if (!element._filmArtworkJob.started) {
+      if (filmArtworkObserver) {
+        filmArtworkObserver.observe(element);
+      } else {
+        loadObservedFilmArtwork(element);
+      }
+    }
+
+    return;
+  }
+
+  element._filmArtworkJob = {
+    key: key,
+    title: title,
+    year: year,
+    started: false
+  };
+
+  if (filmArtworkObserver) {
+    filmArtworkObserver.observe(element);
+  } else {
+    loadObservedFilmArtwork(element);
+  }
+}
+
 function loadAllPosters() {
-  document.querySelectorAll('.pcard').forEach(function(card) {
-    var titleEl = card.querySelector('.pcard-title');
-    var amtEl   = card.querySelector('.pcard-amt');
-    if (!titleEl) return;
-    var title = titleEl.textContent.trim();
-var year = Number(card.getAttribute('data-film-year')) ||
-  (amtEl ? parseInt(amtEl.textContent) : null);
-    tmdbSearch(title, year, function(res) {
-      if (!res || !res.poster) return;
-      var imgDiv = card.querySelector('.pcard-img');
-      if (!imgDiv) return;
-      var img = new Image();
-      img.onload = function() {
-        imgDiv.style.backgroundImage = 'url(' + res.poster + ')';
-        imgDiv.style.backgroundSize = 'cover';
-        imgDiv.style.backgroundPosition = 'center top';
-        var bgDiv = imgDiv.querySelector('.pcard-bg');
-        if (bgDiv) bgDiv.style.display = 'none';
-        var bgText = imgDiv.querySelector('.pcard-bg-text');
-        if (bgText) bgText.style.opacity = '0';
-        var numBadge = imgDiv.querySelector('.pcard-num');
-        if (numBadge) numBadge.style.zIndex = '2';
-      };
-      img.src = res.poster;
-    });
+  document.querySelectorAll('.pcard').forEach(function (card) {
+    var title = card.querySelector('.pcard-title');
+    var poster = card.querySelector('.pcard-img');
+
+    if (!title || !poster) return;
+
+    var year = Number(card.getAttribute('data-film-year')) || null;
+    observeFilmArtwork(poster, title.textContent.trim(), year);
   });
 }
 
@@ -19707,6 +19870,28 @@ function showPage(p, fromHistory) {
   var pageId = p === 'directors' ? 'actresses' : p;
   var page = document.getElementById('page-' + pageId);
   if (!page) return;
+    var titleByPage = {
+    main: 'Home',
+    topgrossers: 'Top Grossers',
+    footfalls: 'Footfalls',
+    actors: 'Actors',
+    actresses: 'Actresses',
+    directors: 'Directors',
+    tracking: 'Tracking',
+    records: 'Records',
+    predictions: 'Schedule',
+    compare: 'Compare',
+    action: 'Analysis',
+    lookup: 'Film Lookup',
+    pastfilms: 'Past Films',
+    'data-weekend': 'Weekend Box Office',
+    'data-yearly': 'Yearly Box Office',
+    'data-daily': 'Daily Box Office'
+  };
+
+  document.title = p === 'main'
+    ? 'Box Office India'
+    : (titleByPage[p] || 'Box Office India') + ' | Box Office India';
 
   var route = siteSectionRoutes[p];
   if (!fromHistory && route) {
@@ -20551,9 +20736,11 @@ function getOpeningDisplay(film, prediction) {
   if (estimate &&
       [estimate.low, estimate.mid, estimate.high].every(Number.isFinite) &&
       estimate.low <= estimate.mid && estimate.mid <= estimate.high) {
-    return {
+      return {
       label: 'Expected opening weekend · India net',
       value: '₹' + estimate.mid + ' Cr',
+      range: '₹' + estimate.low + '–₹' + estimate.high + ' Cr',
+      central: Number.isFinite(estimate.mid) ? '₹' + estimate.mid + ' Cr' : '',
       estimate: estimate
     };
   }
@@ -20561,9 +20748,15 @@ function getOpeningDisplay(film, prediction) {
   var range = prediction && prediction.ow;
   if (range && Number.isFinite(range.low) && Number.isFinite(range.high) &&
       range.low <= range.high) {
-    return {
+       return {
       label: 'Comparable openings · India net',
       value: '₹' + range.low + '–₹' + range.high + ' Cr',
+      range: '₹' + range.low + '–₹' + range.high + ' Cr',
+      central: Number.isFinite(range.mid) &&
+        range.low <= range.mid &&
+        range.mid <= range.high
+          ? '₹' + range.mid + ' Cr'
+          : '',
       estimate: null
     };
   }
@@ -20630,11 +20823,7 @@ function renderHomeUpcoming(scheduleFilms) {
     var film = upcomingCards[index].film;
     var poster = card.querySelector('.home-coming-poster');
 
-    tmdbSearch(film.n, film.y, function (result) {
-      if (!result || !result.poster || !poster || !poster.isConnected) return;
-      poster.style.backgroundImage = 'url("' + result.poster + '")';
-      poster.classList.add('has-poster');
-    });
+      observeFilmArtwork(poster, film.n, film.y);
   });
 }
 
@@ -20703,15 +20892,7 @@ function renderHomeWorldwidePosters(rowId, films) {
 
        row.appendChild(card);
 
-    tmdbSearch(film.n, film.y, function (result) {
-      if (!result || !result.poster || !card.isConnected) return;
-
-      var poster = card.querySelector('.pcard-img');
-      poster.style.backgroundImage = 'url("' + result.poster + '")';
-      poster.style.backgroundSize = 'cover';
-      poster.style.backgroundPosition = 'center top';
-      card.querySelector('.pcard-bg').style.display = 'none';
-    });
+       observeFilmArtwork(card.querySelector('.pcard-img'), film.n, film.y);
   });
 }
 
@@ -25574,8 +25755,8 @@ function renderPreds(restartFeature) {
 
                       var opening = getOpeningDisplay(film, prediction);
         var estimate = opening.estimate;
-        var forecast = opening.value;
-        var forecastLabel = opening.label;
+var forecast = opening.range || opening.value;
+  var forecastLabel = opening.label;
 
         if (estimate) {
           context.push(
@@ -25611,9 +25792,13 @@ function renderPreds(restartFeature) {
                 : '') +
             '</div>' +
             '<div class="schedule-forecast">' +
-              (forecast
-                      ? escapeScheduleText(forecastLabel) + '<strong>' +
-                    escapeScheduleText(forecast) + '</strong>'
+                            (forecast
+                ? escapeScheduleText(forecastLabel) + '<strong>' +
+                    escapeScheduleText(forecast) + '</strong>' +
+                    (opening.central
+                      ? '<span class="schedule-central">Central estimate: ' +
+                        escapeScheduleText(opening.central) + '</span>'
+                      : '')
                 : 'Forecast unavailable · limited matching history') +
             '</div>' +
           '</div>';
