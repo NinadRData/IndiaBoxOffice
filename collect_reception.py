@@ -109,7 +109,7 @@ def choose_match(film, results):
 
 
 def refresh_due(record, film, today):
-    if record.get("tmdbId") and ("runtime" not in record or record.get("castVersion") != 2):
+    if record.get("tmdbId") and ("runtime" not in record or record.get("castVersion") != 3):
         return True
 
     checked = str(record.get("checkedAt") or "")[:10]
@@ -361,7 +361,42 @@ def main():
     output = []
     failures = 0
 
-    for film in candidates():
+        # Refresh recent releases normally. Rotate through older films
+    # in bounded batches so one run doesn't request every old film.
+    def is_recent(film):
+        try:
+            release = dt.date.fromisoformat(
+                film.get("release") or ""
+            )
+
+            return 0 <= (today - release).days <= 45
+
+        except (TypeError, ValueError):
+            return False
+
+    ordered = sorted(
+        candidates(),
+        key=lambda row: (row["url"], row["year"]),
+    )
+
+    current = [
+        row for row in ordered
+        if is_recent(row)
+    ]
+
+    older = [
+        row for row in ordered
+        if not is_recent(row)
+    ]
+
+    if older:
+        offset = (today.toordinal() * 12) % len(older)
+        older = older[offset:] + older[:offset]
+
+    film_candidates = current + older
+    refresh_budget = 12
+
+    for film in film_candidates:
         film_key = (film["url"], film["year"])
         record = dict(old_by_key.get(film_key, {}))
         record.update({
@@ -372,7 +407,15 @@ def main():
             "source": "TMDB",
         })
 
-        if refresh_due(record, film, today):
+        recent = is_recent(film)
+
+        if (
+            (recent or refresh_budget > 0)
+            and refresh_due(record, film, today)
+        ):
+            if not recent:
+                refresh_budget -= 1
+
             try:
                 search = get_json("/search/movie", {
                     "query": film["title"],
@@ -419,7 +462,7 @@ def main():
                             "gender": p.get("gender"), "order": p.get("order"),
                             "character": p.get("character", ""),
                         }
-                        for p in credits.get("cast", [])[:10]
+                        for p in credits.get("cast", [])[:30]
                         if p.get("name")
                     ],
                 }
@@ -444,8 +487,7 @@ def main():
                     "directorId": observation["directorId"],
                     "actors": observation["actors"],
                     "runtime": runtime if details.get("id") else record.get("runtime"),
-                    "castVersion": 2 if details.get("id") else record.get("castVersion"),
-                })
+                    "castVersion": 3 if details.get("id") else record.get("castVersion"),                })
             except Exception as error:
                 failures += 1
                 print(f"TMDB lookup failed for {film['title']}: {error}")
