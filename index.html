@@ -31930,5 +31930,849 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
   render();
 })();
 </script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  (function () {
+    'use strict';
+
+    var state = {
+      actor: {},
+      actress: {},
+      director: {}
+    };
+
+    var css = document.createElement('style');
+
+    css.textContent =
+      '.people-insights{' +
+        'margin:1.5rem 0;' +
+        'padding:1.2rem;' +
+        'background:var(--bg3,#1c252c);' +
+        'border:1px solid var(--border,#35424a);' +
+        'border-radius:10px;' +
+        'color:var(--text,#eee)' +
+      '}' +
+
+      '.people-insights h2,' +
+      '.people-insights h3{' +
+        'margin:.2rem 0 .7rem' +
+      '}' +
+
+      '.pi-summary{' +
+        'display:flex;' +
+        'flex-wrap:wrap;' +
+        'gap:.6rem;' +
+        'margin:.8rem 0' +
+      '}' +
+
+      '.pi-stat{' +
+        'flex:1 1 140px;' +
+        'padding:.75rem;' +
+        'background:rgba(128,128,128,.1);' +
+        'border-radius:6px' +
+      '}' +
+
+      '.pi-stat strong{' +
+        'display:block;' +
+        'color:#f5c542;' +
+        'font-size:1.1rem' +
+      '}' +
+
+      '.pi-controls{' +
+        'display:flex;' +
+        'gap:.7rem;' +
+        'flex-wrap:wrap;' +
+        'margin:1rem 0' +
+      '}' +
+
+      '.pi-controls label{' +
+        'display:flex;' +
+        'align-items:center;' +
+        'gap:.4rem' +
+      '}' +
+
+      '.pi-controls select{' +
+        'color:inherit;' +
+        'background:var(--bg2,#202b31);' +
+        'padding:.45rem;' +
+        'border:1px solid #657079;' +
+        'border-radius:5px' +
+      '}' +
+
+      '.pi-scroll{' +
+        'overflow:auto' +
+      '}' +
+
+      '.pi-table{' +
+        'width:100%;' +
+        'border-collapse:collapse;' +
+        'min-width:650px' +
+      '}' +
+
+      '.pi-table th,' +
+      '.pi-table td{' +
+        'padding:.55rem;' +
+        'text-align:right;' +
+        'border-bottom:1px solid rgba(128,128,128,.25)' +
+      '}' +
+
+      '.pi-table th:first-child,' +
+      '.pi-table td:first-child{' +
+        'text-align:left' +
+      '}' +
+
+      '.pi-table a,' +
+      '.pi-upcoming a{' +
+        'color:inherit' +
+      '}' +
+
+      '.pi-note{' +
+        'font-size:.83rem;' +
+        'opacity:.8;' +
+        'line-height:1.5' +
+      '}' +
+
+      '.pi-timeline{' +
+        'display:flex;' +
+        'gap:4px;' +
+        'align-items:end;' +
+        'overflow-x:auto;' +
+        'height:105px;' +
+        'margin:1rem 0' +
+      '}' +
+
+      '.pi-bar{' +
+        'flex:1 0 18px;' +
+        'max-width:45px;' +
+        'background:#ac73ef;' +
+        'border-radius:3px 3px 0 0' +
+      '}' +
+
+      '.pi-upcoming{' +
+        'line-height:1.7' +
+      '}';
+
+    document.head.appendChild(css);
+
+    function number(value) {
+      return (
+        typeof value === 'number' &&
+        Number.isFinite(value) &&
+        value >= 0
+      )
+        ? value
+        : null;
+    }
+
+    function amount(value) {
+      if (value == null) return '—';
+
+      return (
+        '₹' +
+        value.toLocaleString('en-IN', {
+          maximumFractionDigits: 2
+        }) +
+        ' Cr'
+      );
+    }
+
+    function rowsFor(type, name) {
+      var rows;
+
+      if (type === 'director') {
+        var manualRows =
+          Object.prototype.hasOwnProperty.call(
+            DIRECTOR_DATA,
+            name
+          )
+            ? DIRECTOR_DATA[name].slice()
+            : [];
+
+        rows = manualRows.concat(
+          getPeopleRecordDirectorFilms(name)
+        );
+      } else {
+        rows = getActorFilms(name).slice();
+      }
+
+      var out = new Map();
+
+      rows.forEach(function (film) {
+        if (
+          !film ||
+          !film.n ||
+          !Number.isInteger(Number(film.y))
+        ) {
+          return;
+        }
+
+        var year = Number(film.y);
+
+        var id = FilmCatalog.identity(
+          film.n,
+          year
+        );
+
+        var record =
+          FilmCatalog.current &&
+          FilmCatalog.current.find(
+            film.n,
+            year
+          );
+
+        /*
+         * If the catalog has multiple records for the same
+         * identity, skip it instead of guessing which one
+         * belongs to this profile.
+         */
+        if (
+          !record &&
+          FilmCatalog.current &&
+          FilmCatalog.current.records
+        ) {
+          var matches = Array.from(
+            FilmCatalog.current.records.values()
+          ).filter(function (entry) {
+            return FilmCatalog.identity(
+              entry.title,
+              entry.year
+            ) === id;
+          });
+
+          if (matches.length > 1) return;
+        }
+
+        var row = {
+          title: film.n,
+          year: year,
+
+          language:
+            (record && record.language) ||
+            film.l ||
+            '',
+
+          india: number(
+            record && record.indiaNet
+          ),
+
+          ww: number(
+            record && record.worldwideGross
+          ),
+
+          opening: number(
+            record && record.openingWeekend
+          )
+        };
+
+        if (row.india == null) {
+          row.india = number(film.india);
+        }
+
+        if (row.ww == null) {
+          row.ww = number(film.bo);
+        }
+
+        if (row.opening == null) {
+          row.opening = number(film.ow);
+        }
+
+        var previous = out.get(id);
+
+        if (!previous) {
+          out.set(id, row);
+        } else {
+          [
+            'language',
+            'india',
+            'ww',
+            'opening'
+          ].forEach(function (key) {
+            if (
+              previous[key] == null ||
+              previous[key] === ''
+            ) {
+              previous[key] = row[key];
+            }
+          });
+        }
+      });
+
+      return Array.from(out.values());
+    }
+
+    function element(tag, text, className) {
+      var node = document.createElement(tag);
+
+      if (text != null) {
+        node.textContent = text;
+      }
+
+      if (className) {
+        node.className = className;
+      }
+
+      return node;
+    }
+
+    function render(type) {
+      var table = document.getElementById(
+        type + '-table-wrap'
+      );
+
+      if (!table || !table.parentNode) return;
+
+      var name;
+
+      if (type === 'actor') {
+        name = currentActor;
+      } else {
+        var selector = document.getElementById(
+          type + 'Select'
+        );
+
+        name = selector ? selector.value : '';
+      }
+
+      var host = document.getElementById(
+        'pi-' + type
+      );
+
+      if (!name) {
+        if (host) host.remove();
+        return;
+      }
+
+      if (!host) {
+        host = element(
+          'section',
+          null,
+          'people-insights'
+        );
+
+        host.id = 'pi-' + type;
+
+        table.parentNode.insertBefore(
+          host,
+          table.nextSibling
+        );
+      }
+
+      var current = state[type];
+
+      if (current.name !== name) {
+        current = {
+          name: name,
+          language: '',
+          sort: 'year'
+        };
+
+        state[type] = current;
+      }
+
+      var all = rowsFor(type, name);
+
+      host.replaceChildren();
+
+      host.appendChild(
+        element(
+          'h2',
+          'Filmography explorer'
+        )
+      );
+
+      host.appendChild(
+        element(
+          'p',
+          'Based on this site’s currently included credits. ' +
+          'Figures are full film grosses, not revenue earned ' +
+          'by the person. Cameos excluded by the existing ' +
+          'credit rules and ambiguous catalog matches are ' +
+          'not shown here.',
+          'pi-note'
+        )
+      );
+
+      var controls = element(
+        'div',
+        null,
+        'pi-controls'
+      );
+
+      function addSelect(
+        label,
+        options,
+        value,
+        changed
+      ) {
+        var wrapper = element(
+          'label',
+          label + ' '
+        );
+
+        var select = element('select');
+
+        options.forEach(function (item) {
+          var option = element(
+            'option',
+            item[1]
+          );
+
+          option.value = item[0];
+          select.appendChild(option);
+        });
+
+        select.value = value;
+
+        select.addEventListener(
+          'change',
+          function () {
+            changed(select.value);
+            render(type);
+          }
+        );
+
+        wrapper.appendChild(select);
+        controls.appendChild(wrapper);
+      }
+
+      var languages = Array.from(
+        new Set(
+          all.map(function (row) {
+            return row.language;
+          }).filter(Boolean)
+        )
+      ).sort();
+
+      addSelect(
+        'Language',
+        [['', 'All']].concat(
+          languages.map(function (language) {
+            return [language, language];
+          })
+        ),
+        current.language,
+        function (value) {
+          current.language = value;
+        }
+      );
+
+      addSelect(
+        'Sort',
+        [
+          ['year', 'Newest first'],
+          ['title', 'Title A–Z'],
+          ['india', 'India net'],
+          ['ww', 'Worldwide'],
+          ['opening', 'Opening weekend']
+        ],
+        current.sort,
+        function (value) {
+          current.sort = value;
+        }
+      );
+
+      host.appendChild(controls);
+
+      var filtered = all.filter(function (row) {
+        return (
+          !current.language ||
+          row.language === current.language
+        );
+      });
+
+      filtered.sort(function (a, b) {
+        if (current.sort === 'year') {
+          return (
+            b.year - a.year ||
+            a.title.localeCompare(b.title)
+          );
+        }
+
+        if (current.sort === 'title') {
+          return a.title.localeCompare(b.title);
+        }
+
+        var first = a[current.sort];
+        var second = b[current.sort];
+
+        if (first == null && second == null) {
+          return a.title.localeCompare(b.title);
+        }
+
+        if (first == null) return 1;
+        if (second == null) return -1;
+
+        return (
+          second - first ||
+          a.title.localeCompare(b.title)
+        );
+      });
+
+      var summary = element(
+        'div',
+        null,
+        'pi-summary'
+      );
+
+      function addStat(label, value, detail) {
+        var box = element(
+          'div',
+          null,
+          'pi-stat'
+        );
+
+        box.appendChild(
+          element('span', label)
+        );
+
+        box.appendChild(
+          element('strong', value)
+        );
+
+        box.appendChild(
+          element('small', detail)
+        );
+
+        summary.appendChild(box);
+      }
+
+      function total(key) {
+        var known = filtered.filter(
+          function (row) {
+            return row[key] != null;
+          }
+        );
+
+        return {
+          n: known.length,
+
+          value: known.reduce(
+            function (sum, row) {
+              return sum + row[key];
+            },
+            0
+          )
+        };
+      }
+
+      var india = total('india');
+      var worldwide = total('ww');
+      var opening = total('opening');
+
+      addStat(
+        'Films',
+        String(filtered.length),
+        'matching current filter'
+      );
+
+      addStat(
+        'India net',
+        india.n ? amount(india.value) : '—',
+        india.n + ' films with data'
+      );
+
+      addStat(
+        'Worldwide',
+        worldwide.n
+          ? amount(worldwide.value)
+          : '—',
+        worldwide.n + ' films with data'
+      );
+
+      addStat(
+        'Average opening',
+        opening.n
+          ? amount(opening.value / opening.n)
+          : '—',
+        opening.n + ' films with data'
+      );
+
+      host.appendChild(summary);
+
+      var chart = filtered
+        .filter(function (row) {
+          return row.ww != null && row.ww > 0;
+        })
+        .slice()
+        .sort(function (a, b) {
+          return (
+            a.year - b.year ||
+            a.title.localeCompare(b.title)
+          );
+        });
+
+      if (chart.length) {
+        host.appendChild(
+          element(
+            'h3',
+            'Career timeline · worldwide gross'
+          )
+        );
+
+        var bars = element(
+          'div',
+          null,
+          'pi-timeline'
+        );
+
+        var max = Math.max.apply(
+          null,
+          chart.map(function (row) {
+            return row.ww;
+          })
+        );
+
+        chart.forEach(function (row) {
+          var bar = element(
+            'div',
+            null,
+            'pi-bar'
+          );
+
+          bar.style.height =
+            Math.max(
+              4,
+              Math.round(row.ww / max * 100)
+            ) + '%';
+
+          bar.title =
+            row.title +
+            ' (' +
+            row.year +
+            ') · ' +
+            amount(row.ww);
+
+          bars.appendChild(bar);
+        });
+
+        host.appendChild(bars);
+
+        host.appendChild(
+          element(
+            'p',
+            'Release-year order; only films with ' +
+            'worldwide figures are shown.',
+            'pi-note'
+          )
+        );
+      }
+
+      var scroller = element(
+        'div',
+        null,
+        'pi-scroll'
+      );
+
+      var resultTable = element(
+        'table',
+        null,
+        'pi-table'
+      );
+
+      var head = element('thead');
+      var headRow = element('tr');
+
+      [
+        'Film',
+        'Year',
+        'Language',
+        'Opening',
+        'India net',
+        'Worldwide',
+        'Legs'
+      ].forEach(function (label) {
+        headRow.appendChild(
+          element('th', label)
+        );
+      });
+
+      head.appendChild(headRow);
+      resultTable.appendChild(head);
+
+      var body = element('tbody');
+
+      filtered.forEach(function (row) {
+        var tr = element('tr');
+        var titleCell = element('td');
+
+        var key = getFilmRowKey(
+          row.title,
+          row.year
+        );
+
+        var link = element(
+          'a',
+          row.title
+        );
+
+        if (key) {
+          link.href =
+            '#/film/' +
+            encodeURIComponent(key);
+        }
+
+        titleCell.appendChild(link);
+        tr.appendChild(titleCell);
+
+        var legs =
+          row.india != null &&
+          row.opening > 0
+            ? (
+                row.india / row.opening
+              ).toFixed(2) + '×'
+            : '—';
+
+        [
+          row.year,
+          row.language || '—',
+          amount(row.opening),
+          amount(row.india),
+          amount(row.ww),
+          legs
+        ].forEach(function (value) {
+          tr.appendChild(
+            element('td', String(value))
+          );
+        });
+
+        body.appendChild(tr);
+      });
+
+      if (!filtered.length) {
+        var emptyRow = element('tr');
+
+        var emptyCell = element(
+          'td',
+          'No films available for this filter.'
+        );
+
+        emptyCell.colSpan = 7;
+        emptyRow.appendChild(emptyCell);
+        body.appendChild(emptyRow);
+      }
+
+      resultTable.appendChild(body);
+      scroller.appendChild(resultTable);
+      host.appendChild(scroller);
+
+      var upcoming = getPeopleUpcomingFilms(
+        type,
+        name
+      );
+
+      if (upcoming.length) {
+        host.appendChild(
+          element('h3', 'Upcoming films')
+        );
+
+        var list = element(
+          'ul',
+          null,
+          'pi-upcoming'
+        );
+
+        upcoming.forEach(function (film) {
+          var item = element('li');
+
+          var label =
+            film.title +
+            ' · ' +
+            (
+              film.date ||
+              film.dateLabel ||
+              'Date TBA'
+            );
+
+          var link = element('a', label);
+
+          link.href = upcomingFilmHref(film);
+
+          item.appendChild(link);
+          list.appendChild(item);
+        });
+
+        host.appendChild(list);
+      }
+
+      host.appendChild(
+        element(
+          'p',
+          'Legs = India net ÷ opening weekend when both ' +
+          'are available. Totals only include films with ' +
+          'a reported value; missing values are not zero.',
+          'pi-note'
+        )
+      );
+    }
+
+    /*
+     * Add the explorer after each existing profile renders.
+     * Existing profile and records functions remain in place.
+     */
+    [
+      'actor',
+      'actress',
+      'director'
+    ].forEach(function (type) {
+      var key =
+        'render' +
+        type[0].toUpperCase() +
+        type.slice(1);
+
+      var original = window[key];
+
+      if (typeof original !== 'function') {
+        return;
+      }
+
+      window[key] = function () {
+        var result = original.apply(
+          this,
+          arguments
+        );
+
+        try {
+          render(type);
+        } catch (error) {
+          console.warn(
+            'People explorer:',
+            error
+          );
+        }
+
+        return result;
+      };
+    });
+
+    /*
+     * Refresh when the existing automatic film-page and
+     * credit data has finished loading.
+     */
+    if (
+      window.autoFilmPagesReady &&
+      typeof window.autoFilmPagesReady.then === 'function'
+    ) {
+      window.autoFilmPagesReady
+        .then(function () {
+          [
+            'actor',
+            'actress',
+            'director'
+          ].forEach(function (type) {
+            try {
+              render(type);
+            } catch (error) {
+              console.warn(
+                'People explorer:',
+                error
+              );
+            }
+          });
+        })
+        .catch(function () {});
+    }
+  })();
+});
+</script>
 </body>
 </html>
