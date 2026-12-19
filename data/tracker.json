@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19T18:45:31.361205+00:00",
-  "snapshotUpdatedAt": "2026-12-19T18:45:29.834547+00:00",
+  "updatedAt": "2026-12-19T22:29:16.243709+00:00",
+  "snapshotUpdatedAt": "2026-12-19T22:29:14.914046+00:00",
   "films": [
     {
       "title": "Ramayana",
@@ -533,6 +533,18 @@
             "Kannada": 0.04,
             "Malayalam": 0.03,
             "Tamil": 0.02,
+            "Telugu": 0.01
+          }
+        },
+        {
+          "date": "2026-12-19",
+          "day": 45,
+          "indiaNet": 0.61,
+          "indiaNetByLanguage": {
+            "Hindi": 0.43,
+            "Kannada": 0.07,
+            "Malayalam": 0.06,
+            "Tamil": 0.04,
             "Telugu": 0.01
           }
         }
