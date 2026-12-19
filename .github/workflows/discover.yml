@@ -88,12 +88,19 @@ jobs:
       - name: Collect worldwide daily totals
         run: python worldwide_sync.py
         continue-on-error: true
+      - name: Collect reported film verdicts
+        run: python collect_verdicts.py
+        continue-on-error: true
+
 
       - name: Save discovered films
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/discovered.json
+          if [ -f data/verdicts.json ]; then
+            git add data/verdicts.json
+          fi
           if [ -f data/film_genres.json ]; then
             git add data/film_genres.json
           fi
