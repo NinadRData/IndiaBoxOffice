@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-19T00:22:16.786808+00:00",
+  "updatedAt": "2026-12-19T04:31:32.808084+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -1759,6 +1759,41 @@
         "thriller"
       ],
       "fetchedAt": "2026-12-19T00:22:16.786808+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Lover_2024",
+      "year": 2024,
+      "title": "Lover",
+      "tmdbId": 1219158,
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "fetchedAt": "2026-12-19T04:31:32.808084+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Lubber_Pandhu_2024",
+      "year": 2024,
+      "title": "Lubber Pandhu",
+      "tmdbId": 1097000,
+      "genres": [
+        "comedy",
+        "drama",
+        "family"
+      ],
+      "fetchedAt": "2026-12-19T04:31:32.808084+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Lucifer_2_2023",
+      "year": 2025,
+      "title": "L2: Empuraan",
+      "tmdbId": 627336,
+      "genres": [
+        "action",
+        "crime",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-19T04:31:32.808084+00:00"
     }
   ]
 }
