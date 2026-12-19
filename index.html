@@ -32774,5 +32774,1018 @@ document.addEventListener('DOMContentLoaded', function () {
   })();
 });
 </script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  (function () {
+    'use strict';
+
+    var metric = 'ww';
+    var threshold = 100;
+
+    function el(tag, text, className) {
+      var node = document.createElement(tag);
+
+      if (text != null) {
+        node.textContent = text;
+      }
+
+      if (className) {
+        node.className = className;
+      }
+
+      return node;
+    }
+
+    function indian(value) {
+      return (
+        '₹' +
+        value.toLocaleString('en-IN', {
+          maximumFractionDigits: 2
+        }) +
+        ' Cr'
+      );
+    }
+
+    function usable(value) {
+      return (
+        typeof value === 'number' &&
+        Number.isFinite(value) &&
+        value >= 0
+      );
+    }
+
+    function same(name, other) {
+      return (
+        actorIndustryKey(recordCreditName(name)) ===
+        actorIndustryKey(recordCreditName(other))
+      );
+    }
+
+    /*
+     * Group catalog records by the site's film identity.
+     * More than one record for an identity is treated as
+     * ambiguous rather than automatically merged.
+     */
+    function recordsById() {
+      var map = new Map();
+
+      if (
+        !FilmCatalog.current ||
+        !FilmCatalog.current.records
+      ) {
+        return map;
+      }
+
+      FilmCatalog.current.records.forEach(function (record) {
+        var id = FilmCatalog.identity(
+          record.title,
+          record.year
+        );
+
+        if (!map.has(id)) {
+          map.set(id, []);
+        }
+
+        map.get(id).push(record);
+      });
+
+      return map;
+    }
+
+    /*
+     * India-net milestones use the current actor-credit
+     * rules and the current film catalog.
+     */
+    function indiaMilestones(cutoff) {
+      var catalog = recordsById();
+      var films = new Map();
+
+      FILMS.forEach(function (film) {
+        if (
+          !film ||
+          !film.n ||
+          !Number.isInteger(Number(film.y)) ||
+          !Array.isArray(film.actors) ||
+          isEnglishRecordFilm(
+            film.n,
+            film.y,
+            film.l
+          ) ||
+          !allowInFilmListings(film)
+        ) {
+          return;
+        }
+
+        var id = FilmCatalog.identity(
+          film.n,
+          Number(film.y)
+        );
+
+        var matches = catalog.get(id) || [];
+
+        var record =
+          FilmCatalog.current &&
+          FilmCatalog.current.find(
+            film.n,
+            Number(film.y)
+          );
+
+        if (!record && matches.length > 1) {
+          return;
+        }
+
+        var value =
+          record && usable(record.indiaNet)
+            ? record.indiaNet
+            : film.india;
+
+        if (!usable(value)) return;
+
+        var item = films.get(id);
+
+        if (!item) {
+          item = {
+            film: film,
+            amount: value,
+            actors: new Set(),
+            conflict: false
+          };
+
+          films.set(id, item);
+        } else if (
+          !record &&
+          item.amount !== value
+        ) {
+          item.conflict = true;
+          return;
+        }
+
+        film.actors.forEach(function (credit) {
+          if (typeof credit !== 'string') return;
+
+          var name = recordCreditName(credit);
+
+          if (
+            !name ||
+            isRecordActress(name) ||
+            !countsTowardCareerGross(film, name)
+          ) {
+            return;
+          }
+
+          item.actors.add(name);
+        });
+      });
+
+      var people = new Map();
+
+      films.forEach(function (item) {
+        if (item.conflict) return;
+
+        item.actors.forEach(function (name) {
+          var key = actorIndustryKey(name);
+          var row = people.get(key);
+
+          if (!row) {
+            row = {
+              name: name,
+              count: 0,
+              sub: 0,
+              films: []
+            };
+
+            people.set(key, row);
+          }
+
+          if (item.amount >= cutoff) {
+            row.count++;
+
+            row.films.push({
+              n: item.film.n,
+              y: item.film.y,
+              bo: item.amount
+            });
+          } else {
+            row.sub++;
+          }
+        });
+      });
+
+      return Array.from(people.values())
+        .filter(function (row) {
+          return row.count > 0;
+        })
+        .sort(function (a, b) {
+          return (
+            b.count - a.count ||
+            a.name.localeCompare(b.name)
+          );
+        });
+    }
+
+    function drawIndia() {
+      var chart = document.getElementById(
+        'bo-chart'
+      );
+
+      var strike = document.getElementById(
+        'bo-strike'
+      );
+
+      var label = document.getElementById(
+        'bo-chart-lbl'
+      );
+
+      if (!chart || !strike || !label) return;
+
+      var data = indiaMilestones(threshold);
+      var filters = recordActorFilters();
+
+      if (filters.active) {
+        data = filterMilestoneActors(
+          data,
+          filters
+        );
+      }
+
+      label.textContent =
+        'Films ₹' +
+        threshold +
+        ' Cr+ India net · By actor (' +
+        data.length +
+        ' actors)';
+
+      chart.replaceChildren();
+      strike.replaceChildren();
+
+      if (!data.length) {
+        chart.appendChild(
+          el(
+            'p',
+            'No actors match these filters at this threshold.',
+            'ff-note'
+          )
+        );
+
+        return;
+      }
+
+      var visible = filters.active
+        ? data
+        : data.slice(0, 10);
+
+      visible.forEach(function (row, index) {
+        var details = el(
+          'details',
+          null,
+          'ff-note'
+        );
+
+        var rank = row.rank || index + 1;
+
+        var summary = el(
+          'summary',
+          rank +
+            '. ' +
+            row.name +
+            ' · ' +
+            row.count +
+            ' film' +
+            (row.count === 1 ? '' : 's')
+        );
+
+        details.appendChild(summary);
+
+        var list = el('ul');
+
+        row.films
+          .sort(function (a, b) {
+            return b.bo - a.bo;
+          })
+          .forEach(function (film) {
+            list.appendChild(
+              el(
+                'li',
+                film.n +
+                  ' (' +
+                  film.y +
+                  ') · ' +
+                  indian(film.bo)
+              )
+            );
+          });
+
+        details.appendChild(list);
+        chart.appendChild(details);
+      });
+
+      visible
+        .map(function (row) {
+          var total = row.count + row.sub;
+
+          return {
+            name: row.name,
+            hits: row.count,
+            total: total,
+            rate: row.count / total * 100
+          };
+        })
+        .sort(function (a, b) {
+          return (
+            b.rate - a.rate ||
+            a.name.localeCompare(b.name)
+          );
+        })
+        .forEach(function (row) {
+          strike.appendChild(
+            el(
+              'div',
+              row.name +
+                ' · ' +
+                Math.round(row.rate) +
+                '% (' +
+                row.hits +
+                ' of ' +
+                row.total +
+                ' films with India-net data)',
+              'rec-row'
+            )
+          );
+        });
+    }
+
+    function setupMilestones() {
+      var panel = document.getElementById(
+        'rec-sec-boxoffice'
+      );
+
+      var chart = document.getElementById(
+        'bo-chart'
+      );
+
+      if (!panel || !chart) return;
+
+      var oldTabs = panel.querySelector('div');
+
+      var note = panel.querySelector(
+        '.ff-note:last-child'
+      );
+
+      if (!oldTabs) return;
+
+      var controls = el(
+        'div',
+        null,
+        'milestone-metric-controls'
+      );
+
+      controls.style.cssText =
+        'display:flex;' +
+        'gap:8px;' +
+        'flex-wrap:wrap;' +
+        'margin:0 0 1rem';
+
+      var world = el(
+        'button',
+        'Worldwide',
+        'rec-tab on'
+      );
+
+      var india = el(
+        'button',
+        'India net',
+        'rec-tab'
+      );
+
+      world.type = 'button';
+      india.type = 'button';
+
+      controls.append(world, india);
+
+      panel.insertBefore(
+        controls,
+        oldTabs
+      );
+
+      var indiaTabs = el('div');
+
+      indiaTabs.style.cssText =
+        'display:none;' +
+        'gap:8px;' +
+        'flex-wrap:wrap;' +
+        'margin-bottom:1.5rem';
+
+      [
+        100,
+        200,
+        300,
+        400,
+        500
+      ].forEach(function (value) {
+        var button = el(
+          'button',
+          '₹' + value + ' Cr+',
+          'rec-tab'
+        );
+
+        button.type = 'button';
+        button.dataset.threshold = value;
+
+        button.addEventListener(
+          'click',
+          function () {
+            threshold = value;
+            update();
+            renderBORecords();
+          }
+        );
+
+        indiaTabs.appendChild(button);
+      });
+
+      panel.insertBefore(
+        indiaTabs,
+        oldTabs
+      );
+
+      var noteText = note
+        ? note.textContent
+        : '';
+
+      function update() {
+        world.classList.toggle(
+          'on',
+          metric === 'ww'
+        );
+
+        india.classList.toggle(
+          'on',
+          metric === 'india'
+        );
+
+        world.setAttribute(
+          'aria-pressed',
+          String(metric === 'ww')
+        );
+
+        india.setAttribute(
+          'aria-pressed',
+          String(metric === 'india')
+        );
+
+        oldTabs.style.display =
+          metric === 'ww'
+            ? 'flex'
+            : 'none';
+
+        indiaTabs.style.display =
+          metric === 'india'
+            ? 'flex'
+            : 'none';
+
+        indiaTabs
+          .querySelectorAll('button')
+          .forEach(function (button) {
+            var selected =
+              Number(button.dataset.threshold) ===
+              threshold;
+
+            button.classList.toggle(
+              'on',
+              selected
+            );
+
+            button.setAttribute(
+              'aria-pressed',
+              String(selected)
+            );
+          });
+
+        if (note) {
+          note.textContent =
+            metric === 'india'
+              ? (
+                  'India-net strike rate uses only films ' +
+                  'with known India net and credits accepted ' +
+                  'by the current milestone rules. ' +
+                  'Missing values are excluded.'
+                )
+              : noteText;
+        }
+      }
+
+      world.addEventListener(
+        'click',
+        function () {
+          metric = 'ww';
+          openBOActor = null;
+          update();
+          renderBORecords();
+        }
+      );
+
+      india.addEventListener(
+        'click',
+        function () {
+          metric = 'india';
+          openBOActor = null;
+          update();
+          renderBORecords();
+        }
+      );
+
+      var original = window.renderBORecords;
+
+      if (typeof original === 'function') {
+        window.renderBORecords = function () {
+          if (metric === 'india') {
+            drawIndia();
+            return;
+          }
+
+          return original.apply(
+            this,
+            arguments
+          );
+        };
+      }
+
+      update();
+    }
+
+    /*
+     * Add collaborator, milestone and explicitly labelled
+     * guest-appearance information to people profiles.
+     */
+    function peoplePanel(type) {
+      var name;
+
+      if (type === 'actor') {
+        name = currentActor;
+      } else {
+        var select = document.getElementById(
+          type + 'Select'
+        );
+
+        name = select ? select.value : '';
+      }
+
+      var after =
+        document.getElementById('pi-' + type) ||
+        document.getElementById(type + '-table-wrap');
+
+      if (!after || !after.parentNode) return;
+
+      var id = 'credit-extra-' + type;
+      var host = document.getElementById(id);
+
+      if (!name) {
+        if (host) host.remove();
+        return;
+      }
+
+      if (!host) {
+        host = el(
+          'section',
+          null,
+          'people-insights'
+        );
+
+        host.id = id;
+
+        after.parentNode.insertBefore(
+          host,
+          after.nextSibling
+        );
+      }
+
+      host.replaceChildren();
+
+      host.appendChild(
+        el('h2', 'Credits and collaborators')
+      );
+
+      var rows;
+
+      if (type === 'director') {
+        var manualRows =
+          Object.prototype.hasOwnProperty.call(
+            DIRECTOR_DATA,
+            name
+          )
+            ? DIRECTOR_DATA[name].slice()
+            : [];
+
+        rows = manualRows.concat(
+          getPeopleRecordDirectorFilms(name)
+        );
+      } else {
+        rows = getActorFilms(name);
+      }
+
+      var counts = new Map();
+      var seen = new Set();
+      var catalog = recordsById();
+
+      rows.forEach(function (row) {
+        if (!row || !row.n || !row.y) return;
+
+        var key = FilmCatalog.identity(
+          row.n,
+          Number(row.y)
+        );
+
+        var matches = catalog.get(key) || [];
+
+        var record =
+          FilmCatalog.current &&
+          FilmCatalog.current.find(
+            row.n,
+            Number(row.y)
+          );
+
+        if (
+          !record ||
+          matches.length !== 1 ||
+          seen.has(key)
+        ) {
+          return;
+        }
+
+        seen.add(key);
+
+        var film = record.master;
+
+        if (!film) return;
+
+        var names = [];
+
+        if (type !== 'director') {
+          names = names.concat(
+            peopleGrossDirectorNames(
+              film.director
+            )
+          );
+        }
+
+        if (Array.isArray(film.actors)) {
+          names = names.concat(
+            film.actors.filter(function (actor) {
+              return (
+                typeof actor === 'string' &&
+                countsAsActingCredit(
+                  film,
+                  actor
+                )
+              );
+            })
+          );
+        }
+
+        var local = new Set();
+
+        names.forEach(function (person) {
+          person = recordCreditName(person);
+
+          var personKey = actorIndustryKey(
+            person
+          );
+
+          if (
+            !personKey ||
+            same(person, name) ||
+            local.has(personKey)
+          ) {
+            return;
+          }
+
+          local.add(personKey);
+
+          var entry = counts.get(personKey) || {
+            name: person,
+            n: 0
+          };
+
+          entry.n++;
+
+          counts.set(
+            personKey,
+            entry
+          );
+        });
+      });
+
+      var ranked = Array.from(counts.values())
+        .sort(function (a, b) {
+          return (
+            b.n - a.n ||
+            a.name.localeCompare(b.name)
+          );
+        })
+        .slice(0, 10);
+
+      host.appendChild(
+        el(
+          'p',
+          'Frequent collaborators are counted from matched ' +
+          'films with credits in the current database. ' +
+          'An appearance in the same film does not establish ' +
+          'the size of a role.',
+          'pi-note'
+        )
+      );
+
+      var collaboratorList = el('ul');
+
+      ranked.forEach(function (entry) {
+        collaboratorList.appendChild(
+          el(
+            'li',
+            entry.name +
+              ' · ' +
+              entry.n +
+              ' shared film' +
+              (entry.n === 1 ? '' : 's')
+          )
+        );
+      });
+
+      if (ranked.length) {
+        host.appendChild(collaboratorList);
+      } else {
+        host.appendChild(
+          el(
+            'p',
+            'No matched collaborator credits are available.',
+            'pi-note'
+          )
+        );
+      }
+
+      /*
+       * The current Box Office Milestones section is an
+       * actor ranking. Reuse those same rules here.
+       */
+      if (type === 'actor') {
+        host.appendChild(
+          el('h3', 'Actor milestone rankings')
+        );
+
+        host.appendChild(
+          el(
+            'p',
+            'Rankings use the current actor-only milestone ' +
+            'rules and known collections; some worldwide ' +
+            'charts have minimum film-count cutoffs.',
+            'pi-note'
+          )
+        );
+
+        var recordList = el('ul');
+        var recordCount = 0;
+
+        [
+          100,
+          200,
+          300,
+          400,
+          500
+        ].forEach(function (cutoff) {
+          var milestoneRows = indiaMilestones(
+            cutoff
+          );
+
+          var index = milestoneRows.findIndex(
+            function (entry) {
+              return same(entry.name, name);
+            }
+          );
+
+          if (index < 0) return;
+
+          recordCount++;
+
+          recordList.appendChild(
+            el(
+              'li',
+              'India net ₹' +
+                cutoff +
+                ' Cr+: #' +
+                (index + 1) +
+                ' · ' +
+                milestoneRows[index].count +
+                ' films'
+            )
+          );
+        });
+
+        [
+          '200',
+          '300',
+          '500'
+        ].forEach(function (cutoff) {
+          var milestoneRows = getBOMilestones(
+            cutoff
+          );
+
+          var index = milestoneRows.findIndex(
+            function (entry) {
+              return same(entry.name, name);
+            }
+          );
+
+          if (index < 0) return;
+
+          recordCount++;
+
+          recordList.appendChild(
+            el(
+              'li',
+              'Worldwide ₹' +
+                cutoff +
+                ' Cr+: #' +
+                (index + 1) +
+                ' · ' +
+                milestoneRows[index].count +
+                ' films'
+            )
+          );
+        });
+
+        if (recordCount) {
+          host.appendChild(recordList);
+        } else {
+          host.appendChild(
+            el(
+              'p',
+              'No matching actor milestone rankings are available.',
+              'pi-note'
+            )
+          );
+        }
+      }
+
+      if (type === 'director') return;
+
+      var cameos = window.peopleCameoCredits;
+
+      var personKey = actorIndustryKey(
+        recordCreditName(name)
+      );
+
+      var found = [];
+
+      if (cameos instanceof Map) {
+        cameos.forEach(function (people, key) {
+          if (
+            !people ||
+            !people.has(personKey)
+          ) {
+            return;
+          }
+
+          var matches = catalog.get(key) || [];
+
+          if (matches.length !== 1) return;
+
+          found.push(matches[0]);
+        });
+      }
+
+      found.sort(function (a, b) {
+        return (
+          Number(b.year) - Number(a.year) ||
+          a.title.localeCompare(b.title)
+        );
+      });
+
+      host.appendChild(
+        el(
+          'h3',
+          'Source-labelled guest appearances'
+        )
+      );
+
+      host.appendChild(
+        el(
+          'p',
+          'These are credits explicitly labelled cameo, ' +
+          'guest or special appearance in the imported ' +
+          'source. Missing labels do not mean a role was ' +
+          'a lead or supporting part.',
+          'pi-note'
+        )
+      );
+
+      if (!found.length) {
+        host.appendChild(
+          el(
+            'p',
+            'No unambiguously matched source-labelled ' +
+            'appearances are available.',
+            'pi-note'
+          )
+        );
+
+        return;
+      }
+
+      var cameoList = el('ul');
+
+      found.forEach(function (record) {
+        var item = el('li');
+
+        var link = el(
+          'a',
+          record.title +
+            ' (' +
+            record.year +
+            ') · cameo / guest / special appearance'
+        );
+
+        var key = getFilmRowKey(
+          record.title,
+          record.year
+        );
+
+        if (key) {
+          link.href =
+            '#/film/' +
+            encodeURIComponent(key);
+        }
+
+        item.appendChild(link);
+        cameoList.appendChild(item);
+      });
+
+      host.appendChild(cameoList);
+    }
+
+    function setupPeople() {
+      [
+        'actor',
+        'actress',
+        'director'
+      ].forEach(function (type) {
+        var key =
+          'render' +
+          type[0].toUpperCase() +
+          type.slice(1);
+
+        var original = window[key];
+
+        if (typeof original !== 'function') {
+          return;
+        }
+
+        window[key] = function () {
+          var result = original.apply(
+            this,
+            arguments
+          );
+
+          try {
+            peoplePanel(type);
+          } catch (error) {
+            console.warn(
+              'Credit panel:',
+              error
+            );
+          }
+
+          return result;
+        };
+      });
+
+      if (
+        window.autoFilmPagesReady &&
+        typeof window.autoFilmPagesReady.then === 'function'
+      ) {
+        window.autoFilmPagesReady
+          .then(function () {
+            [
+              'actor',
+              'actress',
+              'director'
+            ].forEach(function (type) {
+              try {
+                peoplePanel(type);
+              } catch (error) {
+                console.warn(
+                  'Credit panel:',
+                  error
+                );
+              }
+            });
+          })
+          .catch(function () {});
+      }
+    }
+
+    setupMilestones();
+    setupPeople();
+  })();
+});
+</script>
 </body>
 </html>
