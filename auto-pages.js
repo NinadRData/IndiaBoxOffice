@@ -549,6 +549,64 @@
     function isCameo(value) {
       return /\b(?:cameo|special appearance|guest appearance|guest role)\b/i.test(value || '');
     }
+    // Explicit user corrections: these are not cameo labels.
+    var rejectedCredits = {
+      '2013:krrish3': ['abhishekbachchan'],
+      '2024:article370': ['ajaydevgn'],
+      '2025:chhaava': ['ajaydevgn'],
+      '2026:jailer2': ['vijaysethupathi']
+    };
+    function rejected(title, year, person) {
+      var names = rejectedCredits[FilmCatalog.identity(title, Number(year))] || [];
+      return names.includes(actorIndustryKey(recordCreditName(person)));
+    }
+    window.isRejectedFilmCredit = rejected;
+    var originalCreditCheck = window.countsAsActingCredit;
+    if (typeof originalCreditCheck === 'function') {
+      window.countsAsActingCredit = function (film, person) {
+        if (film && rejected(film.n || film.title, film.y || film.year, person)) return false;
+        return originalCreditCheck.apply(this, arguments);
+      };
+    }
+    function creditName(entry) {
+      return typeof entry === 'string' ? entry : entry && (entry.name || entry.actor) || '';
+    }
+    // Only the explicit corrections above may remove existing manual credits.
+    function removeRejected(list, title, year) {
+      return list.filter(function (credit) { return !rejected(title, year, creditName(credit)); });
+    }
+    FILMS.forEach(function (film) {
+      if (!film || !film.n || !film.y) return;
+      if (Array.isArray(film.actors)) film.actors = removeRejected(film.actors, film.n, film.y);
+      if (Array.isArray(film.billedActors)) film.billedActors = removeRejected(film.billedActors, film.n, film.y);
+    });
+    Object.values(FILM_PAGES).forEach(function (page) {
+      if (!page || !page.title || !page.year || !Array.isArray(page.cast)) return;
+      page.cast = removeRejected(page.cast, page.title, page.year);
+    });
+    // Build the full identity index before importing any credits. A shared
+    // name with multiple TMDB IDs is left for review, never merged by name.
+    var sourcePeople = new Map();
+    function rememberPerson(role, name, id) {
+      if (!name || !Number.isInteger(id) || id <= 0) return;
+      var key = role + ':' + actorIndustryKey(recordCreditName(name));
+      if (!sourcePeople.has(key)) sourcePeople.set(key, new Set());
+      sourcePeople.get(key).add(id);
+    }
+    if (reception && reception.source === 'TMDB') {
+      (Array.isArray(reception.filmographies) ? reception.filmographies : []).forEach(function (p) {
+        if (p && (p.role === 'actor' || p.role === 'director')) rememberPerson(p.role, p.name, p.id);
+      });
+      (Array.isArray(reception.films) ? reception.films : []).forEach(function (f) {
+        (f && Array.isArray(f.actors) ? f.actors : []).forEach(function (p) {
+          if (p) rememberPerson('actor', p.name, p.id);
+        });
+      });
+    }
+    function sourcePersonUnambiguous(role, name, id) {
+      var ids = sourcePeople.get(role + ':' + actorIndustryKey(recordCreditName(name)));
+      return Number.isInteger(id) && id > 0 && ids && ids.size === 1 && ids.has(id);
+    }
       if (reception?.source === 'TMDB' && Array.isArray(reception.filmographies)) {
         var byId = new Map();
         var languages = {
@@ -563,9 +621,12 @@
                   // Link a TMDB movie ID only when it identifies one existing film.
         // Ambiguous matches are skipped instead of merged.
         var byTmdbId = new Map();
+        var idsForMovie = new WeakMap();
 
         function rememberTmdb(id, film) {
           if (!Number.isInteger(id) || id <= 0 || !film) return;
+          if (!idsForMovie.has(film)) idsForMovie.set(film, new Set());
+          idsForMovie.get(film).add(id);
 
           if (!byTmdbId.has(id)) {
             byTmdbId.set(id, film);
@@ -623,6 +684,7 @@
         reception.filmographies.forEach(function (profile) {
           if (!profile?.name || !['actor', 'director'].includes(profile.role) ||
               !Array.isArray(profile.films)) return;
+          if (!sourcePersonUnambiguous(profile.role, profile.name, profile.id)) return;
 
           if (profile.role === 'actor') {
             saveGender(profile.name, profile.gender);
@@ -648,6 +710,10 @@
             }
           }
           profile.films.forEach(function (credit) {
+            if (!credit || !credit.title || !Number.isInteger(credit.year)) return;
+            var knownFilm = Number.isInteger(credit.tmdbId) ? byTmdbId.get(credit.tmdbId) : null;
+            if (rejected(credit.title, credit.year, profile.name) ||
+                (knownFilm && rejected(knownFilm.n, knownFilm.y, profile.name))) return;
                       // Exclude a behind-the-scenes item only when TMDB also
             // identifies it as documentary or TV content.
             var genres = Array.isArray(credit.genreIds)
@@ -674,34 +740,25 @@
             }
 
            
-                          if (profile.role === 'actor' && isCameo(credit.character)) {
-              // If TMDB uses a title variant, record the cameo
-              // against the matched film in the site database.
-              var cameoId = Number.isInteger(credit.tmdbId)
-                ? credit.tmdbId
-                : null;
-
-              var cameoFilm = cameoId
-                ? byTmdbId.get(cameoId)
-                : null;
-
-              if (
-                cameoFilm &&
-                Number(cameoFilm.y) === credit.year
-              ) {
-                saveCameo(
-                  cameoFilm.n,
-                  cameoFilm.y,
-                  profile.name
-                );
-              } else {
-                saveCameo(
-                  credit.title,
-                  credit.year,
-                  profile.name
-                );
-              }
-
+            if (profile.role === 'actor' && isCameo(credit.character)) {
+              var titleId = FilmCatalog.identity(credit.title, credit.year);
+              if (byId.has(titleId) && !byId.get(titleId)) return;
+              var titleFilm = byId.get(titleId);
+              var tmdbId = Number.isInteger(credit.tmdbId) ? credit.tmdbId : null;
+              if (tmdbId && byTmdbId.has(tmdbId) && !byTmdbId.get(tmdbId)) return;
+              var stableFilm = tmdbId ? byTmdbId.get(tmdbId) : null;
+              if (stableFilm && titleFilm && stableFilm !== titleFilm) return;
+              var match = stableFilm || titleFilm;
+              if (!match || Number(match.y) !== credit.year) return;
+              var mappedIds = idsForMovie.get(match);
+              if (tmdbId && mappedIds && (mappedIds.size !== 1 || !mappedIds.has(tmdbId))) return;
+              if (tmdbId && Number.isInteger(match.tmdbId) && match.tmdbId !== tmdbId) return;
+              var creditLanguage = languages[credit.language];
+              var matchLanguage = typeof match.l === 'string' ? match.l.trim() : '';
+              if (!stableFilm && creditLanguage && matchLanguage &&
+                  Object.values(languages).some(function (name) { return name.toLowerCase() === matchLanguage.toLowerCase(); }) &&
+                  creditLanguage.toLowerCase() !== matchLanguage.toLowerCase()) return;
+              if (!rejected(match.n, match.y, profile.name)) saveCameo(match.n, match.y, profile.name);
               return;
             }
 
@@ -772,6 +829,13 @@
             }
 
             var film = byStableId || byTitle;
+            var mappedIds = film && idsForMovie.get(film);
+            if (hasTmdb && mappedIds && (mappedIds.size !== 1 || !mappedIds.has(credit.tmdbId))) return;
+            var sourceLanguage = languages[credit.language];
+            var filmLanguage = film && typeof film.l === 'string' ? film.l.trim() : '';
+            if (film && !byStableId && sourceLanguage && filmLanguage &&
+                Object.values(languages).some(function (name) { return name.toLowerCase() === filmLanguage.toLowerCase(); }) &&
+                sourceLanguage.toLowerCase() !== filmLanguage.toLowerCase()) return;
 
             if (!film) {
               film = {
@@ -796,14 +860,17 @@
             }
 
             if (profile.role === 'director') {
+              // Preserve an existing manual director field; fill it only when absent.
               var directors = peopleGrossDirectorNames(film.director);
-              if (!directors.includes(profile.name)) directors.push(profile.name);
-              film.director = directors.join(' & ');
+              if (!directors.length) film.director = profile.name;
               return;
             }
 
             if (!Array.isArray(film.actors)) film.actors = [];
-            if (!film.actors.includes(profile.name)) film.actors.push(profile.name);
+            var profilePersonKey = actorIndustryKey(recordCreditName(profile.name));
+            if (!film.actors.some(function (name) {
+              return actorIndustryKey(recordCreditName(name)) === profilePersonKey;
+            })) film.actors.push(profile.name);
 
             var firstFive = Number.isInteger(credit.order) && credit.order >= 0 && credit.order < 5;
             var cameo = /\b(?:cameo|special appearance|guest appearance)\b/i.test(credit.character);
@@ -837,9 +904,13 @@
           var sourceUrl = master.sourceUrl || master.sacnilkUrl;
           if (sourceUrl && sourceUrl !== film.url) return;
 
+          // A mismatched stable movie ID or ambiguous person is not imported.
+          if (Number.isInteger(master.tmdbId) && master.tmdbId !== film.tmdbId) return;
           var cast = (Array.isArray(film.actors) ? film.actors : []).filter(function (person) {
             return typeof person?.name === 'string' && person.name.trim() &&
-              !/[<>"`\\]/.test(person.name);
+              !/[<>"`\\]/.test(person.name) &&
+              sourcePersonUnambiguous('actor', person.name, person.id) &&
+              !rejected(master.n, master.y, person.name);
           });
 
                    cast.forEach(function (person) {
@@ -853,14 +924,21 @@
 
             if (isCameo(person.character)) saveCameo(film.title, film.year, person.name);
           });
-                   master.actors = Array.from(new Set((master.actors || []).concat(
-            // Preserve the existing first-ten import behavior.
-            // The expanded cast is also available for explicitly
-            // labelled cameo evidence and filmography discovery.
-            cast.slice(0, 10).map(function (person) {
-              return recordCreditName(person.name);
-            })
-          )));
+          var existingActors = Array.isArray(master.actors) ? master.actors : [];
+          var seenActors = new Set(existingActors.map(function (name) {
+            return actorIndustryKey(recordCreditName(name));
+          }));
+          var firstTenIds = new Set((Array.isArray(film.actors) ? film.actors : [])
+            .slice(0, 10).map(function (person) { return person && person.id; }));
+          var additions = cast.filter(function (person) { return firstTenIds.has(person.id); }).map(function (person) {
+            return recordCreditName(person.name);
+          }).filter(function (name) {
+            var key = actorIndustryKey(name);
+            if (!key || seenActors.has(key)) return false;
+            seenActors.add(key);
+            return true;
+          });
+          master.actors = existingActors.concat(additions);
 
           if (cast.some(function (person) { return Number.isInteger(person.order); })) {
             castBilling.set(id, cast.filter(function (person) {

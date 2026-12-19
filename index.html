@@ -29572,7 +29572,7 @@ window.addEventListener('load', function () {
 <script src="daily-page-sync.js?v=6" defer></script>
 <script src="sourced-history-conflicts.js?v=1" defer></script>
   <script src="forecast-source-dates.js?v=1" defer></script>
-    <script src="auto-pages.js?v=21" defer></script>
+    <script src="auto-pages.js?v=22" defer></script>
   <script src="worldwide-sync.js?v=6" defer></script>
  <script src="daily-chart.js?v=8" defer></script>
   <script>
@@ -33956,6 +33956,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (list.length !== 1) return;
 
         var record = list[0];
+        if (typeof window.isRejectedFilmCredit === 'function' &&
+            window.isRejectedFilmCredit(record.title, record.year, name)) return;
 
         var cast = []
           .concat(
@@ -34038,6 +34040,11 @@ document.addEventListener('DOMContentLoaded', function () {
             );
 
             if (!record) return;
+
+            var approvedGuests = window.peopleCameoCredits && window.peopleCameoCredits.get(
+              FilmCatalog.identity(record.title, record.year)
+            );
+            if (!approvedGuests || !approvedGuests.has(norm(name))) return;
 
             var recordTmdbId =
               (
