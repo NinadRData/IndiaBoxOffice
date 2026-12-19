@@ -14,9 +14,9 @@
     "historyStartYear": 2021,
     "actorMatching": "first billed only",
     "genreBlendExperiment": {
-      "matchedFilms": 55,
-      "baselineMae": 39.63,
-      "blendMae": 39.52,
+      "matchedFilms": 62,
+      "baselineMae": 36.5,
+      "blendMae": 35.41,
       "note": "Retrospective test; metadata may postdate release. This is not a live forecast."
     },
     "holidayExperiment": {
@@ -25,9 +25,9 @@
       "holidayMae": null
     },
     "genreExperiment": {
-      "matchedFilms": 65,
-      "baselineMae": 40.98,
-      "genreMae": 40.45,
+      "matchedFilms": 72,
+      "baselineMae": 38.16,
+      "genreMae": 36.69,
       "note": "Retrospective only; genre metadata may have been collected after release."
     }
   },
@@ -56,7 +56,7 @@
       "genreExperiment": {
         "matchedFilms": 6,
         "baselineMae": 23.49,
-        "genreMae": 20.33,
+        "genreMae": 22.08,
         "note": "Retrospective only; genre metadata may have been collected after release."
       }
     },
@@ -71,9 +71,9 @@
       "historyStartYear": 2021,
       "actorMatching": "first billed only",
       "genreBlendExperiment": {
-        "matchedFilms": 29,
-        "baselineMae": 37.17,
-        "blendMae": 39.52,
+        "matchedFilms": 31,
+        "baselineMae": 37.14,
+        "blendMae": 39.25,
         "note": "Retrospective test; metadata may postdate release. This is not a live forecast."
       },
       "holidayExperiment": {
@@ -82,9 +82,9 @@
         "holidayMae": null
       },
       "genreExperiment": {
-        "matchedFilms": 39,
-        "baselineMae": 39.12,
-        "genreMae": 39.66,
+        "matchedFilms": 41,
+        "baselineMae": 39.0,
+        "genreMae": 40.15,
         "note": "Retrospective only; genre metadata may have been collected after release."
       }
     },
@@ -99,9 +99,9 @@
       "historyStartYear": 2021,
       "actorMatching": "first billed only",
       "genreBlendExperiment": {
-        "matchedFilms": 55,
-        "baselineMae": 39.63,
-        "blendMae": 39.52,
+        "matchedFilms": 62,
+        "baselineMae": 36.5,
+        "blendMae": 35.41,
         "note": "Retrospective test; metadata may postdate release. This is not a live forecast."
       },
       "holidayExperiment": {
@@ -110,9 +110,9 @@
         "holidayMae": null
       },
       "genreExperiment": {
-        "matchedFilms": 65,
-        "baselineMae": 40.98,
-        "genreMae": 40.45,
+        "matchedFilms": 72,
+        "baselineMae": 38.16,
+        "genreMae": 36.69,
         "note": "Retrospective only; genre metadata may have been collected after release."
       }
     }
