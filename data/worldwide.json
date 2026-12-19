@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T19:44:19.557766+00:00",
+  "updatedAt": "2026-12-19T00:25:44.602443+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/ramayana_part_1_2026",
@@ -230,9 +230,9 @@
         },
         {
           "day": 44,
-          "worldwideGross": 1951.82,
+          "worldwideGross": 1952.27,
           "reportUrl": "https://www.sacnilk.com/movie/ramayana_part_1_2026",
-          "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {
@@ -971,7 +971,7 @@
           "day": 14,
           "worldwideGross": 133.75,
           "reportUrl": "https://www.sacnilk.com/quicknews/OM_Chapter_1_Udhiram_2026_Box_Office_Collection_Day_14",
-          "fetchedAt": "2026-12-18T19:43:54.434383+00:00"
+          "fetchedAt": "2026-12-19T00:25:29.032460+00:00"
         },
         {
           "day": 16,
@@ -1032,6 +1032,12 @@
           "worldwideGross": 136.2,
           "reportUrl": "https://www.sacnilk.com/movie/OM_Chapter_1_Udhiram_2026",
           "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+        },
+        {
+          "day": 29,
+          "worldwideGross": 136.21,
+          "reportUrl": "https://www.sacnilk.com/movie/OM_Chapter_1_Udhiram_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {}
@@ -1129,7 +1135,7 @@
           "day": 15,
           "worldwideGross": 57.36,
           "reportUrl": "https://www.sacnilk.com/quicknews/ENE_Repeat_2026_Box_Office_Collection_Day_15",
-          "fetchedAt": "2026-12-18T12:33:16.616582+00:00"
+          "fetchedAt": "2026-12-19T00:25:07.795172+00:00"
         },
         {
           "day": 17,
@@ -1171,7 +1177,7 @@
           "day": 28,
           "worldwideGross": 58.53,
           "reportUrl": "https://www.sacnilk.com/movie/ENE_Repeat_2026",
-          "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {}
@@ -1396,6 +1402,12 @@
           "worldwideGross": 80.14,
           "reportUrl": "https://www.sacnilk.com/movie/Aakasamlo_Oka_Tara_2026",
           "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+        },
+        {
+          "day": 29,
+          "worldwideGross": 80.19,
+          "reportUrl": "https://www.sacnilk.com/movie/Aakasamlo_Oka_Tara_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {
@@ -1499,6 +1511,12 @@
           "worldwideGross": 7.1,
           "reportUrl": "https://www.sacnilk.com/movie/Aadi_Anant_2026",
           "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+        },
+        {
+          "day": 37,
+          "worldwideGross": 7.11,
+          "reportUrl": "https://www.sacnilk.com/movie/Aadi_Anant_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {
@@ -1623,11 +1641,11 @@
           "day": 49,
           "worldwideGross": 5.13,
           "reportUrl": "https://www.sacnilk.com/movie/Pyre_2026",
-          "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {
-        "1": "2026-12-18T19:43:12.872121+00:00"
+        "1": "2026-12-19T00:22:56.057211+00:00"
       }
     },
     {
@@ -1703,6 +1721,12 @@
           "worldwideGross": 14.13,
           "reportUrl": "https://www.sacnilk.com/movie/Sadhak_Bamakhyapa_2026",
           "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+        },
+        {
+          "day": 29,
+          "worldwideGross": 14.4,
+          "reportUrl": "https://www.sacnilk.com/movie/Sadhak_Bamakhyapa_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {
@@ -4949,13 +4973,27 @@
       "url": "https://www.sacnilk.com/movie/Doctor_2021",
       "title": "Doctor",
       "year": 2021,
-      "points": []
+      "points": [
+        {
+          "day": 1,
+          "worldwideGross": 13.5,
+          "reportUrl": "https://www.sacnilk.com/quicknews/Doctor_2021_Day_1_Box_Office_Collection",
+          "fetchedAt": "2026-12-19T00:25:38.594522+00:00"
+        }
+      ]
     },
     {
       "url": "https://www.sacnilk.com/movie/Don_2022",
       "title": "Don",
       "year": 2022,
-      "points": []
+      "points": [
+        {
+          "day": 1,
+          "worldwideGross": 13.0,
+          "reportUrl": "https://www.sacnilk.com/quicknews/Don_2022_Day_1_Box_Office_Collection",
+          "fetchedAt": "2026-12-19T00:25:39.253129+00:00"
+        }
+      ]
     },
     {
       "url": "https://www.sacnilk.com/movie/Dunki_2023",
@@ -5100,6 +5138,12 @@
           "worldwideGross": 42.03,
           "reportUrl": "https://www.sacnilk.com/movie/yeh_prem_mol_liya_2026",
           "fetchedAt": "2026-12-18T12:32:35.152593+00:00"
+        },
+        {
+          "day": 22,
+          "worldwideGross": 42.04,
+          "reportUrl": "https://www.sacnilk.com/movie/yeh_prem_mol_liya_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {}
@@ -5216,6 +5260,12 @@
           "worldwideGross": 28.92,
           "reportUrl": "https://www.sacnilk.com/movie/Gunmaaster_G9_2026",
           "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+        },
+        {
+          "day": 22,
+          "worldwideGross": 28.95,
+          "reportUrl": "https://www.sacnilk.com/movie/Gunmaaster_G9_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {
@@ -5330,6 +5380,12 @@
           "worldwideGross": 16.74,
           "reportUrl": "https://www.sacnilk.com/movie/Hail_Mary_2026",
           "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+        },
+        {
+          "day": 23,
+          "worldwideGross": 16.78,
+          "reportUrl": "https://www.sacnilk.com/movie/Hail_Mary_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {
@@ -5395,7 +5451,7 @@
         "5": "2026-12-03T04:23:31.076676+00:00",
         "1": "2026-12-18T06:52:56.220093+00:00",
         "6": "2026-12-06T01:53:23.174797+00:00",
-        "7": "2026-12-18T12:32:35.152593+00:00",
+        "7": "2026-12-19T00:22:56.057211+00:00",
         "4": "2026-12-15T05:51:02.116498+00:00"
       }
     },
@@ -5466,7 +5522,7 @@
         }
       ],
       "missingReportAttempts": {
-        "1": "2026-12-18T19:43:12.872121+00:00"
+        "1": "2026-12-19T00:22:56.057211+00:00"
       }
     },
     {
@@ -5517,7 +5573,7 @@
         "17": "2026-12-15T01:24:53.195558+00:00",
         "18": "2026-12-15T05:51:02.116498+00:00",
         "20": "2026-12-17T17:54:14.599388+00:00",
-        "21": "2026-12-18T19:43:12.872121+00:00"
+        "21": "2026-12-19T00:22:56.057211+00:00"
       }
     },
     {
@@ -5853,6 +5909,12 @@
           "worldwideGross": 64.76,
           "reportUrl": "https://www.sacnilk.com/movie/Mayan__Beyond_The_Shadows_2026",
           "fetchedAt": "2026-12-18T12:32:35.152593+00:00"
+        },
+        {
+          "day": 16,
+          "worldwideGross": 64.76,
+          "reportUrl": "https://www.sacnilk.com/movie/Mayan__Beyond_The_Shadows_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {}
@@ -5863,7 +5925,7 @@
       "year": 2026,
       "points": [],
       "missingReportAttempts": {
-        "1": "2026-12-18T19:43:12.872121+00:00"
+        "1": "2026-12-19T00:22:56.057211+00:00"
       }
     },
     {
@@ -5942,6 +6004,12 @@
           "worldwideGross": 71.3,
           "reportUrl": "https://www.sacnilk.com/movie/Vrushakarma_2026",
           "fetchedAt": "2026-12-18T12:32:35.152593+00:00"
+        },
+        {
+          "day": 15,
+          "worldwideGross": 71.3,
+          "reportUrl": "https://www.sacnilk.com/movie/Vrushakarma_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {}
@@ -6034,6 +6102,12 @@
           "worldwideGross": 52.76,
           "reportUrl": "https://www.sacnilk.com/movie/Battle_of_Galwan_2026",
           "fetchedAt": "2026-12-18T12:32:35.152593+00:00"
+        },
+        {
+          "day": 15,
+          "worldwideGross": 52.76,
+          "reportUrl": "https://www.sacnilk.com/movie/Battle_of_Galwan_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {}
@@ -6130,8 +6204,8 @@
         {
           "day": 15,
           "worldwideGross": 144.39,
-          "reportUrl": "https://www.sacnilk.com/movie/Eetha_2026",
-          "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+          "reportUrl": "https://www.sacnilk.com/quicknews/Eetha_2026_Box_Office_Collection_Day_15",
+          "fetchedAt": "2026-12-19T00:25:08.498526+00:00"
         }
       ],
       "missingReportAttempts": {}
@@ -6347,7 +6421,14 @@
       "url": "https://www.sacnilk.com/movie/Chiru_153_2022",
       "title": "Godfather",
       "year": 2022,
-      "points": []
+      "points": [
+        {
+          "day": 1,
+          "worldwideGross": 30.85,
+          "reportUrl": "https://www.sacnilk.com/quicknews/Chiru_153_2022_Day_1_Box_Office_Collection",
+          "fetchedAt": "2026-12-19T00:25:34.847158+00:00"
+        }
+      ]
     },
     {
       "url": "https://www.sacnilk.com/movie/NTR_30_2022",
@@ -6557,6 +6638,12 @@
           "worldwideGross": 15.17,
           "reportUrl": "https://www.sacnilk.com/movie/Makkal_Kaavalan_2026",
           "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+        },
+        {
+          "day": 15,
+          "worldwideGross": 15.29,
+          "reportUrl": "https://www.sacnilk.com/movie/Makkal_Kaavalan_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {
@@ -6737,7 +6824,7 @@
         }
       ],
       "missingReportAttempts": {
-        "41": "2026-12-18T19:43:12.872121+00:00",
+        "41": "2026-12-19T00:22:56.057211+00:00",
         "1": "2026-12-13T01:55:55.096297+00:00"
       }
     },
@@ -6772,7 +6859,10 @@
       "url": "https://www.sacnilk.com/movie/Dangal_2016",
       "title": "Dangal",
       "year": 2016,
-      "points": []
+      "points": [],
+      "missingReportAttempts": {
+        "1": "2026-12-19T00:22:56.057211+00:00"
+      }
     },
     {
       "url": "https://www.sacnilk.com/movie/Tiger_Zinda_Hai",
@@ -6870,6 +6960,12 @@
           "worldwideGross": 25.65,
           "reportUrl": "https://www.sacnilk.com/movie/Idupu_Kayitham_2026",
           "fetchedAt": "2026-12-18T05:07:55.441052+00:00"
+        },
+        {
+          "day": 8,
+          "worldwideGross": 26.0,
+          "reportUrl": "https://www.sacnilk.com/movie/Idupu_Kayitham_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ]
     },
@@ -6901,6 +6997,12 @@
           "worldwideGross": 6.65,
           "reportUrl": "https://www.sacnilk.com/movie/Mr_Bhaarath_2026",
           "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+        },
+        {
+          "day": 8,
+          "worldwideGross": 6.85,
+          "reportUrl": "https://www.sacnilk.com/movie/Mr_Bhaarath_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {
@@ -6930,10 +7032,16 @@
           "worldwideGross": 3.76,
           "reportUrl": "https://www.sacnilk.com/movie/Hubballi_Hunters_2026",
           "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+        },
+        {
+          "day": 8,
+          "worldwideGross": 4.16,
+          "reportUrl": "https://www.sacnilk.com/movie/Hubballi_Hunters_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {
-        "1": "2026-12-16T21:00:14.260105+00:00"
+        "1": "2026-12-19T00:22:56.057211+00:00"
       }
     },
     {
@@ -6958,6 +7066,12 @@
           "worldwideGross": 2.09,
           "reportUrl": "https://www.sacnilk.com/movie/Arivu_2026",
           "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+        },
+        {
+          "day": 8,
+          "worldwideGross": 2.17,
+          "reportUrl": "https://www.sacnilk.com/movie/Arivu_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {
@@ -6968,7 +7082,14 @@
       "url": "https://www.sacnilk.com/movie/Gangubai_Kathiawadi_2020",
       "title": "Gangubai Kathiawadi",
       "year": 2022,
-      "points": []
+      "points": [
+        {
+          "day": 1,
+          "worldwideGross": 16.0,
+          "reportUrl": "https://www.sacnilk.com/quicknews/Gangubai_Kathiawadi_2020_Day_1_Box_Office_Collection",
+          "fetchedAt": "2026-12-19T00:25:44.352317+00:00"
+        }
+      ]
     },
     {
       "url": "https://www.sacnilk.com/movie/The_Crew_2023",
@@ -7141,7 +7262,10 @@
       "url": "https://www.sacnilk.com/movie/Dream_Girl_2_2023",
       "title": "Dream Girl 2",
       "year": 2023,
-      "points": []
+      "points": [],
+      "missingReportAttempts": {
+        "1": "2026-12-19T00:22:56.057211+00:00"
+      }
     },
     {
       "url": "https://www.sacnilk.com/movie/Kabhi_Eid_Kabhi_Diwali_2021",
@@ -7258,7 +7382,14 @@
       "url": "https://www.sacnilk.com/movie/Eagle_2024",
       "title": "Eagle",
       "year": 2024,
-      "points": []
+      "points": [
+        {
+          "day": 1,
+          "worldwideGross": 8.53,
+          "reportUrl": "https://www.sacnilk.com/quicknews/Eagle_2024_Box_Office_Collection_Day_1",
+          "fetchedAt": "2026-12-19T00:25:42.180890+00:00"
+        }
+      ]
     },
     {
       "url": "https://www.sacnilk.com/movie/Mr_Bachchan__The_Only_Hope_2024",
@@ -7346,7 +7477,10 @@
       "url": "https://www.sacnilk.com/movie/Falimy_2023",
       "title": "Falimy",
       "year": 2023,
-      "points": []
+      "points": [],
+      "missingReportAttempts": {
+        "1": "2026-12-19T00:22:56.057211+00:00"
+      }
     },
     {
       "url": "https://www.sacnilk.com/movie/Jaya_Jaya_Jaya_Jaya_Hey_2022",
@@ -7501,7 +7635,10 @@
       "url": "https://www.sacnilk.com/movie/Chitta_2023",
       "title": "Chithha",
       "year": 2023,
-      "points": []
+      "points": [],
+      "missingReportAttempts": {
+        "1": "2026-12-19T00:22:56.057211+00:00"
+      }
     },
     {
       "url": "https://www.sacnilk.com/movie/Lover_2024",
@@ -7572,7 +7709,14 @@
       "url": "https://www.sacnilk.com/movie/DJ_Tillu",
       "title": "DJ Tillu",
       "year": 2022,
-      "points": []
+      "points": [
+        {
+          "day": 1,
+          "worldwideGross": 8.0,
+          "reportUrl": "https://www.sacnilk.com/quicknews/DJ_Tillu_Day_1_Box_Office_Collection",
+          "fetchedAt": "2026-12-19T00:25:36.693055+00:00"
+        }
+      ]
     },
     {
       "url": "https://www.sacnilk.com/movie/Samajavaragamana_2023",
@@ -7967,7 +8111,7 @@
         }
       ],
       "missingReportAttempts": {
-        "1": "2026-12-18T19:43:12.872121+00:00"
+        "1": "2026-12-19T00:22:56.057211+00:00"
       }
     },
     {
@@ -8087,7 +8231,7 @@
           "day": 2,
           "worldwideGross": 232.25,
           "reportUrl": "https://www.sacnilk.com/movie/Avengers_Doomsday_2026",
-          "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {
@@ -8104,17 +8248,30 @@
           "worldwideGross": 1.11,
           "reportUrl": "https://www.sacnilk.com/movie/Pabbar_2026",
           "fetchedAt": "2026-12-18T19:43:12.872121+00:00"
+        },
+        {
+          "day": 8,
+          "worldwideGross": 1.14,
+          "reportUrl": "https://www.sacnilk.com/movie/Pabbar_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
         }
       ],
       "missingReportAttempts": {
-        "1": "2026-12-18T19:43:12.872121+00:00"
+        "1": "2026-12-19T00:22:56.057211+00:00"
       }
     },
     {
       "url": "https://www.sacnilk.com/movie/Love_Bite_2026",
       "title": "Love Bite",
       "year": 2026,
-      "points": [],
+      "points": [
+        {
+          "day": 1,
+          "worldwideGross": 2.0,
+          "reportUrl": "https://www.sacnilk.com/movie/Love_Bite_2026",
+          "fetchedAt": "2026-12-19T00:22:56.057211+00:00"
+        }
+      ],
       "missingReportAttempts": {
         "1": "2026-12-18T19:43:12.872121+00:00"
       }
