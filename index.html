@@ -3488,7 +3488,7 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
   color: var(--site-ink);
 }</style>
 
-<script src="film-catalog.js?v=13"></script>
+<script src="film-catalog.js?v=14"></script>
 
 <script>
 (function () {
@@ -36225,6 +36225,168 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     initialize();
+  })();
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  (function () {
+    'use strict';
+
+    /*
+     * Style the new button groups and make expanded
+     * milestone film lists blue.
+     */
+    var css = document.createElement('style');
+
+    css.textContent =
+      '.milestone-button-group{' +
+        'display:flex;' +
+        'align-items:center;' +
+        'gap:.45rem;' +
+        'flex-wrap:wrap;' +
+        'flex-basis:100%' +
+      '}' +
+
+      '.milestone-button-group .rec-tab{' +
+        'margin:0' +
+      '}' +
+
+      '#rec-chart .rec-row + div span,' +
+      '#bo-chart .rec-row + div span{' +
+        'color:var(--blue,#45bfff)!important' +
+      '}';
+
+    document.head.appendChild(css);
+
+    /*
+     * Keep the existing select and its filtering logic,
+     * but present its options as buttons.
+     */
+    function convert(selectId, labelText) {
+      var select = document.getElementById(
+        selectId
+      );
+
+      if (!select || !select.parentElement) {
+        return;
+      }
+
+      var label = select.parentElement;
+
+      if (
+        label.dataset.milestoneButtons === '1'
+      ) {
+        return;
+      }
+
+      label.dataset.milestoneButtons = '1';
+
+      var group = document.createElement('div');
+
+      group.className =
+        'milestone-button-group';
+
+      group.setAttribute('role', 'group');
+
+      group.setAttribute(
+        'aria-label',
+        labelText
+      );
+
+      var title = document.createElement('span');
+
+      title.textContent = labelText;
+      group.appendChild(title);
+
+      var buttons = [];
+
+      Array.from(select.options).forEach(
+        function (option) {
+          var button = document.createElement(
+            'button'
+          );
+
+          button.type = 'button';
+          button.className = 'rec-tab';
+
+          button.textContent = option.value
+            ? option.textContent
+            : 'All';
+
+          button.dataset.value = option.value;
+
+          button.addEventListener(
+            'click',
+            function () {
+              if (
+                select.value !== option.value
+              ) {
+                select.value = option.value;
+
+                select.dispatchEvent(
+                  new Event(
+                    'change',
+                    { bubbles: true }
+                  )
+                );
+              }
+
+              sync();
+            }
+          );
+
+          buttons.push(button);
+          group.appendChild(button);
+        }
+      );
+
+      function sync() {
+        buttons.forEach(function (button) {
+          var selected =
+            button.dataset.value === select.value;
+
+          button.classList.toggle(
+            'on',
+            selected
+          );
+
+          button.setAttribute(
+            'aria-pressed',
+            String(selected)
+          );
+        });
+      }
+
+      select.addEventListener(
+        'change',
+        sync
+      );
+
+      /*
+       * Hide the old dropdown visually while keeping
+       * its existing selection and event handlers.
+       */
+      label.hidden = true;
+      label.style.display = 'none';
+
+      label.parentNode.insertBefore(
+        group,
+        label.nextSibling
+      );
+
+      sync();
+    }
+
+    convert(
+      'milestone-person-type',
+      'Person type'
+    );
+
+    convert(
+      'rec-actor-industry',
+      'Language / industry'
+    );
   })();
 });
 </script>
