@@ -3,6 +3,7 @@
 
   var movieUrl = /^https:\/\/www\.sacnilk\.com\/movie\/[A-Za-z0-9_-]+$/;
   var aliases = {
+        '2019:urithesurgicalstrike': 'uri',
     '2026:ramayana': 'ramayanapart1',
     '2026:dhurandhar2therevenge': 'dhurandhar2',
        '2026:bhoothbangla': 'bhootbhangla',
