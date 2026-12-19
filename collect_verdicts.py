@@ -20,7 +20,7 @@ MOVIE_URL = re.compile(
     r"^https://www\.sacnilk\.com/movie/[A-Za-z0-9_-]+$"
 )
 
-MAX_FETCHES = 15
+MAX_FETCHES = 45
 MAX_BYTES = 3_000_000
 
 
@@ -263,16 +263,18 @@ def main():
         key=rank,
     )
 
-    # Reserve part of each run for current films and part for
-    # historical films.
-    queue = live[:5] + older[:10]
+        # Check up to 15 current films and 30 historical films.
+    # Films not checked recently are selected first.
+    queue = live[:15] + older[:30]
 
+    # If either group has fewer films, use the remaining
+    # capacity for films from the other group.
     if len(queue) < MAX_FETCHES:
         used = {row["url"] for row in queue}
 
         remaining = [
             row
-            for row in live[5:] + older[10:]
+            for row in live[15:] + older[30:]
             if row["url"] not in used
         ]
 
