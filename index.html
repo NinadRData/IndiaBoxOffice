@@ -22683,7 +22683,7 @@ tableEl.innerHTML =
   renderPeopleUpcomingRows('actor', actor, 5) +
   '</div>';
 
-  var actorHead
+  var actorHead = tableEl.querySelector('.actor-head-scroll');
   var actorRows = tableEl.querySelector('.actor-rows-scroll');
   actorRows.scrollLeft = actorScrollLeft;
   actorHead.scrollLeft = actorRows.scrollLeft;
