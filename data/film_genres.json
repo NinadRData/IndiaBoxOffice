@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-19T04:31:32.808084+00:00",
+  "updatedAt": "2026-12-19T09:03:32.051252+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -1794,6 +1794,40 @@
         "thriller"
       ],
       "fetchedAt": "2026-12-19T04:31:32.808084+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Shankarabharanna_2026",
+      "year": 2026,
+      "title": "Shankarabharanna",
+      "tmdbId": 1733594,
+      "genres": [
+        "action",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-19T09:03:32.051252+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Ustaad_Bhagat_Singh_2026",
+      "year": 2026,
+      "title": "Ustaad Bhagat Singh",
+      "tmdbId": 868668,
+      "genres": [
+        "action",
+        "comedy",
+        "drama"
+      ],
+      "fetchedAt": "2026-12-19T09:03:32.051252+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/karuppu_2026",
+      "year": 2026,
+      "title": "Karuppu",
+      "tmdbId": 1367220,
+      "genres": [
+        "action",
+        "fantasy"
+      ],
+      "fetchedAt": "2026-12-19T09:03:32.051252+00:00"
     }
   ]
 }
