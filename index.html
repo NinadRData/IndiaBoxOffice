@@ -6486,6 +6486,119 @@ function openHomeWeekendTable() {
           : ' · Archived reports · Film coverage may be incomplete');
 
       results.replaceChildren();
+              /*
+       * Weekend recap based on the same rows as the
+       * selected weekend chart.
+       */
+      if (rows.length) {
+        var recap = document.createElement('div');
+
+        recap.className = 'weekend-recap';
+
+        recap.style.cssText =
+          'padding:1rem;' +
+          'border-bottom:1px solid var(--border);' +
+          'color:var(--text);' +
+          'line-height:1.6';
+
+        var recapTitle = document.createElement('strong');
+
+        recapTitle.textContent =
+          'Weekend recap · India net';
+
+        recap.appendChild(recapTitle);
+
+        var reportedTotal = rows.reduce(
+          function (sum, row) {
+            return sum + row.weekend;
+          },
+          0
+        );
+
+        var hasPartialFilm = rows.some(
+          function (row) {
+            return row.dayCount < 3;
+          }
+        );
+
+        var recapDescription =
+          document.createElement('p');
+
+        recapDescription.style.margin = '.4rem 0';
+
+        recapDescription.textContent =
+          'Among films in the available feed, ' +
+          rows[0].film.title +
+          ' leads the reported weekend with ' +
+          money(rows[0].weekend) +
+          '. The ' +
+          rows.length +
+          ' films shown total ' +
+          money(reportedTotal) +
+          '.' +
+          (
+            hasPartialFilm
+              ? ' Some films have fewer than three days ' +
+                'reported, so the ranking and total are incomplete.'
+              : ' Coverage is limited to films in the available feed.'
+          );
+
+        recap.appendChild(recapDescription);
+
+        /*
+         * A change is available only when the existing
+         * chart has three reported days for both weekends.
+         */
+        var comparable = rows
+          .filter(function (row) {
+            return Number.isFinite(row.change);
+          })
+          .slice()
+          .sort(function (a, b) {
+            return b.change - a.change;
+          });
+
+        if (comparable.length) {
+          var holds = document.createElement('p');
+
+          holds.style.margin = '.4rem 0';
+
+          function recapPercent(value) {
+            return (
+              (value > 0 ? '+' : '') +
+              value +
+              '%'
+            );
+          }
+
+          var best = comparable[0];
+
+          var lowest =
+            comparable[comparable.length - 1];
+
+          holds.textContent =
+            'Best reported change: ' +
+            best.film.title +
+            ' (' +
+            recapPercent(best.change) +
+            ').' +
+            (
+              comparable.length > 1
+                ? ' Lowest reported change: ' +
+                  lowest.film.title +
+                  ' (' +
+                  recapPercent(lowest.change) +
+                  ').'
+                : ''
+            ) +
+            ' Changes require three reported days ' +
+            'in each weekend.';
+
+          recap.appendChild(holds);
+        }
+
+        results.appendChild(recap);
+      }
 
       if (!rows.length) {
         results.appendChild(node(
