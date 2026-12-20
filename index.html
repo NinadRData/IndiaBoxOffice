@@ -8696,8 +8696,122 @@ function isFilmArtworkUrl(url) {
       return url === art.poster || url === art.backdrop;
     }));
 }
+  // Verified TMDB movie IDs for titles that need an exact match.
+// Keys use release year plus the normalized film title.
+var iboPosterIds = {
+  '2023:gadar2': 885331,
+  '2025:dhurandhar': 1291608,
+  '2026:dhurandhar2': 1582770,
+  '2026:dhurandhartherevenge': 1582770,
+  '2026:ramayanapart1': 656908,
+  '2026:ramayanariseofalegend': 656908,
+  '2023:jawan': 872906
+};
+
+// Reuse successful results and share requests during this page visit.
+var iboPosterMemory = Object.create(null);
+var iboPosterPending = Object.create(null);
+
+function iboLoadVerifiedPoster(title, year, callback) {
+  var key =
+    String(year || '').slice(0, 4) +
+    ':' +
+    normalizeTMDBTitle(title);
+
+  var id = iboPosterIds[key];
+
+  // Let the existing loader handle titles outside this list.
+  if (!id) return false;
+
+  if (iboPosterMemory[id]) {
+    callback(iboPosterMemory[id]);
+    return true;
+  }
+
+  if (iboPosterPending[id]) {
+    iboPosterPending[id].push(callback);
+    return true;
+  }
+
+  iboPosterPending[id] = [callback];
+
+  function finish(value) {
+    if (value && value.poster) {
+      iboPosterMemory[id] = value;
+    }
+
+    var callbacks = iboPosterPending[id] || [];
+    delete iboPosterPending[id];
+
+    callbacks.forEach(function (fn) {
+      try {
+        fn(value);
+      } catch (error) {
+        console.warn('Poster callback failed', error);
+      }
+    });
+  }
+
+  // Use the site's existing queue and TMDB key.
+  var url =
+    'https://api.themoviedb.org/3/movie/' +
+    id +
+    '?api_key=' +
+    encodeURIComponent(TMDB_KEY) +
+    '&language=en-US';
+
+  tmdbRequest(url)
+    .then(function (data) {
+      if (!data || Number(data.id) !== id) {
+        finish(null);
+        return;
+      }
+
+      var poster =
+        typeof data.poster_path === 'string'
+          ? TMDB_IMG_BASE + 'w500' + data.poster_path
+          : null;
+
+      var backdrop =
+        typeof data.backdrop_path === 'string'
+          ? TMDB_IMG_BASE + 'w1280' + data.backdrop_path
+          : null;
+
+      if (poster && !isFilmArtworkUrl(poster)) {
+        poster = null;
+      }
+
+      if (backdrop && !isFilmArtworkUrl(backdrop)) {
+        backdrop = null;
+      }
+
+      finish({
+        id: id,
+        poster: poster,
+        backdrop: backdrop,
+        genres: Array.isArray(data.genres)
+          ? data.genres.map(function (genre) {
+              return Number(genre.id);
+            })
+          : []
+      });
+    })
+    .catch(function (error) {
+      console.warn(
+        'Verified poster lookup failed for ' + title,
+        error
+      );
+
+      finish(null);
+    });
+
+  return true;
+}
 
 function tmdbSearch(title, year, cb) {
+    if (iboLoadVerifiedPoster(title, year, cb)) {
+    return;
+  }
   var identity = FilmCatalog.identity(title, year);
   var verifiedArtwork = verifiedFilmArtwork[identity];
 
