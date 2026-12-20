@@ -3,6 +3,11 @@
 
   var movieUrl = /^https:\/\/www\.sacnilk\.com\/movie\/[A-Za-z0-9_-]+$/;
   var aliases = {
+        '2024:devarapart1': 'devara',
+    '2024:devarapartone': 'devara',
+    '2024:thegreatestofalltime': 'thegoat',
+    '2024:greatestofalltime': 'thegoat',
+    '2020:tanhajitheunsungwarrior': 'tanhaji',
         '2019:urithesurgicalstrike': 'uri',
     '2026:ramayana': 'ramayanapart1',
     '2026:dhurandhar2therevenge': 'dhurandhar2',
