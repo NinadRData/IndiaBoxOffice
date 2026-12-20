@@ -20286,8 +20286,7 @@ function showPage(p, fromHistory) {
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  setTimeout(loadAllPosters, 100);
-
+  if (p === 'main') setTimeout(loadAllPosters, 100);
   if (p === 'records') renderDailyRecords();
   if (p === 'tracking') renderTraj();
   if (p === 'pastfilms') renderPastFilms();
@@ -25921,8 +25920,64 @@ function updateScheduleFeature(films, restart) {
     }
   })();
 }
+// Load schedule posters shortly before their cards enter the viewport.
+var schedulePosterVersion = 0;
 
+var schedulePosterObserver = window.IntersectionObserver
+  ? new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+
+        observer.unobserve(entry.target);
+        loadSchedulePoster(entry.target);
+      });
+    }, {
+      rootMargin: '250px'
+    })
+  : null;
+
+function loadSchedulePoster(element) {
+  var job = element && element._schedulePosterJob;
+
+  if (!job || !element.isConnected) return;
+
+  tmdbSearch(job.title, job.year, function (result) {
+    if (
+      !element.isConnected ||
+      element._schedulePosterJob !== job ||
+      !result
+    ) {
+      return;
+    }
+
+    var poster = result.poster || result.backdrop;
+
+    if (!isFilmArtworkUrl(poster)) return;
+
+    var image = new Image();
+
+    image.onload = function () {
+      if (
+        !element.isConnected ||
+        element._schedulePosterJob !== job
+      ) {
+        return;
+      }
+
+      element.textContent = '';
+      element.style.backgroundImage = 'url("' + poster + '")';
+    };
+
+    image.src = poster;
+  });
+}
 function renderPreds(restartFeature) {
+  var thisPosterVersion = ++schedulePosterVersion;
+
+  if (schedulePosterObserver) {
+    schedulePosterObserver.disconnect();
+  }
+
   var grid = document.getElementById('pred-grid');
   var monthSelect = document.getElementById('schedule-month');
   var feature = document.getElementById('schedule-feature');
@@ -26098,128 +26153,78 @@ function renderPreds(restartFeature) {
     '</h3>' +
     '<div class="schedule-date-films">' +
       group.map(function (item, index) {
-        var film = item.film;
+               var film = item.film;
+
         var posterId = 'schedule-poster-' +
           groupKey.replace(/[^a-z0-9]/gi, '') + '-' + index;
-                var prediction = getUpcomingAutoPrediction(film);
-        var context = upcomingForecastContext(film);
-          if (prediction && prediction.multiLeadBalanced) {
-          context.push(
-            'Experimental: comparison weight balanced between co-leads'
-          );
-        }
-          if (
-          prediction &&
-          prediction.releaseDateUnconfirmed
-        ) {
-          context.push(
-            'Release date unconfirmed. Comparisons use ' +
-            'films released before today in India.'
-          );
-        }
-                if (prediction && prediction.recentActorLabel) {
-          context.push(
-            'Experimental recent-actor signal: ' +
-            prediction.recentActorLabel
-          );
-        }
-                if (prediction && prediction.recentDirectorLabel) {
-          context.push(
-            'Experimental recent-director signal: ' +
-            prediction.recentDirectorLabel
-          );
-        }
-                if (prediction && prediction.predecessorLabel) {
-          context.push(
-            'Experimental predecessor weighting: ' +
-            prediction.predecessorLabel
-          );
-        }
 
-        if (
-          prediction &&
-          Array.isArray(prediction.autoComparableFilms) &&
-          prediction.autoComparableFilms.length
-        ) {
-                   context.push(
-            'Comparisons: ' +
-            prediction.autoComparableFilms.join(', ')
-          );
-
-          if (
-            Array.isArray(prediction.autoComparableReasons) &&
-            prediction.autoComparableReasons.length
-          ) {
-            context.push(
-              'Why selected: ' +
-              prediction.autoComparableReasons.join('; ')
-            );
-          }
-        }
-
-                      var opening = getOpeningDisplay(film, prediction);
-        var estimate = opening.estimate;
-var forecast = opening.range || opening.value;
-  var forecastLabel = opening.label;
-
-        if (estimate) {
-          context.push(
-            'Historical error range: ₹' + estimate.low + '–₹' +
-            estimate.high + ' Cr · forecast made ' +
-            estimate.daysToRelease + ' days before release'
-          );
-          if (Array.isArray(estimate.evidence) && estimate.evidence.length) {
-            context.push(estimate.evidence.join(' · '));
-          }
-        }
+        var prediction = getUpcomingAutoPrediction(film);
+        var opening = getOpeningDisplay(film, prediction);
+        var forecast = opening.range || opening.value;
+        var forecastLabel = opening.label;
 
         var row =
           '<div class="schedule-row">' +
             '<div class="schedule-poster" id="' + posterId + '">' +
               escapeScheduleText((film.n || '?').slice(0, 1)) +
             '</div>' +
+
             '<div>' +
-                           '<div class="schedule-film-title">' +
+              '<div class="schedule-film-title">' +
                 '<a href="' + upcomingFilmHref(film) + '" style="color:inherit">' +
                   escapeScheduleText(film.n) +
                 '</a>' +
               '</div>' +
-                            '<div class="schedule-film-meta">' +
+
+              '<div class="schedule-film-meta">' +
                 escapeScheduleText(
                   film.note || film.l || 'Release details to be announced'
                 ) +
               '</div>' +
-              (context.length
-                ? '<div class="schedule-film-meta">' +
-                    escapeScheduleText(context.join(' · ')) +
-                  '</div>'
+
+              (prediction && prediction.releaseDateUnconfirmed
+                ? '<div class="schedule-film-meta">Release date unconfirmed</div>'
                 : '') +
             '</div>' +
+
             '<div class="schedule-forecast">' +
-                            (forecast
-                ? escapeScheduleText(forecastLabel) + '<strong>' +
-                    escapeScheduleText(forecast) + '</strong>' +
-                    (opening.central
-                      ? '<span class="schedule-central">Central estimate: ' +
-                        escapeScheduleText(opening.central) + '</span>'
-                      : '')
+              (forecast
+                ? escapeScheduleText(forecastLabel) +
+                  '<strong>' +
+                    escapeScheduleText(forecast) +
+                  '</strong>' +
+
+                  (opening.central
+                    ? '<span class="schedule-central">Central estimate: ' +
+                        escapeScheduleText(opening.central) +
+                      '</span>'
+                    : '')
+
                 : 'Forecast unavailable · limited matching history') +
             '</div>' +
           '</div>';
 
+        /*
+         * The row is inserted after this mapping finishes. The version
+         * check prevents an old render from attaching the wrong poster
+         * if the schedule is refreshed before this callback runs.
+         */
         setTimeout(function () {
+          if (thisPosterVersion !== schedulePosterVersion) return;
+
           var posterEl = document.getElementById(posterId);
           if (!posterEl) return;
 
-          tmdbSearch(film.n, film.y, function (result) {
-            if (!result || !posterEl.isConnected) return;
+          posterEl._schedulePosterJob = {
+            title: film.n,
+            year: film.y
+          };
 
-            var poster = result.poster || result.backdrop;
-            if (poster) {
-              posterEl.textContent = '';
-              posterEl.style.backgroundImage = 'url("' + poster + '")';
-            }
-          });
+          if (schedulePosterObserver) {
+            schedulePosterObserver.observe(posterEl);
+          } else {
+            loadSchedulePoster(posterEl);
+          }
         }, 0);
 
         return row;
@@ -28433,31 +28438,117 @@ function trajCardPoster(film) {
 function renderTrajSuggestions(films) {
   var panel = document.getElementById('traj-auto-panel');
   var host = document.getElementById('traj-auto-picks');
+
   if (!panel || !host || !panel.closest('.page.active')) return;
 
   var profiles = trajComparisonProfiles(films);
+
   var byKey = new Map(profiles.map(function (profile) {
     return [profile.film.key, profile];
   }));
+
   var groups = [];
   var seen = new Set();
 
+  /*
+   * Keep this selected comparison visible for 84 days after Eetha's
+   * release, as long as Tracking has daily data for the films.
+   */
+  var hasCuratedEetha = false;
+
+  var eetha = profiles.find(function (profile) {
+    return profile.id === '2026:eetha';
+  });
+
+  if (eetha && Date.now() - eetha.date <= 84 * 86400000) {
+    var curatedIds = [
+      '2026:eetha',
+      '2018:raazi',
+      '2024:crew',
+      '2022:gangubaikathiawadi'
+    ];
+
+    var curated = curatedIds.map(function (id) {
+      return profiles.find(function (profile) {
+        return profile.id === id;
+      });
+    }).filter(Boolean);
+
+    // Eetha plus at least one available comparison.
+    if (curated.length >= 2) {
+      var commonDays = Math.min.apply(
+        null,
+        curated.map(function (profile) {
+          return profile.run.length;
+        })
+      );
+
+      var curatedDay = [28, 21, 14, 7, 3].find(function (day) {
+        return day <= commonDays;
+      });
+
+      if (curatedDay) {
+        hasCuratedEetha = true;
+
+        groups.push({
+          films: curated.map(function (profile) {
+            return profile.film;
+          }),
+
+          day: curatedDay,
+
+          amounts: curated.map(function (profile) {
+            return profile.run[curatedDay - 1].v;
+          })
+        });
+
+        seen.add(JSON.stringify(
+          curated.map(function (profile) {
+            return profile.film.key;
+          }).sort()
+        ));
+      }
+    }
+  }
+
+  /*
+   * The remaining featured groups use the existing similarity
+   * calculation, anchored on films released in the last 84 days.
+   */
   for (var anchor of profiles) {
+    if (Date.now() - anchor.date > 84 * 86400000) continue;
+
+    if (anchor.id === '2026:eetha' && hasCuratedEetha) continue;
+
     var peers = trajComparisonPeers(anchor, profiles);
     if (!peers.length) continue;
 
     var group = [anchor.film].concat(peers);
-    var key = JSON.stringify(group.map(function (film) { return film.key; }).sort());
+
+    var key = JSON.stringify(
+      group.map(function (film) {
+        return film.key;
+      }).sort()
+    );
+
     if (seen.has(key)) continue;
     seen.add(key);
 
-    var common = Math.min.apply(null, group.map(function (film) {
-      return byKey.get(film.key).run.length;
-    }));
-    var day = [28, 21, 14, 7, 3].find(function (value) { return value <= common; });
+    var common = Math.min.apply(
+      null,
+      group.map(function (film) {
+        return byKey.get(film.key).run.length;
+      })
+    );
+
+    var day = [28, 21, 14, 7, 3].find(function (value) {
+      return value <= common;
+    });
+
     groups.push({
       films: group,
       day: day,
+
       amounts: group.map(function (film) {
         return byKey.get(film.key).run[day - 1].v;
       })
@@ -28467,10 +28558,16 @@ function renderTrajSuggestions(films) {
   }
 
   var signature = JSON.stringify(groups.map(function (group) {
-    return [group.day, group.amounts, group.films.map(function (film) {
-      return [film.key, film.title];
-    })];
+    return [
+      group.day,
+      group.amounts,
+
+      group.films.map(function (film) {
+        return [film.key, film.title];
+      })
+    ];
   }));
+
   if (host.dataset.signature === signature) return;
 
   host.dataset.signature = signature;
@@ -28482,21 +28579,46 @@ function renderTrajSuggestions(films) {
     button.type = 'button';
 
     var artwork = trajCardNode('span', 'traj-feature-art');
-    var title = trajCardNode('strong', '', group.films.map(function (film) {
-      return film.title;
-    }).join(' vs '));
-    var figures = trajCardNode('span', 'traj-feature-figures',
-      group.amounts.map(trajCardMoney).join(' · '));
 
-    group.films.forEach(function (film) { artwork.append(trajCardPoster(film)); });
-    button.append(artwork, title,
-      trajCardNode('span', 'traj-feature-figures', 'Day ' + group.day + ' · India net'),
-      figures);
+    var title = trajCardNode(
+      'strong',
+      '',
+      group.films.map(function (film) {
+        return film.title;
+      }).join(' vs ')
+    );
+
+    var figures = trajCardNode(
+      'span',
+      'traj-feature-figures',
+      group.amounts.map(trajCardMoney).join(' · ')
+    );
+
+    group.films.forEach(function (film) {
+      artwork.append(trajCardPoster(film));
+    });
+
+    button.append(
+      artwork,
+      title,
+      trajCardNode(
+        'span',
+        'traj-feature-figures',
+        'Day ' + group.day + ' · India net'
+      ),
+      figures
+    );
 
     button.addEventListener('click', function () {
       selectTrajComparison(group.films);
-      if (!document.getElementById('traj-head-note').textContent) return;
-      document.getElementById('traj-head-title').scrollIntoView({block: 'nearest'});
+
+      if (!document.getElementById('traj-head-note').textContent) {
+        return;
+      }
+
+      document.getElementById('traj-head-title').scrollIntoView({
+        block: 'nearest'
+      });
     });
 
     host.append(button);
