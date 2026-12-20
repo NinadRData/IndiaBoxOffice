@@ -37136,5 +37136,268 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 })();
 </script>
+<!-- Poster, film-page connection and UI improvements -->
+<style>
+  /*
+   * Film-page links use the site's existing film-action styling.
+   * These additions make links look and behave like the buttons
+   * already next to them.
+   */
+  .film-hero-actions .ibo-browse-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid rgba(231, 190, 80, 0.42);
+    border-radius: 6px;
+    background: rgba(231, 190, 80, 0.09);
+    color: #f5dda1;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .film-hero-actions .ibo-browse-link:hover {
+    background: rgba(231, 190, 80, 0.18);
+    border-color: rgba(231, 190, 80, 0.75);
+    transform: translateY(-1px);
+  }
+
+  .film-hero-actions .ibo-browse-link:focus-visible {
+    outline: 2px solid #e7be50;
+    outline-offset: 3px;
+  }
+
+  /*
+   * A visible focus treatment helps keyboard users find poster cards.
+   * Existing poster dimensions and carousel layout stay unchanged.
+   */
+  .pcard:focus-visible {
+    outline: 2px solid #e7be50;
+    outline-offset: 5px;
+    border-radius: 6px;
+  }
+
+  .pcard-img {
+    background-color: #242231;
+  }
+
+  .pcard-img.has-poster {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  }
+
+  @media (max-width: 600px) {
+    .film-hero-actions {
+      gap: 0.5rem;
+    }
+
+    .film-hero-actions .ibo-browse-link {
+      min-height: 42px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .film-hero-actions .ibo-browse-link {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  /*
+   * POSTERS
+   *
+   * Keep the existing TMDB matching, request queue and cache.
+   * Retry a card when its lookup returns no usable poster.
+   */
+  var retryCount = new WeakMap();
+  var retryTimers = new WeakMap();
+  var originalLoader = window.loadObservedFilmArtwork;
+
+  function queueRetry(element, job) {
+    if (!element.isConnected || element._filmArtworkJob !== job) {
+      return;
+    }
+
+    var attempts = retryCount.get(element) || 0;
+
+    /*
+     * Two retries after the initial lookup.
+     * This prevents an endless request loop.
+     */
+    if (attempts >= 2 || retryTimers.has(element)) {
+      return;
+    }
+
+    retryCount.set(element, attempts + 1);
+
+    var timer = window.setTimeout(function () {
+      retryTimers.delete(element);
+
+      if (
+        !element.isConnected ||
+        element._filmArtworkJob !== job ||
+        element.classList.contains('has-poster')
+      ) {
+        return;
+      }
+
+      job.started = false;
+      loadObservedFilmArtwork(element);
+    }, attempts === 0 ? 3000 : 10000);
+
+    retryTimers.set(element, timer);
+  }
+
+  if (
+    typeof originalLoader === 'function' &&
+    typeof tmdbSearch === 'function'
+  ) {
+    window.loadObservedFilmArtwork = function (element) {
+      var job = element && element._filmArtworkJob;
+
+      if (!job || job.started || !element.isConnected) {
+        return;
+      }
+
+      job.started = true;
+
+      tmdbSearch(job.title, job.year, function (result) {
+        if (!element.isConnected || element._filmArtworkJob !== job) {
+          return;
+        }
+
+        if (!result || !isFilmArtworkUrl(result.poster)) {
+          job.started = false;
+          queueRetry(element, job);
+          return;
+        }
+
+        var image = new Image();
+
+        image.onload = function () {
+          if (
+            !element.isConnected ||
+            element._filmArtworkJob !== job
+          ) {
+            return;
+          }
+
+          element.style.backgroundImage =
+            'url("' + result.poster + '")';
+
+          element.style.backgroundSize = 'cover';
+          element.style.backgroundPosition = 'center top';
+          element.classList.add('has-poster');
+
+          var fallback = element.querySelector('.pcard-bg');
+
+          if (fallback) {
+            fallback.style.display = 'none';
+          }
+
+          var text = element.querySelector('.pcard-bg-text');
+
+          if (text) {
+            text.style.opacity = '0';
+          }
+        };
+
+        image.onerror = function () {
+          if (
+            !element.isConnected ||
+            element._filmArtworkJob !== job
+          ) {
+            return;
+          }
+
+          job.started = false;
+
+          /*
+           * Leave the existing fallback visible if an image URL
+           * itself fails. Avoid repeatedly requesting that URL.
+           */
+          element.classList.add('poster-unavailable');
+        };
+
+        image.src = result.poster;
+      });
+    };
+  }
+
+  /*
+   * FILM-PAGE CONNECTIONS
+   *
+   * The current renderer already adds compare, tracking,
+   * cast, director and franchise links where available.
+   * These are general links to the site's Records and
+   * Top Grossers sections.
+   */
+  function addFilmLinks(root) {
+    if (!root || !root.querySelectorAll) {
+      return;
+    }
+
+    var actionGroups = [];
+
+    if (
+      root.matches &&
+      root.matches('.film-hero-actions')
+    ) {
+      actionGroups.push(root);
+    }
+
+    root.querySelectorAll('.film-hero-actions').forEach(function (group) {
+      actionGroups.push(group);
+    });
+
+    actionGroups.forEach(function (group) {
+      if (group.dataset.browseLinksReady) {
+        return;
+      }
+
+      group.dataset.browseLinksReady = 'true';
+
+      [
+        ['Browse records', '#/records'],
+        ['Top grossers', '#/top-grossers']
+      ].forEach(function (item) {
+        var link = document.createElement('a');
+
+        link.className = 'film-action ibo-browse-link';
+        link.href = item[1];
+        link.textContent = item[0];
+
+        group.appendChild(link);
+      });
+    });
+  }
+
+  /*
+   * Extend the existing film-page renderer without replacing
+   * the page's contents or its existing buttons.
+   */
+  if (typeof window.mountFilmPagePresentation === 'function') {
+    var previousMount = window.mountFilmPagePresentation;
+
+    window.mountFilmPagePresentation = function (root, page) {
+      var result = previousMount.apply(this, arguments);
+
+      addFilmLinks(root);
+
+      return result;
+    };
+  }
+})();
+</script>
 </body>
 </html>
