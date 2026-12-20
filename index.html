@@ -8705,7 +8705,20 @@ var iboPosterIds = {
   '2026:dhurandhartherevenge': 1582770,
   '2026:ramayanapart1': 656908,
   '2026:ramayanariseofalegend': 656908,
-  '2023:jawan': 872906
+    '2023:jawan': 872906,
+
+  '2024:pushpa2': 857598,
+  '2024:pushpa2therule': 857598,
+
+  '2017:baahubali2': 350312,
+  '2017:baahubali2theconclusion': 350312,
+
+  '2022:kgf2': 587412,
+  '2022:kgfchapter2': 587412,
+
+  '2023:waltairveerayya': 989017,
+
+  '2022:brahmastrapartoneshiva': 496331
 };
 
 // Reuse successful results and share requests during this page visit.
@@ -8727,7 +8740,32 @@ function iboLoadVerifiedPoster(title, year, callback) {
     callback(iboPosterMemory[id]);
     return true;
   }
+  // Reuse a validated poster for up to seven days on this browser.
+  try {
+    var savedPoster = JSON.parse(
+      localStorage.getItem('ibo-poster-id-v1:' + id) || 'null'
+    );
 
+    if (
+      savedPoster &&
+      savedPoster.time <= Date.now() &&
+      Date.now() - savedPoster.time < 7 * 86400000 &&
+      savedPoster.value &&
+      Number(savedPoster.value.id) === id &&
+      isFilmArtworkUrl(savedPoster.value.poster) &&
+      (
+        !savedPoster.value.backdrop ||
+        isFilmArtworkUrl(savedPoster.value.backdrop)
+      )
+    ) {
+      iboPosterMemory[id] = savedPoster.value;
+      callback(savedPoster.value);
+      return true;
+    }
+  } catch (error) {
+    // Continue with the normal request if browser storage is unavailable.
+  }
+  
   if (iboPosterPending[id]) {
     iboPosterPending[id].push(callback);
     return true;
@@ -8736,9 +8774,22 @@ function iboLoadVerifiedPoster(title, year, callback) {
   iboPosterPending[id] = [callback];
 
   function finish(value) {
-    if (value && value.poster) {
+        if (value && value.poster) {
       iboPosterMemory[id] = value;
+
+      try {
+        localStorage.setItem(
+          'ibo-poster-id-v1:' + id,
+          JSON.stringify({
+            time: Date.now(),
+            value: value
+          })
+        );
+      } catch (error) {
+        // The poster still works even if browser storage is full.
+      }
     }
+    
 
     var callbacks = iboPosterPending[id] || [];
     delete iboPosterPending[id];
@@ -20617,8 +20668,7 @@ function loadHomeHeroSimilarityGroups() {
 
     candidateIds.add(id);
     return true;
-  }).slice(0, 75);
-
+  }).slice(0, 24);
   if (!candidates.length) {
     homeHeroSimilarityLoading = false;
     homeHeroSimilarityReady = true;
@@ -20856,9 +20906,14 @@ function renderHomeHero() {
     function (card, index) {
       var film = items[index];
 
-      function openFilm() {
+            function openFilm() {
         if (film.upcoming) {
           showPage('predictions');
+          return;
+        }
+
+        if (typeof filmTitleHref === 'function') {
+          window.location.hash = filmTitleHref(film.n, film.y);
         } else if (typeof maybeOpenFilm === 'function') {
           maybeOpenFilm(film.n);
         }
@@ -20881,7 +20936,9 @@ function renderHomeHero() {
           'url("' + ramayanaPoster + '")';
       }
 
-      tmdbSearch(film.n, film.y, function (result) {
+         tmdbSearch(film.n, film.y, function (result) {
+        // Ignore a response if the visitor has already changed slides.
+        if (!card.isConnected || homeHeroIndex !== slideIndex) return;
         if (!result && !ramayanaPoster) return;
 
         var poster = ramayanaPoster || result.poster || result.backdrop;
