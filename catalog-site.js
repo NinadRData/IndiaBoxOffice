@@ -289,25 +289,130 @@
       });
   }
 
-  function applyLegacyViews(catalog) {
-    function apply(row, year) {
+   function applyLegacyViews(catalog) {
+    function apply(row, year, includeIndia) {
+      if (!row || !row.n || !year) return;
+
       var film = catalog.find(row.n, year);
+
+      /*
+       * Leave manual data alone when the catalog
+       * has no unambiguous match.
+       */
       if (!film) return;
-      if (film.worldwideGross !== null && Object.prototype.hasOwnProperty.call(row, 'bo')) row.bo = film.worldwideGross;
-      if (film.indiaNet !== null && Object.prototype.hasOwnProperty.call(row, 'india')) row.india = film.indiaNet;
-      if (film.worldwideGross !== null && Object.prototype.hasOwnProperty.call(row, 'ww')) row.ww = film.worldwideGross;
-      if (film.openingWeekend !== null && Object.prototype.hasOwnProperty.call(row, 'ow')) row.ow = film.openingWeekend;
-      if (film.footfalls !== null && Object.prototype.hasOwnProperty.call(row, 'ff')) row.ff = film.footfalls;
+
+      if (
+        Number.isFinite(film.worldwideGross) &&
+        Object.prototype.hasOwnProperty.call(row, 'bo')
+      ) {
+        row.bo = film.worldwideGross;
+      }
+
+      if (
+        Number.isFinite(film.indiaNet) &&
+        (
+          includeIndia ||
+          Object.prototype.hasOwnProperty.call(
+            row,
+            'india'
+          )
+        )
+      ) {
+        row.india = film.indiaNet;
+      }
+
+      if (
+        Number.isFinite(film.worldwideGross) &&
+        Object.prototype.hasOwnProperty.call(row, 'ww')
+      ) {
+        row.ww = film.worldwideGross;
+      }
+
+      if (
+        Number.isFinite(film.openingWeekend) &&
+        Object.prototype.hasOwnProperty.call(row, 'ow')
+      ) {
+        row.ow = film.openingWeekend;
+      }
+
+      if (
+        Number.isFinite(film.footfalls) &&
+        Object.prototype.hasOwnProperty.call(row, 'ff')
+      ) {
+        row.ff = film.footfalls;
+      }
     }
 
+    /*
+     * Yearly box-office rows.
+     */
     Object.keys(YR_DATA).forEach(function (year) {
-      YR_DATA[year].forEach(function (row) { apply(row, year); });
+      (YR_DATA[year] || []).forEach(function (row) {
+        apply(row, year, false);
+      });
     });
-    Object.values(ACTOR_SUPP).forEach(function (rows) {
-      rows.forEach(function (row) { apply(row, row.y); });
-    });
-  }
 
+    /*
+     * Existing supplementary actor filmographies.
+     */
+    Object.values(ACTOR_SUPP).forEach(function (rows) {
+      if (!Array.isArray(rows)) return;
+
+      rows.forEach(function (row) {
+        apply(
+          row,
+          row && row.y,
+          false
+        );
+      });
+    });
+
+    /*
+     * Director filmographies. Add India net when the
+     * shared catalog has a matched value, even if the
+     * older director entry did not have that field.
+     */
+    if (
+      typeof DIRECTOR_DATA !== 'undefined' &&
+      DIRECTOR_DATA
+    ) {
+      Object.values(DIRECTOR_DATA).forEach(
+        function (rows) {
+          if (!Array.isArray(rows)) return;
+
+          rows.forEach(function (row) {
+            apply(
+              row,
+              row && row.y,
+              true
+            );
+          });
+        }
+      );
+    }
+
+    /*
+     * Actress filmographies.
+     */
+    if (
+      typeof ACTRESS_DATA !== 'undefined' &&
+      ACTRESS_DATA
+    ) {
+      Object.values(ACTRESS_DATA).forEach(
+        function (rows) {
+          if (!Array.isArray(rows)) return;
+
+          rows.forEach(function (row) {
+            apply(
+              row,
+              row && row.y,
+              true
+            );
+          });
+        }
+      );
+    }
+  }
   function refresh() {
     _lookupPool = null;
     [
@@ -317,6 +422,37 @@
       try { render(); }
       catch (error) { console.warn('Could not refresh ' + render.name + ':', error); }
     });
+        /*
+     * If a people profile is already open when the
+     * catalog finishes loading, redraw it with the
+     * reconciled figures.
+     */
+    try {
+      if (
+        document.getElementById('page-actors')
+          ?.classList.contains('active') &&
+        currentActor
+      ) {
+        renderActor();
+      }
+
+      if (
+        document.getElementById('page-actresses')
+          ?.classList.contains('active')
+      ) {
+        if (curCelebTab === 'director') {
+          renderDirector();
+        } else {
+          renderActress();
+        }
+      }
+    } catch (error) {
+      console.warn(
+        'Could not refresh people profile:',
+        error
+      );
+    }
+
 
     if (document.getElementById('page-action')?.classList.contains('active')) {
       renderAction();
