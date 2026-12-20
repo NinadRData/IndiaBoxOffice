@@ -15,41 +15,278 @@
     }).catch(function () { return null; });
   }
 
-  function drawHealth(health, catalog) {
-    var target = document.getElementById('catalog-health');
+   function drawHealth(health, catalog) {
+    var target = document.getElementById(
+      'catalog-health'
+    );
+
     if (!target) return;
-    var list = document.createElement('ul');
-    (health?.feeds || []).forEach(function (feed) {
-      var item = document.createElement('li');
-      var checked = Date.parse(feed.updatedAt);
-      var time = Number.isFinite(checked) ? new Date(checked).toLocaleString('en-IN', {
-        timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short'
-      }) + ' IST' : 'No successful update recorded';
-      var stale = Number.isFinite(checked) && Date.now() - checked > feed.maxAgeHours * 3600000;
-      item.textContent = feed.label + ' · ' + time +
-        (Number.isInteger(feed.rows) ? ' · ' + feed.rows + ' records' : '') +
-        (stale ? ' · Stale' : '') + (feed.warnings.length ? ' · ' + feed.warnings.join('; ') : '');
-      list.append(item);
-    });
-    var description = document.createElement('p');
-    description.textContent = catalog.reports.length
-      ? catalog.reports.length + ' film identity or collection checks need attention.'
-      : 'No film identity or collection conflicts detected in this load.';
-    target.replaceChildren(description);
-    if (list.children.length) target.append(list);
-    if (catalog.reports.length) {
-      var details = document.createElement('details');
-      var heading = document.createElement('summary');
-      heading.textContent = 'Films to review';
-      var issues = document.createElement('ul');
-      catalog.reports.forEach(function (warning) {
-        var issue = document.createElement('li');
-        issue.textContent = warning;
-        issues.append(issue);
-      });
-      details.append(heading, issues);
-      target.append(details);
+
+    var feeds =
+      health && Array.isArray(health.feeds)
+        ? health.feeds
+        : null;
+
+    var reports =
+      catalog && Array.isArray(catalog.reports)
+        ? catalog.reports
+        : [];
+
+    var intro = document.createElement('p');
+
+    if (!feeds) {
+      intro.textContent =
+        'Feed health report unavailable.';
+    } else if (reports.length) {
+      intro.textContent =
+        reports.length +
+        ' film identity or collection checks need attention.';
+    } else {
+      intro.textContent =
+        'No film identity or collection conflicts ' +
+        'detected in this load.';
     }
+
+    target.replaceChildren(intro);
+
+    if (feeds) {
+      var list = document.createElement('ul');
+
+      feeds.forEach(function (feed) {
+        if (!feed || typeof feed !== 'object') {
+          return;
+        }
+
+        var item = document.createElement('li');
+        var checked = Date.parse(feed.updatedAt);
+
+        var time = Number.isFinite(checked)
+          ? new Date(checked).toLocaleString(
+              'en-IN',
+              {
+                timeZone: 'Asia/Kolkata',
+                dateStyle: 'medium',
+                timeStyle: 'short'
+              }
+            ) + ' IST'
+          : 'No successful update recorded';
+
+        var maxAge = Number(feed.maxAgeHours);
+
+        var stale =
+          Number.isFinite(checked) &&
+          Number.isFinite(maxAge) &&
+          Date.now() - checked > maxAge * 3600000;
+
+        var warnings = Array.isArray(feed.warnings)
+          ? feed.warnings
+          : [];
+
+        item.textContent =
+          (feed.label || feed.file || 'Feed') +
+          ' · ' +
+          time +
+          (
+            Number.isInteger(feed.rows)
+              ? ' · ' + feed.rows + ' records'
+              : ''
+          ) +
+          (stale ? ' · Stale' : '') +
+          (
+            warnings.length
+              ? ' · ' + warnings.join('; ')
+              : ''
+          );
+
+        list.appendChild(item);
+      });
+
+      target.appendChild(list);
+    }
+
+    if (reports.length) {
+      var detail = document.createElement('details');
+      var summary = document.createElement('summary');
+      var issues = document.createElement('ul');
+
+      summary.textContent = 'Films to review';
+
+      reports.forEach(function (message) {
+        var item = document.createElement('li');
+        item.textContent = message;
+        issues.appendChild(item);
+      });
+
+      detail.append(summary, issues);
+      target.appendChild(detail);
+    }
+
+    /*
+     * Keep credit review inside the status renderer,
+     * so it remains present when this area refreshes.
+     */
+    var review = document.createElement('details');
+    var heading = document.createElement('summary');
+
+    heading.textContent =
+      'Credit identity review · loading';
+
+    review.appendChild(heading);
+    target.appendChild(review);
+
+    fetch('data/reception.json', {
+      cache: 'no-cache'
+    })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error(
+            'HTTP ' + response.status
+          );
+        }
+
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || data.source !== 'TMDB') {
+          throw new Error(
+            'Unexpected credit feed'
+          );
+        }
+
+        var people = new Map();
+
+        function addPerson(role, name, id) {
+          if (
+            !name ||
+            !Number.isInteger(id) ||
+            id <= 0
+          ) {
+            return;
+          }
+
+          var normalized = String(name)
+            .normalize('NFKD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, '');
+
+          if (!normalized) return;
+
+          var key = role + ':' + normalized;
+
+          if (!people.has(key)) {
+            people.set(key, {
+              name: name,
+              role: role,
+              ids: new Set()
+            });
+          }
+
+          people.get(key).ids.add(id);
+        }
+
+        var profiles = Array.isArray(
+          data.filmographies
+        )
+          ? data.filmographies
+          : [];
+
+        var films = Array.isArray(data.films)
+          ? data.films
+          : [];
+
+        profiles.forEach(function (profile) {
+          if (
+            profile &&
+            (
+              profile.role === 'actor' ||
+              profile.role === 'director'
+            )
+          ) {
+            addPerson(
+              profile.role,
+              profile.name,
+              profile.id
+            );
+          }
+        });
+
+        films.forEach(function (film) {
+          if (
+            !film ||
+            !Array.isArray(film.actors)
+          ) {
+            return;
+          }
+
+          film.actors.forEach(function (person) {
+            if (!person) return;
+
+            addPerson(
+              'actor',
+              person.name,
+              person.id
+            );
+          });
+        });
+
+        var conflicts = Array.from(
+          people.values()
+        )
+          .filter(function (person) {
+            return person.ids.size > 1;
+          })
+          .sort(function (a, b) {
+            return a.name.localeCompare(b.name);
+          });
+
+        heading.textContent =
+          'Credit identity review · ' +
+          conflicts.length +
+          ' ambiguous names';
+
+        var info = document.createElement('p');
+
+        info.textContent =
+          profiles.length +
+          ' saved profiles · ' +
+          films.length +
+          ' film credit records. Matching names with ' +
+          'multiple IDs need review; a missing role ' +
+          'label is not proof of a lead or cameo.';
+
+        review.appendChild(info);
+
+        if (conflicts.length) {
+          var conflictList =
+            document.createElement('ul');
+
+          conflicts.forEach(function (person) {
+            var item =
+              document.createElement('li');
+
+            var ids = Array.from(person.ids)
+              .sort(function (a, b) {
+                return a - b;
+              });
+
+            item.textContent =
+              person.name +
+              ' (' +
+              person.role +
+              ') · TMDB IDs: ' +
+              ids.join(', ');
+
+            conflictList.appendChild(item);
+          });
+
+          review.appendChild(conflictList);
+        }
+      })
+      .catch(function () {
+        heading.textContent =
+          'Credit identity review · feed unavailable';
+      });
   }
 
   function applyLegacyViews(catalog) {
