@@ -36479,5 +36479,223 @@ document.addEventListener('DOMContentLoaded', function () {
   })();
 });
 </script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+
+  var target = document.getElementById('catalog-health');
+
+  if (!target) return;
+
+  function personKey(name) {
+    return String(name || '')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
+  }
+
+  function addPerson(index, role, name, id) {
+    if (
+      !name ||
+      !Number.isInteger(id) ||
+      id <= 0
+    ) {
+      return;
+    }
+
+    var normalized = personKey(name);
+
+    if (!normalized) return;
+
+    var key = role + ':' + normalized;
+    var entry = index.get(key);
+
+    if (!entry) {
+      entry = {
+        role: role,
+        name: name,
+        ids: new Set()
+      };
+
+      index.set(key, entry);
+    }
+
+    entry.ids.add(id);
+  }
+
+  function render(data) {
+    var existing = document.getElementById(
+      'credit-review-report'
+    );
+
+    if (existing) {
+      existing.remove();
+    }
+
+    var details = document.createElement('details');
+    details.id = 'credit-review-report';
+
+    var summary = document.createElement('summary');
+
+    details.appendChild(summary);
+
+    if (
+      !data ||
+      data.source !== 'TMDB'
+    ) {
+      summary.textContent =
+        'Credit review: saved TMDB data unavailable';
+
+      var unavailable = document.createElement('p');
+
+      unavailable.textContent =
+        'The credit feed could not be loaded. ' +
+        'Existing film data is still available.';
+
+      details.appendChild(unavailable);
+      target.appendChild(details);
+      return;
+    }
+
+    var index = new Map();
+
+    var profiles = Array.isArray(data.filmographies)
+      ? data.filmographies
+      : [];
+
+    profiles.forEach(function (profile) {
+      if (!profile) return;
+
+      if (
+        profile.role !== 'actor' &&
+        profile.role !== 'director'
+      ) {
+        return;
+      }
+
+      addPerson(
+        index,
+        profile.role,
+        profile.name,
+        profile.id
+      );
+    });
+
+    var films = Array.isArray(data.films)
+      ? data.films
+      : [];
+
+    films.forEach(function (film) {
+      if (!film || !Array.isArray(film.actors)) {
+        return;
+      }
+
+      film.actors.forEach(function (person) {
+        if (!person) return;
+
+        addPerson(
+          index,
+          'actor',
+          person.name,
+          person.id
+        );
+      });
+    });
+
+    var conflicts = Array.from(index.values())
+      .filter(function (entry) {
+        return entry.ids.size > 1;
+      })
+      .sort(function (a, b) {
+        return a.name.localeCompare(b.name);
+      });
+
+    summary.textContent =
+      'Credit review: ' +
+      conflicts.length +
+      ' ambiguous name' +
+      (conflicts.length === 1 ? '' : 's');
+
+    var description = document.createElement('p');
+
+    description.textContent =
+      'These names are associated with multiple saved TMDB ' +
+      'person IDs. They may represent different people or ' +
+      'duplicate source profiles. The site does not merge ' +
+      'them automatically.';
+
+    details.appendChild(description);
+
+    var coverage = document.createElement('p');
+
+    coverage.textContent =
+      profiles.length +
+      ' saved people profiles · ' +
+      films.length +
+      ' film credit records';
+
+    details.appendChild(coverage);
+
+    if (conflicts.length) {
+      var list = document.createElement('ul');
+
+      conflicts.forEach(function (entry) {
+        var item = document.createElement('li');
+
+        item.textContent =
+          entry.name +
+          ' (' +
+          entry.role +
+          ') · TMDB IDs: ' +
+          Array.from(entry.ids)
+            .sort(function (a, b) {
+              return a - b;
+            })
+            .join(', ');
+
+        list.appendChild(item);
+      });
+
+      details.appendChild(list);
+    } else {
+      var clear = document.createElement('p');
+
+      clear.textContent =
+        'No duplicate person IDs were detected for the ' +
+        'same normalized name in this saved feed.';
+
+      details.appendChild(clear);
+    }
+
+    var note = document.createElement('p');
+
+    note.textContent =
+      'This check does not verify every credit, detect every ' +
+      'duplicate, or determine whether an unlabelled role is ' +
+      'a cameo.';
+
+    details.appendChild(note);
+    target.appendChild(details);
+  }
+
+  fetch('data/reception.json', {
+    cache: 'no-cache'
+  })
+    .then(function (response) {
+      if (!response.ok) {
+        throw new Error(
+          'Credit feed HTTP ' + response.status
+        );
+      }
+
+      return response.json();
+    })
+    .then(render)
+    .catch(function () {
+      render(null);
+    });
+});
+</script>
 </body>
 </html>
