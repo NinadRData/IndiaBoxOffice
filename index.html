@@ -33991,6 +33991,86 @@ document.addEventListener('DOMContentLoaded', function () {
           });
         }
       });
+            /*
+       * Guest classifications explicitly supplied
+       * by the site owner. These are separate from
+       * TMDB labels and do not change the source feed.
+       */
+      var manualGuests = [
+        {
+          title: 'Jailer',
+          year: 2023,
+          names: ['Jackie Shroff']
+        },
+        {
+          title: 'Jailer 2',
+          year: 2026,
+          names: ['Jackie Shroff']
+        },
+        {
+          title: 'Singham Again',
+          year: 2024,
+          names: [
+            'Deepika Padukone',
+            'Ranveer Singh',
+            'Akshay Kumar',
+            'Tiger Shroff'
+          ]
+        },
+        {
+          title: 'Jawan',
+          year: 2023,
+          names: [
+            'Deepika Padukone',
+            'Sanjay Dutt'
+          ]
+        }
+      ];
+
+      manualGuests.forEach(function (credit) {
+        var matchesPerson = credit.names.some(
+          function (person) {
+            return norm(person) === norm(name);
+          }
+        );
+
+        if (!matchesPerson) return;
+
+        var record = singleRecord(
+          groups,
+          credit.title,
+          credit.year
+        );
+
+        if (!record) return;
+
+        if (
+          typeof window.isRejectedFilmCredit === 'function' &&
+          window.isRejectedFilmCredit(
+            record.title,
+            record.year,
+            name
+          )
+        ) {
+          return;
+        }
+
+        var id = FilmCatalog.identity(
+          record.title,
+          record.year
+        );
+
+        var item = entries.get(id) || {
+          record: record,
+          evidence: new Set()
+        };
+
+        item.evidence.add('Guest appearance');
+        item.manualEvidence = true;
+
+        entries.set(id, item);
+      });
+
 
       /*
        * Use a saved TMDB profile only when the
@@ -34164,8 +34244,8 @@ document.addEventListener('DOMContentLoaded', function () {
       host.appendChild(
         el(
           'p',
-          'Only explicit labels in the saved film page ' +
-          'or an unambiguous saved TMDB profile are used. ' +
+                   'Only explicit labels in the saved film page, ' +
+          'site corrections or an unambiguous TMDB profile are used. ' +
           'A missing label is not proof of a lead or ' +
           'supporting role.',
           'pi-note'
@@ -34265,9 +34345,11 @@ document.addEventListener('DOMContentLoaded', function () {
         row.appendChild(
           el(
             'td',
-            labels.length
-              ? 'Saved source / film page'
-              : 'Site filmography'
+                       item.manualEvidence
+              ? 'Site correction (user supplied)'
+              : labels.length
+                ? 'Saved source / film page'
+                : 'Site filmography'
           )
         );
 
