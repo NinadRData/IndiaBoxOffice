@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T13:18:17.747Z",
+  "generatedAt": "2026-12-20T13:27:30.054Z",
   "method": "site-js-historical-approximation-v1",
   "metric": "first Friday–Sunday India net, ₹ crore",
   "attemptedFilms": 181,
@@ -294,13 +294,13 @@
   ],
   "fallbackExperiment": {
     "description": "Same-language films supplement one or two direct actor/director matches; test only.",
-    "additionalFilms": 66,
-    "matchedReferenceFilms": 66,
+    "additionalFilms": 65,
+    "matchedReferenceFilms": 65,
     "referenceMethod": "Median of up to eight most recent same-language openings, minimum three.",
-    "referenceMaeCr": 35.79,
-    "fallbackMaeOnSameFilmsCr": 33.99,
-    "meanAbsoluteErrorCr": 33.99,
-    "medianAbsolutePercentageError": 54.1,
+    "referenceMaeCr": 36.33,
+    "fallbackMaeOnSameFilmsCr": 34.48,
+    "meanAbsoluteErrorCr": 34.48,
+    "medianAbsolutePercentageError": 54.2,
     "cases": [
       {
         "referenceEstimate": 73.25,
@@ -1324,22 +1324,6 @@
           "Maharaja (2024)",
           "Captain Miller (2024)",
           "Maaveeran (2023)"
-        ]
-      },
-      {
-        "referenceEstimate": 28.5,
-        "referenceAbsoluteError": 0.45000000000000284,
-        "title": "Vrushakarma",
-        "release": "2026-12-04",
-        "language": "telugu",
-        "actual": 28.05,
-        "estimate": 25.8,
-        "absoluteError": 2.25,
-        "percentageError": 8,
-        "comparisons": [
-          "Virupaksha (2023)",
-          "Ustaad Bhagat Singh (2026)",
-          "Bholaa Shankar (2023)"
         ]
       },
       {
