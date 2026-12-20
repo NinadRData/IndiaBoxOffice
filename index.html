@@ -36814,5 +36814,327 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+<!-- Tracking: shareable comparisons and responsive layout -->
+<style>
+  #tracking-share-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 1rem;
+  }
+
+  #tracking-share-tools button {
+    cursor: pointer;
+  }
+
+  #tracking-share-status {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  #tracking-share-link {
+    display: none;
+    width: min(100%, 620px);
+    padding: 0.65rem 0.75rem;
+    color: #fff;
+    background: #1e1e2e;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.8rem;
+  }
+
+  #page-tracking button:focus-visible,
+  #page-tracking input:focus-visible,
+  #page-tracking select:focus-visible,
+  #page-tracking summary:focus-visible {
+    outline: 2px solid #e7be50;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 700px) {
+    #page-tracking #traj-content {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    #page-tracking .chart-box {
+      overflow-x: auto;
+    }
+
+    #page-tracking #traj-search {
+      max-width: 100% !important;
+    }
+
+    #tracking-share-tools {
+      align-items: flex-start;
+    }
+
+    #tracking-share-status {
+      flex-basis: 100%;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  var PARAM_FILMS = 'trackFilms';
+  var PARAM_METRIC = 'trackMetric';
+  var restoreComplete = false;
+  var restoreAttempts = 0;
+  var maxRestoreAttempts = 20;
+
+  function setStatus(message) {
+    var status = document.getElementById('tracking-share-status');
+    if (status) status.textContent = message;
+  }
+
+  function showCopyableLink(url, message) {
+    var input = document.getElementById('tracking-share-link');
+
+    if (!input) return;
+
+    input.value = url;
+    input.style.display = 'block';
+    input.focus();
+    input.select();
+    setStatus(message);
+  }
+
+  function createShareUrl() {
+    var url = new URL(window.location.href);
+
+    /*
+     * Keep the site's existing path and other query parameters.
+     * The film keys come from the existing Tracking selection.
+     */
+    url.searchParams.set(
+      PARAM_FILMS,
+      JSON.stringify(trajSel.slice(0, TRAJ_COLORS.length))
+    );
+
+    url.searchParams.set(
+      PARAM_METRIC,
+      trajMetric === 'ww' ? 'ww' : 'india'
+    );
+
+    url.hash = '/tracking';
+    return url.toString();
+  }
+
+  function shareComparison() {
+    if (
+      typeof trajSel === 'undefined' ||
+      !Array.isArray(trajSel) ||
+      trajSel.length === 0
+    ) {
+      setStatus('Select at least one film before sharing.');
+      return;
+    }
+
+    var url = createShareUrl();
+    var input = document.getElementById('tracking-share-link');
+
+    if (input) input.style.display = 'none';
+
+    if (
+      navigator.clipboard &&
+      typeof navigator.clipboard.writeText === 'function'
+    ) {
+      navigator.clipboard.writeText(url).then(function () {
+        setStatus('Comparison link copied.');
+      }).catch(function () {
+        showCopyableLink(
+          url,
+          'Copy this link to share the comparison:'
+        );
+      });
+    } else {
+      showCopyableLink(
+        url,
+        'Copy this link to share the comparison:'
+      );
+    }
+  }
+
+  function addShareControls() {
+    var search = document.getElementById('traj-search');
+
+    if (!search || document.getElementById('tracking-share-tools')) {
+      return;
+    }
+
+    var tools = document.createElement('div');
+    tools.id = 'tracking-share-tools';
+
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'lf';
+    button.textContent = 'Share comparison';
+    button.addEventListener('click', shareComparison);
+
+    var status = document.createElement('span');
+    status.id = 'tracking-share-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+
+    var input = document.createElement('input');
+    input.id = 'tracking-share-link';
+    input.type = 'text';
+    input.readOnly = true;
+    input.setAttribute('aria-label', 'Comparison link');
+
+    tools.appendChild(button);
+    tools.appendChild(status);
+    tools.appendChild(input);
+
+    /*
+     * Insert after the search input, without replacing the existing
+     * film selection, clear button or comparison charts.
+     */
+    search.insertAdjacentElement('afterend', tools);
+  }
+
+  function readRequestedSelection() {
+    var url = new URL(window.location.href);
+    var raw = url.searchParams.get(PARAM_FILMS);
+
+    if (!raw) return null;
+
+    try {
+      var parsed = JSON.parse(raw);
+
+      if (!Array.isArray(parsed)) return null;
+
+      return {
+        keys: parsed
+          .filter(function (key) {
+            return typeof key === 'string' && key.length <= 200;
+          })
+          .slice(0, 5),
+        metric: url.searchParams.get(PARAM_METRIC) === 'ww'
+          ? 'ww'
+          : 'india'
+      };
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function restoreSharedComparison() {
+    if (restoreComplete) return;
+
+    var requested = readRequestedSelection();
+
+    if (!requested || requested.keys.length === 0) {
+      restoreComplete = true;
+      return;
+    }
+
+    if (
+      typeof trajPool !== 'function' ||
+      typeof renderTraj !== 'function' ||
+      typeof TRAJ_COLORS === 'undefined'
+    ) {
+      return;
+    }
+
+    var films;
+
+    try {
+      films = trajPool();
+    } catch (error) {
+      return;
+    }
+
+    if (!Array.isArray(films) || films.length === 0) {
+      return;
+    }
+
+    var availableKeys = new Set(
+      films.map(function (film) {
+        return film.key;
+      })
+    );
+
+    var found = requested.keys.filter(function (key, index, all) {
+      return availableKeys.has(key) && all.indexOf(key) === index;
+    });
+
+    /*
+     * Generated film pages may arrive after the initial page load.
+     * Keep trying briefly before reporting any unavailable films.
+     */
+    if (
+      found.length < requested.keys.length &&
+      restoreAttempts < maxRestoreAttempts
+    ) {
+      return;
+    }
+
+    restoreComplete = true;
+    trajSel = found.slice(0, TRAJ_COLORS.length);
+    trajMetric = requested.metric;
+
+    var buttons = document.querySelectorAll('#traj-metric .lf');
+
+    buttons.forEach(function (button, index) {
+      button.classList.toggle(
+        'on',
+        (trajMetric === 'india' && index === 0) ||
+        (trajMetric === 'ww' && index === 1)
+      );
+    });
+
+    if (typeof showPage === 'function') {
+      showPage('tracking', true);
+    }
+
+    renderTraj();
+
+    if (found.length < requested.keys.length) {
+      setStatus(
+        'Some films in this link are unavailable in the current tracking data.'
+      );
+    } else {
+      setStatus('Shared comparison loaded.');
+    }
+  }
+
+  function start() {
+    addShareControls();
+    restoreSharedComparison();
+
+    var timer = window.setInterval(function () {
+      restoreAttempts += 1;
+      addShareControls();
+      restoreSharedComparison();
+
+      if (restoreComplete || restoreAttempts >= maxRestoreAttempts) {
+        /*
+         * One final attempt reports films that did not become available.
+         */
+        restoreSharedComparison();
+        window.clearInterval(timer);
+      }
+    }, 500);
+  }
+
+  document.addEventListener('film-catalog-ready', function () {
+    addShareControls();
+    restoreSharedComparison();
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
+</script>
 </body>
 </html>
