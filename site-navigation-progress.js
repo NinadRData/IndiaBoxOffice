@@ -13,13 +13,35 @@
   function read(path) { return fetch(path, {cache:'no-cache'}).then(function (r) { if (!r.ok) throw Error(path); return r.json(); }); }
   function getData() {
     if (!pending) pending = Promise.allSettled([read('data/tracker.json'),read('data/discovered.json'),read('data/historical.json'),read('data/worldwide.json')]).then(function (results) {
-      if (results.slice(0,3).every(function (r) { return r.status !== 'fulfilled'; })) throw Error('Daily files unavailable');
+      if (results.every(function (r) { return r.status !== 'fulfilled'; }) && (typeof FILM_PAGES !== 'object' || !FILM_PAGES)) throw Error('Daily files unavailable');
       return results.map(function (r) { return r.status === 'fulfilled' ? r.value : null; });
     }).catch(function (error) { pending = null; throw error; });
     return pending;
   }
   function key(film) { return film && typeof film.url === 'string' && Number.isInteger(film.year) ? film.url + '|' + film.year : ''; }
   function validDate(v) { if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return false; var d = new Date(v + 'T00:00:00Z'); return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === v; }
+  // Convert the manually curated page's labelled dates without guessing
+  // missing days or treating a final lifetime figure as a dated value.
+  function manualDate(row, release) {
+    if (!row || !validDate(release)) return null;
+    var value = typeof row.date === 'string' ? row.date.trim() : '';
+    if (validDate(value)) return value;
+    var m = /^(?:(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\s+)?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})$/i.exec(value);
+    if (!m) return null;
+    var months = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+    var weekdays = ['sun','mon','tue','wed','thu','fri','sat'];
+    var month = months.indexOf(m[2].toLowerCase());
+    var released = Date.parse(release + 'T00:00:00Z');
+    var year = Number(release.slice(0,4)), candidates = [];
+    for (var y=year-1; y<=year+2; y++) {
+      var date = new Date(Date.UTC(y, month, Number(m[3])));
+      var diff = (date.getTime() - released) / 86400000;
+      if (date.getUTCMonth() !== month || date.getUTCDate() !== Number(m[3]) || diff < -1 || diff > 730) continue;
+      if (m[1] && weekdays[date.getUTCDay()] !== m[1].toLowerCase()) continue;
+      candidates.push(date.toISOString().slice(0,10));
+    }
+    return candidates.length === 1 ? candidates[0] : null;
+  }
   function collect(data, cutoff, selectedMetric) {
     var groups = new Map();
     data.slice(0,3).forEach(function (feed) { ((feed && feed.films) || []).forEach(function (film) {
@@ -63,11 +85,31 @@
         if (best && !best.conflict) output.push(best);
       });
     }
+    if (selectedMetric === 'india' && typeof FILM_PAGES === 'object' && FILM_PAGES) {
+      var seenPages = new Set();
+      Object.values(FILM_PAGES).forEach(function (film) {
+        if (!film || seenPages.has(film) || !film.title || !Number.isInteger(Number(film.year)) || !validDate(film.release) || !Array.isArray(film.daily) || (typeof allowInFilmListings === 'function' && !allowInFilmListings(film))) return;
+        seenPages.add(film);
+        var values = new Map(), conflicts = new Set();
+        film.daily.forEach(function (row) {
+          if (!row || row.bucket || typeof row.total !== 'number' || !Number.isFinite(row.total) || row.total < 0) return;
+          var date = manualDate(row, film.release);
+          if (!date || date > cutoff) return;
+          if (values.has(date) && values.get(date) !== row.total) conflicts.add(date);
+          else values.set(date, row.total);
+        });
+        var last = null;
+        values.forEach(function (value, date) {
+          if (!conflicts.has(date) && (!last || date > last.date)) last = {title:film.title,year:Number(film.year),date:date,gross:value,manual:true};
+        });
+        if (last) output.push(last);
+      });
+    }
     // Manual film-page cumulative series are already part of the site's data.
     // Use their release dates and day numbers; never infer missing daily values.
     if (selectedMetric === 'ww' && typeof FILM_PAGES === 'object' && FILM_PAGES) {
       Object.values(FILM_PAGES).forEach(function (film) {
-        if (!film || !film.title || !Number.isInteger(Number(film.year)) || !validDate(film.release) || !Array.isArray(film.wwCum)) return;
+        if (!film || !film.title || !Number.isInteger(Number(film.year)) || !validDate(film.release) || !Array.isArray(film.wwCum) || (typeof allowInFilmListings === 'function' && !allowInFilmListings(film))) return;
         var start = Date.parse(film.release + 'T00:00:00Z');
         var latest = null, byDay = new Map(), conflicts = new Set();
         film.wwCum.forEach(function (point) {
@@ -101,7 +143,6 @@
     status.textContent='Loading saved box-office data…';
     try {
       var data=await getData(); if (input.value!==selected || metric.value!==mode) return;
-      if (mode==='ww' && !data[3]) { status.textContent='Worldwide data is unavailable.'; return; }
       var rows=collect(data,cutoff,mode);
       status.textContent=rows.length ? rows.length + ' films with usable data through ' + cutoff + '. Coverage is incomplete; compare the latest data dates.' : 'No usable records are available through ' + cutoff + '.';
       rows.slice(0,100).forEach(function(row,index){

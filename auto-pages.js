@@ -142,7 +142,8 @@
     );
 
     back.onclick = function () {
-      showPage('main');
+      if (typeof closeFilmRoute === 'function') closeFilmRoute();
+      else showPage('main');
     };
 
     heroInner.append(back);

@@ -28,6 +28,7 @@ jobs:
         run: python update.py
 
       - name: Refresh tracked films
+        if: ${{ !cancelled() }}
         id: tracker
         run: python tracker.py
 

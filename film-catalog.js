@@ -227,8 +227,10 @@
           : (kind === 'discovery' || kind === 'history') ? film.fetchedAt || doc.updatedAt : doc.updatedAt) || '');
         if (!Number.isFinite(time)) return;
 
+        // The historical collector records a separately verified completed
+        // India-net total only for runs whose latest day is at least 60 days old.
         var fields = kind === 'history'
-          ? ['budget', 'worldwideGross']
+          ? ['indiaNet', 'budget', 'worldwideGross']
           : ['indiaNet', 'worldwideGross', 'overseasGross', 'budget'];
 
         if (kind === 'history' && film.worldwideGrossSource !== film.url) {
@@ -237,7 +239,8 @@
           });
         }
         fields.forEach(function (field) {
-          var amount = film[field];
+          var amount = kind === 'history' && field === 'indiaNet'
+            ? film.completedIndiaNet : film[field];
           if (!validMoney(amount) || (/^(budget|overseasGross)$/.test(field) &&
               (amount <= 0 || film[field + 'Source'] !== film.url))) return;
           var old = source.fields[field];

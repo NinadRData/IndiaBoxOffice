@@ -3560,7 +3560,7 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
   color: var(--site-ink);
 }</style>
 
-<script src="film-catalog.js?v=15"></script>
+<script src="film-catalog.js?v=16"></script>
 
 <script>
 (function () {
@@ -8500,6 +8500,26 @@ function getCatalogFilm(key) {
     : null;
 }
 
+// Convert only a complete, unambiguous day-one-onward prefix from the shared catalog.
+function catalogDailyPageRows(record) {
+  if (!record || !Array.isArray(record.dailyIndiaNet)) return [];
+  var rows = record.dailyIndiaNet.slice().sort(function (a, b) { return a.day - b.day; });
+  if (!rows.length || !rows[0] || rows[0].day !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(rows[0].date || '')) return [];
+  if (record.release && record.release !== rows[0].date) return [];
+  var start = Date.parse(rows[0].date + 'T00:00:00Z');
+  if (!Number.isFinite(start)) return [];
+  var result = [], total = 0;
+  for (var i = 0; i < rows.length; i++) {
+    var row = rows[i], date = new Date(start + i * 86400000).toISOString().slice(0,10);
+    if (!row || row.day !== i + 1 || row.date !== date || typeof row.indiaNet !== 'number' || !Number.isFinite(row.indiaNet) || row.indiaNet < 0) break;
+    // Duplicate day numbers make the current row ambiguous.
+    if (rows[i + 1] && rows[i + 1].day === row.day) break;
+    total = Math.round((total + row.indiaNet) * 100) / 100;
+    result.push({date:date, day:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(date + 'T00:00:00Z').getUTCDay()], gross:row.indiaNet, total:total, chgDay:null, chgWeek:null});
+  }
+  return result;
+}
+
 function showCatalogFilmPage(key) {
   var film = getCatalogFilm(key);
   if (!film) return false;
@@ -8546,7 +8566,7 @@ function showCatalogFilmPage(key) {
     lb: film.lb,
     ott: similarMovieEscape(film.ott || ''),
     music: similarMovieEscape(film.music || ''),
-    daily: []
+    daily: catalogDailyPageRows(record)
   });
 
   return true;
@@ -9105,7 +9125,7 @@ function tmdbSearch(title, year, cb) {
   if (tmdbCache[cacheKey] === undefined) {
     try {
       var saved = JSON.parse(
-        localStorage.getItem('ibo-artwork-v1:' + cacheKey)
+        localStorage.getItem('ibo-artwork-v2:' + cacheKey)
       );
 
       if (
@@ -9151,7 +9171,7 @@ function tmdbSearch(title, year, cb) {
       ) {
         try {
           localStorage.setItem(
-            'ibo-artwork-v1:' + cacheKey,
+            'ibo-artwork-v2:' + cacheKey,
             JSON.stringify({
               time: Date.now(),
               value: value
@@ -9229,9 +9249,8 @@ function tmdbSearch(title, year, cb) {
 
   searchPosterTitle(title, false)
     .then(function (result) {
-      if (result.match || result.ambiguous || !wantedYear ||
-          wantedStem.length < 5 || wantedStem === wanted) return result;
-      return searchPosterTitle(stem, true);
+      // A shortened title can select a different film.
+      return result;
     })
     .then(function (result) {
       if (!result.match) {
@@ -9258,11 +9277,11 @@ function tmdbSearch(title, year, cb) {
             : null,
 
           backdrop: backgrounds.length
-            ? TMDB_IMG_BASE + 'original' +
+            ? TMDB_IMG_BASE + 'w1280' +
               backgrounds[0].file_path
             : (
                 match.backdrop_path
-                  ? TMDB_IMG_BASE + 'original' +
+                  ? TMDB_IMG_BASE + 'w1280' +
                     match.backdrop_path
                   : null
               ),
@@ -18854,10 +18873,11 @@ if (t === 'kgf 2') return FILM_PAGES['kgf-2'] || null;
    var isPart1 = t.indexOf('beginning') >= 0 || t.indexOf('part 1') >= 0 || /baahubali\s*1\b/.test(t) || t === 'baahubali';
   var isPart2 = t.indexOf('conclusion') >= 0 || t.indexOf('part 2') >= 0 || /baahubali\s*2\b/.test(t);
 
-  if(isPart1 && !isPart2) {
+  var isBaahubali = /baahubali|bahubali/.test(t);
+  if(isBaahubali && isPart1 && !isPart2) {
     if(FILM_PAGES['baahubali the beginning']) return FILM_PAGES['baahubali the beginning'];
   }
-  if(isPart2 && !isPart1) {
+  if(isBaahubali && isPart2 && !isPart1) {
     if(FILM_PAGES['baahubali 2']) return FILM_PAGES['baahubali 2'] || FILM_PAGES['baahubali'];
   }
 
@@ -18906,7 +18926,18 @@ function getFilmPageForYear(title, year) {
   // Keep existing aliases, but only if the page has the right year.
   var candidate = getFilmPage(title);
 
-   if (candidate && Number(candidate.year) === Number(year)) return candidate;
+  if (candidate && Number(candidate.year) === Number(year)) {
+    var sameIdentity = FilmCatalog.identity(candidate.title, year) === FilmCatalog.identity(title, year);
+    var explicitAlias = (wanted === 'ramayana' && candidate.key === 'ramayana-part-1') ||
+      (wanted === 'kgf 2' && candidate.key === 'kgf-2') ||
+      ((wanted === 'baahubali' || wanted === 'baahubali 1') && candidate.key === 'baahubali') ||
+      (wanted === 'barroz: guardian of treasures' && Number(year) === 2024 && candidate.title === 'Barroz') ||
+      (wanted === 'kesari chapter 2: the untold story of jallianwala bagh' && Number(year) === 2025 && candidate.title === 'Kesari Chapter 2') ||
+      (wanted === '2018 - everyone is a hero' && Number(year) === 2023 && candidate.title === '2018') ||
+      (wanted === 'vaathi' && Number(year) === 2023 && candidate.title === 'Vaathi / Sir') ||
+      (wanted === 'stree 2' && Number(year) === 2024 && candidate.title === 'Stree 2: Sarkate Ka Aatank');
+    if (sameIdentity || explicitAlias) return candidate;
+  }
   return FilmCatalog.current?.find(title, year)?.page || null;
 }
 
@@ -30363,7 +30394,7 @@ window.addEventListener('load', function () {
 <script src="daily-page-sync.js?v=7" defer></script>
 <script src="sourced-history-conflicts.js?v=2" defer></script>
   <script src="forecast-source-dates.js?v=3" defer></script>
-    <script src="auto-pages.js?v=24" defer></script>
+    <script src="auto-pages.js?v=25" defer></script>
   <script src="worldwide-sync.js?v=6" defer></script>
  <script src="daily-chart.js?v=8" defer></script>
   <script>
@@ -31367,7 +31398,7 @@ body.light #page-topgrossers #tg-china-note {
 .gross-history label { margin-top: .85rem; }
 .gross-history [data-history-results] { overflow-x: auto; }
 </style>
-<script src="site-navigation-progress.js?v=1"></script>
+<script src="site-navigation-progress.js?v=2"></script>
 <style>
 #site-nav { gap: .75rem; }
 #site-nav .nav-links { gap: clamp(.45rem, 1.35vw, 1.2rem); align-items: center; }
@@ -36733,8 +36764,7 @@ document.addEventListener('DOMContentLoaded', function () {
     'use strict';
 
     /*
-     * Style the new button groups and make expanded
-     * milestone film lists blue.
+     * Style milestone filters and keep film names readable.
      */
     var css = document.createElement('style');
 
@@ -36753,7 +36783,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       '#rec-chart .rec-row + div span,' +
       '#bo-chart .rec-row + div span{' +
-        'color:var(--blue,#45bfff)!important' +
+        'color:var(--text,#f2f0eb)!important' +
       '}';
 
     document.head.appendChild(css);
@@ -38807,5 +38837,10 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 </style>
 <link rel="stylesheet" href="site-navigation-progress.css?v=1">
+<style id="film-link-colors">
+body a[href^="#/film/"], body a[data-film-route], body a[onclick*="showFilmPage"], body a[onclick*="openFilm"], body.light a[href^="#/film/"], body.light a[data-film-route] { color:var(--text,#f2f0eb) !important; text-decoration:none; }
+body a[href^="#/film/"]:hover, body a[data-film-route]:hover, body a[onclick*="showFilmPage"]:hover, body a[onclick*="openFilm"]:hover { color:var(--gold,#e8bb5c) !important; text-decoration:underline; text-underline-offset:.18em; }
+body a[href^="#/film/"]:focus-visible, body a[data-film-route]:focus-visible { outline:2px solid var(--gold,#e8bb5c); outline-offset:3px; }
+</style>
 </body>
 </html>
