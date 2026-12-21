@@ -2,7 +2,7 @@
   'use strict';
   var page = document.createElement('section');
   page.id = 'page-progression'; page.className = 'page';
-  page.innerHTML = '<div class="progression-shell"><header class="progression-hero"><span class="progression-eyebrow">EXPLORE THE ARCHIVE</span><h1>Box Office Progression</h1><p>See the latest recorded collections available through a month of your choice.</p></header><div class="progression-controls"><label>Through the end of <input type="month" id="progression-month"></label><label>Metric <select id="progression-metric"><option value="india">India net</option><option value="ww">Worldwide gross</option></select></label></div><p id="progression-status" role="status"></p><div class="progression-table-wrap"><table><thead><tr><th>Rank</th><th>Film</th><th>Collection</th><th>Latest data date</th></tr></thead><tbody id="progression-rows"></tbody></table></div><p class="progression-footnote">The latest available figure can be earlier than the selected month. Films with missing or incomplete daily records may be excluded. Rankings are limited to this site’s saved data and are not a complete all-time chart.</p></div>';
+  page.innerHTML = '<div class="progression-shell"><header class="progression-hero"><span class="progression-eyebrow">EXPLORE THE ARCHIVE</span><h1>Box Office Progression</h1><p>See the latest recorded collections available through a month of your choice.</p></header><div class="progression-controls"><label>Through the end of <input type="month" id="progression-month"></label><label>Metric <select id="progression-metric"><option value="india">India net</option><option value="ww">Worldwide gross</option></select></label></div><p id="progression-status" role="status"></p><div class="progression-table-wrap"><table><thead><tr><th>Rank</th><th>Film</th><th>Collection</th><th>Latest data date</th></tr></thead><tbody id="progression-rows"></tbody></table></div><p class="progression-footnote">Each amount is the latest dated figure we have, which may be only an opening-day figure and may be earlier than the selected month. Films with missing or incomplete daily records may be excluded. These are not complete all-time rankings.</p></div>';
   document.body.appendChild(page);
   var input = page.querySelector('#progression-month');
   var metric = page.querySelector('#progression-metric');
@@ -56,16 +56,24 @@
         if (!row || !Number.isInteger(row.day) || row.day < 1 || !validDate(row.date)) return;
         if (dates.has(row.day)) duplicates.add(row.day); else dates.set(row.day,row);
       });
-      var first = dates.get(1); if (!first || duplicates.has(1)) return;
-      var start = Date.parse(first.date + 'T00:00:00Z'), total = 0, last = null, calendar = new Map();
+      var first = dates.get(1);
+      var release = validDate(film.release) ? film.release : (first && !duplicates.has(1) ? first.date : null);
+      if (!release || (first && !duplicates.has(1) && first.date !== release)) return;
+      var start = Date.parse(release + 'T00:00:00Z'), total = 0, last = null, calendar = new Map();
+      // A dated worldwide point can be used even if an unrelated net day is missing.
+      dates.forEach(function (row, dayNumber) {
+        if (duplicates.has(dayNumber)) return;
+        var expected = new Date(start + (dayNumber - 1) * 86400000).toISOString().slice(0,10);
+        if (row.date === expected) calendar.set(dayNumber, row.date);
+      });
+      // India net is a sum, so stop at the first missing or inconsistent day.
       for (var n=1; dates.has(n) && !duplicates.has(n); n++) {
         var day = dates.get(n), expected = new Date(start + (n-1)*86400000).toISOString().slice(0,10);
         if (day.date !== expected) break;
-        calendar.set(n,day.date);
         if (day.date <= cutoff && typeof day.indiaNet === 'number' && Number.isFinite(day.indiaNet) && day.indiaNet >= 0 && (n === 1 || last && last.day === n-1)) { total += day.indiaNet; last = {day:n,date:day.date,gross:total}; }
       }
       if (!groups.has(k)) groups.set(k,[]);
-      groups.get(k).push({title:film.title,year:film.year,last:last,calendar:calendar});
+      groups.get(k).push({title:film.title,year:film.year,last:last,calendar:calendar,release:release});
     }); });
     var output = [];
     if (selectedMetric === 'india') {
@@ -82,7 +90,12 @@
         var best=null;
         film.points.forEach(function(point){
           if (!point || !Number.isInteger(point.day) || typeof point.worldwideGross !== 'number' || !Number.isFinite(point.worldwideGross) || point.worldwideGross <= 0) return;
-          var dates=Array.from(new Set(candidates.map(function(c){return c.calendar.get(point.day);}).filter(Boolean)));
+          if (point.day < 1 || point.day > 1000) return;
+          var dates=Array.from(new Set(candidates.map(function(c){
+            if (c.calendar.has(point.day)) return c.calendar.get(point.day);
+            if (!validDate(c.release)) return null;
+            return new Date(Date.parse(c.release + 'T00:00:00Z') + (point.day - 1) * 86400000).toISOString().slice(0,10);
+          }).filter(Boolean)));
           if (dates.length !== 1 || dates[0] > cutoff) return;
           if (!best || dates[0] > best.date) best={title:film.title,year:film.year,date:dates[0],gross:point.worldwideGross};
           else if (best.date === dates[0] && best.gross !== point.worldwideGross) best.conflict=true;
@@ -108,6 +121,16 @@
           if (!conflicts.has(date) && (!last || date > last.date)) last = {title:film.title,year:Number(film.year),date:date,gross:value,manual:true};
         });
         if (last) output.push(last);
+      });
+    }
+    // Optional India-net opening-day observations in manually maintained film entries.
+    // They establish a point on the release day, never a later lifetime total.
+    if (selectedMetric === 'india' && Array.isArray(window.FILMS)) {
+      FILMS.forEach(function (film) {
+        if (!film || !film.n || !Number.isInteger(Number(film.y)) || !validDate(film.release) || film.release > cutoff ||
+            typeof film.day1IndiaNet !== 'number' || !Number.isFinite(film.day1IndiaNet) || film.day1IndiaNet <= 0 ||
+            (typeof allowInFilmListings === 'function' && !allowInFilmListings(film))) return;
+        output.push({title:film.n,year:Number(film.y),date:film.release,gross:film.day1IndiaNet,manual:true});
       });
     }
     // Manual film-page cumulative series are already part of the site's data.
