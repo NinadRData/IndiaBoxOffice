@@ -1,0 +1,452 @@
+name: Polish people pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update people pages and navigation
+        run: |
+          python3 - <<'PYCODE'
+          from pathlib import Path
+
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+
+          def one(a, b):
+              global s
+              count = s.count(a)
+              if count != 1:
+                  raise ValueError((count, a[:100]))
+              s = s.replace(a, b, 1)
+
+          assert s.count('    function peoplePanel(type) {') == 1
+
+          start = s.index('    function peoplePanel(type) {')
+          end = s.index('\n    function setupPeople() {', start)
+
+          new = '''    function peoplePanel(type) {
+                var name;
+
+                if (type === 'actor') {
+                  name = currentActor;
+                } else {
+                  var select = document.getElementById(type + 'Select');
+                  name = select ? select.value : '';
+                }
+
+                var after = document.getElementById('pi-' + type) ||
+                  document.getElementById(type + '-table-wrap');
+
+                if (!after || !after.parentNode) return;
+
+                var id = 'credit-extra-' + type;
+                var host = document.getElementById(id);
+
+                if (!name) {
+                  if (host) host.remove();
+                  return;
+                }
+
+                if (!host) {
+                  host = el(
+                    'section',
+                    null,
+                    'people-insights collaborator-panel'
+                  );
+
+                  host.id = id;
+                  after.parentNode.insertBefore(host, after.nextSibling);
+                }
+
+                host.classList.add('collaborator-panel');
+                host.replaceChildren();
+
+                host.appendChild(
+                  el('h2', 'Frequent collaborators')
+                );
+
+                host.appendChild(
+                  el(
+                    'p',
+                    'People credited on the same matched films in this database. ' +
+                    'A shared credit does not establish the size of a role.',
+                    'collaborator-note'
+                  )
+                );
+
+                var rows;
+
+                if (type === 'director') {
+                  var manualRows =
+                    Object.prototype.hasOwnProperty.call(DIRECTOR_DATA, name)
+                      ? DIRECTOR_DATA[name].slice()
+                      : [];
+
+                  rows = manualRows.concat(
+                    getPeopleRecordDirectorFilms(name)
+                  );
+                } else {
+                  rows = getActorFilms(name);
+                }
+
+                var counts = new Map();
+                var seen = new Set();
+                var catalog = recordsById();
+
+                rows.forEach(function (row) {
+                  if (!row || !row.n || !row.y) return;
+
+                  var key = FilmCatalog.identity(
+                    row.n,
+                    Number(row.y)
+                  );
+
+                  var matches = catalog.get(key) || [];
+
+                  var record =
+                    FilmCatalog.current &&
+                    FilmCatalog.current.find(row.n, Number(row.y));
+
+                  if (!record || matches.length !== 1 || seen.has(key)) {
+                    return;
+                  }
+
+                  seen.add(key);
+
+                  var film = record.master;
+                  if (!film) return;
+
+                  var names = [];
+
+                  if (type !== 'director') {
+                    names = names.concat(
+                      peopleGrossDirectorNames(film.director)
+                    );
+                  }
+
+                  if (Array.isArray(film.actors)) {
+                    names = names.concat(
+                      film.actors.filter(function (actor) {
+                        return (
+                          typeof actor === 'string' &&
+                          countsAsActingCredit(film, actor)
+                        );
+                      })
+                    );
+                  }
+
+                  var local = new Set();
+
+                  names.forEach(function (person) {
+                    person = recordCreditName(person);
+
+                    var personKey = actorIndustryKey(person);
+
+                    if (
+                      !personKey ||
+                      same(person, name) ||
+                      local.has(personKey)
+                    ) {
+                      return;
+                    }
+
+                    local.add(personKey);
+
+                    var entry = counts.get(personKey) || {
+                      name: person,
+                      n: 0
+                    };
+
+                    entry.n++;
+                    counts.set(personKey, entry);
+                  });
+                });
+
+                var ranked = Array.from(counts.values())
+                  .sort(function (a, b) {
+                    return (
+                      b.n - a.n ||
+                      a.name.localeCompare(b.name)
+                    );
+                  })
+                  .slice(0, 10);
+
+                if (!ranked.length) {
+                  host.appendChild(
+                    el(
+                      'p',
+                      'No matched collaborator credits are available.',
+                      'collaborator-empty'
+                    )
+                  );
+                  return;
+                }
+
+                var grid = el('div', null, 'collaborator-grid');
+
+                ranked.forEach(function (entry, index) {
+                  var card = el('div', null, 'collaborator-card');
+
+                  card.appendChild(
+                    el(
+                      'span',
+                      String(index + 1).padStart(2, '0'),
+                      'collaborator-rank'
+                    )
+                  );
+
+                  var content = el('div', null, 'collaborator-copy');
+
+                  content.appendChild(
+                    el('strong', entry.name, 'collaborator-name')
+                  );
+
+                  content.appendChild(
+                    el(
+                      'span',
+                      entry.n + ' shared ' +
+                        (entry.n === 1 ? 'film' : 'films'),
+                      'collaborator-count'
+                    )
+                  );
+
+                  card.appendChild(content);
+                  grid.appendChild(card);
+                });
+
+                host.appendChild(grid);
+              }
+          '''
+
+          s = s[:start] + new + s[end:]
+
+          assert s.count('    function drawPerson(type) {') == 1
+
+          start = s.index('    function drawPerson(type) {')
+          end = s.index('\n    function setupPeople() {', start)
+
+          s = s[:start] + '''    function drawPerson(type) {
+                // This panel is no longer displayed on people profiles.
+                var old = document.getElementById('evidence-rank-' + type);
+                if (old) old.remove();
+              }
+          ''' + s[end:]
+
+          one(
+              '''  currentActor = name;
+            renderActor();
+          }''',
+              '''  currentActor = name;
+            if (document.getElementById('page-actors').classList.contains('active')) {
+              var route = '#/actors/' + encodeURIComponent(name);
+              if (window.location.hash !== route) {
+                history.pushState({ section: 'actors', person: name }, '', route);
+              }
+            }
+            renderActor();
+          }'''
+          )
+
+          one(
+              '''      select.value = name;
+                input.value = name;
+                drop.style.display = 'none';
+                if (isActress) renderActress();''',
+              '''      select.value = name;
+                input.value = name;
+                drop.style.display = 'none';
+                if (document.getElementById('page-actresses').classList.contains('active')) {
+                  var section = isActress ? 'actresses' : 'directors';
+                  var route = '#/' + section + '/' + encodeURIComponent(name);
+                  if (window.location.hash !== route) {
+                    history.pushState({ section: section, person: name }, '', route);
+                  }
+                }
+                if (isActress) renderActress();'''
+          )
+
+          one(
+              '''  if(!page || !page.prediction) { showFilmPage(key); return; }
+
+            var existingPage''',
+              '''  if(!page || !page.prediction) { showFilmPage(key); return; }
+            rememberFilmRoute(key);
+
+            var existingPage'''
+          )
+
+          one(
+              "window.addEventListener('hashchange', restoreSiteFromUrl);",
+              '''window.addEventListener('hashchange', function (event) {
+            if (/^#\\/film\\/[^/]+$/.test(window.location.hash) &&
+                !(history.state && history.state.openedOnSite)) {
+              try {
+                var previous = new URL(event.oldURL);
+
+                if (previous.origin === window.location.origin &&
+                    previous.pathname === window.location.pathname &&
+                    /^#\\/(?:[a-z-]+)(?:\\/|$)/.test(previous.hash)) {
+                  history.replaceState(
+                    Object.assign({}, history.state || {}, {openedOnSite: true}),
+                    '',
+                    window.location.href
+                  );
+                }
+              } catch (error) {
+                /* A direct film link keeps the Home fallback. */
+              }
+            }
+
+            restoreSiteFromUrl();
+          });'''
+          )
+
+          css = '''<style>
+          .collaborator-panel {
+            margin-top: 1.5rem;
+            padding: clamp(1rem, 2.5vw, 1.75rem);
+            border: 1px solid rgba(201,170,99,.24);
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(205,157,64,.08), rgba(120,106,182,.055)), var(--bg3);
+          }
+          .collaborator-panel h2 {
+            margin: 0 0 .4rem;
+            color: var(--text);
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+          }
+          .collaborator-note, .collaborator-empty {
+            margin: 0 0 1rem;
+            color: var(--text-dim);
+            line-height: 1.55;
+            font-size: .82rem;
+          }
+          .collaborator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+            gap: .65rem;
+          }
+          .collaborator-card {
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            padding: .8rem;
+            border: 1px solid rgba(180,164,129,.18);
+            border-radius: 10px;
+            background: rgba(128,128,128,.07);
+          }
+          .collaborator-rank {
+            display: grid;
+            place-items: center;
+            flex: 0 0 2.2rem;
+            height: 2.2rem;
+            border-radius: 8px;
+            background: rgba(211,168,77,.15);
+            color: #d3a84d;
+            font-weight: 800;
+          }
+          .collaborator-copy {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: .18rem;
+          }
+          .collaborator-name {
+            color: var(--text);
+            overflow-wrap: anywhere;
+            font-size: .9rem;
+          }
+          .collaborator-count {
+            color: var(--text-dim);
+            font-size: .75rem;
+          }
+          </style>
+          '''
+
+          one('</head>', css + '</head>')
+
+          p.write_text(s, encoding='utf-8')
+          PYCODE
+
+      - name: Check inline JavaScript
+        run: |
+          python3 - <<'PYCODE'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess
+          import tempfile
+
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.active = False
+                  self.parts = []
+                  self.blocks = []
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+
+                  if (
+                      tag == 'script'
+                      and 'src' not in attrs
+                      and attrs.get('type', 'text/javascript')
+                      in (
+                          'text/javascript',
+                          'application/javascript',
+                          'module'
+                      )
+                  ):
+                      self.active = True
+                      self.parts = []
+
+              def handle_data(self, text):
+                  if self.active:
+                      self.parts.append(text)
+
+              def handle_endtag(self, tag):
+                  if tag == 'script' and self.active:
+                      self.blocks.append(''.join(self.parts))
+                      self.active = False
+
+          parser = Scripts()
+          parser.feed(Path('index.html').read_text(encoding='utf-8'))
+
+          with tempfile.TemporaryDirectory() as folder:
+              for index, code in enumerate(parser.blocks):
+                  path = Path(folder) / (str(index) + '.js')
+                  path.write_text(code, encoding='utf-8')
+
+                  subprocess.run(
+                      ['node', '--check', str(path)],
+                      check=True
+                  )
+
+          print('Checked', len(parser.blocks), 'inline scripts')
+          PYCODE
+
+          git diff --check
+
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          git add index.html
+
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+            exit 0
+          fi
+
+          git commit -m 'Polish people profiles and restore back navigation'
+          git push origin HEAD:main
