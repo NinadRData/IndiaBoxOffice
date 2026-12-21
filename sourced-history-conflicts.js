@@ -144,14 +144,7 @@
     return panel;
   }
 
-  fetch('data/historical.json', { cache: 'no-cache' })
-    .then(function (response) {
-      if (!response.ok) {
-        throw new Error('Historical feed unavailable');
-      }
-
-      return response.json();
-    })
+  window.iboReadSharedJSON('data/historical.json')
     .then(function (history) {
       if (
         !history ||

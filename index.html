@@ -1,6 +1,78 @@
 <!DOCTYPE html>
 <html lang="en"> 
 <head>
+<script>
+(function () {
+  'use strict';
+
+  var saved = Object.create(null);
+
+  var allowed = {
+    'data/historical.json': true,
+    'data/reception.json': true
+  };
+
+  window.iboReadSharedJSON = function (path) {
+    if (!Object.prototype.hasOwnProperty.call(allowed, path)) {
+      return Promise.reject(
+        new Error('Unsupported shared feed: ' + path)
+      );
+    }
+
+    var entry = saved[path];
+
+    if (
+      !entry ||
+      (
+        entry.completedAt &&
+        Date.now() - entry.completedAt >= 60000
+      )
+    ) {
+      entry = {
+        completedAt: 0,
+        promise: null
+      };
+
+      saved[path] = entry;
+
+      entry.promise = fetch(path, {
+        cache: 'no-cache'
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error(
+              'Feed HTTP ' + response.status + ': ' + path
+            );
+          }
+
+          return response.json();
+        })
+        .then(function (data) {
+          entry.completedAt = Date.now();
+          return data;
+        })
+        .catch(function (error) {
+          if (saved[path] === entry) {
+            delete saved[path];
+          }
+
+          throw error;
+        });
+    }
+
+    return entry.promise.then(function (data) {
+      /*
+       * Give each section an independent copy so one
+       * section cannot change another section's data.
+       */
+      return typeof structuredClone === 'function'
+        ? structuredClone(data)
+        : JSON.parse(JSON.stringify(data));
+    });
+  };
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Box Office India</title>
@@ -6233,7 +6305,7 @@ function openHomeWeekendTable() {
     Promise.all([
     fetchJson('data/tracker.json', true),
     fetchJson('data/discovered.json', false),
-    fetchJson('data/historical.json', false)
+    window.iboReadSharedJSON('data/historical.json').catch(function () { return null; })
   ])
     .then(function (sources) {
       var tracker = sources[0];
@@ -30121,10 +30193,10 @@ window.addEventListener('load', function () {
 </script>
 <script src="daily-source.js?v=3" defer></script>
 <script src="tracker.js?v=8" defer></script>
-<script src="daily-page-sync.js?v=6" defer></script>
-<script src="sourced-history-conflicts.js?v=1" defer></script>
-  <script src="forecast-source-dates.js?v=2" defer></script>
-    <script src="auto-pages.js?v=23" defer></script>
+<script src="daily-page-sync.js?v=7" defer></script>
+<script src="sourced-history-conflicts.js?v=2" defer></script>
+  <script src="forecast-source-dates.js?v=3" defer></script>
+    <script src="auto-pages.js?v=24" defer></script>
   <script src="worldwide-sync.js?v=6" defer></script>
  <script src="daily-chart.js?v=8" defer></script>
   <script>
@@ -30175,7 +30247,7 @@ window.addEventListener('load', function () {
     });
 })();
 </script>
-<script src="upcoming-auto.js?v=5" defer></script>
+<script src="upcoming-auto.js?v=6" defer></script>
 <script type="module">
   fetch('data/opening_forecasts.json', { cache: 'no-cache' })
     .then(function (response) {
@@ -30959,8 +31031,8 @@ body.light #page-topgrossers #tg-china-note {
 }
 </style>
 
-  <script src="catalog-site.js?v=11" defer></script>
-<script src="experimental-live.js?v=16" defer></script>
+  <script src="catalog-site.js?v=12" defer></script>
+<script src="experimental-live.js?v=17" defer></script>
 <script src="verdicts.js?v=1" defer></script>
 <style>
 :root {
@@ -31230,7 +31302,7 @@ body.light #page-topgrossers #tg-china-note {
         Promise.allSettled([
           read('data/tracker.json'),
           read('data/discovered.json'),
-          read('data/historical.json')
+          window.iboReadSharedJSON('data/historical.json')
         ])
       ]).catch(function (error) {
         pending = null;
@@ -35525,19 +35597,7 @@ document.addEventListener('DOMContentLoaded', function () {
      * Read the saved credit feed. If it is unavailable,
      * the site can still show explicit local page labels.
      */
-    fetch(
-      'data/reception.json',
-      { cache: 'no-cache' }
-    )
-      .then(function (response) {
-        if (!response.ok) {
-          throw new Error(
-            'HTTP ' + response.status
-          );
-        }
-
-        return response.json();
-      })
+    window.iboReadSharedJSON('data/reception.json')
       .then(function (data) {
         feed =
           data && data.source === 'TMDB'
@@ -37231,18 +37291,7 @@ document.addEventListener('DOMContentLoaded', function () {
     target.appendChild(details);
   }
 
-  fetch('data/reception.json', {
-    cache: 'no-cache'
-  })
-    .then(function (response) {
-      if (!response.ok) {
-        throw new Error(
-          'Credit feed HTTP ' + response.status
-        );
-      }
-
-      return response.json();
-    })
+  window.iboReadSharedJSON('data/reception.json')
     .then(render)
     .catch(function () {
       render(null);

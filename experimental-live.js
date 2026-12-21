@@ -138,7 +138,9 @@
 
           function optionalForecastData(path) {
         return Promise.race([
-          fetchJson(path).catch(function () {
+          (path === 'data/reception.json'
+            ? window.iboReadSharedJSON(path)
+            : fetchJson(path)).catch(function () {
             return null;
           }),
           new Promise(function (resolve) {
@@ -151,7 +153,7 @@
 
     window.liveForecastReady = Promise.all([
     window.loadDailyFeeds(),
-    fetchJson('data/historical.json'),
+    window.iboReadSharedJSON('data/historical.json'),
     fetchJson('data/historical_totals.json'),
     fetchJson('data/sacnilk.json'),
     optionalForecastData('data/film_genres.json'),

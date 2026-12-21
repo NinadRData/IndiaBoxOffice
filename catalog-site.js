@@ -134,18 +134,7 @@
     review.appendChild(heading);
     target.appendChild(review);
 
-    fetch('data/reception.json', {
-      cache: 'no-cache'
-    })
-      .then(function (response) {
-        if (!response.ok) {
-          throw new Error(
-            'HTTP ' + response.status
-          );
-        }
-
-        return response.json();
-      })
+    window.iboReadSharedJSON('data/reception.json')
       .then(function (data) {
         if (!data || data.source !== 'TMDB') {
           throw new Error(
@@ -627,7 +616,7 @@
   }
 
   window.filmCatalogReady = Promise.all([
-    window.loadDailyFeeds(), read(urls.snapshot), read(urls.history), read(urls.overrides),
+    window.loadDailyFeeds(), read(urls.snapshot), window.iboReadSharedJSON(urls.history).catch(function () { return null; }), read(urls.overrides),
     read(urls.health), window.autoFilmPagesReady, window.filmDailySyncReady, window.worldwideFilmSyncReady,
     read('data/historical_totals.json')
   ]).then(function (results) {

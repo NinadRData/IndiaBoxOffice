@@ -177,7 +177,7 @@
 
     window.filmDailySyncReady = Promise.all([
     window.loadDailyFeeds(),
-    load('data/historical.json')
+    window.iboReadSharedJSON('data/historical.json').catch(function () { return null; })
   ])
     .then(function (results) {
       if (typeof FILM_PAGES === 'undefined') return;

@@ -514,10 +514,7 @@
   };
         window.autoFilmPagesReady = Promise.all([
       window.loadDailyFeeds(),
-      fetch('data/reception.json', { cache: 'no-cache' })
-        .then(function (response) {
-          return response.ok ? response.json() : null;
-        })
+      window.iboReadSharedJSON('data/reception.json')
         .catch(function () {
           return null;
         })

@@ -86,10 +86,7 @@
     };
   }
 
-    window.upcomingReceptionReady = fetch('data/reception.json', { cache: 'no-cache' })
-    .then(function (response) {
-      return response.ok ? response.json() : null;
-    })
+    window.upcomingReceptionReady = window.iboReadSharedJSON('data/reception.json')
     .then(function (data) {
       if (!data || data.source !== 'TMDB' || !Array.isArray(data.films)) return;
 
