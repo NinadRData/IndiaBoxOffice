@@ -3951,6 +3951,66 @@ body.light #page-main #box-office-results h2 {
   }
 }
 </style>
+<style>
+.collaborator-panel {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid rgba(201,170,99,.24);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(205,157,64,.08), rgba(120,106,182,.055)), var(--bg3);
+}
+.collaborator-panel h2 {
+  margin: 0 0 .4rem;
+  color: var(--text);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+.collaborator-note, .collaborator-empty {
+  margin: 0 0 1rem;
+  color: var(--text-dim);
+  line-height: 1.55;
+  font-size: .82rem;
+}
+.collaborator-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: .65rem;
+}
+.collaborator-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .8rem;
+  border: 1px solid rgba(180,164,129,.18);
+  border-radius: 10px;
+  background: rgba(128,128,128,.07);
+}
+.collaborator-rank {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.2rem;
+  height: 2.2rem;
+  border-radius: 8px;
+  background: rgba(211,168,77,.15);
+  color: #d3a84d;
+  font-weight: 800;
+}
+.collaborator-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .18rem;
+}
+.collaborator-name {
+  color: var(--text);
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+}
+.collaborator-count {
+  color: var(--text-dim);
+  font-size: .75rem;
+}
+</style>
 </head>
 <body>
 
@@ -19198,6 +19258,7 @@ function showFilmPageWithPredictions(key) {
   var page = null;
   Object.keys(FILM_PAGES).forEach(function(k){ if(FILM_PAGES[k].key===key) page=FILM_PAGES[k]; });
   if(!page || !page.prediction) { showFilmPage(key); return; }
+  rememberFilmRoute(key);
 
   var existingPage = document.getElementById('page-film-'+key);
   if(existingPage) existingPage.parentNode.removeChild(existingPage);
@@ -20379,7 +20440,28 @@ document.addEventListener('DOMContentLoaded', function () {
     restoreSiteFromUrl();
 });
 
-window.addEventListener('hashchange', restoreSiteFromUrl);
+window.addEventListener('hashchange', function (event) {
+  if (/^#\/film\/[^/]+$/.test(window.location.hash) &&
+      !(history.state && history.state.openedOnSite)) {
+    try {
+      var previous = new URL(event.oldURL);
+
+      if (previous.origin === window.location.origin &&
+          previous.pathname === window.location.pathname &&
+          /^#\/(?:[a-z-]+)(?:\/|$)/.test(previous.hash)) {
+        history.replaceState(
+          Object.assign({}, history.state || {}, {openedOnSite: true}),
+          '',
+          window.location.href
+        );
+      }
+    } catch (error) {
+      /* A direct film link keeps the Home fallback. */
+    }
+  }
+
+  restoreSiteFromUrl();
+});
 
 function showPage(p, fromHistory) {
   var pageId = p === 'directors' ? 'actresses' : p;
@@ -22591,6 +22673,12 @@ function selectActorSearch(name) {
   if (inp) inp.value = name;
   if (drop) drop.style.display = 'none';
   currentActor = name;
+  if (document.getElementById('page-actors').classList.contains('active')) {
+    var route = '#/actors/' + encodeURIComponent(name);
+    if (window.location.hash !== route) {
+      history.pushState({ section: 'actors', person: name }, '', route);
+    }
+  }
   renderActor();
 }
   function clearActorSearch() {
@@ -27355,6 +27443,13 @@ document.addEventListener('click', function (event) {
       select.value = name;
       input.value = name;
       drop.style.display = 'none';
+      if (document.getElementById('page-actresses').classList.contains('active')) {
+        var section = isActress ? 'actresses' : 'directors';
+        var route = '#/' + section + '/' + encodeURIComponent(name);
+        if (window.location.hash !== route) {
+          history.pushState({ section: section, person: name }, '', route);
+        }
+      }
       if (isActress) renderActress();
       else renderDirector();
     };
@@ -34019,15 +34114,11 @@ document.addEventListener('DOMContentLoaded', function () {
       if (type === 'actor') {
         name = currentActor;
       } else {
-        var select = document.getElementById(
-          type + 'Select'
-        );
-
+        var select = document.getElementById(type + 'Select');
         name = select ? select.value : '';
       }
 
-      var after =
-        document.getElementById('pi-' + type) ||
+      var after = document.getElementById('pi-' + type) ||
         document.getElementById(type + '-table-wrap');
 
       if (!after || !after.parentNode) return;
@@ -34044,31 +34135,34 @@ document.addEventListener('DOMContentLoaded', function () {
         host = el(
           'section',
           null,
-          'people-insights'
+          'people-insights collaborator-panel'
         );
 
         host.id = id;
-
-        after.parentNode.insertBefore(
-          host,
-          after.nextSibling
-        );
+        after.parentNode.insertBefore(host, after.nextSibling);
       }
 
+      host.classList.add('collaborator-panel');
       host.replaceChildren();
 
       host.appendChild(
-        el('h2', 'Credits and collaborators')
+        el('h2', 'Frequent collaborators')
+      );
+
+      host.appendChild(
+        el(
+          'p',
+          'People credited on the same matched films in this database. ' +
+          'A shared credit does not establish the size of a role.',
+          'collaborator-note'
+        )
       );
 
       var rows;
 
       if (type === 'director') {
         var manualRows =
-          Object.prototype.hasOwnProperty.call(
-            DIRECTOR_DATA,
-            name
-          )
+          Object.prototype.hasOwnProperty.call(DIRECTOR_DATA, name)
             ? DIRECTOR_DATA[name].slice()
             : [];
 
@@ -34095,32 +34189,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var record =
           FilmCatalog.current &&
-          FilmCatalog.current.find(
-            row.n,
-            Number(row.y)
-          );
+          FilmCatalog.current.find(row.n, Number(row.y));
 
-        if (
-          !record ||
-          matches.length !== 1 ||
-          seen.has(key)
-        ) {
+        if (!record || matches.length !== 1 || seen.has(key)) {
           return;
         }
 
         seen.add(key);
 
         var film = record.master;
-
         if (!film) return;
 
         var names = [];
 
         if (type !== 'director') {
           names = names.concat(
-            peopleGrossDirectorNames(
-              film.director
-            )
+            peopleGrossDirectorNames(film.director)
           );
         }
 
@@ -34129,10 +34213,7 @@ document.addEventListener('DOMContentLoaded', function () {
             film.actors.filter(function (actor) {
               return (
                 typeof actor === 'string' &&
-                countsAsActingCredit(
-                  film,
-                  actor
-                )
+                countsAsActingCredit(film, actor)
               );
             })
           );
@@ -34143,9 +34224,7 @@ document.addEventListener('DOMContentLoaded', function () {
         names.forEach(function (person) {
           person = recordCreditName(person);
 
-          var personKey = actorIndustryKey(
-            person
-          );
+          var personKey = actorIndustryKey(person);
 
           if (
             !personKey ||
@@ -34163,11 +34242,7 @@ document.addEventListener('DOMContentLoaded', function () {
           };
 
           entry.n++;
-
-          counts.set(
-            personKey,
-            entry
-          );
+          counts.set(personKey, entry);
         });
       });
 
@@ -34180,241 +34255,50 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .slice(0, 10);
 
-      host.appendChild(
-        el(
-          'p',
-          'Frequent collaborators are counted from matched ' +
-          'films with credits in the current database. ' +
-          'An appearance in the same film does not establish ' +
-          'the size of a role.',
-          'pi-note'
-        )
-      );
-
-      var collaboratorList = el('ul');
-
-      ranked.forEach(function (entry) {
-        collaboratorList.appendChild(
-          el(
-            'li',
-            entry.name +
-              ' · ' +
-              entry.n +
-              ' shared film' +
-              (entry.n === 1 ? '' : 's')
-          )
-        );
-      });
-
-      if (ranked.length) {
-        host.appendChild(collaboratorList);
-      } else {
+      if (!ranked.length) {
         host.appendChild(
           el(
             'p',
             'No matched collaborator credits are available.',
-            'pi-note'
+            'collaborator-empty'
           )
         );
-      }
-
-      /*
-       * The current Box Office Milestones section is an
-       * actor ranking. Reuse those same rules here.
-       */
-      if (type === 'actor') {
-        host.appendChild(
-          el('h3', 'Actor milestone rankings')
-        );
-
-        host.appendChild(
-          el(
-            'p',
-            'Rankings use the current actor-only milestone ' +
-            'rules and known collections; some worldwide ' +
-            'charts have minimum film-count cutoffs.',
-            'pi-note'
-          )
-        );
-
-        var recordList = el('ul');
-        var recordCount = 0;
-
-        [
-          100,
-          200,
-          300,
-          400,
-          500
-        ].forEach(function (cutoff) {
-          var milestoneRows = indiaMilestones(
-            cutoff
-          );
-
-          var index = milestoneRows.findIndex(
-            function (entry) {
-              return same(entry.name, name);
-            }
-          );
-
-          if (index < 0) return;
-
-          recordCount++;
-
-          recordList.appendChild(
-            el(
-              'li',
-              'India net ₹' +
-                cutoff +
-                ' Cr+: #' +
-                (index + 1) +
-                ' · ' +
-                milestoneRows[index].count +
-                ' films'
-            )
-          );
-        });
-
-        [
-          '200',
-          '300',
-          '500'
-        ].forEach(function (cutoff) {
-          var milestoneRows = getBOMilestones(
-            cutoff
-          );
-
-          var index = milestoneRows.findIndex(
-            function (entry) {
-              return same(entry.name, name);
-            }
-          );
-
-          if (index < 0) return;
-
-          recordCount++;
-
-          recordList.appendChild(
-            el(
-              'li',
-              'Worldwide ₹' +
-                cutoff +
-                ' Cr+: #' +
-                (index + 1) +
-                ' · ' +
-                milestoneRows[index].count +
-                ' films'
-            )
-          );
-        });
-
-        if (recordCount) {
-          host.appendChild(recordList);
-        } else {
-          host.appendChild(
-            el(
-              'p',
-              'No matching actor milestone rankings are available.',
-              'pi-note'
-            )
-          );
-        }
-      }
-
-      if (type === 'director') return;
-
-      var cameos = window.peopleCameoCredits;
-
-      var personKey = actorIndustryKey(
-        recordCreditName(name)
-      );
-
-      var found = [];
-
-      if (cameos instanceof Map) {
-        cameos.forEach(function (people, key) {
-          if (
-            !people ||
-            !people.has(personKey)
-          ) {
-            return;
-          }
-
-          var matches = catalog.get(key) || [];
-
-          if (matches.length !== 1) return;
-
-          found.push(matches[0]);
-        });
-      }
-
-      found.sort(function (a, b) {
-        return (
-          Number(b.year) - Number(a.year) ||
-          a.title.localeCompare(b.title)
-        );
-      });
-
-      host.appendChild(
-        el(
-          'h3',
-          'Source-labelled guest appearances'
-        )
-      );
-
-      host.appendChild(
-        el(
-          'p',
-          'These are credits explicitly labelled cameo, ' +
-          'guest or special appearance in the imported ' +
-          'source. Missing labels do not mean a role was ' +
-          'a lead or supporting part.',
-          'pi-note'
-        )
-      );
-
-      if (!found.length) {
-        host.appendChild(
-          el(
-            'p',
-            'No unambiguously matched source-labelled ' +
-            'appearances are available.',
-            'pi-note'
-          )
-        );
-
         return;
       }
 
-      var cameoList = el('ul');
+      var grid = el('div', null, 'collaborator-grid');
 
-      found.forEach(function (record) {
-        var item = el('li');
+      ranked.forEach(function (entry, index) {
+        var card = el('div', null, 'collaborator-card');
 
-        var link = el(
-          'a',
-          record.title +
-            ' (' +
-            record.year +
-            ') · cameo / guest / special appearance'
+        card.appendChild(
+          el(
+            'span',
+            String(index + 1).padStart(2, '0'),
+            'collaborator-rank'
+          )
         );
 
-        var key = getFilmRowKey(
-          record.title,
-          record.year
+        var content = el('div', null, 'collaborator-copy');
+
+        content.appendChild(
+          el('strong', entry.name, 'collaborator-name')
         );
 
-        if (key) {
-          link.href =
-            '#/film/' +
-            encodeURIComponent(key);
-        }
+        content.appendChild(
+          el(
+            'span',
+            entry.n + ' shared ' +
+              (entry.n === 1 ? 'film' : 'films'),
+            'collaborator-count'
+          )
+        );
 
-        item.appendChild(link);
-        cameoList.appendChild(item);
+        card.appendChild(content);
+        grid.appendChild(card);
       });
 
-      host.appendChild(cameoList);
+      host.appendChild(grid);
     }
 
     function setupPeople() {
@@ -35268,71 +35152,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function drawPerson(type) {
-      var after =
-        document.getElementById(
-          'credit-extra-' + type
-        ) ||
-        document.getElementById(
-          'pi-' + type
-        ) ||
-        document.getElementById(
-          type + '-table-wrap'
-        );
-
-      if (!after || !after.parentNode) return;
-
-      var name;
-
-      if (type === 'actor') {
-        name = currentActor;
-      } else {
-        var selector = document.getElementById(
-          type + 'Select'
-        );
-
-        name = selector
-          ? selector.value
-          : '';
-      }
-
-      var id = 'evidence-rank-' + type;
-      var host = document.getElementById(id);
-
-      if (!name) {
-        if (host) host.remove();
-        return;
-      }
-
-      if (!host) {
-        host = el(
-          'section',
-          null,
-          'people-insights'
-        );
-
-        host.id = id;
-
-        after.parentNode.insertBefore(
-          host,
-          after.nextSibling
-        );
-      }
-
-      host.replaceChildren();
-
-      host.appendChild(
-        el('h2', 'Credit evidence and records')
-      );
-
-      if (type !== 'director') {
-        drawRoles(name, host);
-      }
-
-      drawProfileRankings(
-        type,
-        name,
-        host
-      );
+      // This panel is no longer displayed on people profiles.
+      var old = document.getElementById('evidence-rank-' + type);
+      if (old) old.remove();
     }
 
     function setupPeople() {
