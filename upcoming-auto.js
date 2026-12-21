@@ -118,52 +118,213 @@
     .catch(function (error) {
       console.warn('[upcoming] TMDB reception metadata unavailable:', error);
     });
-  var requests = Object.keys(names).map(function (lang) {
-    return get('discover/movie', {region:'IN', with_release_type:'2|3',
-      'release_date.gte':today, 'release_date.lte':endDate,
-      with_original_language:lang, sort_by:'popularity.desc', page:1});
-  });
-  window.upcomingDiscoveryReady = Promise.all(requests).then(function (lists) {
-    var seenIds = {};
-    var candidates = [];
-    lists.forEach(function (list) { (list.results || []).forEach(function (m) {
-      if (m && m.id && names[m.original_language] && !seenIds[m.id]) {
-        seenIds[m.id] = true; candidates.push(m);
+    // Cache only a completely successful discovery for up to six hours.
+  // The saved India date must also match the current India date.
+  var cacheKey = 'ibo-upcoming-tmdb-v1';
+
+  function cachedFilms() {
+    try {
+      var stored = JSON.parse(
+        localStorage.getItem(cacheKey) || 'null'
+      );
+
+      if (
+        !stored ||
+        stored.day !== today ||
+        !Number.isFinite(stored.savedAt) ||
+        stored.savedAt > Date.now() ||
+        Date.now() - stored.savedAt >= 6 * 3600000 ||
+        !Array.isArray(stored.films)
+      ) {
+        return null;
       }
-    }); });
-    // Details supply India-specific theatrical dates and credits. Limit concurrent requests.
-    var results = [], index = 0;
-    function worker() {
-      if (index >= candidates.length) return Promise.resolve();
-      var item = candidates[index++];
-      return get('movie/' + item.id, {append_to_response:'release_dates,credits'}).then(function (d) {
-        var india = ((d.release_dates || {}).results || []).find(function (x) { return x.iso_3166_1 === 'IN'; });
-        var dates = india ? india.release_dates.filter(function (x) { return (x.type === 2 || x.type === 3) && x.release_date; }).map(function (x) { return x.release_date.slice(0,10); }).filter(function (x) {return /^\d{4}-\d{2}-\d{2}$/.test(x);}).sort() : [];
-        // Earliest Indian theatrical release must still be in the future.
-        var date = dates[0];
-        if (!date || date < today || date > endDate) return;
-        var credits = d.credits || {}, cast = credits.cast || [], crew = credits.crew || [];
-        var director = crew.find(function (p) { return p.job === 'Director'; });
-        results.push({n:d.title || item.title, y:Number(date.slice(0,4)), l:names[item.original_language], date:date,
-          actor:cast.length ? cast[0].name : '', director:director ? director.name : '',
-          collectionName:
-            d.belongs_to_collection &&
-            typeof d.belongs_to_collection.name === 'string'
-              ? d.belongs_to_collection.name
-              : '',
-          collectionId:
-            d.belongs_to_collection &&
-            Number.isInteger(d.belongs_to_collection.id)
-              ? d.belongs_to_collection.id
-              : null,
-          actors: cast.slice(0, 10).map(function (person) {
-            return person && person.name ? person.name : '';
-          }).filter(Boolean),
-          note:'TMDB · Indian theatrical release · date subject to change', tmdbAuto:true, tmdbId:item.id});
-      }).catch(function () { /* skip a film if its details cannot be checked */ }).then(worker);
+
+      var valid = stored.films.every(function (film) {
+        return (
+          film &&
+          typeof film.n === 'string' &&
+          film.n.trim() &&
+          Number.isInteger(film.y) &&
+          Number.isInteger(film.tmdbId) &&
+          film.tmdbId > 0 &&
+          Object.values(names).includes(film.l) &&
+          /^\d{4}-\d{2}-\d{2}$/.test(film.date || '') &&
+          Number(film.date.slice(0, 4)) === film.y &&
+          film.date >= today &&
+          film.date <= endDate &&
+          film.tmdbAuto === true &&
+          Array.isArray(film.actors) &&
+          film.actors.every(function (actor) {
+            return typeof actor === 'string';
+          })
+        );
+      });
+
+      return valid ? stored.films : null;
+    } catch (error) {
+      // If browser storage is unavailable, perform a fresh discovery.
+      return null;
     }
-    return Promise.all(Array.from({length:6}, worker)).then(function () { return results; });
-  }).then(function (films) {
+  }
+
+  function discoverFilms() {
+    var cached = cachedFilms();
+
+    if (cached !== null) {
+      return Promise.resolve(cached);
+    }
+
+    var requests = Object.keys(names).map(function (lang) {
+      return get('discover/movie', {
+        region: 'IN',
+        with_release_type: '2|3',
+        'release_date.gte': today,
+        'release_date.lte': endDate,
+        with_original_language: lang,
+        sort_by: 'popularity.desc',
+        page: 1
+      });
+    });
+
+    return Promise.all(requests).then(function (lists) {
+      var seenIds = {};
+      var candidates = [];
+      var hadDetailError = false;
+
+      lists.forEach(function (list) {
+        (list.results || []).forEach(function (movie) {
+          if (
+            movie &&
+            movie.id &&
+            names[movie.original_language] &&
+            !seenIds[movie.id]
+          ) {
+            seenIds[movie.id] = true;
+            candidates.push(movie);
+          }
+        });
+      });
+
+      var results = [];
+      var index = 0;
+
+      function worker() {
+        if (index >= candidates.length) {
+          return Promise.resolve();
+        }
+
+        var item = candidates[index++];
+
+        return get('movie/' + item.id, {
+          append_to_response: 'release_dates,credits'
+        })
+          .then(function (details) {
+            var india = (
+              (details.release_dates || {}).results || []
+            ).find(function (entry) {
+              return entry.iso_3166_1 === 'IN';
+            });
+
+            var dates = india
+              ? india.release_dates
+                  .filter(function (entry) {
+                    return (
+                      (entry.type === 2 || entry.type === 3) &&
+                      entry.release_date
+                    );
+                  })
+                  .map(function (entry) {
+                    return entry.release_date.slice(0, 10);
+                  })
+                  .filter(function (date) {
+                    return /^\d{4}-\d{2}-\d{2}$/.test(date);
+                  })
+                  .sort()
+              : [];
+
+            // Use the earliest Indian theatrical release.
+            var date = dates[0];
+
+            if (!date || date < today || date > endDate) {
+              return;
+            }
+
+            var credits = details.credits || {};
+            var cast = credits.cast || [];
+            var crew = credits.crew || [];
+
+            var director = crew.find(function (person) {
+              return person.job === 'Director';
+            });
+
+            results.push({
+              n: details.title || item.title,
+              y: Number(date.slice(0, 4)),
+              l: names[item.original_language],
+              date: date,
+
+              actor: cast.length ? cast[0].name : '',
+              director: director ? director.name : '',
+
+              collectionName:
+                details.belongs_to_collection &&
+                typeof details.belongs_to_collection.name === 'string'
+                  ? details.belongs_to_collection.name
+                  : '',
+
+              collectionId:
+                details.belongs_to_collection &&
+                Number.isInteger(details.belongs_to_collection.id)
+                  ? details.belongs_to_collection.id
+                  : null,
+
+              actors: cast.slice(0, 10).map(function (person) {
+                return person && person.name ? person.name : '';
+              }).filter(Boolean),
+
+              note: 'TMDB · Indian theatrical release · date subject to change',
+              tmdbAuto: true,
+              tmdbId: item.id
+            });
+          })
+          .catch(function () {
+            /*
+             * Keep any successful films for this visit, but don't
+             * cache an incomplete discovery as a complete one.
+             */
+            hadDetailError = true;
+          })
+          .then(worker);
+      }
+
+      /*
+       * Three concurrent detail requests leave more capacity for
+       * poster lookups. All candidates are still processed.
+       */
+      return Promise.all(
+        Array.from({ length: 3 }, worker)
+      ).then(function () {
+        if (!hadDetailError) {
+          try {
+            localStorage.setItem(
+              cacheKey,
+              JSON.stringify({
+                day: today,
+                savedAt: Date.now(),
+                films: results
+              })
+            );
+          } catch (error) {
+            // Discovery still works if storage is unavailable.
+          }
+        }
+
+        return results;
+      });
+    });
+  }
+
+  window.upcomingDiscoveryReady = discoverFilms().then(function (films) {
         var existing = {};
 
     UPCOMING.forEach(function (f) {
