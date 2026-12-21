@@ -8566,6 +8566,32 @@ function showCatalogFilmPage(key) {
   var cast = record?.cast?.length ? record.cast : film.cast;
   // Respect user-supplied role corrections on otherwise generic catalog pages.
   var correctedRoles = {
+    '1982:sreeayyappanumvavarum':'Cameo',
+    '1984:ithainnumuthal':'Cameo',
+    '1985:vasanthasena':'Cameo',
+    '1986:poomukhappadiyilninneyumkaathu':'Cameo',
+    '1986:geetham':'Cameo',
+    '1989:peruvannapurathevisheshangal':'Cameo',
+    '1991:gopuravasalile':'Cameo',
+    '2001:achaneyanenikkishtam':'Cameo',
+    '2001:unnathangalil':'Cameo',
+    '2004:love':'Cameo',
+    '2006:kilukkamkilukilukkam':'Cameo',
+    '2008:hallabol':'Cameo',
+    '2012:tezz':'Cameo',
+    '2013:kadalkadannuorumaathukutty':'Cameo',
+    '2014:koothara':'Cameo',
+    '2015:mythri':'Cameo',
+    '2015:rasam':'Cameo',
+    '2018:aadhi':'Cameo',
+    '2026:thudakkam':'Cameo',
+    '2009:keralavarmapazhassiraja':'Narrator (voice)',
+    '2012:namukkuparkkan':'Narrator (voice)',
+    '2014:aamayummuyalum':'Narrator (voice)',
+    '2015:picket43':'Narrator (voice)',
+    '2017:tiyaan':'Voice',
+    '2024:gu':'Narrator (voice)',
+
     '2026:khalifa':'Cameo', '2026:khalifatheruler':'Cameo',
     '2026:haiwaan':'Cameo', '2026:jailer2':'Cameo',
     '2025:bhabhaba':'Cameo', '2025:bhabhabha':'Cameo', '2025:kannappa':'Cameo',
@@ -23614,6 +23640,25 @@ function countsAsActingCredit(film, name) {
    var id = FilmCatalog.identity(title, year);
   var mohanlalGuestCredits = [
     '2018:kayamkulamkochunni',
+    '1982:sreeayyappanumvavarum',
+    '1984:ithainnumuthal',
+    '1985:vasanthasena',
+    '1986:poomukhappadiyilninneyumkaathu',
+    '1986:geetham',
+    '1989:peruvannapurathevisheshangal',
+    '1991:gopuravasalile',
+    '2001:achaneyanenikkishtam',
+    '2001:unnathangalil',
+    '2004:love',
+    '2006:kilukkamkilukilukkam',
+    '2008:hallabol',
+    '2012:tezz',
+    '2013:kadalkadannuorumaathukutty',
+    '2014:koothara',
+    '2015:mythri',
+    '2015:rasam',
+    '2018:aadhi',
+    '2026:thudakkam',
     '2026:khalifa',
     '2026:khalifatheruler',
     '2026:haiwaan',
@@ -23629,6 +23674,12 @@ function countsAsActingCredit(film, name) {
 
   var mohanlalVoiceCredits = [
     '2022:pathonpathamnoottandu',
+    '2009:keralavarmapazhassiraja',
+    '2012:namukkuparkkan',
+    '2014:aamayummuyalum',
+    '2015:picket43',
+    '2017:tiyaan',
+    '2024:gu',
     '2017:aakashamittayee',
     '2017:cosairabanu'
   ];
@@ -30447,7 +30498,7 @@ window.addEventListener('load', function () {
 <script src="daily-page-sync.js?v=7" defer></script>
 <script src="sourced-history-conflicts.js?v=2" defer></script>
   <script src="forecast-source-dates.js?v=3" defer></script>
-    <script src="auto-pages.js?v=27" defer></script>
+    <script src="auto-pages.js?v=28" defer></script>
   <script src="worldwide-sync.js?v=6" defer></script>
  <script src="daily-chart.js?v=8" defer></script>
   <script>
@@ -34587,6 +34638,26 @@ document.addEventListener('DOMContentLoaded', function () {
        * TMDB labels and do not change the source feed.
        */
       var manualGuests = [
+        {title:'Sree Ayyappanum Vavarum', year:1982, names:['Mohanlal']},
+        {title:'Itha Innu Muthal', year:1984, names:['Mohanlal']},
+        {title:'Vasantha Sena', year:1985, names:['Mohanlal']},
+        {title:'Poomukhappadiyil Ninneyum Kaathu', year:1986, names:['Mohanlal']},
+        {title:'Geetham', year:1986, names:['Mohanlal']},
+        {title:'Peruvannapurathe Visheshangal', year:1989, names:['Mohanlal']},
+        {title:'Gopura Vasalile', year:1991, names:['Mohanlal']},
+        {title:'Achaneyanenikkishtam', year:2001, names:['Mohanlal']},
+        {title:'Unnathangalil', year:2001, names:['Mohanlal']},
+        {title:'Love', year:2004, names:['Mohanlal']},
+        {title:'Kilukkam Kilukilukkam', year:2006, names:['Mohanlal']},
+        {title:'Halla Bol', year:2008, names:['Mohanlal']},
+        {title:'Tezz', year:2012, names:['Mohanlal']},
+        {title:'Kadal Kadannu Oru Maathukutty', year:2013, names:['Mohanlal']},
+        {title:'Koothara', year:2014, names:['Mohanlal']},
+        {title:'Mythri', year:2015, names:['Mohanlal']},
+        {title:'Rasam', year:2015, names:['Mohanlal']},
+        {title:'Aadhi', year:2018, names:['Mohanlal']},
+        {title:'Thudakkam', year:2026, names:['Mohanlal']},
+
         {title:'Khalifa: The Ruler', year:2026, names:['Mohanlal']},
         {title:'Khalifa', year:2026, names:['Mohanlal']},
         {title:'Haiwaan', year:2026, names:['Mohanlal']},

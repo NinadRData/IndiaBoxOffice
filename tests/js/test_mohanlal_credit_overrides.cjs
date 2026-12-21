@@ -16,6 +16,8 @@ assert(start !== -1 && end !== -1, 'credit functions must exist');
 vm.runInContext(html.slice(start, end), context);
 const guests = [['Khalifa: The Ruler',2026],['Khalifa',2026],['Haiwaan',2026],['Jailer 2',2026],['Bha. Bha. Ba.',2025],['Bha Bha Bha',2025],['Kannappa',2025]];
 const voices = [['Pathonpatham Noottandu',2022],['Aakasha Mittayee',2017],['C/O Saira Banu',2017]];
+guests.push(['Sree Ayyappanum Vavarum',1982],['Itha Innu Muthal',1984],['Vasantha Sena',1985],['Poomukhappadiyil Ninneyum Kaathu',1986],['Geetham',1986],['Peruvannapurathe Visheshangal',1989],['Gopura Vasalile',1991],['Achaneyanenikkishtam',2001],['Unnathangalil',2001],['Love',2004],['Kilukkam Kilukilukkam',2006],['Halla Bol',2008],['Tezz',2012],['Kadal Kadannu Oru Maathukutty',2013],['Koothara',2014],['Mythri',2015],['Rasam',2015],['Aadhi',2018],['Thudakkam',2026]);
+voices.push(['Kerala Varma Pazhassi Raja',2009],['Namukku Parkkan',2012],['Aamayum Muyalum',2014],['Picket 43',2015],['Tiyaan',2017],['Gu',2024]);
 for (const [n,y] of [...guests,...voices]) {
   const film = {n,y,actors:['Mohanlal','Other Actor'],billedActors:['Mohanlal','Other Actor']};
   assert.strictEqual(context.countsAsActingCredit(film,'Mohanlal'),false, n);
@@ -23,6 +25,7 @@ for (const [n,y] of [...guests,...voices]) {
   assert.strictEqual(context.countsAsActingCredit(film,'Other Actor'),true, n);
 }
 const mythri = {n:'Mythri',y:2015,actors:['Mohanlal','Puneeth Rajkumar'],billedActors:['Mohanlal','Puneeth Rajkumar']};
-assert(context.countsTowardCareerGross(mythri,'Mohanlal'));
+assert.strictEqual(context.countsTowardCareerGross(mythri,'Mohanlal'), false);
+assert(context.countsTowardCareerGross({n:'Patriot',y:2026,actors:['Mohanlal']},'Mohanlal'));
 assert(context.countsTowardCareerGross(mythri,'Puneeth Rajkumar'));
 console.log('Mohanlal guest/voice exclusions and Mythri acting credits passed');

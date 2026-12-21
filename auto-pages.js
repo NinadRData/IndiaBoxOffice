@@ -570,6 +570,25 @@
       return /\b(?:cameo|special appearance|guest appearance|guest role)\b/i.test(value || '');
     }
     [
+      ['Sree Ayyappanum Vavarum', 1982],
+      ['Itha Innu Muthal', 1984],
+      ['Vasantha Sena', 1985],
+      ['Poomukhappadiyil Ninneyum Kaathu', 1986],
+      ['Geetham', 1986],
+      ['Peruvannapurathe Visheshangal', 1989],
+      ['Gopura Vasalile', 1991],
+      ['Achaneyanenikkishtam', 2001],
+      ['Unnathangalil', 2001],
+      ['Love', 2004],
+      ['Kilukkam Kilukilukkam', 2006],
+      ['Halla Bol', 2008],
+      ['Tezz', 2012],
+      ['Kadal Kadannu Oru Maathukutty', 2013],
+      ['Koothara', 2014],
+      ['Mythri', 2015],
+      ['Rasam', 2015],
+      ['Aadhi', 2018],
+      ['Thudakkam', 2026],
       ['Khalifa: The Ruler', 2026], ['Khalifa', 2026],
       ['Haiwaan', 2026], ['Jailer 2', 2026],
       ['Bha. Bha. Ba.', 2025], ['Bha Bha Bha', 2025], ['Kannappa', 2025]
