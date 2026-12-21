@@ -22,21 +22,11 @@
     );
   }
 
-  function todayIndia() {
-    var parts = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Asia/Kolkata',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit'
-    }).formatToParts(new Date());
-
-    var values = {};
-
-    parts.forEach(function (part) {
-      values[part.type] = part.value;
-    });
-
-    return values.year + '-' + values.month + '-' + values.day;
+   function todayIndia() {
+    // India uses UTC+05:30 throughout the year.
+    return new Date(
+      Date.now() + 19800000
+    ).toISOString().slice(0, 10);
   }
 
   fetch('data/historical.json', { cache: 'no-cache' })
