@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T09:36:27.421443+00:00",
+  "updatedAt": "2026-12-21T19:56:16.891409+00:00",
   "films": [
     {
       "title": "O.M Operation Mole",
@@ -7,9 +7,9 @@
       "language": "Tamil",
       "url": "https://www.sacnilk.com/movie/OM_Chapter_1_Udhiram_2026",
       "release": "2026-11-20",
-      "indiaNet": 86.27,
-      "worldwideGross": 136.21,
-      "worldwideGrossDay": 29,
+      "indiaNet": 86.29,
+      "worldwideGross": 136.23,
+      "worldwideGrossDay": 31,
       "worldwideGrossSource": "https://www.sacnilk.com/movie/OM_Chapter_1_Udhiram_2026",
       "budget": null,
       "budgetSource": null,
@@ -295,9 +295,25 @@
           "indiaNetByLanguage": {
             "Hindi": 0.01
           }
+        },
+        {
+          "date": "2026-12-19",
+          "day": 30,
+          "indiaNet": 0.01,
+          "indiaNetByLanguage": {
+            "Hindi": 0.01
+          }
+        },
+        {
+          "date": "2026-12-20",
+          "day": 31,
+          "indiaNet": 0.01,
+          "indiaNetByLanguage": {
+            "Hindi": 0.01
+          }
         }
       ],
-      "fetchedAt": "2026-12-19T14:33:11.020479+00:00"
+      "fetchedAt": "2026-12-21T19:56:09.281460+00:00"
     },
     {
       "title": "Ramayana",
@@ -305,10 +321,10 @@
       "language": "Hindi",
       "url": "https://www.sacnilk.com/movie/ramayana_part_1_2026",
       "release": "2026-11-05",
-      "indiaNet": 1100.03,
-      "worldwideGross": 1953.97,
-      "worldwideGrossDay": 46,
-      "worldwideGrossSource": "https://www.sacnilk.com/quicknews/ramayana_part_1_2026_Box_Office_Collection_Day_46",
+      "indiaNet": 1100.32,
+      "worldwideGross": 1954.31,
+      "worldwideGrossDay": 47,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/ramayana_part_1_2026",
       "budget": null,
       "budgetSource": null,
       "overseasGross": 640.75,
@@ -864,9 +880,21 @@
             "Tamil": 0.05,
             "Telugu": 0.01
           }
+        },
+        {
+          "date": "2026-12-21",
+          "day": 47,
+          "indiaNet": 0.29,
+          "indiaNetByLanguage": {
+            "Hindi": 0.18,
+            "Kannada": 0.03,
+            "Malayalam": 0.05,
+            "Tamil": 0.02,
+            "Telugu": 0.01
+          }
         }
       ],
-      "fetchedAt": "2026-12-21T09:35:53.871929+00:00"
+      "fetchedAt": "2026-12-21T19:55:44.751443+00:00"
     },
     {
       "title": "ENE Repeat",
@@ -1805,7 +1833,7 @@
           }
         }
       ],
-      "fetchedAt": "2026-12-21T09:36:09.315781+00:00"
+      "fetchedAt": "2026-12-21T19:56:02.534231+00:00"
     },
     {
       "title": "Brindavihari",
@@ -1993,9 +2021,9 @@
       "language": "Marathi",
       "url": "https://www.sacnilk.com/movie/Aadi_Anant_2026",
       "release": "2026-11-12",
-      "indiaNet": 6.33,
-      "worldwideGross": 7.11,
-      "worldwideGrossDay": 37,
+      "indiaNet": 6.36,
+      "worldwideGross": 7.14,
+      "worldwideGrossDay": 40,
       "worldwideGrossSource": "https://www.sacnilk.com/movie/Aadi_Anant_2026",
       "budget": null,
       "budgetSource": null,
@@ -2186,9 +2214,24 @@
           "date": "2026-12-18",
           "day": 37,
           "indiaNet": 0.01
+        },
+        {
+          "date": "2026-12-19",
+          "day": 38,
+          "indiaNet": 0.01
+        },
+        {
+          "date": "2026-12-20",
+          "day": 39,
+          "indiaNet": 0.01
+        },
+        {
+          "date": "2026-12-21",
+          "day": 40,
+          "indiaNet": 0.01
         }
       ],
-      "fetchedAt": "2026-12-19T14:33:13.186575+00:00"
+      "fetchedAt": "2026-12-21T19:56:10.665598+00:00"
     },
     {
       "title": "Bouma",
@@ -3938,7 +3981,7 @@
           "indiaNet": 0.52
         }
       ],
-      "fetchedAt": "2026-12-21T09:35:56.834510+00:00"
+      "fetchedAt": "2026-12-21T19:55:46.150522+00:00"
     },
     {
       "title": "Kaali Kheti",
@@ -4123,7 +4166,7 @@
           "indiaNet": 0.03
         }
       ],
-      "fetchedAt": "2026-12-21T09:36:16.413736+00:00"
+      "fetchedAt": "2026-12-21T19:56:07.807060+00:00"
     },
     {
       "title": "Gunmaaster G9",
@@ -4261,7 +4304,7 @@
           "indiaNet": 0.04
         }
       ],
-      "fetchedAt": "2026-12-21T09:36:13.570797+00:00"
+      "fetchedAt": "2026-12-21T19:56:01.057838+00:00"
     },
     {
       "title": "Bhogi",
@@ -4467,7 +4510,7 @@
           "indiaNet": 0.1
         }
       ],
-      "fetchedAt": "2026-12-21T09:36:06.416865+00:00"
+      "fetchedAt": "2026-12-21T19:55:55.518656+00:00"
     },
     {
       "title": "Cosmic Samson",
@@ -4803,7 +4846,7 @@
       "language": "Gujarati",
       "url": "https://www.sacnilk.com/movie/King_of_Salangpur_2026",
       "release": "2026-11-27",
-      "indiaNet": 8.61,
+      "indiaNet": 8.67,
       "worldwideGross": null,
       "worldwideGrossDay": null,
       "worldwideGrossSource": null,
@@ -4931,9 +4974,14 @@
           "date": "2026-12-20",
           "day": 24,
           "indiaNet": 0.14
+        },
+        {
+          "date": "2026-12-21",
+          "day": 25,
+          "indiaNet": 0.06
         }
       ],
-      "fetchedAt": "2026-12-21T09:35:59.769634+00:00"
+      "fetchedAt": "2026-12-21T19:55:52.769085+00:00"
     },
     {
       "title": "Mayan - Beyond The Shadows",
@@ -4941,10 +4989,10 @@
       "language": "Malayalam",
       "url": "https://www.sacnilk.com/movie/Mayan__Beyond_The_Shadows_2026",
       "release": "2026-12-03",
-      "indiaNet": 34.29,
+      "indiaNet": 34.72,
       "worldwideGross": 69.15,
-      "worldwideGrossDay": 18,
-      "worldwideGrossSource": "https://www.sacnilk.com/quicknews/Mayan__Beyond_The_Shadows_2026_Box_Office_Collection_Day_18",
+      "worldwideGrossDay": 19,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Mayan__Beyond_The_Shadows_2026",
       "budget": null,
       "budgetSource": null,
       "overseasGross": 29.25,
@@ -5039,9 +5087,14 @@
           "date": "2026-12-20",
           "day": 18,
           "indiaNet": 0.85
+        },
+        {
+          "date": "2026-12-21",
+          "day": 19,
+          "indiaNet": 0.43
         }
       ],
-      "fetchedAt": "2026-12-21T09:35:51.048472+00:00"
+      "fetchedAt": "2026-12-21T19:55:40.366446+00:00"
     },
     {
       "title": "Prempaatta",
@@ -5096,9 +5149,9 @@
       "language": "Telugu",
       "url": "https://www.sacnilk.com/movie/Vrushakarma_2026",
       "release": "2026-12-04",
-      "indiaNet": 52.09,
+      "indiaNet": 52.47,
       "worldwideGross": 72.43,
-      "worldwideGrossDay": 17,
+      "worldwideGrossDay": 18,
       "worldwideGrossSource": "https://www.sacnilk.com/movie/Vrushakarma_2026",
       "budget": null,
       "budgetSource": null,
@@ -5247,9 +5300,17 @@
           "indiaNetByLanguage": {
             "Telugu": 0.7
           }
+        },
+        {
+          "date": "2026-12-21",
+          "day": 18,
+          "indiaNet": 0.38,
+          "indiaNetByLanguage": {
+            "Telugu": 0.38
+          }
         }
       ],
-      "fetchedAt": "2026-12-21T09:35:55.382638+00:00"
+      "fetchedAt": "2026-12-21T19:55:42.070651+00:00"
     },
     {
       "title": "Maatrubhumi",
@@ -5257,9 +5318,9 @@
       "language": "Hindi",
       "url": "https://www.sacnilk.com/movie/Battle_of_Galwan_2026",
       "release": "2026-12-04",
-      "indiaNet": 35.47,
+      "indiaNet": 35.54,
       "worldwideGross": 54.74,
-      "worldwideGrossDay": 17,
+      "worldwideGrossDay": 18,
       "worldwideGrossSource": "https://www.sacnilk.com/movie/Battle_of_Galwan_2026",
       "budget": null,
       "budgetSource": null,
@@ -5350,9 +5411,14 @@
           "date": "2026-12-20",
           "day": 17,
           "indiaNet": 0.11
+        },
+        {
+          "date": "2026-12-21",
+          "day": 18,
+          "indiaNet": 0.07
         }
       ],
-      "fetchedAt": "2026-12-21T09:36:03.503655+00:00"
+      "fetchedAt": "2026-12-21T19:55:51.291280+00:00"
     },
     {
       "title": "Eetha",
@@ -5360,13 +5426,13 @@
       "language": "Hindi",
       "url": "https://www.sacnilk.com/movie/Eetha_2026",
       "release": "2026-12-04",
-      "indiaNet": 122.0,
-      "worldwideGross": 160.89,
-      "worldwideGrossDay": 17,
-      "worldwideGrossSource": "https://www.sacnilk.com/quicknews/Eetha_2026_Box_Office_Collection_Day_17",
+      "indiaNet": 124.75,
+      "worldwideGross": 164.24,
+      "worldwideGrossDay": 18,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Eetha_2026",
       "budget": null,
       "budgetSource": null,
-      "overseasGross": 16.0,
+      "overseasGross": 16.15,
       "overseasGrossSource": "https://www.sacnilk.com/movie/Eetha_2026",
       "days": [
         {
@@ -5453,9 +5519,14 @@
           "date": "2026-12-20",
           "day": 17,
           "indiaNet": 7.0
+        },
+        {
+          "date": "2026-12-21",
+          "day": 18,
+          "indiaNet": 2.75
         }
       ],
-      "fetchedAt": "2026-12-21T09:35:45.304252+00:00"
+      "fetchedAt": "2026-12-21T19:55:35.509584+00:00"
     },
     {
       "title": "Alias Rukmini",
@@ -5815,7 +5886,7 @@
           "indiaNet": 0.13
         }
       ],
-      "fetchedAt": "2026-12-21T09:36:00.945775+00:00"
+      "fetchedAt": "2026-12-21T19:55:50.111259+00:00"
     },
     {
       "title": "Premada Oorali",
@@ -6221,13 +6292,13 @@
       "language": "Telugu",
       "url": "https://www.sacnilk.com/movie/Idupu_Kayitham_2026",
       "release": "2026-12-11",
-      "indiaNet": 26.21,
+      "indiaNet": 28.0,
       "worldwideGross": 36.22,
-      "worldwideGrossDay": 10,
-      "worldwideGrossSource": "https://www.sacnilk.com/quicknews/Idupu_Kayitham_2026_Box_Office_Collection_Day_10",
+      "worldwideGrossDay": 11,
+      "worldwideGrossSource": "https://www.sacnilk.com/movie/Idupu_Kayitham_2026",
       "budget": null,
       "budgetSource": null,
-      "overseasGross": 5.75,
+      "overseasGross": 6.0,
       "overseasGrossSource": "https://www.sacnilk.com/movie/Idupu_Kayitham_2026",
       "days": [
         {
@@ -6278,10 +6349,15 @@
         {
           "date": "2026-12-20",
           "day": 10,
-          "indiaNet": 3.41
+          "indiaNet": 3.45
+        },
+        {
+          "date": "2026-12-21",
+          "day": 11,
+          "indiaNet": 1.75
         }
       ],
-      "fetchedAt": "2026-12-21T09:35:49.583727+00:00"
+      "fetchedAt": "2026-12-21T19:55:38.967507+00:00"
     },
     {
       "title": "Mr Bhaarath",
@@ -6385,7 +6461,7 @@
           }
         }
       ],
-      "fetchedAt": "2026-12-21T09:35:58.298262+00:00"
+      "fetchedAt": "2026-12-21T19:55:48.948913+00:00"
     },
     {
       "title": "Hubballi Hunters",
@@ -6453,7 +6529,7 @@
           "indiaNet": 0.84
         }
       ],
-      "fetchedAt": "2026-12-21T09:35:52.482899+00:00"
+      "fetchedAt": "2026-12-21T19:55:43.457534+00:00"
     },
     {
       "title": "Arivu",
@@ -6521,7 +6597,7 @@
           "indiaNet": 0.11
         }
       ],
-      "fetchedAt": "2026-12-21T09:36:04.956164+00:00"
+      "fetchedAt": "2026-12-21T19:55:56.904247+00:00"
     },
     {
       "title": "Marriage Party",
@@ -6632,9 +6708,9 @@
       "language": "English",
       "url": "https://www.sacnilk.com/movie/Avengers_Doomsday_2026",
       "release": "2026-12-17",
-      "indiaNet": 357.65,
-      "worldwideGross": 426.25,
-      "worldwideGrossDay": 4,
+      "indiaNet": 378.65,
+      "worldwideGross": 451.35,
+      "worldwideGrossDay": 5,
       "worldwideGrossSource": "https://www.sacnilk.com/movie/Avengers_Doomsday_2026",
       "budget": null,
       "budgetSource": null,
@@ -6684,9 +6760,20 @@
             "Tamil": 4.5,
             "Telugu": 3.0
           }
+        },
+        {
+          "date": "2026-12-21",
+          "day": 5,
+          "indiaNet": 21.0,
+          "indiaNetByLanguage": {
+            "English": 11.0,
+            "Hindi": 8.0,
+            "Tamil": 1.0,
+            "Telugu": 1.0
+          }
         }
       ],
-      "fetchedAt": "2026-12-21T09:35:43.811621+00:00"
+      "fetchedAt": "2026-12-21T19:55:34.133951+00:00"
     },
     {
       "title": "Pabbar",
@@ -6694,9 +6781,9 @@
       "language": "Kannada",
       "url": "https://www.sacnilk.com/movie/Pabbar_2026",
       "release": "2026-12-11",
-      "indiaNet": 1.12,
-      "worldwideGross": 1.25,
-      "worldwideGrossDay": 10,
+      "indiaNet": 1.14,
+      "worldwideGross": 1.27,
+      "worldwideGrossDay": 11,
       "worldwideGrossSource": "https://www.sacnilk.com/movie/Pabbar_2026",
       "budget": null,
       "budgetSource": null,
@@ -6752,9 +6839,14 @@
           "date": "2026-12-20",
           "day": 10,
           "indiaNet": 0.05
+        },
+        {
+          "date": "2026-12-21",
+          "day": 11,
+          "indiaNet": 0.02
         }
       ],
-      "fetchedAt": "2026-12-21T09:36:10.750616+00:00"
+      "fetchedAt": "2026-12-21T19:56:03.682187+00:00"
     },
     {
       "title": "Love Bite",
@@ -6762,9 +6854,9 @@
       "language": "Tamil",
       "url": "https://www.sacnilk.com/movie/Love_Bite_2026",
       "release": "2026-12-18",
-      "indiaNet": 8.55,
-      "worldwideGross": 9.88,
-      "worldwideGrossDay": 3,
+      "indiaNet": 10.5,
+      "worldwideGross": 12.13,
+      "worldwideGrossDay": 4,
       "worldwideGrossSource": "https://www.sacnilk.com/movie/Love_Bite_2026",
       "budget": null,
       "budgetSource": null,
@@ -6784,10 +6876,15 @@
         {
           "date": "2026-12-20",
           "day": 3,
-          "indiaNet": 3.7
+          "indiaNet": 3.85
+        },
+        {
+          "date": "2026-12-21",
+          "day": 4,
+          "indiaNet": 1.8
         }
       ],
-      "fetchedAt": "2026-12-21T09:35:48.144526+00:00"
+      "fetchedAt": "2026-12-21T19:55:37.799465+00:00"
     }
   ]
 }
