@@ -3681,11 +3681,17 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
     var india = data ? record.indiaNet : page.india;
     var worldwide = data ? record.worldwideGross : page.ww;
     var opening = data ? record.openingWeekend : page.ow;
+    // Mark a manual estimate only while it is the displayed source. Newer
+    // feed values or manual corrections retain their own status.
+    var wwEstimate = !!(record.master?.worldwideEstimated &&
+      record.master.ww === worldwide &&
+      !(record.sources?.worldwideGross?.value > 0) &&
+      !(record.manual?.collections?.worldwideGross > 0));
     var ratio = budget > 0 && worldwide > 0 ? (worldwide / budget).toFixed(2) + '×' : '—';
     var legs = opening > 0 && india > 0 ? (india / opening).toFixed(2) + '×' : '—';
     var summary = node('dl', 'film-stat-strip');
     [
-      ['India net', rupees(india)], ['Worldwide gross', rupees(worldwide)],
+      ['India net', rupees(india)], [wwEstimate ? 'Worldwide gross · estimate' : 'Worldwide gross', rupees(worldwide)],
       ['Opening weekend', rupees(opening)], ['India net / opening', legs],
       ['Budget', rupees(budget)], ['Worldwide / budget', ratio],
       ['Overseas gross', rupees(data ? record.overseasGross : page.overseasGross)],
@@ -4138,6 +4144,9 @@ function getGrossOS(f){
 // ── MASTER FILM DATABASE ──
 // Fields: n=title, y=year, l=language, actors=[], studio, india, ww, ow, ff, lb
 var FILMS = [
+  // Hindustan Times reports an estimated worldwide gross. India-net and
+  // opening-weekend amounts are intentionally left blank pending sources.
+  {n:'Rudhramadevi',y:2015,l:'Telugu',director:'Gunasekhar',actors:['Anushka Shetty','Allu Arjun','Rana Daggubati'],studio:'Gunaa Teamworks',india:null,ww:84,ow:null,ff:null,lb:null,budget:null,tmdbId:315009,worldwideEstimated:true,worldwideSource:'https://www.hindustantimes.com/entertainment/others/south-india-highest-grossing-female-led-film-lokah-chapter-1-100-crore-kalyani-beat-nayanthara-samantha-anushka-shetty-101756967052589.html'},
   {n:'Mythri',y:2015,l:'Kannada',director:'B M Giriraj',actors:['Mohanlal','Puneeth Rajkumar','Atul Kulkarni','Kalabhavan Mani'],billedActors:['Mohanlal','Puneeth Rajkumar'],studio:'Omkar Movies',india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2015-02-20',tmdbId:332833},
   // Verified TMDB metadata; collection figures have not been established.
   {n:'Thithi',y:2016,l:'Kannada',director:'Raam Reddy',actors:['Singri Gowda','Channe Gowda','Thamme Gowda','Abhishek H N','Pooja S M'],studio:null,india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2016-05-06',tmdbId:355786},
@@ -4708,9 +4717,9 @@ var FILMS = [
 {n:'Vedha',y:2022,l:'Kannada',director:'A. Harsha',actors:['Shiva Rajkumar','Ganavi Laxman','Aditi Sagar','Shwetha Chengappa','Umashree'],studio:'Geetha Pictures / Zee Studios',india:12.30,ww:null,ow:null,ff:null,lb:null,budget:null},
 {n:'Tagaru',y:2018,l:'Kannada',director:'Duniya Soori',actors:['Shiva Rajkumar','Dhananjaya','Vasishta N. Simha','Manvitha Kamath','Bhavana'],studio:'Venus Entertainers',india:null,ww:null,ow:null,ff:null,lb:null,budget:null},
 {n:'Mufti',y:2017,l:'Kannada',director:'Narthan',actors:['Sriimurali','Shiva Rajkumar','Shanvi Srivastava','Devaraj','Vasishta N. Simha'],studio:'Jayanna Combines',india:null,ww:null,ow:null,ff:null,lb:null,budget:null},
-{n:'Masterpiece',y:2015,l:'Kannada',director:'Manju Mandavya',actors:['Yash','Shanvi Srivastava','Suhasini Maniratnam','Chikkanna','P. Ravi Shankar'],studio:'Hombale Films',india:null,ww:null,ow:null,ff:null,lb:null,budget:null},
+{n:'Masterpiece',y:2015,l:'Kannada',director:'Manju Mandavya',actors:['Yash','Shanvi Srivastava','Suhasini Maniratnam','Chikkanna','P. Ravi Shankar'],studio:'Hombale Films',india:null,ww:35,worldwideEstimated:true,worldwideSource:'https://www.thedailyjagran.com/entertainment/news/ramayana-part-1-beats-kgf-chapter-2-in-pre-sales-ranking-yash-5-highest-grossing-films-of-all-time-10335083',ow:null,ff:null,lb:null,budget:null},
 {n:'Drama',y:2012,l:'Kannada',director:'Yogaraj Bhat',actors:['Yash','Radhika Pandit','Sathish Ninasam','Sindhu Lokanath','Ambareesh'],studio:'Jayanna Combines / Yogaraj Movies',india:null,ww:null,ow:null,ff:null,lb:null,budget:null},
-{n:'Mr. and Mrs. Ramachari',y:2014,l:'Kannada',director:'Santhosh Ananddram',actors:['Yash','Radhika Pandit','Achyuth Kumar'],studio:'Jayanna Combines',india:null,ww:null,ow:null,ff:null,lb:null,budget:null},
+{n:'Mr. and Mrs. Ramachari',y:2014,l:'Kannada',director:'Santhosh Ananddram',actors:['Yash','Radhika Pandit','Achyuth Kumar'],studio:'Jayanna Combines',india:null,ww:50,worldwideEstimated:true,worldwideSource:'https://www.thedailyjagran.com/entertainment/news/ramayana-part-1-beats-kgf-chapter-2-in-pre-sales-ranking-yash-5-highest-grossing-films-of-all-time-10335083',ow:null,ff:null,lb:null,budget:null},
   {n:'Hridayapoorvam',y:2025,l:'Malayalam',director:'Sathyan Anthikad',actors:['Mohanlal','Malavika Mohanan','Sangeeth Prathap','Sangita Madhavan Nair','Siddique'],studio:'Aashirvad Cinemas',india:40.14,ww:76.26,ow:null,ff:null,lb:null,budget:25,os:29.25},
 {n:'Marakkar: Lion of the Arabian Sea',y:2021,l:'Malayalam',director:'Priyadarshan',actors:['Mohanlal','Suniel Shetty','Arjun Sarja','Prabhu','Keerthy Suresh'],studio:'Aashirvad Cinemas / Confident Group / Moonshot Entertainments',india:21.05,ww:45.40,ow:null,ff:null,lb:null,budget:100,os:23},
 {n:'Aaraattu',y:2022,l:'Malayalam',director:'B. Unnikrishnan',actors:['Mohanlal','Shraddha Srinath','Siddique','Vijayaraghavan','Saikumar'],studio:'RD Illuminations / MPM Group',india:11.24,ww:20.15,ow:null,ff:null,lb:null,budget:25,os:7},
@@ -30709,7 +30718,7 @@ window.addEventListener('load', function () {
 <script src="daily-page-sync.js?v=7" defer></script>
 <script src="sourced-history-conflicts.js?v=2" defer></script>
   <script src="forecast-source-dates.js?v=3" defer></script>
-    <script src="auto-pages.js?v=29" defer></script>
+    <script src="auto-pages.js?v=30" defer></script>
   <script src="worldwide-sync.js?v=6" defer></script>
  <script src="daily-chart.js?v=8" defer></script>
   <script>
