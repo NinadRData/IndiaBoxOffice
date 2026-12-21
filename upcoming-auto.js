@@ -66,15 +66,24 @@
           .map(norm)
           .filter(Boolean);
         var director = norm(film.director);
-        var peers = FILMS.filter(function (known) {
+                var peers = FILMS.filter(function (known) {
           return known &&
             Number(known.y) >= 2021 &&
-            predictorEligibleFilm(known, film.date) &&
             Number.isFinite(Number(known.ow)) &&
             Number(known.ow) > 0 &&
-            ((Array.isArray(known.actors) && known.actors.some(function (name) {
-              return actors.indexOf(norm(name)) !== -1;
-            })) || (director && norm(known.director) === director));
+            (
+              (
+                Array.isArray(known.actors) &&
+                known.actors.some(function (name) {
+                  return actors.indexOf(norm(name)) !== -1;
+                })
+              ) ||
+              (
+                director &&
+                norm(known.director) === director
+              )
+            ) &&
+            predictorEligibleFilm(known, film.date);
         });
 
         if (peers.length < 3) return null;
