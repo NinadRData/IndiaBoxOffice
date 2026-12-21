@@ -3630,11 +3630,20 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
       copy.append(credits);
     }
 
-    var cast = (record.cast || page.cast || []).map(function (person) { return person && person.name; })
-      .filter(Boolean).slice(0, 6);
-    if (cast.length) {
-           var chips = node('p', 'film-hero-credits', 'Starring ');
-      cast.forEach(function (name, index) {
+    var castEntries = (Array.isArray(page.cast) && page.cast.length ? page.cast : record.cast || [])
+      .filter(function (person) { return person && person.name; });
+    var acting = [], cameos = [], voices = [];
+    castEntries.forEach(function (person) {
+      // Explicit corrections are not starring credits. Other performers,
+      // including voice actors in animated films, keep their existing status.
+      if (actorIndustryKey(recordCreditName(person.name)) === 'mohanlal' && /\b(?:narrator|voice)\b/i.test(person.role || '')) voices.push(person.name);
+      else if (actorIndustryKey(recordCreditName(person.name)) === 'mohanlal' && /\b(?:cameo|special appearance|guest appearance)\b/i.test(person.role || '')) cameos.push(person.name);
+      else acting.push(person.name);
+    });
+    function addCastLine(label, names) {
+      if (!names.length) return;
+      var chips = node('p', 'film-hero-credits', label);
+      names.slice(0, 6).forEach(function (name, index) {
         if (index) chips.append(', ');
         var actress = ACTRESS_LIST.includes(name) &&
           !['Ahaan Panday', 'Sanjay Dutt', 'Vicky Kaushal', 'Rana Daggubati'].includes(name);
@@ -3642,6 +3651,9 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
       });
       copy.append(chips);
     }
+    addCastLine('Starring ', acting);
+    addCastLine('Cameo: ', cameos);
+    addCastLine('Narration / voice: ', voices);
 
     var actions = node('div', 'film-hero-actions');
     actions.append(action('Compare film', function () {
@@ -4125,6 +4137,7 @@ function getGrossOS(f){
 // ── MASTER FILM DATABASE ──
 // Fields: n=title, y=year, l=language, actors=[], studio, india, ww, ow, ff, lb
 var FILMS = [
+  {n:'Mythri',y:2015,l:'Kannada',director:'B M Giriraj',actors:['Mohanlal','Puneeth Rajkumar','Atul Kulkarni','Kalabhavan Mani'],billedActors:['Mohanlal','Puneeth Rajkumar'],studio:'Omkar Movies',india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2015-02-20',tmdbId:332833},
   // Verified TMDB metadata; collection figures have not been established.
   {n:'Thithi',y:2016,l:'Kannada',director:'Raam Reddy',actors:['Singri Gowda','Channe Gowda','Thamme Gowda','Abhishek H N','Pooja S M'],studio:null,india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2016-05-06',tmdbId:355786},
   {n:'Ee.Ma.Yau.',y:2018,l:'Malayalam',director:'Lijo Jose Pellissery',actors:['Kainakary Thankaraj','Chemban Vinod Jose','Vinayakan','Dileesh Pothan','Pauly Valsan'],studio:null,india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2018-05-04',tmdbId:490078},
@@ -8551,6 +8564,19 @@ function showCatalogFilmPage(key) {
 
   var record = FilmCatalog.current?.find(film.n, film.y);
   var cast = record?.cast?.length ? record.cast : film.cast;
+  // Respect user-supplied role corrections on otherwise generic catalog pages.
+  var correctedRoles = {
+    '2026:khalifa':'Cameo', '2026:khalifatheruler':'Cameo',
+    '2026:haiwaan':'Cameo', '2026:jailer2':'Cameo',
+    '2025:bhabhaba':'Cameo', '2025:bhabhabha':'Cameo', '2025:kannappa':'Cameo',
+    '2022:pathonpathamnoottandu':'Narrator (voice)',
+    '2017:aakashamittayee':'Narrator (voice)', '2017:cosairabanu':'Voice'
+  };
+  var correctedRole = correctedRoles[FilmCatalog.identity(film.n, Number(film.y))];
+  if (correctedRole && Array.isArray(cast)) cast = cast.map(function (entry) {
+    if (!entry || actorIndustryKey(recordCreditName(entry.name)) !== 'mohanlal') return entry;
+    return Object.assign({}, entry, {role:correctedRole});
+  });
 
   showFilmPage(routeKey, {
     key: routeKey,
@@ -18175,7 +18201,7 @@ multiplier: +(106.77/59.00).toFixed(2), // 1.81  lb: null,
   cast: [
     {name:'Rajinikanth', role:'Tiger Muthuvel Pandian'},
     {name:'Ramya Krishnan', role:'Viji Pandian'},
-    {name:'Mohanlal', role:'Supporting'},
+    {name:'Mohanlal', role:'Mathew (Cameo)'},
     {name:'Yogi Babu', role:'Supporting'},
     {name:'Shivarajkumar', role:'Narasimha'},
     {name:'Vijay Sethupathi', role:'Supporting'},
@@ -23588,14 +23614,26 @@ function countsAsActingCredit(film, name) {
    var id = FilmCatalog.identity(title, year);
   var mohanlalGuestCredits = [
     '2018:kayamkulamkochunni',
+    '2026:khalifa',
+    '2026:khalifatheruler',
+    '2026:haiwaan',
+    '2026:jailer2',
+    '2025:bhabhaba',
+    '2025:bhabhabha',
+    '2025:kannappa',
     '2024:aayanterandammoshanamarm',
     '2024:armajayanterandammoshanam',
     '2024:ajayanterandammoshanam',
     '2024:arm'
   ];
 
+  var mohanlalVoiceCredits = [
+    '2022:pathonpathamnoottandu',
+    '2017:aakashamittayee',
+    '2017:cosairabanu'
+  ];
   if ((excluded[id] || []).includes(person)) return false;
-  if (person === 'mohanlal' && mohanlalGuestCredits.includes(id)) return false;
+  if (person === 'mohanlal' && (mohanlalGuestCredits.includes(id) || mohanlalVoiceCredits.includes(id))) return false;
   if (window.peopleCameoCredits?.get(id)?.has(person)) return false;
 
   var page = FilmCatalog.current?.find(title, year)?.page;
@@ -24425,6 +24463,8 @@ function allowInFilmListings(film) {
   var year = Number(film.y || film.year || String(film.date || '').slice(0, 4));
   var language = film.l || film.lang || film.language;
 
+  // User correction: this documentary is not a theatrical film entry.
+  if (FilmCatalog.identity(title, year) === '2018:100yearsofchrysostom') return false;
   return !isEnglishRecordFilm(title, year, language === '—' ? '' : language);
 }
 
@@ -30407,7 +30447,7 @@ window.addEventListener('load', function () {
 <script src="daily-page-sync.js?v=7" defer></script>
 <script src="sourced-history-conflicts.js?v=2" defer></script>
   <script src="forecast-source-dates.js?v=3" defer></script>
-    <script src="auto-pages.js?v=26" defer></script>
+    <script src="auto-pages.js?v=27" defer></script>
   <script src="worldwide-sync.js?v=6" defer></script>
  <script src="daily-chart.js?v=8" defer></script>
   <script>
@@ -34547,6 +34587,13 @@ document.addEventListener('DOMContentLoaded', function () {
        * TMDB labels and do not change the source feed.
        */
       var manualGuests = [
+        {title:'Khalifa: The Ruler', year:2026, names:['Mohanlal']},
+        {title:'Khalifa', year:2026, names:['Mohanlal']},
+        {title:'Haiwaan', year:2026, names:['Mohanlal']},
+        {title:'Jailer 2', year:2026, names:['Mohanlal']},
+        {title:'Bha. Bha. Ba.', year:2025, names:['Mohanlal']},
+        {title:'Bha Bha Bha', year:2025, names:['Mohanlal']},
+        {title:'Kannappa', year:2025, names:['Mohanlal']},
         {
           title: 'Jailer',
           year: 2023,

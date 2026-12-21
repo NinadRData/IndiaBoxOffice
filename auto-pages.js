@@ -569,6 +569,11 @@
     function isCameo(value) {
       return /\b(?:cameo|special appearance|guest appearance|guest role)\b/i.test(value || '');
     }
+    [
+      ['Khalifa: The Ruler', 2026], ['Khalifa', 2026],
+      ['Haiwaan', 2026], ['Jailer 2', 2026],
+      ['Bha. Bha. Ba.', 2025], ['Bha Bha Bha', 2025], ['Kannappa', 2025]
+    ].forEach(function (film) { saveCameo(film[0], film[1], 'Mohanlal'); });
     // Explicit user corrections: these are not cameo labels.
     var rejectedCredits = {
       '2013:krrish3': ['abhishekbachchan'],
@@ -731,6 +736,8 @@
           }
           profile.films.forEach(function (credit) {
             if (!credit || !credit.title || !Number.isInteger(credit.year)) return;
+            // User correction: documentary, not a film entry.
+            if (FilmCatalog.identity(credit.title, credit.year) === '2018:100yearsofchrysostom') return;
             var knownFilm = Number.isInteger(credit.tmdbId) ? byTmdbId.get(credit.tmdbId) : null;
             if (rejected(credit.title, credit.year, profile.name) ||
                 (knownFilm && rejected(knownFilm.n, knownFilm.y, profile.name))) return;
