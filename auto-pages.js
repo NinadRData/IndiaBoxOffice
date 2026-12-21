@@ -884,7 +884,23 @@
         _lookupPool = null;
       }
 
-      if (reception && reception.source === 'TMDB' && Array.isArray(reception.films)) {
+          if (reception && reception.source === 'TMDB' && Array.isArray(reception.films)) {
+        /*
+         * Index all matching master entries once. Retaining every
+         * match preserves the existing duplicate-safety check.
+         */
+        var creditMastersByIdentity = new Map();
+
+        FILMS.forEach(function (entry) {
+          var id = FilmCatalog.identity(entry.n, entry.y);
+
+          if (!creditMastersByIdentity.has(id)) {
+            creditMastersByIdentity.set(id, []);
+          }
+
+          creditMastersByIdentity.get(id).push(entry);
+        });
+
         reception.films.forEach(function (film) {
           if (!film || typeof film.url !== 'string' ||
               !Number.isInteger(film.year) || !Number.isInteger(film.tmdbId)) return;
@@ -895,9 +911,7 @@
             : film;
 
           var id = FilmCatalog.identity(film.title, film.year);
-          var matches = FILMS.filter(function (entry) {
-            return FilmCatalog.identity(entry.n, entry.y) === id;
-          });
+                   var matches = creditMastersByIdentity.get(id) || [];
           if (matches.length !== 1) return;
 
           var master = matches[0];
