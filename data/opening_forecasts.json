@@ -1,22 +1,22 @@
 {
   "method": "opening-v3",
   "metric": "Friday–Sunday India net, crore",
-  "historicalFilms": 231,
+  "historicalFilms": 233,
   "retrospective": {
-    "fridayFilms": 146,
-    "targetFilms": 146,
+    "fridayFilms": 147,
+    "targetFilms": 147,
     "actorBaselineFilms": 9,
-    "languageBaselineFilms": 116,
-    "allBaselineMae": 34.55,
+    "languageBaselineFilms": 117,
+    "allBaselineMae": 34.3,
     "matchedFilms": 4,
     "baselineMae": 36.69,
     "candidateMae": 35.66,
     "historyStartYear": 2021,
     "actorMatching": "first billed only",
     "genreBlendExperiment": {
-      "matchedFilms": 70,
-      "baselineMae": 34.71,
-      "blendMae": 33.01,
+      "matchedFilms": 74,
+      "baselineMae": 33.89,
+      "blendMae": 33.92,
       "note": "Retrospective test; metadata may postdate release. This is not a live forecast."
     },
     "holidayExperiment": {
@@ -25,9 +25,9 @@
       "holidayMae": null
     },
     "genreExperiment": {
-      "matchedFilms": 81,
-      "baselineMae": 36.98,
-      "genreMae": 34.84,
+      "matchedFilms": 85,
+      "baselineMae": 36.15,
+      "genreMae": 35.47,
       "note": "Retrospective only; genre metadata may have been collected after release."
     }
   },
@@ -61,7 +61,7 @@
       }
     },
     "Thursday": {
-      "targetFilms": 66,
+      "targetFilms": 67,
       "actorBaselineFilms": 9,
       "languageBaselineFilms": 50,
       "allBaselineMae": 31.74,
@@ -71,9 +71,9 @@
       "historyStartYear": 2021,
       "actorMatching": "first billed only",
       "genreBlendExperiment": {
-        "matchedFilms": 34,
-        "baselineMae": 34.48,
-        "blendMae": 36.87,
+        "matchedFilms": 35,
+        "baselineMae": 33.81,
+        "blendMae": 36.31,
         "note": "Retrospective test; metadata may postdate release. This is not a live forecast."
       },
       "holidayExperiment": {
@@ -82,26 +82,26 @@
         "holidayMae": null
       },
       "genreExperiment": {
-        "matchedFilms": 45,
-        "baselineMae": 36.48,
-        "genreMae": 37.23,
+        "matchedFilms": 46,
+        "baselineMae": 35.93,
+        "genreMae": 36.7,
         "note": "Retrospective only; genre metadata may have been collected after release."
       }
     },
     "Friday": {
-      "targetFilms": 146,
+      "targetFilms": 147,
       "actorBaselineFilms": 9,
-      "languageBaselineFilms": 116,
-      "allBaselineMae": 34.55,
+      "languageBaselineFilms": 117,
+      "allBaselineMae": 34.3,
       "matchedFilms": 4,
       "baselineMae": 36.69,
       "candidateMae": 35.66,
       "historyStartYear": 2021,
       "actorMatching": "first billed only",
       "genreBlendExperiment": {
-        "matchedFilms": 70,
-        "baselineMae": 34.71,
-        "blendMae": 33.01,
+        "matchedFilms": 74,
+        "baselineMae": 33.89,
+        "blendMae": 33.92,
         "note": "Retrospective test; metadata may postdate release. This is not a live forecast."
       },
       "holidayExperiment": {
@@ -110,9 +110,9 @@
         "holidayMae": null
       },
       "genreExperiment": {
-        "matchedFilms": 81,
-        "baselineMae": 36.98,
-        "genreMae": 34.84,
+        "matchedFilms": 85,
+        "baselineMae": 36.15,
+        "genreMae": 35.47,
         "note": "Retrospective only; genre metadata may have been collected after release."
       }
     }

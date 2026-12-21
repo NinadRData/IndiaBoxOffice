@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T13:27:42.940919+00:00",
+  "generatedAt": "2026-12-21T16:55:54.144372+00:00",
   "method": "ridge-opening-research-v1",
   "metric": "Friday–Sunday India net, crore",
   "status": "Research only; not used for live forecasts",
@@ -12,16 +12,16 @@
   "result": {
     "available": true,
     "trainFilms": 110,
-    "testFilms": 79,
-    "baselineMaeCr": 33.73,
-    "modelMaeCr": 24.34,
-    "weightedModelMaeCr": 30.74,
+    "testFilms": 80,
+    "baselineMaeCr": 33.35,
+    "modelMaeCr": 23.99,
+    "weightedModelMaeCr": 30.63,
     "scaleGroups": {
       "under20Cr": {
-        "films": 38,
-        "baselineMaeCr": 33.22,
-        "modelMaeCr": 12.99,
-        "weightedModelMaeCr": 17.48
+        "films": 39,
+        "baselineMaeCr": 32.44,
+        "modelMaeCr": 12.66,
+        "weightedModelMaeCr": 17.54
       },
       "20to75Cr": {
         "films": 27,
@@ -32,8 +32,8 @@
       "75CrPlus": {
         "films": 14,
         "baselineMaeCr": 58.31,
-        "modelMaeCr": 59.71,
-        "weightedModelMaeCr": 61.23
+        "modelMaeCr": 59.38,
+        "weightedModelMaeCr": 61.39
       }
     },
     "cases": [
@@ -304,8 +304,8 @@
         "language": "hindi",
         "actual": 121.0,
         "baseline": 70.7,
-        "model": 66.46,
-        "weightedModel": 76.38
+        "model": 77.28,
+        "weightedModel": 90.09
       },
       {
         "title": "Ustaad Bhagat Singh",
@@ -340,8 +340,8 @@
         "language": "tamil",
         "actual": 82.05,
         "baseline": 71.0,
-        "model": 102.22,
-        "weightedModel": 93.62
+        "model": 118.77,
+        "weightedModel": 110.39
       },
       {
         "title": "Hanuman Ansh",
@@ -385,8 +385,8 @@
         "language": "hindi",
         "actual": 93.75,
         "baseline": 70.7,
-        "model": 65.82,
-        "weightedModel": 91.72
+        "model": 76.11,
+        "weightedModel": 95.08
       },
       {
         "title": "Premada Oorali",
@@ -747,6 +747,15 @@
         "baseline": 4.26,
         "model": 5.2,
         "weightedModel": 6.48
+      },
+      {
+        "title": "Love Bite",
+        "release": "2026-12-18",
+        "language": "tamil",
+        "actual": 8.55,
+        "baseline": 5.55,
+        "model": 8.99,
+        "weightedModel": 28.47
       }
     ]
   }
