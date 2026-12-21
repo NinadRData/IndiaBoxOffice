@@ -488,7 +488,39 @@
       if (film && film.url) totals.set(film.url, totals.has(film.url) ? null : film);
     });
 
-       var pages = Object.values(FILM_PAGES);
+         var pages = Object.values(FILM_PAGES);
+
+    /*
+     * Build the film and page indexes once. Keep all matches so
+     * ambiguous identities are still rejected by the checks below.
+     */
+    var mastersByIdentity = new Map();
+    var pagesByIdentity = new Map();
+
+    FILMS.forEach(function (film) {
+      if (!film) return;
+
+      var key = FilmCatalog.identity(film.n, film.y);
+
+      if (!mastersByIdentity.has(key)) {
+        mastersByIdentity.set(key, []);
+      }
+
+      mastersByIdentity.get(key).push(film);
+    });
+
+    pages.forEach(function (page) {
+      if (!page) return;
+
+      var key = FilmCatalog.identity(page.title, page.year);
+
+      if (!pagesByIdentity.has(key)) {
+        pagesByIdentity.set(key, new Set());
+      }
+
+      pagesByIdentity.get(key).add(page);
+    });
+
     var sources = archive?.films || [];
     var dateFormat = new Intl.DateTimeFormat('en-GB', {
       day: 'numeric', month: 'short', timeZone: 'UTC'
@@ -509,17 +541,14 @@
       var release = Date.parse(film.release + 'T00:00:00Z');
            if (keyCounts.get(key) !== 1 || !Number.isFinite(release)) return;
 
-      var matched = FILMS.filter(function (old) {
-        return old && FilmCatalog.identity(old.n, old.y) === key;
-      });
-
+         var matched = mastersByIdentity.get(key) || [];
       var age = Date.now() - release;
       var linked = matched.length === 1 &&
         (matched[0].sacnilkUrl || matched[0].sourceUrl) === film.url;
       if (age < 0 || (age < 60 * 86400000 && !linked)) return;
-      var pageMatches = Array.from(new Set(pages.filter(function (page) {
-        return page && FilmCatalog.identity(page.title, page.year) === key;
-      })));
+           var pageMatches = Array.from(
+        pagesByIdentity.get(key) || []
+      );
       if (matched.length > 1 || pageMatches.length > 1 ||
           matched.concat(pageMatches).some(function (item) {
             var url = item.sacnilkUrl || item.sourceUrl;
@@ -552,9 +581,22 @@
         FilmCatalog.identity(checked.title, checked.year) === key &&
         Number.isFinite(checked.indiaNet) && checked.indiaNet + .01 >= total ? checked.indiaNet : null;
       var master = matched[0];
-      if (!master) {
-        master = { n: film.title, y: film.year, l: film.language || checked?.industry || '—', actors: [] };
+            if (!master) {
+        master = {
+          n: film.title,
+          y: film.year,
+          l: film.language || checked?.industry || '—',
+          actors: []
+        };
+
         FILMS.push(master);
+
+        // Keep the index current when an archive film is added.
+        if (!mastersByIdentity.has(key)) {
+          mastersByIdentity.set(key, []);
+        }
+
+        mastersByIdentity.get(key).push(master);
       }
       if (!master.sourceUrl) master.sourceUrl = film.url;
       if (master.india == null && verifiedTotal !== null) master.india = verifiedTotal;
