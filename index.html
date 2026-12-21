@@ -38260,5 +38260,424 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 })();
 </script>
+<!-- Film-page rankings based on the site's own catalog -->
+<style>
+  .ibo-standing {
+    margin: 1rem auto;
+    padding: 1rem 1.2rem;
+    max-width: 1100px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background:
+      linear-gradient(
+        125deg,
+        rgba(210, 165, 76, .08),
+        transparent 65%
+      ),
+      var(--bg3);
+    color: var(--text);
+  }
+
+  .ibo-standing h2 {
+    font-size: 1.1rem;
+    margin: 0 0 .35rem;
+  }
+
+  .ibo-standing p {
+    color: var(--text-dim);
+    font-size: .77rem;
+    line-height: 1.55;
+    margin: .4rem 0;
+  }
+
+  .ibo-standing-tabs {
+    display: flex;
+    gap: .45rem;
+    flex-wrap: wrap;
+    margin: .8rem 0;
+  }
+
+  .ibo-standing-tabs button {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    border-radius: 999px;
+    padding: .42rem .8rem;
+    font: inherit;
+    font-size: .76rem;
+    cursor: pointer;
+  }
+
+  .ibo-standing-tabs button[aria-pressed="true"] {
+    background: #d3a84d;
+    border-color: #d3a84d;
+    color: #16130c;
+  }
+
+  .ibo-standing-tabs button:focus-visible {
+    outline: 2px solid #d3a84d;
+    outline-offset: 3px;
+  }
+
+  .ibo-standing-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 180px), 1fr)
+    );
+    gap: .55rem;
+  }
+
+  .ibo-standing-card {
+    padding: .75rem;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: rgba(128, 128, 128, .06);
+  }
+
+  .ibo-standing-card span {
+    display: block;
+    color: var(--text-dim);
+    font-size: .72rem;
+  }
+
+  .ibo-standing-card strong {
+    display: block;
+    color: var(--text);
+    font-size: 1.3rem;
+    margin-top: .15rem;
+  }
+
+  .ibo-standing a {
+    display: inline-block;
+    color: var(--gold);
+    margin-top: .45rem;
+    font-size: .8rem;
+  }
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  if (window.iboFilmStandingInstalled) return;
+  window.iboFilmStandingInstalled = true;
+
+  function node(tag, className, text) {
+    var el = document.createElement(tag);
+
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+
+    return el;
+  }
+
+  function valid(value) {
+    return (
+      typeof value === 'number' &&
+      Number.isFinite(value) &&
+      value > 0
+    );
+  }
+
+  function rank(values, value) {
+    return 1 + values.filter(function (item) {
+      return item > value;
+    }).length;
+  }
+
+  function collect() {
+    var catalog =
+      window.FilmCatalog &&
+      FilmCatalog.current;
+
+    if (
+      !catalog ||
+      !catalog.records ||
+      typeof catalog.records.forEach !== 'function'
+    ) {
+      return null;
+    }
+
+    var groups = new Map();
+
+    catalog.records.forEach(function (record) {
+      if (
+        !record ||
+        !record.title ||
+        !Number.isInteger(Number(record.year))
+      ) {
+        return;
+      }
+
+      var id = FilmCatalog.identity(
+        record.title,
+        Number(record.year)
+      );
+
+      if (!groups.has(id)) {
+        groups.set(id, []);
+      }
+
+      groups.get(id).push(record);
+    });
+
+    var entries = [];
+
+    groups.forEach(function (group) {
+      // Do not guess between ambiguous duplicate records.
+      if (group.length !== 1) return;
+
+      var record = group[0];
+
+      var listing = record.master || {
+        n: record.title,
+        y: record.year,
+        l: record.language
+      };
+
+      if (
+        typeof allowInFilmListings === 'function' &&
+        !allowInFilmListings(listing)
+      ) {
+        return;
+      }
+
+      entries.push(record);
+    });
+
+    return entries;
+  }
+
+  function mount(root, page) {
+    if (!root || !page || !page.title || !page.year) {
+      return;
+    }
+
+    var summary = root.querySelector('.film-stat-strip');
+
+    if (!summary) {
+      return;
+    }
+
+    /*
+     * Remember the page even if the catalog is still loading,
+     * so the section can be added when the catalog is ready.
+     */
+    root._iboStandingPage = {
+      title: page.title,
+      year: page.year
+    };
+
+    var old = root.querySelector('.ibo-standing');
+
+    if (old) {
+      old.remove();
+    }
+
+    var entries = collect();
+
+    if (!entries) {
+      return;
+    }
+
+    var targetId = FilmCatalog.identity(
+      page.title,
+      Number(page.year)
+    );
+
+    var target = entries.find(function (entry) {
+      return FilmCatalog.identity(
+        entry.title,
+        Number(entry.year)
+      ) === targetId;
+    });
+
+    if (!target) {
+      return;
+    }
+
+    if (
+      !valid(target.indiaNet) &&
+      !valid(target.worldwideGross)
+    ) {
+      return;
+    }
+
+    var metrics = {
+      india: {
+        label: 'India net',
+        field: 'indiaNet'
+      },
+
+      ww: {
+        label: 'Worldwide gross',
+        field: 'worldwideGross'
+      }
+    };
+
+    var chosen =
+      root._iboStandingMetric ||
+      (valid(target.indiaNet) ? 'india' : 'ww');
+
+    var section = node('section', 'ibo-standing');
+
+    section.setAttribute(
+      'aria-label',
+      'Film rankings in this database'
+    );
+
+    section.appendChild(
+      node('h2', '', 'This film in the charts')
+    );
+
+    section.appendChild(
+      node(
+        'p',
+        '',
+        'Ranked among unambiguous eligible film entries ' +
+        'with reported figures in this database.'
+      )
+    );
+
+    var tabs = node('div', 'ibo-standing-tabs');
+
+    tabs.setAttribute('role', 'group');
+
+    tabs.setAttribute(
+      'aria-label',
+      'Choose collection metric'
+    );
+
+    var cards = node('div', 'ibo-standing-grid');
+    var note = node('p');
+    var buttons = {};
+
+    function draw() {
+      var metric = metrics[chosen];
+      var value = target[metric.field];
+
+      Object.keys(buttons).forEach(function (key) {
+        buttons[key].setAttribute(
+          'aria-pressed',
+          String(key === chosen)
+        );
+      });
+
+      cards.replaceChildren();
+
+      var all = entries.filter(function (entry) {
+        return valid(entry[metric.field]);
+      });
+
+      var sameYear = all.filter(function (entry) {
+        return Number(entry.year) === Number(target.year);
+      });
+
+      function card(label, text) {
+        var item = node('div', 'ibo-standing-card');
+
+        item.append(
+          node('span', '', label),
+          node('strong', '', text)
+        );
+
+        cards.appendChild(item);
+      }
+
+      if (!valid(value)) {
+        card('All time', '—');
+        card(String(target.year), '—');
+
+        note.textContent =
+          metric.label + ' is not reported for this film.';
+
+        return;
+      }
+
+      var allValues = all.map(function (entry) {
+        return entry[metric.field];
+      });
+
+      var yearValues = sameYear.map(function (entry) {
+        return entry[metric.field];
+      });
+
+      card(
+        'All time',
+        '#' + rank(allValues, value) + ' of ' + all.length
+      );
+
+      card(
+        String(target.year),
+        '#' + rank(yearValues, value) + ' of ' + sameYear.length
+      );
+
+      note.textContent =
+        'Coverage depends on films and figures in this database. ' +
+        'Equal figures share a rank; estimates may change.';
+    }
+
+    Object.keys(metrics).forEach(function (key) {
+      var button = node('button', '', metrics[key].label);
+
+      button.type = 'button';
+
+      button.addEventListener('click', function () {
+        chosen = key;
+        root._iboStandingMetric = key;
+        draw();
+      });
+
+      buttons[key] = button;
+      tabs.appendChild(button);
+    });
+
+    var link = node('a', '', 'Explore all rankings →');
+    link.href = '#/top-grossers';
+
+    section.append(tabs, cards, note, link);
+    summary.after(section);
+
+    draw();
+  }
+
+  function install() {
+    var previous = window.mountFilmPagePresentation;
+
+    if (typeof previous !== 'function') {
+      return;
+    }
+
+    window.mountFilmPagePresentation = function (root, page) {
+      var result = previous.apply(this, arguments);
+
+      try {
+        mount(root, page);
+      } catch (error) {
+        console.warn('Film rankings:', error);
+      }
+
+      return result;
+    };
+
+    document.addEventListener('film-catalog-ready', function () {
+      var active = document.querySelector(
+        '.page.active[id^="page-film-"]'
+      );
+
+      if (active && active._iboStandingPage) {
+        mount(active, active._iboStandingPage);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', install);
+  } else {
+    install();
+  }
+})();
+</script>
 </body>
 </html>
