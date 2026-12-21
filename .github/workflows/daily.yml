@@ -35,13 +35,18 @@ jobs:
         if: ${{ !cancelled() }}
         id: discovery
         run: python discover.py
-
+      - name: Save weekend observation
+        id: weekend_archive
+        if: ${{ !cancelled() && steps.tracker.outcome == 'success' && steps.discovery.outcome == 'success' }}
+        run: python archive_weekends.py
+        
       - name: Publish successful feeds
         if: ${{ !cancelled() }}
         env:
           SNAPSHOT_OUTCOME: ${{ steps.snapshot.outcome }}
           TRACKER_OUTCOME: ${{ steps.tracker.outcome }}
           DISCOVERY_OUTCOME: ${{ steps.discovery.outcome }}
+          ARCHIVE_OUTCOME: ${{ steps.weekend_archive.outcome }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -54,6 +59,9 @@ jobs:
           fi
           if [ "$DISCOVERY_OUTCOME" = success ]; then
             git add data/discovered.json
+          fi
+          if [ "$ARCHIVE_OUTCOME" = success ] && [ -f data/weekend_snapshots.json ]; then
+            git add data/weekend_snapshots.json
           fi
 
           if ! git diff --cached --quiet; then
