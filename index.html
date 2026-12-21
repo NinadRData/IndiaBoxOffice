@@ -38095,13 +38095,6 @@ document.addEventListener('DOMContentLoaded', function () {
       old.remove();
     }
 
-    if (!state[type] || state[type].name !== name) {
-      state[type] = {
-        name: name,
-        metric: 'india'
-      };
-    }
-
     var data = gather(type, name);
 
     var section = element(
@@ -38109,37 +38102,67 @@ document.addEventListener('DOMContentLoaded', function () {
       'people-milestone-summary'
     );
 
+    section.setAttribute(
+      'aria-label',
+      'Film milestones'
+    );
+
     section.appendChild(
       element('h3', '', 'Film milestones')
     );
 
-    var tabs = element('div', 'people-milestone-tabs');
-    tabs.setAttribute('role', 'group');
-    tabs.setAttribute('aria-label', 'Choose milestone metric');
+    section.appendChild(
+      element(
+        'p',
+        'people-milestone-intro',
+        'Films reaching each collection or attendance milestone.'
+      )
+    );
 
-    var grid = element('div', 'people-milestone-grid');
-    var note = element('p', 'people-milestone-note');
-    var buttons = {};
-
-    function draw() {
-      var metric = state[type].metric;
+    ['india', 'ww', 'ff'].forEach(function (metric) {
       var spec = specs[metric];
-
-      Object.keys(buttons).forEach(function (key) {
-        buttons[key].setAttribute(
-          'aria-pressed',
-          String(key === metric)
-        );
-      });
 
       var known = data.filter(function (film) {
         return amount(film[metric]) != null;
       });
 
-      grid.replaceChildren();
+      var group = element(
+        'section',
+        'people-milestone-group people-milestone-' + metric
+      );
+
+      var heading = element(
+        'div',
+        'people-milestone-heading'
+      );
+
+      heading.appendChild(
+        element('h4', '', spec.label)
+      );
+
+      heading.appendChild(
+        element(
+          'span',
+          'people-milestone-coverage',
+          known.length +
+            ' / ' +
+            data.length +
+            ' films with data'
+        )
+      );
+
+      group.appendChild(heading);
+
+      var grid = element(
+        'div',
+        'people-milestone-grid'
+      );
 
       spec.values.forEach(function (threshold) {
-        var card = element('div', 'people-milestone-card');
+        var card = element(
+          'div',
+          'people-milestone-card'
+        );
 
         card.appendChild(
           element(
@@ -38158,49 +38181,48 @@ document.addEventListener('DOMContentLoaded', function () {
           : '—';
 
         card.appendChild(
-          element('strong', 'people-milestone-value', count)
+          element(
+            'strong',
+            'people-milestone-value',
+            count
+          )
+        );
+
+        card.appendChild(
+          element(
+            'span',
+            'people-milestone-caption',
+            'films'
+          )
         );
 
         grid.appendChild(card);
       });
 
-      note.textContent =
-        known.length + ' of ' + data.length +
-        ' films considered have an eligible reported ' +
-        spec.label.toLowerCase() +
-        ' figure. Unknown or conflicting figures are excluded.' +
-        (
-          type === 'director'
-            ? ''
-            : ' Gross milestones use the site’s billing and cameo rules.'
-        );
-    }
-
-    Object.keys(specs).forEach(function (metric) {
-      var button = element(
-        'button',
-        'people-milestone-tab',
-        specs[metric].label
-      );
-
-      button.type = 'button';
-
-      button.addEventListener('click', function () {
-        state[type].metric = metric;
-        draw();
-      });
-
-      buttons[metric] = button;
-      tabs.appendChild(button);
+      group.appendChild(grid);
+      section.appendChild(group);
     });
 
-    section.appendChild(tabs);
-    section.appendChild(grid);
-    section.appendChild(note);
-    host.appendChild(section);
+    var note =
+      'Unknown or conflicting figures are excluded; ' +
+      '— means no eligible figures are available.';
 
-    draw();
+    if (type !== 'director') {
+      note +=
+        ' Gross milestones use the site’s billing and cameo rules.';
+    }
+
+    section.appendChild(
+      element(
+        'p',
+        'people-milestone-note',
+        note
+      )
+    );
+
+    host.appendChild(section);
   }
+
 
   function refreshActive() {
     ['actor', 'actress', 'director'].forEach(function (type) {
@@ -38753,6 +38775,141 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 </style>
 
-<script src="archive-view.js?v=1"></script>
+<script src="archive-view.js?v=1">
+  
+</script>
+  <style>
+  /* People pages: stacked film milestones */
+
+  .people-milestone-summary {
+    margin: 1.5rem 0;
+    padding-top: 1.3rem;
+    border-top: 1px solid rgba(180, 164, 129, 0.2);
+  }
+
+  .people-milestone-summary h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.15rem;
+    font-weight: 750;
+  }
+
+  .people-milestone-intro {
+    margin: 0.4rem 0 1rem;
+    color: var(--text-dim);
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+
+  .people-milestone-group {
+    --milestone-accent: #d6aa56;
+    margin-top: 0.7rem;
+    padding: 1rem;
+    border: 1px solid rgba(180, 164, 129, 0.18);
+    border-radius: 12px;
+    background: rgba(128, 128, 128, 0.045);
+  }
+
+  .people-milestone-ww {
+    --milestone-accent: #71b8eb;
+  }
+
+  .people-milestone-ff {
+    --milestone-accent: #6cc8aa;
+  }
+
+  .people-milestone-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 0.8rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .people-milestone-heading h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .people-milestone-heading h4::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--milestone-accent);
+  }
+
+  .people-milestone-coverage {
+    color: var(--text-dim);
+    font-size: 0.72rem;
+  }
+
+  .people-milestone-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 105px), 1fr)
+    );
+    gap: 0.55rem;
+  }
+
+  .people-milestone-card {
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid rgba(180, 164, 129, 0.16);
+    border-radius: 9px;
+    background: rgba(128, 128, 128, 0.055);
+  }
+
+  .people-milestone-label {
+    display: block;
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .people-milestone-value {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--milestone-accent);
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .people-milestone-caption {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--text-dim);
+    font-size: 0.68rem;
+  }
+
+  .people-milestone-note {
+    margin: 0.85rem 0 0;
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 600px) {
+    .people-milestone-group {
+      padding: 0.8rem;
+    }
+
+    .people-milestone-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .people-milestone-card {
+      padding: 0.7rem;
+    }
+  }
+</style>
 </body>
 </html>
