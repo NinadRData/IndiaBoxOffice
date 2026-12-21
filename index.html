@@ -8051,12 +8051,12 @@ function filmPageWithCatalogMetrics(originalPage, masterIndex) {
 
 // Build full flat film pool for lookup (deduplicated)
 function lookupPool() {
-  var seen = {}, out = [];
+  var seen = Object.create(null), out = [];
   function add(n, y, l, ww, india, ff, lb, ow, budget, multiplier, actors, director, studio, synopsis, ott, awards, trivia, cast, music, runtime) {
     var k = catalogKey(n, y);
     if (seen[k]) {
       // merge missing fields
-      var ex = out.find(function(x){ return x.key === k; });
+      var ex = seen[k];
       if (ex) {
         if (!ex.ww && ww) ex.ww = ww;
         if (!ex.india && india) ex.india = india;
@@ -8074,8 +8074,32 @@ function lookupPool() {
       return;
     }
     seen[k] = true;
-    out.push({key:k, n:n, y:y, l:l||'', ww:ww||null, india:india||null, ff:ff||null, lb:lb||null, ow:ow||null, budget:budget||null, multiplier:multiplier||null, actors:actors||[], director:director||null, studio:studio||null, synopsis:synopsis||null, ott:ott||null, awards:awards||[], trivia:trivia||[], cast:cast||[], music:music||null, runtime:runtime||null});
-  }
+    var added = {
+      key: k,
+      n: n,
+      y: y,
+      l: l || '',
+      ww: ww || null,
+      india: india || null,
+      ff: ff || null,
+      lb: lb || null,
+      ow: ow || null,
+      budget: budget || null,
+      multiplier: multiplier || null,
+      actors: actors || [],
+      director: director || null,
+      studio: studio || null,
+      synopsis: synopsis || null,
+      ott: ott || null,
+      awards: awards || [],
+      trivia: trivia || [],
+      cast: cast || [],
+      music: music || null,
+      runtime: runtime || null
+    };
+
+    seen[k] = added;
+    out.push(added);  }
   // From FILM_PAGES (richest data)
   Object.keys(FILM_PAGES).forEach(function(k) {
     var p = FILM_PAGES[k];
@@ -8105,9 +8129,7 @@ function lookupPool() {
 
     if (masterCounts[key] !== 1) return;
 
-    var entry = out.find(function (item) {
-      return item.key === key;
-    });
+       var entry = seen[key];
 
     if (!entry) return;
 
@@ -30102,7 +30124,7 @@ window.addEventListener('load', function () {
 <script src="daily-page-sync.js?v=6" defer></script>
 <script src="sourced-history-conflicts.js?v=1" defer></script>
   <script src="forecast-source-dates.js?v=2" defer></script>
-    <script src="auto-pages.js?v=22" defer></script>
+    <script src="auto-pages.js?v=23" defer></script>
   <script src="worldwide-sync.js?v=6" defer></script>
  <script src="daily-chart.js?v=8" defer></script>
   <script>
@@ -30937,7 +30959,7 @@ body.light #page-topgrossers #tg-china-note {
 }
 </style>
 
-  <script src="catalog-site.js?v=10" defer></script>
+  <script src="catalog-site.js?v=11" defer></script>
 <script src="experimental-live.js?v=16" defer></script>
 <script src="verdicts.js?v=1" defer></script>
 <style>
