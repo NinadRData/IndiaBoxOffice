@@ -1,0 +1,297 @@
+name: Install poster and territory improvements
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Apply coordinated site improvements
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          index_path = Path("index.html")
+          script_path = Path("site-polish.js")
+
+          html = index_path.read_text(encoding="utf-8")
+
+          marker = (
+              '<script src="site-polish.js?v=1"></script>'
+          )
+
+          if marker in html:
+              if not script_path.exists():
+                  raise SystemExit(
+                      "The install marker exists but site-polish.js "
+                      "is missing. No changes were made."
+                  )
+
+              print(
+                  "These improvements are already installed."
+              )
+
+              raise SystemExit(0)
+
+          if script_path.exists():
+              raise SystemExit(
+                  "site-polish.js already exists without the "
+                  "expected install marker. No changes were made."
+              )
+
+          def replace_exact(old, new, count=1):
+              global html
+
+              found = html.count(old)
+
+              if found != count:
+                  raise SystemExit(
+                      "Stopped safely: expected "
+                      f"{count} occurrence(s), found {found}. "
+                      "The current index.html differs from the "
+                      "version this installer was prepared for. "
+                      f"Search text: {old[:100]!r}"
+                  )
+
+              html = html.replace(old, new)
+
+          # Refresh general artwork matches without clearing unrelated
+          # browser storage or the verified-ID poster cache.
+          replace_exact(
+              "ibo-artwork-v1:",
+              "ibo-artwork-v2:",
+              2,
+          )
+
+          # Use a smaller TMDB backdrop rather than the original file.
+          replace_exact(
+              "TMDB_IMG_BASE + 'original'",
+              "TMDB_IMG_BASE + 'w1280'",
+              2,
+          )
+
+          # A shortened title can accidentally select a different film.
+          replace_exact(
+              """      if (result.match || result.ambiguous || !wantedYear ||
+                    wantedStem.length < 5 || wantedStem === wanted) return result;
+                return searchPosterTitle(stem, true);""",
+              """      // Keep exact and explicitly verified matches only.
+                // A shortened title can point to a different film.
+                return result;""",
+          )
+
+          # Do not present the sum of known markets as a complete
+          # overseas total when a total has not been recorded.
+          replace_exact(
+              """              : page.overseas.length
+                          ? '₹' + Math.round(page.overseas.reduce(function(sum, market){
+                              return sum + market.val;
+                            }, 0) * 100) / 100 + ' Cr'
+                          : '—')+""",
+              """              : '—')+""",
+          )
+
+          style_and_script = """<style id="ibo-polish-style">
+          .ibo-territory-note {
+            color: var(--text-muted, #bfc5cf);
+            font-size: .78rem;
+            line-height: 1.55;
+            margin: .9rem 0 0;
+          }
+
+          #page-topgrossers #tg-china-note {
+            line-height: 1.5;
+          }
+
+          @media (max-width: 600px) {
+            #page-topgrossers #tg-china-note {
+              font-size: .78rem;
+            }
+
+            .ibo-territory-note {
+              font-size: .8rem;
+            }
+          }
+          </style>
+
+          <script src="site-polish.js?v=1"></script>
+          """
+
+          replace_exact(
+              "</body>\n</html>",
+              style_and_script + "</body>\n</html>",
+          )
+
+          javascript = r"""(function () {
+            'use strict';
+
+            function noteFilm(root, page) {
+              if (
+                !root ||
+                !page ||
+                root.querySelector('.ibo-territory-note')
+              ) {
+                return;
+              }
+
+              var blocks = root.querySelectorAll('div');
+
+              var heading = Array.from(blocks).find(function (el) {
+                return (
+                  el.children.length === 0 &&
+                  el.textContent.trim() ===
+                    'Overseas Gross Breakdown (₹ Cr)'
+                );
+              });
+
+              if (!heading || !heading.parentElement) {
+                return;
+              }
+
+              var note = document.createElement('p');
+
+              note.className = 'ibo-territory-note';
+
+              note.textContent =
+                'Only recorded markets are shown. ' +
+                'Markets may overlap. ' +
+                'Missing figures do not mean zero.';
+
+              var china = null;
+
+              if (
+                typeof window.getTGChinaGross === 'function'
+              ) {
+                china = window.getTGChinaGross({
+                  n: page.title,
+                  y: Number(page.year)
+                });
+              }
+
+              var markets = Array.isArray(page.overseas)
+                ? page.overseas
+                : [];
+
+              var hasChina = markets.some(function (row) {
+                return (
+                  row &&
+                  /china/i.test(
+                    String(row.market || '')
+                  )
+                );
+              });
+
+              if (
+                typeof china === 'number' &&
+                Number.isFinite(china) &&
+                !hasChina
+              ) {
+                var amount = document.createElement('span');
+
+                amount.textContent =
+                  ' China (manually supplied): ₹' +
+                  china.toLocaleString('en-IN') +
+                  ' Cr.';
+
+                note.appendChild(amount);
+              }
+
+              heading.parentElement.appendChild(note);
+            }
+
+            function install() {
+              if (window.iboPolishInstalled) {
+                return;
+              }
+
+              window.iboPolishInstalled = true;
+
+              var previous =
+                window.mountFilmPagePresentation;
+
+              if (typeof previous !== 'function') {
+                return;
+              }
+
+              window.mountFilmPagePresentation = function (
+                root,
+                page
+              ) {
+                var result = previous.apply(
+                  this,
+                  arguments
+                );
+
+                try {
+                  noteFilm(root, page);
+                } catch (error) {
+                  console.warn(
+                    'Territory display:',
+                    error
+                  );
+                }
+
+                return result;
+              };
+            }
+
+            if (document.readyState === 'loading') {
+              document.addEventListener(
+                'DOMContentLoaded',
+                install
+              );
+            } else {
+              install();
+            }
+          })();
+          """
+
+          # All expected code is checked before either file is written.
+          script_path.write_text(
+              javascript,
+              encoding="utf-8",
+          )
+
+          index_path.write_text(
+              html,
+              encoding="utf-8",
+          )
+
+          print(
+              "Installed poster, territory and UI changes."
+          )
+          PY
+
+      - name: Check new JavaScript
+        run: node --check site-polish.js
+
+      - name: Commit the changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          git add index.html site-polish.js
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git commit -m "Improve poster matching and territory display"
+          git pull --rebase origin main
+          git push origin HEAD:main
