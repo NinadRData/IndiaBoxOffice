@@ -8002,12 +8002,16 @@ function catalogKey(title, year) {
   return (preferredNames[id] || name) + '|' + year;
 }
 
-function filmPageWithCatalogMetrics(originalPage) {
+function filmPageWithCatalogMetrics(originalPage, masterIndex) {
   var page = Object.assign({}, originalPage);
   var key = catalogKey(page.title, page.year);
-  var matches = FILMS.filter(function (film) {
-    return film && film.n && catalogKey(film.n, film.y) === key;
-  });
+
+  var matches = masterIndex
+    ? (masterIndex.get(key) || [])
+    : FILMS.filter(function (film) {
+        return film && film.n &&
+          catalogKey(film.n, film.y) === key;
+      });
 
   if (matches.length === 1) {
     var master = matches[0];
@@ -20287,6 +20291,7 @@ function showPage(p, fromHistory) {
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (p === 'main') setTimeout(loadAllPosters, 100);
+    if (p === 'topgrossers') renderTG();
   if (p === 'records') renderDailyRecords();
   if (p === 'tracking') renderTraj();
   if (p === 'pastfilms') renderPastFilms();
@@ -21761,11 +21766,14 @@ function tgRow(f, rank, valKey, valCol, secKey, secLabel, maxVal){
     '<div style="text-align:right;font-size:.78rem;font-weight:700;color:'+legsCol+'">'+(legsVal?legsVal+'×':'—')+'</div>'+
   '</div>';
 }
- function getTGOverseasValue(film) {
+ function getTGOverseasValue(film, masterIndex) {
   var page = getFilmPageForYear(film.n, film.y);
 
   if (page) {
-    var displayedPage = filmPageWithCatalogMetrics(page);
+    var displayedPage = filmPageWithCatalogMetrics(
+      page,
+      masterIndex
+    );
     if (Number.isFinite(displayedPage.overseasGross)) {
       return { value: displayedPage.overseasGross, estimated: false };
     }
@@ -21831,6 +21839,26 @@ function getTGChinaGross(film) {
 }
 
 function renderTG(){
+    var page = document.getElementById('page-topgrossers');
+
+  if (!page || !page.classList.contains('active')) {
+    return;
+  }
+
+  // Build the master-film lookup once for this render.
+  var masterIndex = new Map();
+
+  FILMS.forEach(function (film) {
+    if (!film || !film.n) return;
+
+    var key = catalogKey(film.n, film.y);
+
+    if (!masterIndex.has(key)) {
+      masterIndex.set(key, []);
+    }
+
+    masterIndex.get(key).push(film);
+  });
   var emptyHtml = '<div style="padding:3rem;text-align:center;color:rgba(255,255,255,.2)">No films match this filter.</div>';
   var q = (document.getElementById('tg-search') ? document.getElementById('tg-search').value.trim().toLowerCase() : '');
 
@@ -21838,8 +21866,8 @@ function renderTG(){
 var extendedPool = FILMS.filter(function (film) {
   return film.ww != null && allowInFilmListings(film);
 }).map(function (film) {
-  var overseas = getTGOverseasValue(film);
-
+  var overseas = getTGOverseasValue(film, masterIndex);
+  
   return {
     n: film.n,
     y: film.y,
@@ -23981,33 +24009,116 @@ var dailyRecMetric = 'openingDay';
 var dailyRecDecade = 0;
 var dailyRecScope = 'indian';
 
+/*
+ * Keep an index of the first master entry for each film identity.
+ * This replaces repeated scans through the entire FILMS array.
+ */
+var englishFilmIndex = null;
+var englishFilmIndexArray = null;
+var englishFilmIndexLength = -1;
+var englishFilmIndexCatalog = null;
+
+var englishFilmExceptions = new Set([
+  '2009:avatar',
+  '2022:avatar2',
+  '2022:avatarthewayofwater',
+  '2025:avatar3',
+  '2025:avatarfireandash',
+  '2019:avengersendgame'
+]);
+
+function resetEnglishFilmIndex() {
+  englishFilmIndex = null;
+}
+
+document.addEventListener(
+  'film-catalog-ready',
+  resetEnglishFilmIndex
+);
+
+document.addEventListener(
+  'opening-weekend-data-ready',
+  resetEnglishFilmIndex
+);
+
 function isEnglishRecordFilm(title, year, language) {
-   var original = String(language || '').trim().toLowerCase();
-  if (['english', 'hollywood', 'en'].includes(original)) return true;
+  var original = String(language || '').trim().toLowerCase();
+
+  if (['english', 'hollywood', 'en'].includes(original)) {
+    return true;
+  }
 
   if (title) {
     var record = FilmCatalog.current?.find(title, year);
-    var saved = String(record?.language || record?.master?.l || '').trim().toLowerCase();
-    if (['english', 'hollywood', 'en'].includes(saved)) return true;
+
+    var saved = String(
+      record?.language ||
+      record?.master?.l ||
+      ''
+    ).trim().toLowerCase();
+
+    if (['english', 'hollywood', 'en'].includes(saved)) {
+      return true;
+    }
 
     if (!original && !saved) {
-      var identity = FilmCatalog.identity(title, year);
-      var master = FILMS.find(function (film) {
-        return FilmCatalog.identity(film.n, film.y) === identity;
-      });
-      if (['english', 'hollywood', 'en'].includes(String(master?.l || '').trim().toLowerCase())) {
+      /*
+       * Rebuild if the array, its length, or the current catalog
+       * changes. Keep the first matching entry, as FILMS.find did.
+       */
+      if (
+        !englishFilmIndex ||
+        englishFilmIndexArray !== FILMS ||
+        englishFilmIndexLength !== FILMS.length ||
+        englishFilmIndexCatalog !== FilmCatalog.current
+      ) {
+        englishFilmIndex = new Map();
+
+        FILMS.forEach(function (film) {
+          var key = FilmCatalog.identity(film.n, film.y);
+
+          if (!englishFilmIndex.has(key)) {
+            englishFilmIndex.set(key, film);
+          }
+        });
+
+        englishFilmIndexArray = FILMS;
+        englishFilmIndexLength = FILMS.length;
+        englishFilmIndexCatalog = FilmCatalog.current;
+      }
+
+      var master = englishFilmIndex.get(
+        FilmCatalog.identity(title, year)
+      );
+
+      var masterLanguage = String(
+        master?.l || ''
+      ).trim().toLowerCase();
+
+      if (['english', 'hollywood', 'en'].includes(masterLanguage)) {
         return true;
       }
     }
   }
-  return new Set([
-    '2009:avatar',
-    '2022:avatar2',
-    '2022:avatarthewayofwater',
-    '2025:avatar3',
-    '2025:avatarfireandash',
-    '2019:avengersendgame'
-  ]).has(FilmCatalog.identity(title, year));
+
+  /*
+   * The function can be called earlier in the script than the
+   * variable assignment above, so initialize this list if needed.
+   */
+  if (!englishFilmExceptions) {
+    englishFilmExceptions = new Set([
+      '2009:avatar',
+      '2022:avatar2',
+      '2022:avatarthewayofwater',
+      '2025:avatar3',
+      '2025:avatarfireandash',
+      '2019:avengersendgame'
+    ]);
+  }
+
+  return englishFilmExceptions.has(
+    FilmCatalog.identity(title, year)
+  );
 }
 
 function allowInFilmListings(film) {
@@ -24831,12 +24942,10 @@ function predictorEligibleFilm(film, targetDate) {
   if (!film || !Number.isInteger(Number(film.y))) return false;
   var target = String(targetDate || '');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(target)) return false;
-  var todayParts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
-  }).formatToParts(new Date());
-  var pieces = {};
-  todayParts.forEach(function (p) { pieces[p.type] = p.value; });
-  var today = pieces.year + '-' + pieces.month + '-' + pieces.day;
+   // India uses UTC+05:30 throughout the year.
+  var today = new Date(
+    Date.now() + 19800000
+  ).toISOString().slice(0, 10);
   var cutoff = target < today ? target : today;
   var cutoffYear = Number(cutoff.slice(0, 4));
   var year = Number(film.y);
@@ -24913,11 +25022,11 @@ function predictorEligibleFilm(film, targetDate) {
     var india = Number(film.india);
     var ww = Number(film.ww);
 
-    if (
+      if (
       filmYear < 2021 ||
-      !predictorEligibleFilm(film, target.date) ||
-            !Number.isFinite(ow) ||
-      ow <= 0
+      !Number.isFinite(ow) ||
+      ow <= 0 ||
+      !predictorEligibleFilm(film, target.date)
     ) {
       return null;
     }
@@ -26092,6 +26201,17 @@ function renderPreds(restartFeature) {
   });
 
    renderHomeUpcoming(films);
+
+  /*
+   * The homepage's upcoming cards still update above.
+   * Build the full schedule only when its page is open.
+   */
+  var schedulePage = document.getElementById('page-predictions');
+
+  if (!schedulePage || !schedulePage.classList.contains('active')) {
+    return;
+  }
+
   films = films.filter(function (item) {
     return allowInFilmListings(item.film);
   });
@@ -29981,7 +30101,7 @@ window.addEventListener('load', function () {
 <script src="tracker.js?v=8" defer></script>
 <script src="daily-page-sync.js?v=6" defer></script>
 <script src="sourced-history-conflicts.js?v=1" defer></script>
-  <script src="forecast-source-dates.js?v=1" defer></script>
+  <script src="forecast-source-dates.js?v=2" defer></script>
     <script src="auto-pages.js?v=22" defer></script>
   <script src="worldwide-sync.js?v=6" defer></script>
  <script src="daily-chart.js?v=8" defer></script>
