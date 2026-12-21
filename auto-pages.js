@@ -370,6 +370,28 @@
       });
     }
   }
+  // Keep the latest verified cast when a later TMDB refresh lacks credits.
+  // Only reuse observations for the same stable TMDB movie ID.
+  function recoverFilmCredits(film) {
+    if (!film || !Number.isInteger(film.tmdbId) || film.tmdbId <= 0) return film;
+    var needsActors = !Array.isArray(film.actors) || !film.actors.length;
+    var needsDirector = !film.director;
+    if (!needsActors && !needsDirector) return film;
+    var history = Array.isArray(film.observations) ? film.observations.slice().reverse() : [];
+    var result = Object.assign({}, film);
+    history.forEach(function (old) {
+      if (!old || old.tmdbId !== film.tmdbId) return;
+      if (needsActors && Array.isArray(old.actors) && old.actors.length) {
+        var safe = old.actors.filter(function (person) { return person && typeof person.name === 'string' && person.name.trim() && !/[<>"`\\]/.test(person.name); });
+        if (safe.length) { result.actors = safe; needsActors = false; }
+      }
+      if (needsDirector && typeof old.director === 'string' && old.director.trim() && !/[<>"`\\]/.test(old.director)) {
+        result.director = old.director; result.directorId = old.directorId; needsDirector = false;
+      }
+    });
+    return result;
+  }
+
    function applyFilmCredits(page) {
     var metadata = filmPageCredits[page.sourceUrl + '|' + page.year];
     if (metadata && metadata.release && metadata.release !== page.release) {
@@ -900,6 +922,7 @@
         });
 
         reception.films.forEach(function (film) {
+          film = recoverFilmCredits(film);
           if (!film || typeof film.url !== 'string' ||
               !Number.isInteger(film.year) || !Number.isInteger(film.tmdbId)) return;
 

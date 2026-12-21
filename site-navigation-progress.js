@@ -8,7 +8,12 @@
   var metric = page.querySelector('#progression-metric');
   var status = page.querySelector('#progression-status');
   var tbody = page.querySelector('#progression-rows');
-  var today = new Date(); input.value = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+  function indiaToday() {
+    var parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    var get = function (type) { return parts.find(function (p) { return p.type === type; }).value; };
+    return get('year') + '-' + get('month') + '-' + get('day');
+  }
+  input.value = indiaToday().slice(0,7); input.max = input.value;
   var pending = null;
   function read(path) { return fetch(path, {cache:'no-cache'}).then(function (r) { if (!r.ok) throw Error(path); return r.json(); }); }
   function getData() {
@@ -139,12 +144,15 @@
     var selected=input.value, mode=metric.value; tbody.replaceChildren();
     var match=/^(\d{4})-(0[1-9]|1[0-2])$/.exec(selected);
     if (!match) { status.textContent='Choose a month and year.'; return; }
-    var cutoff=new Date(Date.UTC(Number(match[1]),Number(match[2]),0)).toISOString().slice(0,10);
+    var endOfMonth=new Date(Date.UTC(Number(match[1]),Number(match[2]),0)).toISOString().slice(0,10);
+    var today=indiaToday();
+    if (selected > today.slice(0,7)) { status.textContent='Choose the current month or an earlier month.'; return; }
+    var cutoff=endOfMonth > today ? today : endOfMonth;
     status.textContent='Loading saved box-office data…';
     try {
       var data=await getData(); if (input.value!==selected || metric.value!==mode) return;
       var rows=collect(data,cutoff,mode);
-      status.textContent=rows.length ? rows.length + ' films with usable data through ' + cutoff + '. Coverage is incomplete; compare the latest data dates.' : 'No usable records are available through ' + cutoff + '.';
+      status.textContent=rows.length ? 'Showing the top ' + Math.min(rows.length,100) + ' of ' + rows.length + ' films with usable data through ' + cutoff + '. Coverage is incomplete; compare the latest data dates.' : 'No usable records are available through ' + cutoff + '.';
       rows.slice(0,100).forEach(function(row,index){
         var tr=document.createElement('tr');
         function td(text){var node=document.createElement('td'); node.textContent=text;tr.appendChild(node);return node;}

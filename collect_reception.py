@@ -47,6 +47,27 @@ def get_json(path, params, key):
             raise
 
 
+def preserve_saved_credits(record, observation):
+    """Retain known credits only when they belong to the same TMDB film."""
+    old_id = record.get("tmdbId")
+    new_id = observation.get("tmdbId")
+    if type(old_id) is not int or old_id <= 0 or (new_id and new_id != old_id):
+        return observation
+    restored = dict(observation)
+    candidates = [record] + list(reversed(record.get("observations", [])))
+    for old in candidates:
+        if not isinstance(old, dict) or old.get("tmdbId") != old_id:
+            continue
+        if not restored.get("actors") and isinstance(old.get("actors"), list) and old["actors"]:
+            restored["actors"] = old["actors"]
+        if not restored.get("director") and old.get("director"):
+            restored["director"] = old["director"]
+            restored["directorId"] = old.get("directorId")
+        if not restored.get("collectionId") and old.get("collectionId"):
+            restored["collectionId"] = old["collectionId"]
+    return restored
+
+
 def candidates():
     sources = [
         read_json(DATA / "historical.json", {}),
@@ -475,6 +496,7 @@ def main():
                 observations.append(observation)
                 observations.sort(key=lambda item: item.get("checkedAt", ""))
 
+                saved_credits = preserve_saved_credits(record, observation)
                 record.update({
                     "observations": observations,
                     "checkedAt": stamp,
@@ -482,10 +504,10 @@ def main():
                     "score": observation["score"],
                     "voteCount": observation["voteCount"],
                     "tmdbId": observation["tmdbId"] or record.get("tmdbId"),
-                    "collectionId": observation["collectionId"],
-                    "director": observation["director"],
-                    "directorId": observation["directorId"],
-                    "actors": observation["actors"],
+                    "collectionId": saved_credits["collectionId"],
+                    "director": saved_credits["director"],
+                    "directorId": saved_credits["directorId"],
+                    "actors": saved_credits["actors"],
                     "runtime": runtime if details.get("id") else record.get("runtime"),
                     "castVersion": 3 if details.get("id") else record.get("castVersion"),                })
             except Exception as error:

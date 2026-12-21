@@ -3560,7 +3560,7 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
   color: var(--site-ink);
 }</style>
 
-<script src="film-catalog.js?v=16"></script>
+<script src="film-catalog.js?v=17"></script>
 
 <script>
 (function () {
@@ -4125,6 +4125,14 @@ function getGrossOS(f){
 // ── MASTER FILM DATABASE ──
 // Fields: n=title, y=year, l=language, actors=[], studio, india, ww, ow, ff, lb
 var FILMS = [
+  // Verified TMDB metadata; collection figures have not been established.
+  {n:'Thithi',y:2016,l:'Kannada',director:'Raam Reddy',actors:['Singri Gowda','Channe Gowda','Thamme Gowda','Abhishek H N','Pooja S M'],studio:null,india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2016-05-06',tmdbId:355786},
+  {n:'Ee.Ma.Yau.',y:2018,l:'Malayalam',director:'Lijo Jose Pellissery',actors:['Kainakary Thankaraj','Chemban Vinod Jose','Vinayakan','Dileesh Pothan','Pauly Valsan'],studio:null,india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2018-05-04',tmdbId:490078},
+  {n:'Aattam',y:2024,l:'Malayalam',director:'Anand Ekarshi',actors:['Zarin Shihab','Vinay Forrt','Kalabhavan Shajohn','Selvaraj Raghavan VR','Sijin Sijeesh'],studio:null,india:null,ww:null,ow:null,ff:null,lb:null,budget:null,release:'2024-01-05',tmdbId:957926},
+  // Source-reported totals for films previously present only in filmographies.
+  {n:'Dhoom',y:2004,l:'Hindi',director:null,actors:['John Abraham','Abhishek Bachchan','Uday Chopra','Esha Deol','Rimi Sen'],studio:null,india:31.45,ww:50.50,ow:null,ff:null,lb:null,budget:null,sacnilkUrl:'https://www.sacnilk.com/movie/Dhoom_2004'},
+  {n:'Players',y:2012,l:'Hindi',director:null,actors:['Sonam Kapoor','Abhishek Bachchan','Bipasha Basu','Neil Nitin Mukesh','Bobby Deol'],studio:null,india:28.67,ww:47.20,ow:null,ff:null,lb:null,budget:null,sacnilkUrl:'https://www.sacnilk.com/movie/Players_2012'},
+  {n:'All Is Well',y:2015,l:'Hindi',director:null,actors:['Asin Thottumkal','Abhishek Bachchan','Rishi Kapoor'],studio:null,india:15.93,ww:23.05,ow:null,ff:null,lb:null,budget:null,sacnilkUrl:'https://www.sacnilk.com/movie/All_Is_Well_2015'},
   // Added from Sacnilk film pages; collections in ₹ crore.
   {n:'Krishnavataram Part 1: The Heart',y:2026,l:'Hindi',director:'Hardik Gajjar',actors:['Siddharth Gupta','Sanskruti Jayana','Sushmitha Bhat','Nivaashiyni Krishnan'],studio:null,india:39.33,ww:45.79,ow:6.95,ff:null,lb:null,budget:null,indiaGross:45.79,release:'2026-05-07',day1IndiaGross:0.50,sacnilkUrl:'https://www.sacnilk.com/movie/Krishnavataram_Part_1_The_Heart_2026'},
   {n:'The Kerala Story 2: Goes Beyond',y:2026,l:'Hindi',director:'Kamakhya Narayan Singh',actors:['Ulka Gupta','Aditi Bhatia','Aishwarya Ojha','Sumit Gahlawat','Arjan Singh Aujla'],studio:'Sunshine Pictures',india:52.96,ww:62.39,ow:10.15,ff:null,lb:null,budget:null,indiaGross:62.39,release:'2026-02-27',day1IndiaGross:0.8775,sacnilkUrl:'https://www.sacnilk.com/movie/The_Kerala_Story_2_Goes_Beyond_2026'},
@@ -8944,6 +8952,11 @@ function isFilmArtworkUrl(url) {
   // Verified TMDB movie IDs for titles that need an exact match.
 // Keys use release year plus the normalized film title.
 var iboPosterIds = {
+  '2016:thithi': 355786,
+  '2018:eemayau': 490078,
+  '2024:aattam': 957926,
+  '2015:baahubali': 256040,
+  '2015:baahubalithebeginning': 256040,
   '2023:gadar2': 885331,
   '2025:dhurandhar': 1291608,
   '2026:dhurandhar2': 1582770,
@@ -30394,7 +30407,7 @@ window.addEventListener('load', function () {
 <script src="daily-page-sync.js?v=7" defer></script>
 <script src="sourced-history-conflicts.js?v=2" defer></script>
   <script src="forecast-source-dates.js?v=3" defer></script>
-    <script src="auto-pages.js?v=25" defer></script>
+    <script src="auto-pages.js?v=26" defer></script>
   <script src="worldwide-sync.js?v=6" defer></script>
  <script src="daily-chart.js?v=8" defer></script>
   <script>
@@ -31398,7 +31411,7 @@ body.light #page-topgrossers #tg-china-note {
 .gross-history label { margin-top: .85rem; }
 .gross-history [data-history-results] { overflow-x: auto; }
 </style>
-<script src="site-navigation-progress.js?v=2"></script>
+<script src="site-navigation-progress.js?v=3"></script>
 <style>
 #site-nav { gap: .75rem; }
 #site-nav .nav-links { gap: clamp(.45rem, 1.35vw, 1.2rem); align-items: center; }
@@ -32216,6 +32229,7 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
 
   var currentPage = 1;
   var pageSize = 30;
+  var expandedLanguages = new Set();
 
   for (var amount = 100; amount <= 800; amount += 100) {
     var option = document.createElement('option');
@@ -32531,11 +32545,13 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
       if (!languages.has(name)) {
         languages.set(name, {
           count: 0,
-          top: film
+          top: film,
+          films: []
         });
       }
 
       languages.get(name).count++;
+      languages.get(name).films.push(film);
     });
 
     languageBody.replaceChildren();
@@ -32550,7 +32566,26 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
       .forEach(function (entry) {
         var row = document.createElement('tr');
 
-        cell(row, entry[0]);
+        var languageCell = cell(row, '');
+        var details = document.createElement('details');
+        details.className = 'club-language-details';
+        details.open = expandedLanguages.has(entry[0]);
+        var summary = document.createElement('summary');
+        summary.textContent = entry[0];
+        details.appendChild(summary);
+        var list = document.createElement('ul');
+        entry[1].films.forEach(function (film) {
+          var item = document.createElement('li');
+          filmLink(item, film);
+          item.appendChild(document.createTextNode(' · ' + film.y + ' · ' + money(film.india)));
+          list.appendChild(item);
+        });
+        details.appendChild(list);
+        details.addEventListener('toggle', function () {
+          if (details.open) expandedLanguages.add(entry[0]);
+          else expandedLanguages.delete(entry[0]);
+        });
+        languageCell.appendChild(details);
         cell(row, String(entry[1].count));
 
         var highest = cell(row, '');
@@ -38841,6 +38876,12 @@ document.addEventListener('DOMContentLoaded', function () {
 body a[href^="#/film/"], body a[data-film-route], body a[onclick*="showFilmPage"], body a[onclick*="openFilm"], body.light a[href^="#/film/"], body.light a[data-film-route] { color:var(--text,#f2f0eb) !important; text-decoration:none; }
 body a[href^="#/film/"]:hover, body a[data-film-route]:hover, body a[onclick*="showFilmPage"]:hover, body a[onclick*="openFilm"]:hover { color:var(--gold,#e8bb5c) !important; text-decoration:underline; text-underline-offset:.18em; }
 body a[href^="#/film/"]:focus-visible, body a[data-film-route]:focus-visible { outline:2px solid var(--gold,#e8bb5c); outline-offset:3px; }
+</style>
+<style>
+.club-language-details summary {cursor:pointer;font-weight:650;color:var(--text,#f3f4f5)}
+.club-language-details summary:focus-visible {outline:2px solid var(--gold,#e5b85a);outline-offset:3px}
+.club-language-details ul {max-height:15rem;overflow:auto;list-style:none;padding:.4rem 0 0;margin:.35rem 0 0;min-width:15rem}
+.club-language-details li {padding:.35rem .1rem;line-height:1.4;color:var(--text-dim,#c1c6ca);font-size:.8rem}
 </style>
 </body>
 </html>

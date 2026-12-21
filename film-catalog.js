@@ -299,7 +299,7 @@
       var fields = feed && feed.fields || {};
       var actuals = page && page.prediction && page.prediction.actuals || {};
       var dated = feed && (daily.get(url) || feed.history);
-      var release = details.release || (page && page.release) || (feed && feed.release) || null;
+      var release = details.release || (page && page.release) || (feed && feed.release) || (master && master.release) || null;
 
       function choose(field, options) {
         var value = [corrections[field]].concat(options).find(validMoney);
