@@ -38683,6 +38683,24 @@ document.addEventListener('DOMContentLoaded', function () {
     }).length;
   }
 
+  // Only compare films whose primary language is identifiable. Do not guess
+  // a primary language from a list of dubbed or multi-language releases.
+  function languageOf(value) {
+    if (typeof value !== 'string') return null;
+    var name = value.trim().toLowerCase();
+    var aliases = {
+      hi: 'Hindi', hindi: 'Hindi', ta: 'Tamil', tamil: 'Tamil',
+      te: 'Telugu', telugu: 'Telugu', ml: 'Malayalam', malayalam: 'Malayalam',
+      kn: 'Kannada', kannada: 'Kannada', mr: 'Marathi', marathi: 'Marathi',
+      bn: 'Bengali', bengali: 'Bengali', bangla: 'Bengali',
+      pa: 'Punjabi', punjabi: 'Punjabi', gu: 'Gujarati', gujarati: 'Gujarati',
+      bho: 'Bhojpuri', bhojpuri: 'Bhojpuri', or: 'Odia', od: 'Odia',
+      odia: 'Odia', oriya: 'Odia', as: 'Assamese', assamese: 'Assamese',
+      en: 'English', english: 'English', ur: 'Urdu', urdu: 'Urdu'
+    };
+    return Object.prototype.hasOwnProperty.call(aliases, name) ? aliases[name] : null;
+  }
+
   function collect() {
     var catalog =
       window.FilmCatalog &&
@@ -38870,6 +38888,13 @@ document.addEventListener('DOMContentLoaded', function () {
       var sameYear = all.filter(function (entry) {
         return Number(entry.year) === Number(target.year);
       });
+      var language = languageOf(target.language);
+      var sameLanguage = language ? all.filter(function (entry) {
+        return languageOf(entry.language) === language;
+      }) : [];
+      var languageYear = sameLanguage.filter(function (entry) {
+        return Number(entry.year) === Number(target.year);
+      });
 
       function card(label, text) {
         var item = node('div', 'ibo-standing-card');
@@ -38885,6 +38910,8 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!valid(value)) {
         card('All time', '—');
         card(String(target.year), '—');
+        card(language ? language + ' · all time' : 'Language · all time', '—');
+        card(language ? language + ' · ' + target.year : 'Language · ' + target.year, '—');
 
         note.textContent =
           metric.label + ' is not reported for this film.';
@@ -38910,8 +38937,28 @@ document.addEventListener('DOMContentLoaded', function () {
         '#' + rank(yearValues, value) + ' of ' + sameYear.length
       );
 
+      if (language) {
+        card(
+          language + ' · all time',
+          '#' + rank(sameLanguage.map(function (entry) {
+            return entry[metric.field];
+          }), value) + ' of ' + sameLanguage.length
+        );
+        card(
+          language + ' · ' + target.year,
+          '#' + rank(languageYear.map(function (entry) {
+            return entry[metric.field];
+          }), value) + ' of ' + languageYear.length
+        );
+      } else {
+        card('Language · all time', '—');
+        card('Language · ' + target.year, '—');
+      }
+
       note.textContent =
         'Coverage depends on films and figures in this database. ' +
+        'Language ranks use the recorded primary language. ' +
+        (language ? '' : 'The primary language is unavailable or unclear. ') +
         'Equal figures share a rank; estimates may change.';
     }
 
