@@ -1,0 +1,361 @@
+name: Optimize shared data loading
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply shared-feed changes
+        run: |
+          python3 - <<'PYCODE'
+          from pathlib import Path
+
+          root = Path('.')
+          files = {}
+
+          def replace(path, a, b, count=1):
+              text = files.get(path)
+
+              if text is None:
+                  text = (root / path).read_text(encoding='utf-8')
+
+              found = text.count(a)
+
+              if found != count:
+                  raise ValueError(
+                      f'{path}: expected {count} matches, '
+                      f'found {found}: {a[:70]}'
+                  )
+
+              files[path] = text.replace(a, b, count)
+
+          helper = '''<script>
+          (function () {
+            'use strict';
+
+            var saved = Object.create(null);
+
+            var allowed = {
+              'data/historical.json': true,
+              'data/reception.json': true
+            };
+
+            window.iboReadSharedJSON = function (path) {
+              if (!Object.prototype.hasOwnProperty.call(allowed, path)) {
+                return Promise.reject(
+                  new Error('Unsupported shared feed: ' + path)
+                );
+              }
+
+              var entry = saved[path];
+
+              if (
+                !entry ||
+                (
+                  entry.completedAt &&
+                  Date.now() - entry.completedAt >= 60000
+                )
+              ) {
+                entry = {
+                  completedAt: 0,
+                  promise: null
+                };
+
+                saved[path] = entry;
+
+                entry.promise = fetch(path, {
+                  cache: 'no-cache'
+                })
+                  .then(function (response) {
+                    if (!response.ok) {
+                      throw new Error(
+                        'Feed HTTP ' + response.status + ': ' + path
+                      );
+                    }
+
+                    return response.json();
+                  })
+                  .then(function (data) {
+                    entry.completedAt = Date.now();
+                    return data;
+                  })
+                  .catch(function (error) {
+                    if (saved[path] === entry) {
+                      delete saved[path];
+                    }
+
+                    throw error;
+                  });
+              }
+
+              return entry.promise.then(function (data) {
+                /*
+                 * Give each section an independent copy so one
+                 * section cannot change another section's data.
+                 */
+                return typeof structuredClone === 'function'
+                  ? structuredClone(data)
+                  : JSON.parse(JSON.stringify(data));
+              });
+            };
+          })();
+          </script>
+          '''
+
+          replace(
+              'index.html',
+              '<head>',
+              '<head>\n' + helper
+          )
+
+          replace(
+              'index.html',
+              "fetchJson('data/historical.json', false)",
+              "window.iboReadSharedJSON('data/historical.json')"
+              ".catch(function () { return null; })"
+          )
+
+          replace(
+              'index.html',
+              "read('data/historical.json')",
+              "window.iboReadSharedJSON('data/historical.json')"
+          )
+
+          old_index_credit = '''  fetch('data/reception.json', {
+              cache: 'no-cache'
+            })
+              .then(function (response) {
+                if (!response.ok) {
+                  throw new Error(
+                    'Credit feed HTTP ' + response.status
+                  );
+                }
+
+                return response.json();
+              })'''
+
+          replace(
+              'index.html',
+              old_index_credit,
+              "  window.iboReadSharedJSON('data/reception.json')"
+          )
+
+          old_history = '''  fetch('data/historical.json', { cache: 'no-cache' })
+              .then(function (response) {
+                if (!response.ok) {
+                  throw new Error('Historical feed unavailable');
+                }
+
+                return response.json();
+              })'''
+
+          for path in [
+              'forecast-source-dates.js',
+              'sourced-history-conflicts.js'
+          ]:
+              replace(
+                  path,
+                  old_history,
+                  "  window.iboReadSharedJSON('data/historical.json')"
+              )
+
+          old_auto_credit = '''      fetch('data/reception.json', { cache: 'no-cache' })
+                  .then(function (response) {
+                    return response.ok ? response.json() : null;
+                  })'''
+
+          replace(
+              'auto-pages.js',
+              old_auto_credit,
+              "      window.iboReadSharedJSON('data/reception.json')"
+          )
+
+          old_upcoming_credit = '''    window.upcomingReceptionReady = fetch('data/reception.json', { cache: 'no-cache' })
+              .then(function (response) {
+                return response.ok ? response.json() : null;
+              })'''
+
+          replace(
+              'upcoming-auto.js',
+              old_upcoming_credit,
+              "    window.upcomingReceptionReady = "
+              "window.iboReadSharedJSON('data/reception.json')"
+          )
+
+          old_catalog_credit = '''    fetch('data/reception.json', {
+                cache: 'no-cache'
+              })
+                .then(function (response) {
+                  if (!response.ok) {
+                    throw new Error(
+                      'HTTP ' + response.status
+                    );
+                  }
+
+                  return response.json();
+                })'''
+
+          replace(
+              'catalog-site.js',
+              old_catalog_credit,
+              "    window.iboReadSharedJSON('data/reception.json')"
+          )
+
+          replace(
+              'catalog-site.js',
+              'read(urls.history)',
+              "window.iboReadSharedJSON(urls.history)"
+              ".catch(function () { return null; })"
+          )
+
+          replace(
+              'daily-page-sync.js',
+              "load('data/historical.json')",
+              "window.iboReadSharedJSON('data/historical.json')"
+              ".catch(function () { return null; })"
+          )
+
+          replace(
+              'experimental-live.js',
+              "    fetchJson('data/historical.json'),",
+              "    window.iboReadSharedJSON('data/historical.json'),"
+          )
+
+          replace(
+              'experimental-live.js',
+              '          fetchJson(path).catch(function () {',
+              "          (path === 'data/reception.json'\n"
+              "            ? window.iboReadSharedJSON(path)\n"
+              "            : fetchJson(path)).catch(function () {"
+          )
+
+          old_people_credit = """    fetch(
+                'data/reception.json',
+                { cache: 'no-cache' }
+              )
+                .then(function (response) {
+                  if (!response.ok) {
+                    throw new Error(
+                      'HTTP ' + response.status
+                    );
+                  }
+
+                  return response.json();
+                })"""
+
+          replace(
+              'index.html',
+              old_people_credit,
+              "    window.iboReadSharedJSON('data/reception.json')"
+          )
+
+          # Ask browsers to fetch the updated JavaScript files.
+          for name, version in [
+              ('auto-pages', 23),
+              ('forecast-source-dates', 2),
+              ('sourced-history-conflicts', 1),
+              ('catalog-site', 11),
+              ('daily-page-sync', 6),
+              ('experimental-live', 16),
+              ('upcoming-auto', 5)
+          ]:
+              replace(
+                  'index.html',
+                  name + '.js?v=' + str(version),
+                  name + '.js?v=' + str(version + 1)
+              )
+
+          # No files are written until every expected match is found.
+          for path, content in files.items():
+              (root / path).write_text(content, encoding='utf-8')
+
+          print('Updated:', ', '.join(files))
+          PYCODE
+
+      - name: Check JavaScript syntax
+        run: |
+          for file in auto-pages.js forecast-source-dates.js sourced-history-conflicts.js catalog-site.js daily-page-sync.js experimental-live.js upcoming-auto.js; do
+            node --check "$file"
+          done
+
+          python3 - <<'PYCODE'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess
+          import tempfile
+
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.active = False
+                  self.parts = []
+                  self.blocks = []
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+
+                  if (
+                      tag == 'script'
+                      and 'src' not in attrs
+                      and attrs.get('type', 'text/javascript')
+                      in (
+                          'text/javascript',
+                          'application/javascript',
+                          'module'
+                      )
+                  ):
+                      self.active = True
+                      self.parts = []
+
+              def handle_data(self, text):
+                  if self.active:
+                      self.parts.append(text)
+
+              def handle_endtag(self, tag):
+                  if tag == 'script' and self.active:
+                      self.blocks.append(''.join(self.parts))
+                      self.active = False
+
+          parser = Scripts()
+          parser.feed(
+              Path('index.html').read_text(encoding='utf-8')
+          )
+
+          with tempfile.TemporaryDirectory() as folder:
+              for index, code in enumerate(parser.blocks):
+                  path = Path(folder) / (str(index) + '.js')
+                  path.write_text(code, encoding='utf-8')
+
+                  subprocess.run(
+                      ['node', '--check', str(path)],
+                      check=True
+                  )
+
+          print('Checked', len(parser.blocks), 'inline scripts')
+          PYCODE
+
+          git diff --check
+
+      - name: Commit and push changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          git add index.html auto-pages.js forecast-source-dates.js sourced-history-conflicts.js catalog-site.js daily-page-sync.js experimental-live.js upcoming-auto.js
+
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+            exit 0
+          fi
+
+          git commit -m 'Share historical and credits feed requests'
+          git push origin HEAD:main
