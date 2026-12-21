@@ -8352,26 +8352,84 @@ function renderPastFilms() {
 
 document.addEventListener('opening-weekend-data-ready', renderPastFilms);
 
+/*
+ * Reuse the indexes only during the current synchronous browser task.
+ * They are discarded immediately afterward, so later data updates
+ * are picked up on the next task.
+ */
+var catalogFilmTaskIndex = null;
+
 function getCatalogFilm(key) {
   var separator = key.lastIndexOf('|');
+
   if (separator !== -1) {
-    key = catalogKey(key.slice(0, separator), key.slice(separator + 1));
+    key = catalogKey(
+      key.slice(0, separator),
+      key.slice(separator + 1)
+    );
   }
 
-  var film = getLookupPool().find(function (entry) {
-    return entry.key === key;
-  });
-  if (!film) return null;
+  var pool = getLookupPool();
+  var currentCatalog = FilmCatalog.current;
+  var index = catalogFilmTaskIndex;
 
-  var masterMatches = FILMS.filter(function (entry) {
-    return entry && entry.n && catalogKey(entry.n, entry.y) === key;
-  });
-  if (masterMatches.length > 1) return null;
+  if (
+    !index ||
+    index.pool !== pool ||
+    index.films !== FILMS ||
+    index.length !== FILMS.length ||
+    index.catalog !== currentCatalog
+  ) {
+    index = {
+      pool: pool,
+      films: FILMS,
+      length: FILMS.length,
+      catalog: currentCatalog,
+      lookup: new Map(),
+      masterCounts: new Map()
+    };
 
-   return film.n && Number.isInteger(Number(film.y)) && Number(film.y) > 0
+    pool.forEach(function (entry) {
+      if (!index.lookup.has(entry.key)) {
+        index.lookup.set(entry.key, entry);
+      }
+    });
+
+    FILMS.forEach(function (entry) {
+      if (!entry || !entry.n) return;
+
+      var id = catalogKey(entry.n, entry.y);
+
+      index.masterCounts.set(
+        id,
+        (index.masterCounts.get(id) || 0) + 1
+      );
+    });
+
+    catalogFilmTaskIndex = index;
+
+    Promise.resolve().then(function () {
+      if (catalogFilmTaskIndex === index) {
+        catalogFilmTaskIndex = null;
+      }
+    });
+  }
+
+  var film = index.lookup.get(key);
+
+  // Preserve the existing rule for ambiguous master records.
+  if (!film || (index.masterCounts.get(key) || 0) > 1) {
+    return null;
+  }
+
+  return (
+    film.n &&
+    Number.isInteger(Number(film.y)) &&
+    Number(film.y) > 0
+  )
     ? film
     : null;
-                             }
+}
 
 function showCatalogFilmPage(key) {
   var film = getCatalogFilm(key);
@@ -33480,11 +33538,16 @@ document.addEventListener('DOMContentLoaded', function () {
      * India-net milestones use the current actor-credit
      * rules and the current film catalog.
      */
-    function indiaMilestones(cutoff) {
-      var catalog = recordsById();
-      var films = new Map();
+      var indiaMilestoneTaskCache = null;
 
-      FILMS.forEach(function (film) {
+    function indiaMilestones(cutoff) {
+      var films = indiaMilestoneTaskCache;
+
+      if (!films) {
+        var catalog = recordsById();
+        films = new Map();
+
+        FILMS.forEach(function (film) {
         if (
           !film ||
           !film.n ||
@@ -33557,9 +33620,18 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
           }
 
-          item.actors.add(name);
+                   item.actors.add(name);
         });
       });
+
+        indiaMilestoneTaskCache = films;
+
+        Promise.resolve().then(function () {
+          if (indiaMilestoneTaskCache === films) {
+            indiaMilestoneTaskCache = null;
+          }
+        });
+      }
 
       var people = new Map();
 
