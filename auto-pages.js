@@ -538,16 +538,33 @@
         window.autoFilmPagesReady = Promise.all([
       window.loadDailyFeeds(),
       window.iboReadSharedJSON('data/reception.json')
-        .catch(function () {
-          return null;
-        })
+        .catch(function () { return null; }),
+      window.iboReadSharedJSON('data/actor-filmographies.json')
+        .catch(function () { return null; })
     ]).then(function (results) {
       var tracker = results[0][0];
       var data = results[0][1];
-       var reception = results[1];
+      var reception = results[1];
+      var backup = results[2];
+      // Use the most recent saved profile for each stable TMDB person ID.
+      // The separate snapshot provides coverage before the scheduled feed
+      // has had a chance to refresh all seven actors.
+      if (backup && backup.source === 'TMDB' && Array.isArray(backup.filmographies)) {
+        if (!reception || reception.source !== 'TMDB') reception = {source: 'TMDB', films: [], filmographies: []};
+        reception = Object.assign({}, reception);
+        var profiles = Array.isArray(reception.filmographies) ? reception.filmographies.slice() : [];
+        backup.filmographies.forEach(function (saved) {
+          if (!saved || saved.role !== 'actor' || !Number.isInteger(saved.id)) return;
+          var i = profiles.findIndex(function (item) { return item && item.role === saved.role && item.id === saved.id; });
+          if (i < 0) profiles.push(saved);
+          else if ((saved.checked || '') > (profiles[i].checked || '')) profiles[i] = saved;
+        });
+        reception.filmographies = profiles;
+      }
        var personGenders = window.peopleGenderByName = new Map();
     var personIds = window.peopleTmdbIdsByName = new Map();
     var cameoCredits = window.peopleCameoCredits = new Map();
+    var voiceCredits = window.peopleVoiceCredits = new Map();
     var castBilling = window.peopleCastBilling = new Map();
 
     function saveGender(name, gender) {
@@ -596,6 +613,7 @@
     // Explicit user corrections: these are not cameo labels.
     var rejectedCredits = {
       '2013:krrish3': ['abhishekbachchan'],
+      '2027:kaaka': ['mohanlal'],
       '2024:article370': ['ajaydevgn'],
       '2025:chhaava': ['ajaydevgn'],
       '2026:jailer2': ['vijaysethupathi']
@@ -786,7 +804,34 @@
             }
 
            
-            if (profile.role === 'actor' && isCameo(credit.character)) {
+            // Filmography sources do not consistently tag guest appearances.
+            // These TMDB movie IDs were checked against filmography sources
+            // including https://en.wikipedia.org/wiki/Rajinikanth_filmography
+            // and the corresponding filmographies for the other actors.
+            // Keep the overrides when the source refreshes.
+            var guestMovieIds = {
+              91555: [331527,331532,66308,331539,66289,304512,66280,331561,154311,326457,304260,331567,66266,331295,331569,371576,66249,78840,331573,137164,12274,41517,1044552],
+              1293681: [282605],
+              108215: [278422,63811,215248],
+              147023: [412326,966719],
+              148037: [22052],
+              237045: [308165,1232232],
+              147079: [1301219,279330,279108,224953,23790,244025,364080,331568]
+            };
+            var voiceOrNarration = profile.role === 'actor' &&
+              [91555,1293681,108215,147023,148037,237045,147079].includes(profile.id) &&
+              /\b(?:narrat(?:or|ion)|voice[ -]?over|voice)\b/i.test(credit.character || '');
+            var sourcedGuest = profile.role === 'actor' &&
+              (guestMovieIds[profile.id] || []).includes(credit.tmdbId);
+            // Documentary profiles are not theatrical filmography entries.
+            if (profile.role === 'actor' && genres.includes(99)) return;
+            if (voiceOrNarration) {
+              var voiceId = FilmCatalog.identity(credit.title, credit.year);
+              if (!voiceCredits.has(voiceId)) voiceCredits.set(voiceId, new Set());
+              voiceCredits.get(voiceId).add(actorIndustryKey(recordCreditName(profile.name)));
+              return;
+            }
+            if (profile.role === 'actor' && (isCameo(credit.character) || sourcedGuest || /\bguest\s+appearence\b/i.test(credit.character || ''))) {
               var titleId = FilmCatalog.identity(credit.title, credit.year);
               if (byId.has(titleId) && !byId.get(titleId)) return;
               var titleFilm = byId.get(titleId);
@@ -828,7 +873,23 @@
             // Do not guess when a title-and-year match is ambiguous.
             if (byId.has(id) && !byId.get(id)) return;
 
-            var byTitle = byId.get(id);
+            // Verified spelling and transliteration variants refer to the
+            // same TMDB film. Resolve them before considering a new entry.
+            var verifiedTitles = {
+              66272: ['Padikkathavan', 1985],
+              306383: ['Gajakesari', 2014],
+              80880: ['Arya', 2004], 34763: ['Arya 2', 2009],
+              333876: ['S/O Satyamurthy', 2015],
+              295590: ['Govindudu Andarivadele', 2014],
+              113728: ['Dammu', 2012],
+              256040: ['Baahubali', 2015], 350312: ['Baahubali 2', 2017],
+              279124: ['Athaku Yamudu Ammayiki Mogudu', 1989]
+            };
+            var alias = verifiedTitles[credit.tmdbId];
+            var aliasId = alias && alias[1] === credit.year
+              ? FilmCatalog.identity(alias[0], alias[1]) : null;
+            if (aliasId && byId.has(aliasId) && !byId.get(aliasId)) return;
+            var byTitle = byId.get(id) || (aliasId ? byId.get(aliasId) : null);
 
             var hasTmdb =
               Number.isInteger(credit.tmdbId) &&
@@ -883,6 +944,10 @@
                 Object.values(languages).some(function (name) { return name.toLowerCase() === filmLanguage.toLowerCase(); }) &&
                 sourceLanguage.toLowerCase() !== filmLanguage.toLowerCase()) return;
 
+            if (film && aliasId && hasTmdb && !Number.isInteger(film.tmdbId)) {
+              film.tmdbId = credit.tmdbId;
+              rememberTmdb(credit.tmdbId, film);
+            }
             if (!film) {
               film = {
                 n: credit.title,

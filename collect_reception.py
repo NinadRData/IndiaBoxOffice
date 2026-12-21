@@ -178,6 +178,13 @@ def collect_filmographies(films, previous, today, key):
         ("actor", 124111): "Mammootty",
         ("actor", 1072750): "Fahadh Faasil",
         ("actor", 82732): "Mohanlal",
+        ("actor", 91555): "Rajinikanth",
+        ("actor", 1293681): "Yash",
+        ("actor", 108215): "Allu Arjun",
+        ("actor", 147023): "Ram Charan",
+        ("actor", 148037): "N. T. Rama Rao Jr.",
+        ("actor", 237045): "Prabhas",
+        ("actor", 147079): "Chiranjeevi",
         ("actor", 35793): "Abhishek Bachchan",
         ("actor", 84957): "Riteish Deshmukh",
         ("actor", 85889): "Arshad Warsi",
@@ -287,6 +294,7 @@ def collect_filmographies(films, previous, today, key):
         # Refresh the seven requested actors before the general queue.
     # Once refreshed, they follow the normal 30-day schedule.
     requested_actor_ids = {
+        91555, 1293681, 108215, 147023, 148037, 237045, 147079,
         35793,  # Abhishek Bachchan
         84957,  # Riteish Deshmukh
         85889,  # Arshad Warsi

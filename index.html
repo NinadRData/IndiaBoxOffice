@@ -9,7 +9,8 @@
 
   var allowed = {
     'data/historical.json': true,
-    'data/reception.json': true
+    'data/reception.json': true,
+    'data/actor-filmographies.json': true
   };
 
   window.iboReadSharedJSON = function (path) {
@@ -3560,7 +3561,7 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
   color: var(--site-ink);
 }</style>
 
-<script src="film-catalog.js?v=17"></script>
+<script src="film-catalog.js?v=18"></script>
 
 <script>
 (function () {
@@ -5954,18 +5955,20 @@ function getActorFilms(actor) {
 
        var key = catalogKey(film.n, film.y);
     var countsForGross = countsTowardCareerGross(film, actor);
+    var catalogRecord = FilmCatalog.current?.find(film.n, film.y);
     var row = {
       n: film.n,
       y: film.y,
-      bo: countsForGross ? film.ww : null,
-      ow: film.ow,
+      bo: countsForGross ? (film.ww ?? catalogRecord?.worldwideGross ?? null) : null,
+      ow: film.ow ?? catalogRecord?.openingWeekend ?? null,
             release: film.release || FilmCatalog.current?.find(film.n, film.y)?.release ||
         getFilmPageForYear(film.n, film.y)?.release || '',
       theatrical: film.theatrical,
       ow4: film.ow4,
       india: film.india != null
         ? film.india
-        : (FilmCatalog.current?.find(film.n, film.y)?.indiaNet ?? null),      ff: film.ff,
+        : (catalogRecord?.indiaNet ?? null),
+      ff: film.ff ?? catalogRecord?.footfalls ?? null,
       lb: film.lb
     };
 
@@ -8350,6 +8353,15 @@ function catalogKey(title, year) {
   if (id === '2023:rockyaurranikipremkahani') name = 'rocky aur rani ki prem kahani';
 
     var preferredNames = {
+    '1985:padikkathavan': 'padikkathavan',
+    '1989:mappilai': 'mappilai',
+    '1999:padayappa': 'padayappa',
+    '2014:gajakesari': 'gajakesari',
+    '2004:arya': 'arya', '2009:arya2': 'arya 2',
+    '2015:sosatyamurthy': 's/o satyamurthy',
+    '2014:govinduduandarivadele': 'govindudu andarivadele',
+    '2012:dammu': 'dammu',
+    '1989:athakuyamuduammayikimogudu': 'athaku yamudu ammayiki mogudu',
           '2019:uri': 'uri',
     '2024:devara': 'devara',
     '2024:thegoat': 'the goat',
@@ -23817,6 +23829,7 @@ function countsAsActingCredit(film, name) {
   var person = actorIndustryKey(recordCreditName(name));
 
   var excluded = {
+       '2027:kaaka': ['mohanlal'],
        '2023:jawan': ['sanjaydutt', 'deepikapadukone'],
     '2025:war2': ['bobbydeol'],
     '2026:ramayanapart1': ['sunnydeol'],
@@ -23883,6 +23896,7 @@ function countsAsActingCredit(film, name) {
   if ((excluded[id] || []).includes(person)) return false;
   if (person === 'mohanlal' && (mohanlalGuestCredits.includes(id) || mohanlalVoiceCredits.includes(id))) return false;
   if (window.peopleCameoCredits?.get(id)?.has(person)) return false;
+  if (window.peopleVoiceCredits?.get(id)?.has(person)) return false;
 
   var page = FilmCatalog.current?.find(title, year)?.page;
   var credits = (Array.isArray(film.cast) ? film.cast : [])
@@ -30695,7 +30709,7 @@ window.addEventListener('load', function () {
 <script src="daily-page-sync.js?v=7" defer></script>
 <script src="sourced-history-conflicts.js?v=2" defer></script>
   <script src="forecast-source-dates.js?v=3" defer></script>
-    <script src="auto-pages.js?v=28" defer></script>
+    <script src="auto-pages.js?v=29" defer></script>
   <script src="worldwide-sync.js?v=6" defer></script>
  <script src="daily-chart.js?v=8" defer></script>
   <script>

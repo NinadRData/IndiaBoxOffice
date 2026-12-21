@@ -3,6 +3,16 @@
 
   var movieUrl = /^https:\/\/www\.sacnilk\.com\/movie\/[A-Za-z0-9_-]+$/;
   var aliases = {
+    // Verified release-year-specific transliterations.
+    '1985:padikkadavan': 'padikkathavan',
+    '1989:mappillai': 'mappilai',
+    '1999:padaiyappa': 'padayappa',
+    '2014:gajakessari': 'gajakesari',
+    '2004:aarya': 'arya', '2009:aarya2': 'arya2',
+    '2015:sonofsatyamurthy': 'sosatyamurthy',
+    '2014:govinduduandarivaadele': 'govinduduandarivadele',
+    '2012:dhammu': 'dammu',
+    '1989:attakuyamuduammayikimogudu': 'athakuyamuduammayikimogudu',
         '2024:devarapart1': 'devara',
     '2024:devarapartone': 'devara',
     '2024:thegreatestofalltime': 'thegoat',
