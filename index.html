@@ -26951,6 +26951,7 @@ var ACTRESS_DATA = {
     {n:'Ponniyin Selvan II',      y:2023, bo:250,  ff:null,  lb:3.4},
   ],
   'Kajol': [
+    {n:'Baazigar',                         y:1993, bo:null, ff:9.56,  lb:19.55},
     {n:'Yeh Dillagi',                      y:1994, bo:null, ff:8.65,  lb:3.0},
     {n:'Karan Arjun',                      y:1995, bo:null, ff:29.91, lb:3.1},
     {n:'Hulchul',                          y:1995, bo:null, ff:7.1,   lb:2.9},
@@ -32991,11 +32992,19 @@ document.addEventListener('DOMContentLoaded', function () {
       return node;
     }
 
-    function render(type) {
+        function render(type) {
+      // Remove the Filmography Explorer if one is already present.
+      var existing = document.getElementById('pi-' + type);
+
+      if (existing) {
+        existing.remove();
+      }
+
+      return;
+
       var table = document.getElementById(
         type + '-table-wrap'
       );
-
       if (!table || !table.parentNode) return;
 
       var name;
@@ -37774,6 +37783,480 @@ document.addEventListener('DOMContentLoaded', function () {
 
       return result;
     };
+  }
+})();
+</script>
+  <!-- People profile: film milestone summary -->
+<style>
+  .people-milestone-summary {
+    margin: 1.4rem 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(180, 164, 129, .2);
+  }
+
+  .people-milestone-summary h3 {
+    margin: 0 0 .4rem;
+    color: var(--text);
+    font-size: 1.05rem;
+  }
+
+  .people-milestone-note {
+    color: var(--text-dim);
+    font-size: .77rem;
+    line-height: 1.5;
+    margin: .45rem 0 .8rem;
+  }
+
+  .people-milestone-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin: .8rem 0;
+  }
+
+  .people-milestone-tab {
+    border: 1px solid rgba(201, 170, 99, .35);
+    border-radius: 999px;
+    padding: .42rem .8rem;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    font: inherit;
+    font-size: .78rem;
+  }
+
+  .people-milestone-tab[aria-pressed="true"] {
+    color: #16130c;
+    background: #d3a84d;
+    border-color: #d3a84d;
+  }
+
+  .people-milestone-tab:focus-visible {
+    outline: 2px solid #d3a84d;
+    outline-offset: 3px;
+  }
+
+  .people-milestone-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 110px), 1fr)
+    );
+    gap: .55rem;
+  }
+
+  .people-milestone-card {
+    border: 1px solid rgba(180, 164, 129, .2);
+    background: rgba(128, 128, 128, .07);
+    border-radius: 9px;
+    padding: .7rem;
+  }
+
+  .people-milestone-label {
+    display: block;
+    color: var(--text-dim);
+    font-size: .72rem;
+  }
+
+  .people-milestone-value {
+    display: block;
+    color: var(--text);
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-top: .15rem;
+  }
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  // Avoid installing the same wrappers twice.
+  if (window.iboPeopleMilestonesInstalled) return;
+  window.iboPeopleMilestonesInstalled = true;
+
+  var state = Object.create(null);
+
+  var specs = {
+    india: {
+      label: 'India net',
+      values: [100, 200, 300, 400, 500],
+      unit: '₹',
+      suffix: ' Cr+'
+    },
+
+    ww: {
+      label: 'Worldwide',
+      values: [100, 200, 300, 400, 500],
+      unit: '₹',
+      suffix: ' Cr+'
+    },
+
+    ff: {
+      label: 'Footfalls',
+      values: [5, 10, 15, 20],
+      unit: '',
+      suffix: 'M+'
+    }
+  };
+
+  function element(tag, className, text) {
+    var node = document.createElement(tag);
+
+    if (className) {
+      node.className = className;
+    }
+
+    if (text != null) {
+      node.textContent = text;
+    }
+
+    return node;
+  }
+
+  function amount(value) {
+    return (
+      typeof value === 'number' &&
+      Number.isFinite(value) &&
+      value > 0
+    )
+      ? value
+      : null;
+  }
+
+  function personName(type) {
+    if (type === 'actor') {
+      return typeof currentActor === 'string'
+        ? currentActor
+        : '';
+    }
+
+    var select = document.getElementById(type + 'Select');
+    return select ? select.value : '';
+  }
+
+  function sourceRows(type, name) {
+    if (type !== 'director') {
+      return getActorFilms(name);
+    }
+
+    var manual = Object.prototype.hasOwnProperty.call(
+      DIRECTOR_DATA,
+      name
+    )
+      ? DIRECTOR_DATA[name].slice()
+      : [];
+
+    return manual.concat(
+      getPeopleRecordDirectorFilms(name)
+    );
+  }
+
+  function gather(type, name) {
+    var rows = sourceRows(type, name);
+    var matches = new Map();
+
+    var records =
+      FilmCatalog.current &&
+      FilmCatalog.current.records;
+
+    /*
+     * Count catalog matches by identity. Ambiguous matches
+     * are excluded rather than counted twice.
+     */
+    if (records && typeof records.forEach === 'function') {
+      records.forEach(function (record) {
+        if (!record || !record.title || !record.year) return;
+
+        var key = FilmCatalog.identity(
+          record.title,
+          record.year
+        );
+
+        matches.set(key, (matches.get(key) || 0) + 1);
+      });
+    }
+
+    var films = new Map();
+
+    rows.forEach(function (row) {
+      if (
+        !row ||
+        !row.n ||
+        !Number.isInteger(Number(row.y))
+      ) {
+        return;
+      }
+
+      var year = Number(row.y);
+      var key = FilmCatalog.identity(row.n, year);
+
+      if ((matches.get(key) || 0) > 1) {
+        return;
+      }
+
+      var record =
+        FilmCatalog.current &&
+        FilmCatalog.current.find(row.n, year);
+
+      var master = record && record.master;
+
+      if (master && !allowInFilmListings(master)) {
+        return;
+      }
+
+      /*
+       * For actors and actresses, use the site's existing
+       * gross-credit and acting-credit rules.
+       */
+      var grossEligible =
+        type === 'director' ||
+        (master && countsTowardCareerGross(master, name));
+
+      var footfallEligible =
+        type === 'director' ||
+        (master && countsAsActingCredit(master, name));
+
+      var values = {
+        india: grossEligible
+          ? (
+              amount(record && record.indiaNet) ??
+              amount(row.india)
+            )
+          : null,
+
+        ww: grossEligible
+          ? (
+              amount(record && record.worldwideGross) ??
+              amount(row.bo)
+            )
+          : null,
+
+        ff: footfallEligible
+          ? (
+              amount(record && record.footfalls) ??
+              amount(row.ff)
+            )
+          : null
+      };
+
+      var item = films.get(key);
+
+      if (!item) {
+        item = {
+          values: {},
+          conflict: {}
+        };
+
+        films.set(key, item);
+      }
+
+      /*
+       * Merge duplicate rows only when their reported values
+       * agree. Conflicting values are left unavailable.
+       */
+      ['india', 'ww', 'ff'].forEach(function (metric) {
+        var value = values[metric];
+
+        if (value == null || item.conflict[metric]) {
+          return;
+        }
+
+        if (item.values[metric] == null) {
+          item.values[metric] = value;
+        } else if (item.values[metric] !== value) {
+          item.values[metric] = null;
+          item.conflict[metric] = true;
+        }
+      });
+    });
+
+    return Array.from(films.values()).map(function (item) {
+      return item.values;
+    });
+  }
+
+  function render(type) {
+    var host = document.getElementById(
+      'credit-extra-' + type
+    );
+
+    var name = personName(type);
+
+    if (!host || !name || !FilmCatalog.current) {
+      return;
+    }
+
+    var old = host.querySelector(
+      '.people-milestone-summary'
+    );
+
+    if (old) {
+      old.remove();
+    }
+
+    if (!state[type] || state[type].name !== name) {
+      state[type] = {
+        name: name,
+        metric: 'india'
+      };
+    }
+
+    var data = gather(type, name);
+
+    var section = element(
+      'section',
+      'people-milestone-summary'
+    );
+
+    section.appendChild(
+      element('h3', '', 'Film milestones')
+    );
+
+    var tabs = element('div', 'people-milestone-tabs');
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', 'Choose milestone metric');
+
+    var grid = element('div', 'people-milestone-grid');
+    var note = element('p', 'people-milestone-note');
+    var buttons = {};
+
+    function draw() {
+      var metric = state[type].metric;
+      var spec = specs[metric];
+
+      Object.keys(buttons).forEach(function (key) {
+        buttons[key].setAttribute(
+          'aria-pressed',
+          String(key === metric)
+        );
+      });
+
+      var known = data.filter(function (film) {
+        return amount(film[metric]) != null;
+      });
+
+      grid.replaceChildren();
+
+      spec.values.forEach(function (threshold) {
+        var card = element('div', 'people-milestone-card');
+
+        card.appendChild(
+          element(
+            'span',
+            'people-milestone-label',
+            spec.unit + threshold + spec.suffix
+          )
+        );
+
+        var count = known.length
+          ? String(
+              known.filter(function (film) {
+                return film[metric] >= threshold;
+              }).length
+            )
+          : '—';
+
+        card.appendChild(
+          element('strong', 'people-milestone-value', count)
+        );
+
+        grid.appendChild(card);
+      });
+
+      note.textContent =
+        known.length + ' of ' + data.length +
+        ' films considered have an eligible reported ' +
+        spec.label.toLowerCase() +
+        ' figure. Unknown or conflicting figures are excluded.' +
+        (
+          type === 'director'
+            ? ''
+            : ' Gross milestones use the site’s billing and cameo rules.'
+        );
+    }
+
+    Object.keys(specs).forEach(function (metric) {
+      var button = element(
+        'button',
+        'people-milestone-tab',
+        specs[metric].label
+      );
+
+      button.type = 'button';
+
+      button.addEventListener('click', function () {
+        state[type].metric = metric;
+        draw();
+      });
+
+      buttons[metric] = button;
+      tabs.appendChild(button);
+    });
+
+    section.appendChild(tabs);
+    section.appendChild(grid);
+    section.appendChild(note);
+    host.appendChild(section);
+
+    draw();
+  }
+
+  function refreshActive() {
+    ['actor', 'actress', 'director'].forEach(function (type) {
+      var host = document.getElementById(
+        'credit-extra-' + type
+      );
+
+      if (host && host.closest('.page.active')) {
+        render(type);
+      }
+    });
+  }
+
+  function install() {
+    ['actor', 'actress', 'director'].forEach(function (type) {
+      var key =
+        'render' +
+        type.charAt(0).toUpperCase() +
+        type.slice(1);
+
+      var original = window[key];
+
+      if (typeof original !== 'function') {
+        return;
+      }
+
+      window[key] = function () {
+        var result = original.apply(this, arguments);
+
+        try {
+          render(type);
+        } catch (error) {
+          console.warn('Film milestones:', error);
+        }
+
+        return result;
+      };
+    });
+
+    document.addEventListener(
+      'film-catalog-ready',
+      refreshActive
+    );
+
+    Promise.allSettled([
+      window.autoFilmPagesReady,
+      window.filmCatalogReady
+    ]).then(refreshActive);
+
+    refreshActive();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', install);
+  } else {
+    install();
   }
 })();
 </script>
