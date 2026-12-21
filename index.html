@@ -4045,6 +4045,7 @@ body.light #page-main #box-office-results h2 {
         <button type="button" onclick="showPage('compare')">Compare</button>
         <button type="button" onclick="showPage('tracking')">Tracking</button>
         <button type="button" onclick="showPage('action')">Analysis</button>
+        <button type="button" onclick="showPage('progression')">Box Office Progression</button>
       </div>
     </li>
     <li class="people-nav">
@@ -4061,6 +4062,7 @@ body.light #page-main #box-office-results h2 {
     <li><a onclick="showPage('lookup')" id="nav-lookup" style="color:#34d399;opacity:.75;font-weight:800" onmouseover="this.style.opacity=1" onmouseout="if(!this.classList.contains('active'))this.style.opacity=.75">Lookup</a></li>
   </ul>
   <div class="nav-utilities">
+  <button id="site-back" type="button" aria-label="Go back to previous page">← Back</button>
   <button id="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode"    style="display:flex;align-items:center;gap:6px;font-family:'Barlow',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:1px;padding:5px 12px;border-radius:20px;border:0.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);cursor:pointer;transition:all .2s;margin-right:.5rem">
     <span id="theme-icon">☀️</span><span id="theme-label">Light</span>
   </button>
@@ -4124,12 +4126,12 @@ function getGrossOS(f){
 // Fields: n=title, y=year, l=language, actors=[], studio, india, ww, ow, ff, lb
 var FILMS = [
   // Added from Sacnilk film pages; collections in ₹ crore.
-  {n:'Krishnavataram Part 1: The Heart',y:2026,l:'Hindi',director:'Hardik Gajjar',actors:['Siddharth Gupta','Sanskruti Jayana','Sushmitha Bhat','Nivaashiyni Krishnan'],studio:null,india:39.33,ww:null,ow:null,ff:null,lb:null,budget:null,indiaGross:45.79,day1IndiaGross:0.50,sacnilkUrl:'https://www.sacnilk.com/movie/Krishnavataram_Part_1_The_Heart_2026'},
-  {n:'The Kerala Story 2: Goes Beyond',y:2026,l:'Hindi',director:'Kamakhya Narayan Singh',actors:['Ulka Gupta','Aditi Bhatia','Aishwarya Ojha','Sumit Gahlawat','Arjan Singh Aujla'],studio:'Sunshine Pictures',india:52.96,ww:null,ow:null,ff:null,lb:null,budget:null,indiaGross:62.39,day1IndiaGross:0.8775,sacnilkUrl:'https://www.sacnilk.com/movie/The_Kerala_Story_2_Goes_Beyond_2026'},
-  {n:'Bharathanatyam 2 Mohiniyattam',y:2026,l:'Malayalam',director:'Krishnadas Murali',actors:['Saiju Kurup','Suraj Venjaramoodu','Jagadish','Vinay Forrt','Sreeja Ravi'],studio:'Saiju Kurup Entertainments / Thomas Thiruvalla Films',india:25.55,ww:40.04,ow:null,ff:null,lb:null,budget:null,indiaGross:29.54,day1IndiaGross:0.4872,sacnilkUrl:'https://www.sacnilk.com/movie/Bharathanatyam_2_Mohiniyattam_2026'},
-  {n:'Blast',y:2026,l:'Tamil',director:'Subash K. Raj',actors:['Arjun Sarja','Preity Mukhundhan','Abhirami'],studio:'AGS Entertainment',india:53.11,ww:75.38,ow:null,ff:null,lb:null,budget:null,indiaGross:60.98,day1IndiaGross:1.43,sacnilkUrl:'https://www.sacnilk.com/movie/Blast_2026'},
-  {n:'Krantijyoti Vidyalay Marathi Madhyam',y:2026,l:'Marathi',director:'Hemant Dhome',actors:['Sachin Khedekar','Amey Wagh','Siddharth Chandekar','Prajakta Koli'],studio:'Chalchitra Mandalee Productions / Crazy Few Films',india:25.05,ww:null,ow:null,ff:null,lb:null,budget:null,indiaGross:29.90,day1IndiaGross:0.833,sacnilkUrl:'https://www.sacnilk.com/movie/Krantijyoti_Vidyalay_Marathi_Madhyam_2026'},
-  {n:'Pradhama Drishtiya Kuttakkar',y:2026,l:'Malayalam',director:'Shahad Nilambur',actors:['Parvathy Thiruvothu','Mathew Thomas','Sidharth Bharathan','Unnimaya Prasad','Vijayaraghavan','Azees Nedumangad','Radhakrishnan Parthiban'],studio:null,india:26.24,ww:null,ow:null,ff:null,lb:null,budget:null,indiaGross:30.48,day1IndiaGross:1,sacnilkUrl:'https://www.sacnilk.com/movie/Pradhama_Drishtiya_Kuttakkar_2026'},
+  {n:'Krishnavataram Part 1: The Heart',y:2026,l:'Hindi',director:'Hardik Gajjar',actors:['Siddharth Gupta','Sanskruti Jayana','Sushmitha Bhat','Nivaashiyni Krishnan'],studio:null,india:39.33,ww:45.79,ow:6.95,ff:null,lb:null,budget:null,indiaGross:45.79,release:'2026-05-07',day1IndiaGross:0.50,sacnilkUrl:'https://www.sacnilk.com/movie/Krishnavataram_Part_1_The_Heart_2026'},
+  {n:'The Kerala Story 2: Goes Beyond',y:2026,l:'Hindi',director:'Kamakhya Narayan Singh',actors:['Ulka Gupta','Aditi Bhatia','Aishwarya Ojha','Sumit Gahlawat','Arjan Singh Aujla'],studio:'Sunshine Pictures',india:52.96,ww:62.39,ow:10.15,ff:null,lb:null,budget:null,indiaGross:62.39,release:'2026-02-27',day1IndiaGross:0.8775,sacnilkUrl:'https://www.sacnilk.com/movie/The_Kerala_Story_2_Goes_Beyond_2026'},
+  {n:'Bharathanatyam 2 Mohiniyattam',y:2026,l:'Malayalam',director:'Krishnadas Murali',actors:['Saiju Kurup','Suraj Venjaramoodu','Jagadish','Vinay Forrt','Sreeja Ravi'],studio:'Saiju Kurup Entertainments / Thomas Thiruvalla Films',india:25.55,ww:40.04,ow:2.17,ff:null,lb:null,budget:null,indiaGross:29.54,release:'2026-04-10',day1IndiaGross:0.4872,sacnilkUrl:'https://www.sacnilk.com/movie/Bharathanatyam_2_Mohiniyattam_2026'},
+  {n:'Blast',y:2026,l:'Tamil',director:'Subash K. Raj',actors:['Arjun Sarja','Preity Mukhundhan','Abhirami'],studio:'AGS Entertainment',india:53.11,ww:75.38,ow:12.70,ff:null,lb:null,budget:null,indiaGross:60.98,release:'2026-05-28',day1IndiaGross:1.43,sacnilkUrl:'https://www.sacnilk.com/movie/Blast_2026'},
+  {n:'Krantijyoti Vidyalay Marathi Madhyam',y:2026,l:'Marathi',director:'Hemant Dhome',actors:['Sachin Khedekar','Amey Wagh','Siddharth Chandekar','Prajakta Koli'],studio:'Chalchitra Mandalee Productions / Crazy Few Films',india:25.05,ww:29.90,ow:3.00,ff:null,lb:null,budget:null,indiaGross:29.90,release:'2026-01-01',day1IndiaGross:0.833,sacnilkUrl:'https://www.sacnilk.com/movie/Krantijyoti_Vidyalay_Marathi_Madhyam_2026'},
+  {n:'Pradhama Drishtiya Kuttakkar',y:2026,l:'Malayalam',director:'Shahad Nilambur',actors:['Parvathy Thiruvothu','Mathew Thomas','Sidharth Bharathan','Unnimaya Prasad','Vijayaraghavan','Azees Nedumangad','Radhakrishnan Parthiban'],studio:null,india:26.24,ww:30.48,ow:5.45,ff:null,lb:null,budget:null,indiaGross:30.48,release:'2026-09-11',day1IndiaGross:1,sacnilkUrl:'https://www.sacnilk.com/movie/Pradhama_Drishtiya_Kuttakkar_2026'},
   // 2020s
 {n:'Dangal', y:2016,l:'Hindi', director:'Nitesh Tiwari', actors:['Aamir Khan','Fatima Sana Shaikh'], studio:'Aamir Khan Prod.', india:387.38, ww:2070, ow:107, ff:37, lb:3.9, budget:70},
 {n:'Baahubali 2', y:2017,l:'Telugu', director:'S.S. Rajamouli', actors:['Prabhas','Rana Daggubati','Anushka Shetty'], studio:'Arka Media', india:1030, ww:1810, ow:304, ff:107.7, lb:3.4, budget:250},
@@ -20400,7 +20402,9 @@ var siteSectionRoutes = {
    pastfilms: 'past-films',
   'data-weekend': 'data/weekend',
   'data-yearly': 'data/yearly',
-  'data-daily': 'data/daily'
+  'data-daily': 'data/daily',
+  progression: 'progression',
+  about: 'about'
 };
 
 function restoreSectionFromUrl() {
@@ -20490,7 +20494,9 @@ function showPage(p, fromHistory) {
     pastfilms: 'Past Films',
     'data-weekend': 'Weekend Box Office',
     'data-yearly': 'Yearly Box Office',
-    'data-daily': 'Daily Box Office'
+    'data-daily': 'Daily Box Office',
+    progression: 'Box Office Progression',
+    about: 'About'
   };
 
   document.title = p === 'main'
@@ -31194,7 +31200,7 @@ body.light #page-topgrossers #tg-china-note {
 
   <script src="catalog-site.js?v=12" defer></script>
 <script src="experimental-live.js?v=17" defer></script>
-<script src="verdicts.js?v=1" defer></script>
+<script src="verdicts.js?v=2" defer></script>
 <style>
 :root {
   --site-fallback-still: url('https://image.tmdb.org/t/p/original/jjsoczqMGkSZJANJEqhFUeZFwDX.jpg');
@@ -31361,156 +31367,7 @@ body.light #page-topgrossers #tg-china-note {
 .gross-history label { margin-top: .85rem; }
 .gross-history [data-history-results] { overflow-x: auto; }
 </style>
-<script>
-(function () {
-  var hero = document.querySelector('#page-topgrossers > .page-hero');
-  if (!hero) return;
-
-  var panel = document.createElement('details');
-  panel.className = 'gross-history';
-  panel.innerHTML =
-    '<summary>Highest grossing as of a month</summary>' +
-    '<label>Through the end of <input type="month" min="1888-01" value="2012-03"></label>' +
-    '<p data-history-status role="status"></p><div data-history-results></div>';
-  hero.after(panel);
-
-  var month = panel.querySelector('input');
-  var status = panel.querySelector('[data-history-status]');
-  var results = panel.querySelector('[data-history-results]');
-  var pending;
-
-  function read(path) {
-    return fetch(path, { cache: 'no-cache' }).then(function (response) {
-      if (!response.ok) throw new Error(path);
-      return response.json();
-    });
-  }
-
-  function datedWorldwideLeaders(feeds, worldwide, cutoff) {
-    var calendars = new Map();
-    var movieUrl = /^https:\/\/www\.sacnilk\.com\/movie\/[A-Za-z0-9_-]+$/;
-    var reportUrl = /^https:\/\/www\.sacnilk\.com\/quicknews\/[A-Za-z0-9_-]+$/;
-
-    feeds.forEach(function (feed) {
-      ((feed && feed.films) || []).forEach(function (film) {
-              if (!allowInFilmListings(film) ||
-            !movieUrl.test(film.url) || !Array.isArray(film.days)) return;
-
-        var key = film.url + '|' + film.year;
-        if (!calendars.has(key)) calendars.set(key, new Map());
-        var dates = calendars.get(key);
-
-        film.days.forEach(function (day) {
-          if (!day || !Number.isInteger(day.day) || day.day < 1 ||
-              !/^\d{4}-\d{2}-\d{2}$/.test(day.date)) return;
-
-          if (dates.has(day.day) && dates.get(day.day) !== day.date) {
-            dates.set(day.day, null);
-          } else {
-            dates.set(day.day, day.date);
-          }
-        });
-      });
-    });
-
-    var latest = new Map();
-
-    ((worldwide && worldwide.films) || []).forEach(function (film) {
-      if (!film || !movieUrl.test(film.url) || !Number.isInteger(film.year) ||
-          typeof film.title !== 'string' || !Array.isArray(film.points)) return;
-
-      var key = film.url + '|' + film.year;
-      var dates = calendars.get(key);
-      if (!dates) return;
-
-      film.points.forEach(function (point) {
-        if (!point || !Number.isFinite(point.worldwideGross) || point.worldwideGross <= 0 ||
-            !reportUrl.test(point.reportUrl)) return;
-
-        var date = dates.get(point.day);
-        var previous = latest.get(key);
-        if (!date || date > cutoff || (previous && previous.date >= date)) return;
-
-        latest.set(key, {
-          title: film.title, year: film.year, gross: point.worldwideGross,
-          date: date, source: point.reportUrl
-        });
-      });
-    });
-
-    return Array.from(latest.values()).sort(function (a, b) {
-      return b.gross - a.gross || a.title.localeCompare(b.title);
-    });
-  }
-
-  async function render() {
-    var selected = month.value;
-    results.replaceChildren();
-
-    var parts = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(selected);
-    if (!parts || Number(parts[1]) < 1888) {
-      status.textContent = 'Choose a month and year.';
-      return;
-    }
-
-    var cutoff = new Date(Date.UTC(Number(parts[1]), Number(parts[2]), 0))
-      .toISOString().slice(0, 10);
-    status.textContent = 'Loading dated worldwide reports…';
-
-    if (!pending) {
-      pending = Promise.all([
-        read('data/worldwide.json'),
-        Promise.allSettled([
-          read('data/tracker.json'),
-          read('data/discovered.json'),
-          window.iboReadSharedJSON('data/historical.json')
-        ])
-      ]).catch(function (error) {
-        pending = null;
-        throw error;
-      });
-    }
-
-    try {
-      var data = await pending;
-      if (month.value !== selected) return;
-
-      var feeds = data[1].filter(function (result) {
-        return result.status === 'fulfilled';
-      }).map(function (result) { return result.value; });
-
-      if (!feeds.length) throw new Error('Release calendars unavailable');
-
-      var rows = datedWorldwideLeaders(feeds, data[0], cutoff);
-      if (!rows.length) {
-        status.textContent = 'No dated worldwide figures are available through ' + cutoff + '.';        return;
-      }
-
-      status.textContent = rows.length + ' films with a dated report through ' + cutoff +
-        '. Each figure is the last available report by that date. Historical coverage is incomplete.';
-
-      results.innerHTML =
-        '<table><thead><tr><th>Rank</th><th>Film</th><th>Worldwide gross</th>' +
-        '<th>Report date</th></tr></thead><tbody>' +
-        rows.slice(0, 25).map(function (row, index) {
-          var title = typeof filmTitleLink === 'function'
-            ? filmTitleLink(row.title, row.year)
-            : similarMovieEscape(row.title);
-          return '<tr><td>' + (index + 1) + '</td><td>' + title + ' · ' + row.year +
-            '</td><td>₹' + row.gross.toLocaleString('en-IN', { maximumFractionDigits: 2 }) +
-            ' Cr</td><td><a href="' + row.source + '">' + row.date + '</a></td></tr>';
-        }).join('') + '</tbody></table>';
-    } catch (error) {
-      if (month.value === selected) {
-        status.textContent = 'Dated worldwide reports could not be loaded.';
-      }
-    }
-  }
-
-  panel.addEventListener('toggle', function () { if (panel.open) render(); });
-  month.addEventListener('change', render);
-})();
-</script>
+<script src="site-navigation-progress.js?v=1"></script>
 <style>
 #site-nav { gap: .75rem; }
 #site-nav .nav-links { gap: clamp(.45rem, 1.35vw, 1.2rem); align-items: center; }
@@ -32304,7 +32161,12 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
         '</thead>' +
         '<tbody id="club-languages"></tbody>' +
       '</table>' +
-    '</div>';
+    '</div>' +
+    '<h3>Breakdown by release month</h3>' +
+    '<p class="club-note">For the selected year; release month is counted only when recorded. These are release months, not dates when films reached the club.</p>' +
+    '<div id="club-month-selected"></div>' +
+    '<h3>Release months · all years combined</h3>' +
+    '<div id="club-month-all"></div>';
 
   panel.appendChild(section);
 
@@ -32674,12 +32536,38 @@ body.light #site-nav #nav-data { color: #155e75 !important; }
       });
 
     if (!languages.size) {
-      emptyRow(
-        languageBody,
-        3,
-        'No matching languages in the database.'
-      );
+      emptyRow(languageBody, 3, 'No matching languages in the database.');
     }
+
+    function drawMonths(targetId, films) {
+      var target = section.querySelector('#' + targetId);
+      var totals = Array(12).fill(0);
+      var unknown = 0;
+      films.forEach(function (film) {
+        var record = FilmCatalog.current && FilmCatalog.current.find(film.n, Number(film.y));
+        var release = (record && record.release) || film.release || '';
+        var match = /^(\d{4})-(0[1-9]|1[0-2])-\d{2}$/.exec(release);
+        var date = match && new Date(release + 'T00:00:00Z');
+        if (!match || match[1] !== String(film.y) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== release) {
+          unknown++;
+        } else totals[Number(match[2]) - 1]++;
+      });
+      target.replaceChildren();
+      var grid = document.createElement('div');
+      grid.className = 'club-month-grid';
+      var names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      names.forEach(function (name, i) {
+        var card = document.createElement('div'); card.className = 'club-month-card';
+        var label = document.createElement('span'); label.textContent = name;
+        var value = document.createElement('strong'); value.textContent = String(totals[i]);
+        card.append(label, value); grid.appendChild(card);
+      });
+      var note = document.createElement('p'); note.className = 'club-note';
+      note.textContent = unknown + ' of ' + films.length + ' films have no usable release date and are excluded from the monthly counts.';
+      target.append(grid, note);
+    }
+    drawMonths('club-month-selected', visible);
+    drawMonths('club-month-all', rows);
   }
 
   level.addEventListener('change', function () {
@@ -38918,5 +38806,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 </style>
+<link rel="stylesheet" href="site-navigation-progress.css?v=1">
 </body>
 </html>

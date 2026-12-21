@@ -91,14 +91,16 @@
       'color:#8a4b00' +
     '}';
 
+  style.textContent += '.page.verdict-dialog{width:auto;max-height:none;max-width:900px;margin:2rem auto;padding:clamp(1.25rem,4vw,3rem);background:var(--bg2);color:var(--text)}.verdict-card{display:flex;gap:.65rem 1rem;align-items:center;flex-wrap:wrap;border-radius:14px;background:linear-gradient(120deg,#202a31,#152329);border-color:#42565a}.verdict-card strong{flex-basis:100%;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}.verdict-card .verdict-result{font-size:1.55rem;font-weight:800;color:#fff;margin:0}.verdict-card a{margin-left:auto;font-size:.82rem}body.light .verdict-card .verdict-result{color:#17363b}';
   document.head.appendChild(style);
 
   /*
    * About section.
    */
-  var dialog = document.createElement('dialog');
+  var dialog = document.createElement('section');
+  dialog.id = 'page-about';
+  dialog.className = 'page verdict-dialog';
 
-  dialog.className = 'verdict-dialog';
 
   dialog.setAttribute(
     'aria-labelledby',
@@ -106,8 +108,6 @@
   );
 
   dialog.innerHTML =
-    '<button type="button" aria-label="Close About">Close</button>' +
-
     '<h2 id="verdict-about-title">' +
       'About box-office verdicts' +
     '</h2>' +
@@ -161,27 +161,9 @@
 
   document.body.appendChild(dialog);
 
-  dialog.querySelector('button').addEventListener(
-    'click',
-    function () {
-      if (typeof dialog.close === 'function') {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
-      }
-    }
-  );
-
   function openAbout(event) {
     if (event) event.preventDefault();
-
-    if (dialog.open) return;
-
-    if (typeof dialog.showModal === 'function') {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute('open', '');
-    }
+    showPage('about');
   }
 
   /*
@@ -194,7 +176,7 @@
     var navItem = document.createElement('li');
     var about = document.createElement('a');
 
-    about.href = '#about-verdicts';
+    about.href = '#/about';
     about.textContent = 'About';
     about.addEventListener('click', openAbout);
 
@@ -282,7 +264,7 @@
     detail.textContent = 'Checking reported verdict…';
 
     var more = document.createElement('a');
-    more.href = '#about-verdicts';
+    more.href = '#/about';
     more.textContent = 'How verdicts work';
     more.addEventListener('click', openAbout);
 
@@ -318,29 +300,8 @@
         return;
       }
 
-      detail.textContent =
-        'Sacnilk: ' + record.verdict.trim() + ' · ';
-
-      var link = document.createElement('a');
-
-      link.href = record.url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'View source';
-
-      detail.appendChild(link);
-
-      if (
-        record.checkedAt &&
-        Number.isFinite(Date.parse(record.checkedAt))
-      ) {
-        detail.appendChild(
-          document.createTextNode(
-            ' · Checked ' +
-            new Date(record.checkedAt).toLocaleDateString('en-IN')
-          )
-        );
-      }
+      detail.textContent = record.verdict.trim();
+      detail.classList.add('verdict-result');
     });
   }
 
