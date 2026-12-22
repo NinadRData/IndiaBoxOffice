@@ -135,5 +135,22 @@
     "booking": null,
     "evidence": [],
     "sameLanguageClashes": []
+  },
+  {
+    "method": "opening-v3",
+    "commit": "749cff5e1d0953c9f7bfb8952f5bfe00077cc05e",
+    "filmKey": "king|hindi|2026-12-25",
+    "title": "King",
+    "releaseDate": "2026-12-25",
+    "daysToRelease": 3,
+    "recordedAt": "2026-12-22T20:32:59+05:30",
+    "baseline": 151.7,
+    "metadata": 144.8425201738531,
+    "bookings": null,
+    "booking": null,
+    "evidence": [
+      "director: Fighter, Pathaan"
+    ],
+    "sameLanguageClashes": []
   }
 ]

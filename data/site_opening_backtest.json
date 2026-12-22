@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-21T16:55:41.805Z",
+  "generatedAt": "2026-12-22T15:03:06.809Z",
   "method": "site-js-historical-approximation-v1",
   "metric": "first Friday–Sunday India net, ₹ crore",
-  "attemptedFilms": 182,
+  "attemptedFilms": 183,
   "predictedFilms": 19,
   "meanAbsoluteErrorCr": 36.3,
   "medianAbsolutePercentageError": 45.3,
@@ -294,13 +294,13 @@
   ],
   "fallbackExperiment": {
     "description": "Same-language films supplement one or two direct actor/director matches; test only.",
-    "additionalFilms": 65,
-    "matchedReferenceFilms": 65,
+    "additionalFilms": 66,
+    "matchedReferenceFilms": 66,
     "referenceMethod": "Median of up to eight most recent same-language openings, minimum three.",
-    "referenceMaeCr": 36.33,
-    "fallbackMaeOnSameFilmsCr": 34.48,
-    "meanAbsoluteErrorCr": 34.48,
-    "medianAbsolutePercentageError": 54.2,
+    "referenceMaeCr": 32.6,
+    "fallbackMaeOnSameFilmsCr": 33.99,
+    "meanAbsoluteErrorCr": 33.99,
+    "medianAbsolutePercentageError": 54.1,
     "cases": [
       {
         "referenceEstimate": 73.25,
@@ -1167,8 +1167,8 @@
         ]
       },
       {
-        "referenceEstimate": 18.88,
-        "referenceAbsoluteError": 1.9700000000000024,
+        "referenceEstimate": 15.53,
+        "referenceAbsoluteError": 5.320000000000002,
         "title": "Bethlehem Kudumba Unit",
         "release": "2026-08-21",
         "language": "malayalam",
@@ -1199,8 +1199,8 @@
         ]
       },
       {
-        "referenceEstimate": 70.7,
-        "referenceAbsoluteError": 23.049999999999997,
+        "referenceEstimate": 33,
+        "referenceAbsoluteError": 60.75,
         "title": "Mirzapur The Movie",
         "release": "2026-09-04",
         "language": "hindi",
@@ -1215,8 +1215,8 @@
         ]
       },
       {
-        "referenceEstimate": 98.38,
-        "referenceAbsoluteError": 78.83,
+        "referenceEstimate": 64.25,
+        "referenceAbsoluteError": 44.7,
         "title": "Udta Teer",
         "release": "2026-10-23",
         "language": "hindi",
@@ -1263,8 +1263,8 @@
         ]
       },
       {
-        "referenceEstimate": 98.38,
-        "referenceAbsoluteError": 85.38,
+        "referenceEstimate": 14.85,
+        "referenceAbsoluteError": 1.8499999999999996,
         "title": "Gunmaaster G9",
         "release": "2026-11-27",
         "language": "hindi",
@@ -1279,8 +1279,8 @@
         ]
       },
       {
-        "referenceEstimate": 98.38,
-        "referenceAbsoluteError": 83.72999999999999,
+        "referenceEstimate": 14.85,
+        "referenceAbsoluteError": 0.1999999999999993,
         "title": "Yeh Prem Mol Liya",
         "release": "2026-11-27",
         "language": "hindi",
@@ -1295,8 +1295,8 @@
         ]
       },
       {
-        "referenceEstimate": 56.45,
-        "referenceAbsoluteError": 51.650000000000006,
+        "referenceEstimate": 31.23,
+        "referenceAbsoluteError": 26.43,
         "title": "Makkal Kaavalan",
         "release": "2026-12-04",
         "language": "tamil",
@@ -1311,8 +1311,8 @@
         ]
       },
       {
-        "referenceEstimate": 56.45,
-        "referenceAbsoluteError": 50.150000000000006,
+        "referenceEstimate": 31.23,
+        "referenceAbsoluteError": 24.93,
         "title": "Train",
         "release": "2026-12-04",
         "language": "tamil",
@@ -1324,6 +1324,22 @@
           "Maharaja (2024)",
           "Captain Miller (2024)",
           "Maaveeran (2023)"
+        ]
+      },
+      {
+        "referenceEstimate": 28.5,
+        "referenceAbsoluteError": 0.45000000000000284,
+        "title": "Vrushakarma",
+        "release": "2026-12-04",
+        "language": "telugu",
+        "actual": 28.05,
+        "estimate": 25.8,
+        "absoluteError": 2.25,
+        "percentageError": 8,
+        "comparisons": [
+          "Virupaksha (2023)",
+          "Ustaad Bhagat Singh (2026)",
+          "Bholaa Shankar (2023)"
         ]
       },
       {
