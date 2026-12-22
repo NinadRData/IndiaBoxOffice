@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-22T16:39:28.680115+00:00",
+  "updatedAt": "2026-12-22T22:57:20.004535+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -2114,6 +2114,18 @@
         "comedy"
       ],
       "fetchedAt": "2026-12-22T16:39:28.680115+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Pradhama_Drishtiya_Kuttakkar_2026",
+      "year": 2026,
+      "title": "Pradhama Drishtiya Kuttakkar",
+      "tmdbId": 1544847,
+      "genres": [
+        "crime",
+        "mystery",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-22T22:57:20.004535+00:00"
     }
   ]
 }
