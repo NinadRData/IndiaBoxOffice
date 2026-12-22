@@ -23215,13 +23215,46 @@ function upcomingFilmHref(film) {
   return '#/film/' + encodeURIComponent(upcomingFilmKey(film));
 }
 
+// Return the first date on which a full upcoming film page is available.
+// Use a calendar month in India, clamping dates such as 31 March to the
+// final day of February. An invalid or unknown date is not guessed.
+function upcomingFullPageStart(release) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(release || '')) return '';
+  var date = new Date(release + 'T00:00:00Z');
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== release) return '';
+  var year = date.getUTCFullYear();
+  var month = date.getUTCMonth();
+  var day = date.getUTCDate();
+  var previousMonthLast = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return new Date(Date.UTC(year, month - 1, Math.min(day, previousMonthLast)))
+    .toISOString().slice(0, 10);
+}
+
 function showUpcomingFilmPage(key) {
   var film = UPCOMING.find(function (entry) {
     return upcomingFilmKey(entry) === key;
   }) || (window.peopleUpcomingCredits || []).find(function (entry) {
     return upcomingFilmKey(entry) === key;
   });
-  if (!film) return false;
+  if (!film) {
+    // Old upcoming links should lead to the released page after a film
+    // leaves the schedule. Only redirect a unique catalog identity.
+    var id = key.indexOf('upcoming:') === 0 ? key.slice(9) : '';
+    var records = window.FilmCatalog?.current?.records;
+    var matches = records && typeof records.forEach === 'function' ? [] : null;
+    if (matches) records.forEach(function (record) {
+      if (record && FilmCatalog.identity(record.title, record.year) === id) matches.push(record);
+    });
+    if (!matches || matches.length !== 1) return false;
+    var match = matches[0];
+    var existingPage = getFilmPageForYear(match.title, Number(match.year));
+    if (existingPage?.key) {
+      if (existingPage.prediction) showFilmPageWithPredictions(existingPage.key);
+      else showFilmPage(existingPage.key);
+      return true;
+    }
+    return !!showCatalogFilmPage(catalogKey(match.title, Number(match.year)));
+  }
 
   var title = film.title || film.n;
   var year = upcomingFilmYear(film);
@@ -23263,9 +23296,54 @@ function showUpcomingFilmPage(key) {
     [].concat(film.actors || [], film.actor || [], details.actor || [])
       .filter(function (name) { return typeof name === 'string' && name.trim(); })
   ));
-  var director = film.director || details.director;
+  if (film.role === 'actor' && typeof film.name === 'string' && film.name.trim() && !cast.includes(film.name)) {
+    cast.push(film.name);
+  }
+  var director = film.director || details.director || (film.role === 'director' ? film.name : '');
   var language = film.language || film.l;
   var escape = similarMovieEscape;
+
+  // A month-only date is insufficient for determining the opening date.
+  // Keep the existing simple schedule page until an exact date is known.
+  var isoRelease = /^\d{4}-\d{2}-\d{2}$/.test(film.date || '') ? film.date : '';
+  if (!isoRelease && scheduled && !scheduled.lastDate && scheduled.date &&
+      Number.isFinite(scheduled.date.getTime())) {
+    isoRelease = [scheduled.date.getFullYear(),
+      String(scheduled.date.getMonth() + 1).padStart(2, '0'),
+      String(scheduled.date.getDate()).padStart(2, '0')].join('-');
+  }
+  var pageStart = Number(isoRelease.slice(0, 4)) === year
+    ? upcomingFullPageStart(isoRelease) : '';
+  if (pageStart && getHomeBiggiesToday() >= pageStart) {
+    var existing = getFilmPageForYear(title, year);
+    if (existing?.key) {
+      if (existing.prediction) showFilmPageWithPredictions(existing.key);
+      else showFilmPage(existing.key);
+      return true;
+    }
+
+    // Build the standard layout on demand without creating a second database
+    // record or overwriting an existing manual film page. The discovery feed
+    // can later replace it with a released film page and reported figures.
+    showFilmPage(key, {
+      key: key, title: title, year: year, release: isoRelease,
+      lang: language || '', director: director || '—',
+      cast: cast.map(function (name) { return {name: name}; }),
+      studio: '—', runtime: '—', synopsis: 'Synopsis not available.',
+      india: null, ww: null, ow: null, ff: null, budget: null,
+      daily: [], timeline: [], overseas: [], comparable: []
+    });
+    var fullPage = document.getElementById('page-film-' + key);
+    var stats = fullPage && fullPage.querySelector('.film-stat-strip');
+    if (stats) {
+      var notice = document.createElement('p');
+      notice.className = 'upcoming-full-page-note';
+      notice.style.cssText = 'max-width:1100px;margin:.8rem auto;padding:0 1.2rem;color:var(--text-dim);font-size:.85rem;';
+      notice.textContent = 'Upcoming release · Release date may change. Box-office figures will appear when reported.';
+      stats.after(notice);
+    }
+    return true;
+  }
 
   document.querySelectorAll('.page[id^="page-film-"]').forEach(function (page) {
     page.remove();
