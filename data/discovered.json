@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T09:28:47.733986+00:00",
+  "updatedAt": "2026-12-22T17:09:02.951518+00:00",
   "films": [
     {
       "title": "O.M Operation Mole",
@@ -6399,7 +6399,7 @@
           "indiaNet": 1.75
         }
       ],
-      "fetchedAt": "2026-12-22T09:28:14.602450+00:00"
+      "fetchedAt": "2026-12-22T17:08:52.184959+00:00"
     },
     {
       "title": "Mr Bhaarath",
@@ -6511,7 +6511,7 @@
           }
         }
       ],
-      "fetchedAt": "2026-12-22T09:28:22.993352+00:00"
+      "fetchedAt": "2026-12-22T17:08:53.583267+00:00"
     },
     {
       "title": "Hubballi Hunters",
@@ -6584,7 +6584,7 @@
           "indiaNet": 0.3
         }
       ],
-      "fetchedAt": "2026-12-22T09:28:18.349246+00:00"
+      "fetchedAt": "2026-12-22T17:08:59.894193+00:00"
     },
     {
       "title": "Arivu",
@@ -6657,7 +6657,7 @@
           "indiaNet": 0.04
         }
       ],
-      "fetchedAt": "2026-12-22T09:28:30.311670+00:00"
+      "fetchedAt": "2026-12-22T17:08:58.499806+00:00"
     },
     {
       "title": "Marriage Party",
@@ -6768,9 +6768,9 @@
       "language": "English",
       "url": "https://www.sacnilk.com/movie/Avengers_Doomsday_2026",
       "release": "2026-12-17",
-      "indiaNet": 378.65,
-      "worldwideGross": 451.35,
-      "worldwideGrossDay": 5,
+      "indiaNet": 399.7,
+      "worldwideGross": 476.6,
+      "worldwideGrossDay": 6,
       "worldwideGrossSource": "https://www.sacnilk.com/movie/Avengers_Doomsday_2026",
       "budget": null,
       "budgetSource": null,
@@ -6824,16 +6824,27 @@
         {
           "date": "2026-12-21",
           "day": 5,
-          "indiaNet": 21.0,
+          "indiaNet": 21.7,
           "indiaNetByLanguage": {
-            "English": 11.0,
+            "English": 11.25,
+            "Hindi": 8.4,
+            "Tamil": 1.05,
+            "Telugu": 1.0
+          }
+        },
+        {
+          "date": "2026-12-22",
+          "day": 6,
+          "indiaNet": 20.35,
+          "indiaNetByLanguage": {
+            "English": 10.5,
             "Hindi": 8.0,
             "Tamil": 1.0,
-            "Telugu": 1.0
+            "Telugu": 0.85
           }
         }
       ],
-      "fetchedAt": "2026-12-22T09:28:10.097062+00:00"
+      "fetchedAt": "2026-12-22T17:08:49.482175+00:00"
     },
     {
       "title": "Pabbar",
@@ -6906,7 +6917,7 @@
           "indiaNet": 0.02
         }
       ],
-      "fetchedAt": "2026-12-22T09:28:36.495684+00:00"
+      "fetchedAt": "2026-12-22T17:08:56.830934+00:00"
     },
     {
       "title": "Love Bite",
@@ -6914,9 +6925,9 @@
       "language": "Tamil",
       "url": "https://www.sacnilk.com/movie/Love_Bite_2026",
       "release": "2026-12-18",
-      "indiaNet": 10.5,
-      "worldwideGross": 12.13,
-      "worldwideGrossDay": 4,
+      "indiaNet": 12.25,
+      "worldwideGross": 14.18,
+      "worldwideGrossDay": 5,
       "worldwideGrossSource": "https://www.sacnilk.com/movie/Love_Bite_2026",
       "budget": null,
       "budgetSource": null,
@@ -6942,9 +6953,14 @@
           "date": "2026-12-21",
           "day": 4,
           "indiaNet": 1.8
+        },
+        {
+          "date": "2026-12-22",
+          "day": 5,
+          "indiaNet": 1.75
         }
       ],
-      "fetchedAt": "2026-12-22T09:28:13.463467+00:00"
+      "fetchedAt": "2026-12-22T17:09:02.951498+00:00"
     }
   ]
 }
