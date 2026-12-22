@@ -3728,14 +3728,13 @@ body.light :where(#page-records, #page-compare, #page-tracking, #page-footfalls)
       table.setAttribute('aria-label', table.id.startsWith('viewDaily_') ? 'Daily India net' : 'Weekend India net');
     });
 
+    requestFilmPoster(page.title, page.year, function (posterImage) {
+      if (!root.isConnected || !posterImage) return;
+      posterImage.alt = page.title + ' poster';
+      poster.replaceChildren(posterImage);
+    }, function () { return root.isConnected; });
     tmdbSearch(page.title, page.year, function (image) {
       if (!root.isConnected || !image) return;
-          if (isFilmArtworkUrl(image.poster)) {
-        var posterImage = node('img');
-        posterImage.alt = page.title + ' poster';
-        posterImage.addEventListener('load', function () { poster.replaceChildren(posterImage); });
-        posterImage.src = image.poster;
-      }
            if (isFilmArtworkUrl(image.backdrop)) {
         hero.style.backgroundImage = 'linear-gradient(90deg,#11171cf7,#11171c48),url("' + image.backdrop + '")';
         hero.style.backgroundSize = 'cover';
@@ -9147,8 +9146,10 @@ function tmdbRunQueue() {
   ) {
     (function (job) {
       tmdbActive++;
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 15000);
 
-      fetch(job.url)
+      fetch(job.url, {signal: controller.signal})
         .then(function (response) {
           if (response.status === 429 && job.attempt < 3) {
             var retry = Number(
@@ -9179,8 +9180,20 @@ function tmdbRunQueue() {
 
           return response.json().then(job.resolve);
         })
-        .catch(job.reject)
+        .catch(function (error) {
+          var message = String(error && error.message || '');
+          var transient = !/^TMDB HTTP /.test(message) || /^TMDB HTTP 5\d\d/.test(message);
+          if (transient && job.attempt < 2) {
+            setTimeout(function () {
+              tmdbQueue.push({url: job.url, resolve: job.resolve, reject: job.reject, attempt: job.attempt + 1});
+              tmdbRunQueue();
+            }, 1500 * Math.pow(2, job.attempt));
+          } else {
+            job.reject(error);
+          }
+        })
         .finally(function () {
+          clearTimeout(timeout);
           tmdbActive--;
           tmdbRunQueue();
         });
@@ -9202,6 +9215,13 @@ function tmdbRequest(url) {
 }
 
 var verifiedFilmArtwork = {
+  // Verified against TMDB film 885331; also covers the long title through
+  // the shared catalog identity. No API request is needed for this artwork.
+  '2023:gadar2': {
+    poster: 'https://image.tmdb.org/t/p/w500/brCBYKGQaxZZcwmFF6OIxZLdKVU.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/w1280/51jVHbIvlRhX6BaMq4YTZKN5DXe.jpg',
+    id: 885331, genres: [28, 18]
+  },
   '2018:20': {
     poster: 'https://image.tmdb.org/t/p/w500/igWtprRqAQfJWoaUkjF0rm1nA66.jpg',
     backdrop: 'https://image.tmdb.org/t/p/w1280/5Ou4oQHf2sYdLMGfv3FtXHWO3vL.jpg',
@@ -9228,6 +9248,10 @@ var iboPosterIds = {
   '2015:baahubali': 256040,
   '2015:baahubalithebeginning': 256040,
   '2023:gadar2': 885331,
+  // Verified TMDB IDs for same-title or bilingual releases.
+  '2023:adipurush': 734253,
+  '2022:ponniyinselvani': 660046,
+  '2023:ponniyinselvanii': 858082,
   '2025:dhurandhar': 1291608,
   '2026:dhurandhar2': 1582770,
   '2026:dhurandhartherevenge': 1582770,
@@ -9249,19 +9273,53 @@ var iboPosterIds = {
   '2022:brahmastrapartoneshiva': 496331
 };
 
+// Index stable catalog IDs once per catalog version. A conflicting title or
+// an ID shared by different identities must not select an arbitrary poster.
+var iboArtworkCatalogIndex;
+function iboFindPosterId(title, year) {
+  var raw = String(year || '').slice(0, 4) + ':' + normalizeTMDBTitle(title);
+  var identity = FilmCatalog.identity(title, year);
+  var explicit = iboPosterIds[raw] || iboPosterIds[identity];
+  if (explicit) return explicit;
+  if (!Number.isInteger(Number(year)) || Number(year) < 1) return null;
+  var catalog = FilmCatalog.current;
+  if (!catalog || !catalog.records || typeof catalog.records.forEach !== 'function') return null;
+  if (!iboArtworkCatalogIndex || iboArtworkCatalogIndex.catalog !== catalog) {
+    var candidates = new Map();
+    var idOwners = new Map();
+    catalog.records.forEach(function (record) {
+      if (!record || !record.title || !record.year) return;
+      var key = FilmCatalog.identity(record.title, record.year);
+      var ids = [record.master?.tmdbId, record.page?.tmdbId]
+        .filter(function (id) { return Number.isInteger(id) && id > 0; });
+      if (!candidates.has(key)) candidates.set(key, {records: 0, ids: new Set()});
+      var group = candidates.get(key);
+      group.records++;
+      ids.forEach(function (id) {
+        group.ids.add(id);
+        if (!idOwners.has(id)) idOwners.set(id, new Set());
+        idOwners.get(id).add(key);
+      });
+    });
+    var unique = new Map();
+    candidates.forEach(function (group, key) {
+      if (group.records !== 1 || group.ids.size !== 1) return;
+      var id = Array.from(group.ids)[0];
+      if (idOwners.get(id)?.size === 1) unique.set(key, id);
+    });
+    iboArtworkCatalogIndex = {catalog: catalog, ids: unique};
+  }
+  return iboArtworkCatalogIndex.ids.get(identity) || null;
+}
+
 // Reuse successful results and share requests during this page visit.
 var iboPosterMemory = Object.create(null);
 var iboPosterPending = Object.create(null);
 
 function iboLoadVerifiedPoster(title, year, callback) {
-  var key =
-    String(year || '').slice(0, 4) +
-    ':' +
-    normalizeTMDBTitle(title);
+  var id = iboFindPosterId(title, year);
 
-  var id = iboPosterIds[key];
-
-  // Let the existing loader handle titles outside this list.
+  // Let the existing loader handle titles without a reliable movie ID.
   if (!id) return false;
 
   if (iboPosterMemory[id]) {
@@ -9387,17 +9445,20 @@ function iboLoadVerifiedPoster(title, year, callback) {
   return true;
 }
 
-function tmdbSearch(title, year, cb) {
-    if (iboLoadVerifiedPoster(title, year, cb)) {
-    return;
-  }
+var iboFailedStaticArtwork = Object.create(null);
+function tmdbSearch(title, year, cb, skipId) {
   var identity = FilmCatalog.identity(title, year);
   var verifiedArtwork = verifiedFilmArtwork[identity];
-
-  if (verifiedArtwork) {
+  if (verifiedArtwork && !iboFailedStaticArtwork[identity]) {
     cb(Object.assign({genres: []}, verifiedArtwork));
     return;
   }
+  if (!skipId && iboLoadVerifiedPoster(title, year, function (result) {
+    if (result && result.poster) cb(result);
+    else tmdbSearch(title, year, function (fallback, notFound) {
+      cb(fallback || result, notFound);
+    }, true);
+  })) return;
   var searchTitles = {
     '2023:waltairveerayya': 'Waltair Veerayya',
     '2023:bholaashankar': 'Bholaa Shankar'
@@ -9408,7 +9469,7 @@ function tmdbSearch(title, year, cb) {
   if (tmdbCache[cacheKey] === undefined) {
     try {
       var saved = JSON.parse(
-        localStorage.getItem('ibo-artwork-v2:' + cacheKey)
+        localStorage.getItem('ibo-artwork-v3:' + cacheKey)
       );
 
       if (
@@ -9442,7 +9503,7 @@ function tmdbSearch(title, year, cb) {
 
   tmdbPending[cacheKey] = [cb];
 
-  function finish(value, cache) {
+  function finish(value, cache, notFound) {
     if (cache) {
       tmdbCache[cacheKey] = value;
 
@@ -9454,7 +9515,7 @@ function tmdbSearch(title, year, cb) {
       ) {
         try {
           localStorage.setItem(
-            'ibo-artwork-v2:' + cacheKey,
+            'ibo-artwork-v3:' + cacheKey,
             JSON.stringify({
               time: Date.now(),
               value: value
@@ -9470,7 +9531,7 @@ function tmdbSearch(title, year, cb) {
 
     callbacks.forEach(function (callback) {
       try {
-        callback(value);
+        callback(value, !!notFound);
       } catch (error) {
         console.warn('Poster callback failed:', error);
       }
@@ -9491,8 +9552,19 @@ function tmdbSearch(title, year, cb) {
     'waltairveerayya|2023': 989017,
     'brahmastrapartoneshiva|2022': 496331
   };
-  var verifiedId = verifiedIds[wanted + '|' + wantedYear] ||
+  var verifiedId = iboFindPosterId(title, year) ||
+    verifiedIds[wanted + '|' + wantedYear] ||
     verifiedIds[identity.split(':')[1] + '|' + wantedYear];
+
+  var catalogFilm = wantedYear && FilmCatalog.current?.find(title, Number(wantedYear));
+  var languageCodes = {
+    hindi:'hi', tamil:'ta', telugu:'te', malayalam:'ml', kannada:'kn',
+    bengali:'bn', marathi:'mr', punjabi:'pa', gujarati:'gu', odia:'or',
+    assamese:'as', urdu:'ur', english:'en'
+  };
+  var expectedLanguage = catalogFilm && languageCodes[
+    String(catalogFilm.language || '').trim().toLowerCase()
+  ];
 
   function searchPosterTitle(query, allowStem) {
     var url = 'https://api.themoviedb.org/3/search/movie?api_key=' +
@@ -9505,8 +9577,12 @@ function tmdbSearch(title, year, cb) {
         var indian = ['hi','ta','te','ml','kn','bn','mr','pa','gu','or','as','ur']
           .includes(movie.original_language) || (movie.origin_country || []).includes('IN');
 
-        return (!wantedYear || movieYear === wantedYear) &&
-          (indian || (verifiedId && movie.id === verifiedId));
+        if (wantedYear && movieYear !== wantedYear) return false;
+        if (verifiedId) return movie.id === verifiedId;
+        // When the catalog has a primary language, use it to distinguish
+        // same-title releases and avoid selecting an unrelated foreign film.
+        if (expectedLanguage) return movie.original_language === expectedLanguage;
+        return indian;
       });
 
       var exact = candidates.filter(function (movie) {
@@ -9537,7 +9613,8 @@ function tmdbSearch(title, year, cb) {
     })
     .then(function (result) {
       if (!result.match) {
-        finish(null, false);
+        // A definitive no-match should not trigger repeated network requests.
+        finish(null, false, true);
         return;
       }
 
@@ -9602,6 +9679,47 @@ function tmdbSearch(title, year, cb) {
       finish(null, false);
     });
 }
+// Validate that the image actually loads, and recover from temporary
+// failures or stale cached artwork without an unbounded retry loop.
+function requestFilmPoster(title, year, callback, isCurrent, allowBackdrop) {
+  var attempts = 0;
+  function current() { return !isCurrent || isCurrent(); }
+  function retry() {
+    if (!current()) return;
+    if (attempts >= 3) { callback(null); return; }
+    setTimeout(load, attempts * 2500);
+  }
+  function load() {
+    if (!current()) return;
+    attempts++;
+    tmdbSearch(title, year, function (result, notFound) {
+      if (!current()) return;
+      var url = result && (result.poster || (allowBackdrop && result.backdrop));
+      if (!isFilmArtworkUrl(url)) {
+        if (notFound) callback(null);
+        else retry();
+        return;
+      }
+      var image = new Image();
+      image.onload = function () { if (current()) callback(image, result); };
+      image.onerror = function () {
+        if (result && url === result.poster) invalidatePoster(title, year, url);
+        retry();
+      };
+      image.src = url;
+    });
+  }
+  load();
+}
+
+function requestPeopleFilmPoster(poster, title, year) {
+  requestFilmPoster(title, year, function (image) {
+    if (!poster.isConnected) return;
+    if (image) { poster.src = image.src; poster.style.display = ''; }
+    else poster.style.display = 'none';
+  }, function () { return poster.isConnected; });
+}
+
   var peoplePosterObserver = window.IntersectionObserver
   ? new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -9619,13 +9737,7 @@ function tmdbSearch(title, year, cb) {
         var title = titleEl.textContent.replace('●', '').trim();
         var year = yearEl ? parseInt(yearEl.textContent, 10) : null;
 
-        tmdbSearch(title, year, function (result) {
-          if (result && result.poster) {
-            poster.src = result.poster;
-          } else {
-            poster.style.display = 'none';
-          }
-        });
+        requestPeopleFilmPoster(poster, title, year);
       });
     }, { rootMargin: '120px' })
   : null;
@@ -9659,10 +9771,7 @@ function loadPeopleFilmPosters(root) {
       var yearEl = row.querySelector('.table-yr');
       var year = yearEl ? parseInt(yearEl.textContent, 10) : null;
 
-      tmdbSearch(title, year, function (result) {
-        if (result && result.poster) poster.src = result.poster;
-        else poster.style.display = 'none';
-      });
+      requestPeopleFilmPoster(poster, title, year);
     }
   });
 }
@@ -9697,27 +9806,50 @@ var filmArtworkObserver = window.IntersectionObserver
     }, { rootMargin: '300px' })
   : null;
 
+function invalidatePoster(title, year, poster) {
+  var identity = FilmCatalog.identity(title, year);
+  if (verifiedFilmArtwork[identity]?.poster === poster) iboFailedStaticArtwork[identity] = true;
+  var id = iboFindPosterId(title, year);
+  if (id && iboPosterMemory[id]?.poster === poster) {
+    delete iboPosterMemory[id];
+    try { localStorage.removeItem('ibo-poster-id-v1:' + id); } catch (error) {}
+  }
+  Object.keys(tmdbCache).forEach(function (key) {
+    if (tmdbCache[key]?.poster !== poster) return;
+    delete tmdbCache[key];
+    try { localStorage.removeItem('ibo-artwork-v3:' + key); } catch (error) {}
+  });
+}
+
 function loadObservedFilmArtwork(element) {
   var job = element && element._filmArtworkJob;
 
   if (!job || job.started || !element.isConnected) return;
 
   job.started = true;
+  job.attempts = (job.attempts || 0) + 1;
+  function retry() {
+    if (element._filmArtworkJob !== job || !element.isConnected) return;
+    job.started = false;
+    if (job.attempts < 3) setTimeout(function () {
+      if (element._filmArtworkJob === job && element.isConnected) loadObservedFilmArtwork(element);
+    }, job.attempts * 2500);
+  }
 
-  tmdbSearch(job.title, job.year, function (result) {
+  tmdbSearch(job.title, job.year, function (result, notFound) {
     if (element._filmArtworkJob !== job || !element.isConnected) return;
 
     if (!result || !isFilmArtworkUrl(result.poster)) {
-      job.started = false;
+      if (notFound) job.started = false;
+      else retry();
       return;
     }
 
     var image = new Image();
 
     image.onerror = function () {
-      if (element._filmArtworkJob === job) {
-        job.started = false;
-      }
+      invalidatePoster(job.title, job.year, result.poster);
+      retry();
     };
 
     image.onload = function () {
@@ -22095,11 +22227,12 @@ function renderYrTable() {
       var year = Number(row.getAttribute('data-film-year'));
 
                   var poster = row.querySelector('.yr-poster');
-      tmdbSearch(title, year, function (result) {
-        if (!result || !poster || !poster.isConnected || !result.poster) return;
-        poster.style.backgroundImage = 'url("' + result.poster + '")';
+      if (!poster) return;
+      requestFilmPoster(title, year, function (image) {
+        if (!image || !poster.isConnected) return;
+        poster.style.backgroundImage = 'url("' + image.src + '")';
         poster.classList.add('has-poster');
-      });
+      }, function () { return poster.isConnected; });
     }
   );
 }
@@ -26736,35 +26869,13 @@ function loadSchedulePoster(element) {
 
   if (!job || !element.isConnected) return;
 
-  tmdbSearch(job.title, job.year, function (result) {
-    if (
-      !element.isConnected ||
-      element._schedulePosterJob !== job ||
-      !result
-    ) {
-      return;
-    }
-
-    var poster = result.poster || result.backdrop;
-
-    if (!isFilmArtworkUrl(poster)) return;
-
-    var image = new Image();
-
-    image.onload = function () {
-      if (
-        !element.isConnected ||
-        element._schedulePosterJob !== job
-      ) {
-        return;
-      }
-
-      element.textContent = '';
-      element.style.backgroundImage = 'url("' + poster + '")';
-    };
-
-    image.src = poster;
-  });
+  requestFilmPoster(job.title, job.year, function (image) {
+    if (!image || !element.isConnected || element._schedulePosterJob !== job) return;
+    element.textContent = '';
+    element.style.backgroundImage = 'url("' + image.src + '")';
+  }, function () {
+    return element.isConnected && element._schedulePosterJob === job;
+  }, true);
 }
 function renderPreds(restartFeature) {
   var thisPosterVersion = ++schedulePosterVersion;
@@ -37975,127 +38086,6 @@ document.addEventListener('DOMContentLoaded', function () {
 <script>
 (function () {
   'use strict';
-
-  /*
-   * POSTERS
-   *
-   * Keep the existing TMDB matching, request queue and cache.
-   * Retry a card when its lookup returns no usable poster.
-   */
-  var retryCount = new WeakMap();
-  var retryTimers = new WeakMap();
-  var originalLoader = window.loadObservedFilmArtwork;
-
-  function queueRetry(element, job) {
-    if (!element.isConnected || element._filmArtworkJob !== job) {
-      return;
-    }
-
-    var attempts = retryCount.get(element) || 0;
-
-    /*
-     * Two retries after the initial lookup.
-     * This prevents an endless request loop.
-     */
-    if (attempts >= 2 || retryTimers.has(element)) {
-      return;
-    }
-
-    retryCount.set(element, attempts + 1);
-
-    var timer = window.setTimeout(function () {
-      retryTimers.delete(element);
-
-      if (
-        !element.isConnected ||
-        element._filmArtworkJob !== job ||
-        element.classList.contains('has-poster')
-      ) {
-        return;
-      }
-
-      job.started = false;
-      loadObservedFilmArtwork(element);
-    }, attempts === 0 ? 3000 : 10000);
-
-    retryTimers.set(element, timer);
-  }
-
-  if (
-    typeof originalLoader === 'function' &&
-    typeof tmdbSearch === 'function'
-  ) {
-    window.loadObservedFilmArtwork = function (element) {
-      var job = element && element._filmArtworkJob;
-
-      if (!job || job.started || !element.isConnected) {
-        return;
-      }
-
-      job.started = true;
-
-      tmdbSearch(job.title, job.year, function (result) {
-        if (!element.isConnected || element._filmArtworkJob !== job) {
-          return;
-        }
-
-        if (!result || !isFilmArtworkUrl(result.poster)) {
-          job.started = false;
-          queueRetry(element, job);
-          return;
-        }
-
-        var image = new Image();
-
-        image.onload = function () {
-          if (
-            !element.isConnected ||
-            element._filmArtworkJob !== job
-          ) {
-            return;
-          }
-
-          element.style.backgroundImage =
-            'url("' + result.poster + '")';
-
-          element.style.backgroundSize = 'cover';
-          element.style.backgroundPosition = 'center top';
-          element.classList.add('has-poster');
-
-          var fallback = element.querySelector('.pcard-bg');
-
-          if (fallback) {
-            fallback.style.display = 'none';
-          }
-
-          var text = element.querySelector('.pcard-bg-text');
-
-          if (text) {
-            text.style.opacity = '0';
-          }
-        };
-
-        image.onerror = function () {
-          if (
-            !element.isConnected ||
-            element._filmArtworkJob !== job
-          ) {
-            return;
-          }
-
-          job.started = false;
-
-          /*
-           * Leave the existing fallback visible if an image URL
-           * itself fails. Avoid repeatedly requesting that URL.
-           */
-          element.classList.add('poster-unavailable');
-        };
-
-        image.src = result.poster;
-      });
-    };
-  }
 
   /*
    * FILM-PAGE CONNECTIONS
