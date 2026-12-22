@@ -546,6 +546,568 @@
           "changePercent": null
         }
       ]
+    },
+    {
+      "weekendStart": "2026-12-18",
+      "weekendEnd": "2026-12-20",
+      "capturedAt": "2026-12-22T09:28:47.794823+00:00",
+      "capturedIndiaDate": "2026-12-22",
+      "trackerUpdatedAt": "2026-12-22T09:28:08.506884+00:00",
+      "discoveryUpdatedAt": "2026-12-22T09:28:47.733986+00:00",
+      "films": [
+        {
+          "title": "Eetha",
+          "year": 2026,
+          "language": "Hindi",
+          "sourceUrl": "https://www.sacnilk.com/movie/Eetha_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:11.253895+00:00",
+          "indiaNet": 16.25,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 3.5
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 5.75
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 7.0
+            }
+          ],
+          "changePercent": -50.0
+        },
+        {
+          "title": "Love Bite",
+          "year": 2026,
+          "language": "Tamil",
+          "sourceUrl": "https://www.sacnilk.com/movie/Love_Bite_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:13.463467+00:00",
+          "indiaNet": 8.7,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 1.85
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 3.0
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 3.85
+            }
+          ],
+          "changePercent": null
+        },
+        {
+          "title": "Idupu Kayitham",
+          "year": 2026,
+          "language": "Telugu",
+          "sourceUrl": "https://www.sacnilk.com/movie/Idupu_Kayitham_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:14.602450+00:00",
+          "indiaNet": 8.05,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 2.0
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 2.6
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 3.45
+            }
+          ],
+          "changePercent": -18.3
+        },
+        {
+          "title": "Mayan - Beyond The Shadows",
+          "year": 2026,
+          "language": "Malayalam",
+          "sourceUrl": "https://www.sacnilk.com/movie/Mayan__Beyond_The_Shadows_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:15.743054+00:00",
+          "indiaNet": 2.05,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.52
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.68
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.85
+            }
+          ],
+          "changePercent": -67.5
+        },
+        {
+          "title": "Hubballi Hunters",
+          "year": 2026,
+          "language": "Kannada",
+          "sourceUrl": "https://www.sacnilk.com/movie/Hubballi_Hunters_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:18.349246+00:00",
+          "indiaNet": 1.77,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.36
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.57
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.84
+            }
+          ],
+          "changePercent": 19.6
+        },
+        {
+          "title": "Ramayana",
+          "year": 2026,
+          "language": "Hindi",
+          "sourceUrl": "https://www.sacnilk.com/movie/ramayana_part_1_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:19.623949+00:00",
+          "indiaNet": 1.73,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.35
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.56
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.82
+            }
+          ],
+          "changePercent": -85.0
+        },
+        {
+          "title": "Vrushakarma",
+          "year": 2026,
+          "language": "Telugu",
+          "sourceUrl": "https://www.sacnilk.com/movie/Vrushakarma_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:17.222973+00:00",
+          "indiaNet": 1.7,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.43
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.57
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.7
+            }
+          ],
+          "changePercent": -76.2
+        },
+        {
+          "title": "Sadhak Bamakhyapa",
+          "year": 2026,
+          "language": "Bengali",
+          "sourceUrl": "https://www.sacnilk.com/movie/Sadhak_Bamakhyapa_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:20.760055+00:00",
+          "indiaNet": 1.12,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.24
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.36
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.52
+            }
+          ],
+          "changePercent": -23.3
+        },
+        {
+          "title": "Mr Bhaarath",
+          "year": 2026,
+          "language": "Telugu",
+          "sourceUrl": "https://www.sacnilk.com/movie/Mr_Bhaarath_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:22.993352+00:00",
+          "indiaNet": 0.78,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.18
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.28
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.32
+            }
+          ],
+          "changePercent": -79.7
+        },
+        {
+          "title": "Makkal Kaavalan",
+          "year": 2026,
+          "language": "Tamil",
+          "sourceUrl": "https://www.sacnilk.com/movie/Makkal_Kaavalan_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:29.190998+00:00",
+          "indiaNet": 0.33,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.08
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.12
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.13
+            }
+          ],
+          "changePercent": -89.5
+        },
+        {
+          "title": "Arivu",
+          "year": 2026,
+          "language": "Tamil",
+          "sourceUrl": "https://www.sacnilk.com/movie/Arivu_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:30.311670+00:00",
+          "indiaNet": 0.3,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.07
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.12
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.11
+            }
+          ],
+          "changePercent": -73.0
+        },
+        {
+          "title": "King of Salangpur",
+          "year": 2026,
+          "language": "Gujarati",
+          "sourceUrl": "https://www.sacnilk.com/movie/King_of_Salangpur_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:25.259137+00:00",
+          "indiaNet": 0.29,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.05
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.1
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.14
+            }
+          ],
+          "changePercent": -73.1
+        },
+        {
+          "title": "Maatrubhumi",
+          "year": 2026,
+          "language": "Hindi",
+          "sourceUrl": "https://www.sacnilk.com/movie/Battle_of_Galwan_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:24.135714+00:00",
+          "indiaNet": 0.27,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.07
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.09
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.11
+            }
+          ],
+          "changePercent": -92.4
+        },
+        {
+          "title": "Hail Mary",
+          "year": 2026,
+          "language": "Malayalam",
+          "sourceUrl": "https://www.sacnilk.com/movie/Hail_Mary_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:28.053782+00:00",
+          "indiaNet": 0.21,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.04
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.07
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.1
+            }
+          ],
+          "changePercent": -75.9
+        },
+        {
+          "title": "Aakasamlo Oka Tara",
+          "year": 2026,
+          "language": "Telugu",
+          "sourceUrl": "https://www.sacnilk.com/movie/Aakasamlo_Oka_Tara_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:35.348969+00:00",
+          "indiaNet": 0.16,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.04
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.05
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.07
+            }
+          ],
+          "changePercent": -82.8
+        },
+        {
+          "title": "Pabbar",
+          "year": 2026,
+          "language": "Kannada",
+          "sourceUrl": "https://www.sacnilk.com/movie/Pabbar_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:36.495684+00:00",
+          "indiaNet": 0.12,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.03
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.04
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.05
+            }
+          ],
+          "changePercent": -80.3
+        },
+        {
+          "title": "Gunmaaster G9",
+          "year": 2026,
+          "language": "Hindi",
+          "sourceUrl": "https://www.sacnilk.com/movie/Gunmaaster_G9_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:34.159622+00:00",
+          "indiaNet": 0.09,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.02
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.03
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.04
+            }
+          ],
+          "changePercent": -80.9
+        },
+        {
+          "title": "Alias Rukmini",
+          "year": 2026,
+          "language": "Telugu",
+          "sourceUrl": "https://www.sacnilk.com/movie/Alias_Rukmini_2026",
+          "sourceUpdatedAt": "2026-12-21T09:36:19.373273+00:00",
+          "indiaNet": 0.06,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.01
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.02
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.03
+            }
+          ],
+          "changePercent": -95.8
+        },
+        {
+          "title": "Marriage Party",
+          "year": 2026,
+          "language": "Kannada",
+          "sourceUrl": "https://www.sacnilk.com/movie/Marriage_Party_2026",
+          "sourceUpdatedAt": "2026-12-21T09:36:17.892662+00:00",
+          "indiaNet": 0.06,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.01
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.02
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.03
+            }
+          ],
+          "changePercent": -75.0
+        },
+        {
+          "title": "Train",
+          "year": 2026,
+          "language": "Tamil",
+          "sourceUrl": "https://www.sacnilk.com/movie/Train_2026",
+          "sourceUpdatedAt": "2026-12-21T09:36:20.853535+00:00",
+          "indiaNet": 0.06,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.02
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.02
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.02
+            }
+          ],
+          "changePercent": -92.5
+        },
+        {
+          "title": "Yeh Prem Mol Liya",
+          "year": 2026,
+          "language": "Hindi",
+          "sourceUrl": "https://www.sacnilk.com/movie/yeh_prem_mol_liya_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:40.555699+00:00",
+          "indiaNet": 0.06,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.01
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.02
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.03
+            }
+          ],
+          "changePercent": -92.9
+        },
+        {
+          "title": "Aadi Anant",
+          "year": 2026,
+          "language": "Marathi",
+          "sourceUrl": "https://www.sacnilk.com/movie/Aadi_Anant_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:43.982794+00:00",
+          "indiaNet": 0.03,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.01
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.01
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.01
+            }
+          ],
+          "changePercent": -75.0
+        },
+        {
+          "title": "O.M Operation Mole",
+          "year": 2026,
+          "language": "Tamil",
+          "sourceUrl": "https://www.sacnilk.com/movie/OM_Chapter_1_Udhiram_2026",
+          "sourceUpdatedAt": "2026-12-22T09:28:42.837651+00:00",
+          "indiaNet": 0.03,
+          "daysReported": 3,
+          "dayValues": [
+            {
+              "date": "2026-12-18",
+              "indiaNet": 0.01
+            },
+            {
+              "date": "2026-12-19",
+              "indiaNet": 0.01
+            },
+            {
+              "date": "2026-12-20",
+              "indiaNet": 0.01
+            }
+          ],
+          "changePercent": -85.7
+        }
+      ]
     }
   ]
 }
