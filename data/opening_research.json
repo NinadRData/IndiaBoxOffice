@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T15:03:15.460106+00:00",
+  "generatedAt": "2026-12-23T14:56:38.994508+00:00",
   "method": "ridge-opening-research-v1",
   "metric": "Friday–Sunday India net, crore",
   "status": "Research only; not used for live forecasts",
@@ -14,26 +14,26 @@
     "trainFilms": 110,
     "testFilms": 85,
     "baselineMaeCr": 29.37,
-    "modelMaeCr": 22.63,
-    "weightedModelMaeCr": 30.31,
+    "modelMaeCr": 22.69,
+    "weightedModelMaeCr": 30.3,
     "scaleGroups": {
       "under20Cr": {
         "films": 44,
         "baselineMaeCr": 23.51,
-        "modelMaeCr": 11.19,
-        "weightedModelMaeCr": 17.97
+        "modelMaeCr": 11.34,
+        "weightedModelMaeCr": 18.38
       },
       "20to75Cr": {
         "films": 27,
         "baselineMaeCr": 20.17,
-        "modelMaeCr": 21.74,
-        "weightedModelMaeCr": 34.74
+        "modelMaeCr": 21.56,
+        "weightedModelMaeCr": 34.44
       },
       "75CrPlus": {
         "films": 14,
         "baselineMaeCr": 65.51,
-        "modelMaeCr": 60.32,
-        "weightedModelMaeCr": 60.54
+        "modelMaeCr": 60.58,
+        "weightedModelMaeCr": 59.77
       }
     },
     "cases": [
@@ -43,8 +43,8 @@
         "language": "hindi",
         "actual": 62.25,
         "baseline": 25.6,
-        "model": 20.59,
-        "weightedModel": 40.55
+        "model": 23.99,
+        "weightedModel": 69.81
       },
       {
         "title": "Chhaava",
@@ -52,8 +52,8 @@
         "language": "hindi",
         "actual": 116.5,
         "baseline": 25.55,
-        "model": 106.71,
-        "weightedModel": 225.71
+        "model": 103.52,
+        "weightedModel": 219.21
       },
       {
         "title": "L2: Empuraan",
@@ -61,8 +61,8 @@
         "language": "malayalam",
         "actual": 38.0,
         "baseline": 12.22,
-        "model": 18.14,
-        "weightedModel": 15.31
+        "model": 18.38,
+        "weightedModel": 15.97
       },
       {
         "title": "Jaat",
@@ -70,8 +70,8 @@
         "language": "hindi",
         "actual": 30.75,
         "baseline": 84.12,
-        "model": 108.41,
-        "weightedModel": 97.86
+        "model": 106.01,
+        "weightedModel": 93.91
       },
       {
         "title": "Good Bad Ugly",
@@ -79,8 +79,8 @@
         "language": "tamil",
         "actual": 57.05,
         "baseline": 50.9,
-        "model": 96.69,
-        "weightedModel": 85.04
+        "model": 91.39,
+        "weightedModel": 79.21
       },
       {
         "title": "Bazooka",
@@ -88,8 +88,8 @@
         "language": "malayalam",
         "actual": 5.8,
         "baseline": 10.45,
-        "model": 23.09,
-        "weightedModel": 16.55
+        "model": 22.96,
+        "weightedModel": 16.9
       },
       {
         "title": "Kesari Chapter 2",
@@ -97,8 +97,8 @@
         "language": "hindi",
         "actual": 29.5,
         "baseline": 84.12,
-        "model": 83.55,
-        "weightedModel": 85.09
+        "model": 86.07,
+        "weightedModel": 86.19
       },
       {
         "title": "Thudarum",
@@ -106,8 +106,8 @@
         "language": "malayalam",
         "actual": 24.35,
         "baseline": 11.82,
-        "model": 17.59,
-        "weightedModel": 11.26
+        "model": 17.95,
+        "weightedModel": 12.06
       },
       {
         "title": "HIT: The Third Case",
@@ -115,8 +115,8 @@
         "language": "telugu",
         "actual": 31.15,
         "baseline": 19.05,
-        "model": 48.37,
-        "weightedModel": 79.41
+        "model": 50.47,
+        "weightedModel": 79.6
       },
       {
         "title": "Housefull 5",
@@ -124,8 +124,8 @@
         "language": "hindi",
         "actual": 87.5,
         "baseline": 84.12,
-        "model": 43.8,
-        "weightedModel": 23.32
+        "model": 42.43,
+        "weightedModel": 23.08
       },
       {
         "title": "Sitaare Zameen Par",
@@ -133,8 +133,8 @@
         "language": "hindi",
         "actual": 58.15,
         "baseline": 96.75,
-        "model": 21.41,
-        "weightedModel": 20.61
+        "model": 20.72,
+        "weightedModel": 20.46
       },
       {
         "title": "Kuberaa",
@@ -142,8 +142,8 @@
         "language": "telugu",
         "actual": 48.6,
         "baseline": 29.51,
-        "model": 51.21,
-        "weightedModel": 71.43
+        "model": 53.08,
+        "weightedModel": 72.31
       },
       {
         "title": "Saiyaara",
@@ -151,8 +151,8 @@
         "language": "hindi",
         "actual": 83.25,
         "baseline": 74.88,
-        "model": 20.8,
-        "weightedModel": 24.88
+        "model": 20.79,
+        "weightedModel": 24.92
       },
       {
         "title": "Hari Hara Veera Mallu",
@@ -160,8 +160,8 @@
         "language": "telugu",
         "actual": 27.75,
         "baseline": 26.6,
-        "model": 25.11,
-        "weightedModel": 56.71
+        "model": 26.71,
+        "weightedModel": 59.05
       },
       {
         "title": "Mahavatar Narsimha",
@@ -169,8 +169,8 @@
         "language": "kannada",
         "actual": 15.85,
         "baseline": 9.12,
-        "model": 10.32,
-        "weightedModel": 12.35
+        "model": 10.97,
+        "weightedModel": 12.87
       },
       {
         "title": "Su From So",
@@ -178,8 +178,8 @@
         "language": "kannada",
         "actual": 6.45,
         "baseline": 9.12,
-        "model": 10.32,
-        "weightedModel": 12.35
+        "model": 10.97,
+        "weightedModel": 12.87
       },
       {
         "title": "Coolie",
@@ -187,8 +187,8 @@
         "language": "tamil",
         "actual": 129.5,
         "baseline": 73.05,
-        "model": 122.01,
-        "weightedModel": 109.76
+        "model": 121.53,
+        "weightedModel": 106.53
       },
       {
         "title": "War 2",
@@ -196,8 +196,8 @@
         "language": "hindi",
         "actual": 123.75,
         "baseline": 72.75,
-        "model": 231.16,
-        "weightedModel": 219.32
+        "model": 232.48,
+        "weightedModel": 221.75
       },
       {
         "title": "Lokah: Chapter 1 – Chandra",
@@ -205,8 +205,8 @@
         "language": "malayalam",
         "actual": 21.7,
         "baseline": 11.82,
-        "model": 21.91,
-        "weightedModel": 48.43
+        "model": 22.56,
+        "weightedModel": 51.93
       },
       {
         "title": "Hridayapoorvam",
@@ -214,8 +214,8 @@
         "language": "malayalam",
         "actual": 9.2,
         "baseline": 24.35,
-        "model": 11.1,
-        "weightedModel": 6.12
+        "model": 11.05,
+        "weightedModel": 6.47
       },
       {
         "title": "Baaghi 4",
@@ -223,8 +223,8 @@
         "language": "hindi",
         "actual": 31.25,
         "baseline": 72.75,
-        "model": 26.04,
-        "weightedModel": 36.95
+        "model": 26.73,
+        "weightedModel": 38.86
       },
       {
         "title": "Mirai",
@@ -232,8 +232,8 @@
         "language": "telugu",
         "actual": 44.6,
         "baseline": 24.9,
-        "model": 55.23,
-        "weightedModel": 199.68
+        "model": 56.42,
+        "weightedModel": 203.12
       },
       {
         "title": "They Call Him OG",
@@ -241,8 +241,8 @@
         "language": "telugu",
         "actual": 55.45,
         "baseline": 29.45,
-        "model": 58.54,
-        "weightedModel": 75.86
+        "model": 59.62,
+        "weightedModel": 76.98
       },
       {
         "title": "Kantara: A Legend Chapter-1",
@@ -250,8 +250,8 @@
         "language": "kannada",
         "actual": 163.4,
         "baseline": 10.6,
-        "model": 37.13,
-        "weightedModel": 51.7
+        "model": 37.42,
+        "weightedModel": 51.73
       },
       {
         "title": "De De Pyaar De 2",
@@ -259,8 +259,8 @@
         "language": "hindi",
         "actual": 34.75,
         "baseline": 53.0,
-        "model": 70.26,
-        "weightedModel": 83.54
+        "model": 72.5,
+        "weightedModel": 86.77
       },
       {
         "title": "Dhurandhar",
@@ -268,8 +268,8 @@
         "language": "hindi",
         "actual": 103.0,
         "baseline": 46.45,
-        "model": 60.63,
-        "weightedModel": 80.14
+        "model": 60.91,
+        "weightedModel": 80.81
       },
       {
         "title": "Kalamkaval",
@@ -277,8 +277,8 @@
         "language": "malayalam",
         "actual": 16.5,
         "baseline": 11.68,
-        "model": 7.04,
-        "weightedModel": 7.93
+        "model": 7.3,
+        "weightedModel": 8.63
       },
       {
         "title": "Akhanda 2: Thaandavam",
@@ -286,8 +286,8 @@
         "language": "telugu",
         "actual": 53.1,
         "baseline": 30.8,
-        "model": 103.59,
-        "weightedModel": 130.72
+        "model": 103.76,
+        "weightedModel": 131.34
       },
       {
         "title": "Sarvam Maya",
@@ -295,8 +295,8 @@
         "language": "malayalam",
         "actual": 14.55,
         "baseline": 15.32,
-        "model": 6.44,
-        "weightedModel": 4.9
+        "model": 6.48,
+        "weightedModel": 5.23
       },
       {
         "title": "Border 2",
@@ -304,8 +304,8 @@
         "language": "hindi",
         "actual": 121.0,
         "baseline": 70.7,
-        "model": 78.71,
-        "weightedModel": 91.37
+        "model": 77.22,
+        "weightedModel": 89.65
       },
       {
         "title": "The Kerala Story 2: Goes Beyond",
@@ -313,8 +313,8 @@
         "language": "hindi",
         "actual": 10.15,
         "baseline": 85.38,
-        "model": 30.11,
-        "weightedModel": 45.9
+        "model": 31.36,
+        "weightedModel": 47.58
       },
       {
         "title": "Ustaad Bhagat Singh",
@@ -322,8 +322,8 @@
         "language": "telugu",
         "actual": 25.6,
         "baseline": 73.25,
-        "model": 58.13,
-        "weightedModel": 57.94
+        "model": 55.3,
+        "weightedModel": 55.31
       },
       {
         "title": "Vaazha 2: Biopic of a Billion Bros",
@@ -331,8 +331,8 @@
         "language": "malayalam",
         "actual": 21.25,
         "baseline": 15.52,
-        "model": 12.46,
-        "weightedModel": 13.12
+        "model": 13.35,
+        "weightedModel": 14.42
       },
       {
         "title": "Bharathanatyam 2 Mohiniyattam",
@@ -340,8 +340,8 @@
         "language": "malayalam",
         "actual": 2.17,
         "baseline": 15.52,
-        "model": 5.52,
-        "weightedModel": 2.41
+        "model": 5.58,
+        "weightedModel": 2.66
       },
       {
         "title": "Krishnavataram Part 1: The Heart",
@@ -349,8 +349,8 @@
         "language": "hindi",
         "actual": 6.95,
         "baseline": 70.7,
-        "model": 36.15,
-        "weightedModel": 56.98
+        "model": 37.29,
+        "weightedModel": 57.69
       },
       {
         "title": "Karuppu",
@@ -358,8 +358,8 @@
         "language": "tamil",
         "actual": 68.0,
         "baseline": 59.38,
-        "model": 77.93,
-        "weightedModel": 104.57
+        "model": 76.12,
+        "weightedModel": 99.79
       },
       {
         "title": "Blast",
@@ -367,8 +367,8 @@
         "language": "tamil",
         "actual": 12.7,
         "baseline": 59.38,
-        "model": 25.0,
-        "weightedModel": 34.8
+        "model": 25.96,
+        "weightedModel": 35.19
       },
       {
         "title": "Jana Nayagan",
@@ -376,8 +376,8 @@
         "language": "tamil",
         "actual": 82.05,
         "baseline": 71.0,
-        "model": 120.94,
-        "weightedModel": 106.68
+        "model": 117.53,
+        "weightedModel": 101.22
       },
       {
         "title": "Hanuman Ansh",
@@ -385,8 +385,8 @@
         "language": "hindi",
         "actual": 0.6,
         "baseline": 59.0,
-        "model": 20.37,
-        "weightedModel": 28.52
+        "model": 20.36,
+        "weightedModel": 28.3
       },
       {
         "title": "Irumudi",
@@ -394,8 +394,8 @@
         "language": "telugu",
         "actual": 50.5,
         "baseline": 16.05,
-        "model": 38.3,
-        "weightedModel": 47.16
+        "model": 38.77,
+        "weightedModel": 48.4
       },
       {
         "title": "Bethlehem Kudumba Unit",
@@ -403,8 +403,8 @@
         "language": "malayalam",
         "actual": 20.85,
         "baseline": 15.52,
-        "model": 13.57,
-        "weightedModel": 7.6
+        "model": 13.9,
+        "weightedModel": 8.43
       },
       {
         "title": "Toxic",
@@ -412,8 +412,8 @@
         "language": "kannada",
         "actual": 75.35,
         "baseline": 13.23,
-        "model": 40.7,
-        "weightedModel": 27.15
+        "model": 40.53,
+        "weightedModel": 26.83
       },
       {
         "title": "Mirzapur The Movie",
@@ -421,8 +421,8 @@
         "language": "hindi",
         "actual": 93.75,
         "baseline": 33.0,
-        "model": 62.28,
-        "weightedModel": 94.6
+        "model": 63.04,
+        "weightedModel": 96.3
       },
       {
         "title": "Pradhama Drishtiya Kuttakkar",
@@ -430,8 +430,8 @@
         "language": "malayalam",
         "actual": 5.45,
         "baseline": 18.68,
-        "model": 11.86,
-        "weightedModel": 14.73
+        "model": 8.56,
+        "weightedModel": 7.14
       },
       {
         "title": "Premada Oorali",
@@ -439,8 +439,8 @@
         "language": "kannada",
         "actual": 0.87,
         "baseline": 15.48,
-        "model": 6.69,
-        "weightedModel": 5.54
+        "model": 6.76,
+        "weightedModel": 5.52
       },
       {
         "title": "Drishyam 3: The Conclusion",
@@ -448,8 +448,8 @@
         "language": "hindi",
         "actual": 176.5,
         "baseline": 33.0,
-        "model": 24.31,
-        "weightedModel": 57.7
+        "model": 25.98,
+        "weightedModel": 61.98
       },
       {
         "title": "Jailer 2",
@@ -457,8 +457,8 @@
         "language": "tamil",
         "actual": 140.2,
         "baseline": 87.65,
-        "model": 140.17,
-        "weightedModel": 110.84
+        "model": 136.41,
+        "weightedModel": 110.63
       },
       {
         "title": "Udta Teer",
@@ -466,8 +466,8 @@
         "language": "hindi",
         "actual": 19.55,
         "baseline": 64.25,
-        "model": 68.4,
-        "weightedModel": 86.0
+        "model": 67.24,
+        "weightedModel": 87.29
       },
       {
         "title": "Pyre",
@@ -475,8 +475,8 @@
         "language": "hindi",
         "actual": 0.73,
         "baseline": 64.25,
-        "model": 20.34,
-        "weightedModel": 30.19
+        "model": 20.53,
+        "weightedModel": 30.85
       },
       {
         "title": "Aadarsha Kutumbam House No: 47 (AK 47)",
@@ -484,8 +484,8 @@
         "language": "telugu",
         "actual": 31.4,
         "baseline": 46.6,
-        "model": 41.25,
-        "weightedModel": 76.58
+        "model": 44.92,
+        "weightedModel": 83.99
       },
       {
         "title": "Ramayana",
@@ -493,8 +493,8 @@
         "language": "hindi",
         "actual": 174.0,
         "baseline": 56.65,
-        "model": 28.54,
-        "weightedModel": 59.61
+        "model": 30.23,
+        "weightedModel": 63.2
       },
       {
         "title": "Scene",
@@ -502,8 +502,8 @@
         "language": "tamil",
         "actual": 63.15,
         "baseline": 64.85,
-        "model": 47.73,
-        "weightedModel": 50.53
+        "model": 46.66,
+        "weightedModel": 50.51
       },
       {
         "title": "Bouma",
@@ -511,8 +511,8 @@
         "language": "malayalam",
         "actual": 3.65,
         "baseline": 15.52,
-        "model": 6.54,
-        "weightedModel": 4.8
+        "model": 6.92,
+        "weightedModel": 5.41
       },
       {
         "title": "Donga Naa Koduku",
@@ -520,8 +520,8 @@
         "language": "telugu",
         "actual": 5.8,
         "baseline": 46.6,
-        "model": 22.15,
-        "weightedModel": 46.87
+        "model": 23.96,
+        "weightedModel": 50.85
       },
       {
         "title": "John Doe",
@@ -529,8 +529,8 @@
         "language": "tamil",
         "actual": 1.12,
         "baseline": 64.85,
-        "model": 19.34,
-        "weightedModel": 24.91
+        "model": 19.85,
+        "weightedModel": 25.98
       },
       {
         "title": "ENE Repeat",
@@ -538,8 +538,8 @@
         "language": "telugu",
         "actual": 12.15,
         "baseline": 46.6,
-        "model": 13.43,
-        "weightedModel": 19.39
+        "model": 13.4,
+        "weightedModel": 19.82
       },
       {
         "title": "Bachelor Party D'eux",
@@ -547,8 +547,8 @@
         "language": "malayalam",
         "actual": 1.3,
         "baseline": 15.52,
-        "model": 13.21,
-        "weightedModel": 17.29
+        "model": 13.36,
+        "weightedModel": 18.78
       },
       {
         "title": "O.M Operation Mole",
@@ -556,8 +556,8 @@
         "language": "tamil",
         "actual": 49.75,
         "baseline": 45.62,
-        "model": 91.27,
-        "weightedModel": 73.3
+        "model": 90.83,
+        "weightedModel": 73.54
       },
       {
         "title": "Aakasamlo Oka Tara",
@@ -565,8 +565,8 @@
         "language": "telugu",
         "actual": 13.1,
         "baseline": 46.6,
-        "model": 25.96,
-        "weightedModel": 29.98
+        "model": 26.52,
+        "weightedModel": 30.65
       },
       {
         "title": "Brindavihari",
@@ -574,8 +574,8 @@
         "language": "kannada",
         "actual": 2.07,
         "baseline": 15.48,
-        "model": 5.43,
-        "weightedModel": 4.33
+        "model": 5.54,
+        "weightedModel": 4.42
       },
       {
         "title": "Appakutty",
@@ -583,8 +583,8 @@
         "language": "tamil",
         "actual": 1.5,
         "baseline": 65.58,
-        "model": 11.26,
-        "weightedModel": 12.56
+        "model": 11.55,
+        "weightedModel": 13.09
       },
       {
         "title": "Sathyavan Savithiri",
@@ -592,8 +592,8 @@
         "language": "tamil",
         "actual": 1.02,
         "baseline": 65.58,
-        "model": 15.64,
-        "weightedModel": 21.71
+        "model": 15.75,
+        "weightedModel": 21.89
       },
       {
         "title": "Kaali Kheti",
@@ -601,8 +601,8 @@
         "language": "hindi",
         "actual": 0.78,
         "baseline": 14.85,
-        "model": 14.6,
-        "weightedModel": 36.21
+        "model": 14.98,
+        "weightedModel": 37.17
       },
       {
         "title": "Shankarabharanna",
@@ -610,8 +610,8 @@
         "language": "kannada",
         "actual": 0.59,
         "baseline": 15.48,
-        "model": 9.3,
-        "weightedModel": 8.39
+        "model": 9.56,
+        "weightedModel": 8.71
       },
       {
         "title": "Hail Mary",
@@ -619,8 +619,8 @@
         "language": "malayalam",
         "actual": 5.4,
         "baseline": 15.52,
-        "model": 11.84,
-        "weightedModel": 14.14
+        "model": 12.43,
+        "weightedModel": 15.72
       },
       {
         "title": "Yeh Prem Mol Liya",
@@ -628,8 +628,8 @@
         "language": "hindi",
         "actual": 14.65,
         "baseline": 14.85,
-        "model": 22.08,
-        "weightedModel": 31.87
+        "model": 22.01,
+        "weightedModel": 31.13
       },
       {
         "title": "Gunmaaster G9",
@@ -637,8 +637,8 @@
         "language": "hindi",
         "actual": 13.0,
         "baseline": 14.85,
-        "model": 39.72,
-        "weightedModel": 60.17
+        "model": 40.66,
+        "weightedModel": 61.68
       },
       {
         "title": "Bhogi",
@@ -646,8 +646,8 @@
         "language": "telugu",
         "actual": 4.25,
         "baseline": 38.0,
-        "model": 23.1,
-        "weightedModel": 52.2
+        "model": 23.62,
+        "weightedModel": 53.82
       },
       {
         "title": "Cosmic Samson",
@@ -655,8 +655,8 @@
         "language": "malayalam",
         "actual": 2.69,
         "baseline": 15.52,
-        "model": 13.48,
-        "weightedModel": 20.63
+        "model": 13.76,
+        "weightedModel": 22.94
       },
       {
         "title": "Lakshmiputhra",
@@ -665,7 +665,7 @@
         "actual": 1.86,
         "baseline": 15.48,
         "model": 4.24,
-        "weightedModel": 2.85
+        "weightedModel": 2.94
       },
       {
         "title": "Prempaatta",
@@ -673,8 +673,8 @@
         "language": "malayalam",
         "actual": 0.66,
         "baseline": 15.52,
-        "model": 5.63,
-        "weightedModel": 4.17
+        "model": 5.8,
+        "weightedModel": 4.71
       },
       {
         "title": "Mayan - Beyond The Shadows",
@@ -682,8 +682,8 @@
         "language": "malayalam",
         "actual": 12.35,
         "baseline": 10.0,
-        "model": 9.44,
-        "weightedModel": 13.7
+        "model": 10.38,
+        "weightedModel": 15.66
       },
       {
         "title": "Vrushakarma",
@@ -691,8 +691,8 @@
         "language": "telugu",
         "actual": 28.05,
         "baseline": 28.5,
-        "model": 20.5,
-        "weightedModel": 29.77
+        "model": 21.21,
+        "weightedModel": 30.69
       },
       {
         "title": "Maatrubhumi",
@@ -700,8 +700,8 @@
         "language": "hindi",
         "actual": 21.5,
         "baseline": 13.25,
-        "model": 17.91,
-        "weightedModel": 50.83
+        "model": 19.02,
+        "weightedModel": 53.35
       },
       {
         "title": "Eetha",
@@ -709,8 +709,8 @@
         "language": "hindi",
         "actual": 28.75,
         "baseline": 13.25,
-        "model": 63.16,
-        "weightedModel": 80.64
+        "model": 63.48,
+        "weightedModel": 78.99
       },
       {
         "title": "Alias Rukmini",
@@ -718,8 +718,8 @@
         "language": "telugu",
         "actual": 7.95,
         "baseline": 28.5,
-        "model": 11.18,
-        "weightedModel": 18.54
+        "model": 11.42,
+        "weightedModel": 18.85
       },
       {
         "title": "Train",
@@ -727,8 +727,8 @@
         "language": "tamil",
         "actual": 6.3,
         "baseline": 31.23,
-        "model": 30.78,
-        "weightedModel": 35.21
+        "model": 31.27,
+        "weightedModel": 35.72
       },
       {
         "title": "Makkal Kaavalan",
@@ -736,8 +736,8 @@
         "language": "tamil",
         "actual": 4.8,
         "baseline": 31.23,
-        "model": 26.38,
-        "weightedModel": 48.16
+        "model": 26.01,
+        "weightedModel": 47.22
       },
       {
         "title": "Marriage Party",
@@ -745,8 +745,8 @@
         "language": "kannada",
         "actual": 0.43,
         "baseline": 10.78,
-        "model": 4.53,
-        "weightedModel": 3.42
+        "model": 4.47,
+        "weightedModel": 3.44
       },
       {
         "title": "Idupu Kayitham",
@@ -754,8 +754,8 @@
         "language": "telugu",
         "actual": 9.85,
         "baseline": 19.35,
-        "model": 11.0,
-        "weightedModel": 15.43
+        "model": 10.95,
+        "weightedModel": 15.64
       },
       {
         "title": "Mr Bhaarath",
@@ -763,8 +763,8 @@
         "language": "telugu",
         "actual": 3.84,
         "baseline": 19.35,
-        "model": 17.22,
-        "weightedModel": 44.02
+        "model": 18.55,
+        "weightedModel": 46.87
       },
       {
         "title": "Hubballi Hunters",
@@ -772,8 +772,8 @@
         "language": "kannada",
         "actual": 1.48,
         "baseline": 4.26,
-        "model": 5.71,
-        "weightedModel": 8.35
+        "model": 5.64,
+        "weightedModel": 8.26
       },
       {
         "title": "Arivu",
@@ -781,8 +781,8 @@
         "language": "tamil",
         "actual": 1.11,
         "baseline": 31.23,
-        "model": 11.16,
-        "weightedModel": 15.96
+        "model": 11.24,
+        "weightedModel": 15.95
       },
       {
         "title": "Pabbar",
@@ -790,8 +790,8 @@
         "language": "kannada",
         "actual": 0.61,
         "baseline": 4.26,
-        "model": 5.01,
-        "weightedModel": 6.15
+        "model": 5.1,
+        "weightedModel": 6.12
       },
       {
         "title": "Love Bite",
@@ -799,8 +799,8 @@
         "language": "tamil",
         "actual": 8.7,
         "baseline": 5.55,
-        "model": 8.85,
-        "weightedModel": 25.07
+        "model": 8.76,
+        "weightedModel": 24.72
       }
     ]
   }

@@ -152,5 +152,52 @@
       "director: Fighter, Pathaan"
     ],
     "sameLanguageClashes": []
+  },
+  {
+    "method": "opening-v3",
+    "commit": "a130f0d81ffaf853f0981814e1a2784f8ab380f8",
+    "filmKey": "king|hindi|2026-12-24",
+    "title": "King",
+    "releaseDate": "2026-12-24",
+    "daysToRelease": 1,
+    "recordedAt": "2026-12-23T20:26:22+05:30",
+    "baseline": 151.7,
+    "metadata": 144.8425201738531,
+    "bookings": null,
+    "booking": null,
+    "evidence": [
+      "director: Fighter, Pathaan"
+    ],
+    "sameLanguageClashes": []
+  },
+  {
+    "method": "opening-v3",
+    "commit": "a130f0d81ffaf853f0981814e1a2784f8ab380f8",
+    "filmKey": "dada|telugu|2026-12-24",
+    "title": "Dada",
+    "releaseDate": "2026-12-24",
+    "daysToRelease": 1,
+    "recordedAt": "2026-12-23T20:26:22+05:30",
+    "baseline": 36,
+    "metadata": null,
+    "bookings": null,
+    "booking": null,
+    "evidence": [],
+    "sameLanguageClashes": []
+  },
+  {
+    "method": "opening-v3",
+    "commit": "a130f0d81ffaf853f0981814e1a2784f8ab380f8",
+    "filmKey": "athimanoharam|malayalam|2026-12-24",
+    "title": "Athimanoharam",
+    "releaseDate": "2026-12-24",
+    "daysToRelease": 1,
+    "recordedAt": "2026-12-23T20:26:22+05:30",
+    "baseline": 27.9,
+    "metadata": null,
+    "bookings": null,
+    "booking": null,
+    "evidence": [],
+    "sameLanguageClashes": []
   }
 ]
