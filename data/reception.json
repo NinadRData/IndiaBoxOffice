@@ -1,7 +1,7 @@
 {
   "source": "TMDB",
   "scale": "0-10",
-  "updatedAt": "2026-12-22T22:57:18Z",
+  "updatedAt": "2026-12-23T05:50:37Z",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/PK_2014",
@@ -82096,9 +82096,63 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1825111,
+          "collectionId": null,
+          "director": "Mahesh Limaye",
+          "directorId": 1431944,
+          "actors": [
+            {
+              "name": "Ashok Saraf",
+              "id": 559476,
+              "gender": 2,
+              "order": 0,
+              "character": ""
+            },
+            {
+              "name": "Sankarshan Karhade",
+              "id": 4293415,
+              "gender": 0,
+              "order": 1,
+              "character": ""
+            },
+            {
+              "name": "Nivedita Joshi Saraf",
+              "id": 1563545,
+              "gender": 1,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Sakhi Gokhale",
+              "id": 2545947,
+              "gender": 0,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Shrirang Godbole",
+              "id": 1662173,
+              "gender": 0,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Vaidehi Parshurami",
+              "id": 3040155,
+              "gender": 1,
+              "order": 5,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -83538,10 +83592,155 @@
               "character": "Vimala"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 9.3,
+          "voteCount": 3,
+          "tmdbId": 1322273,
+          "collectionId": null,
+          "director": "Pavan Sadineni",
+          "directorId": 1651660,
+          "actors": [
+            {
+              "name": "Dulquer Salmaan",
+              "id": 1115225,
+              "gender": 2,
+              "order": 0,
+              "character": "Krishna 'Kannan'"
+            },
+            {
+              "name": "Satvika Veeravalli",
+              "id": 5219530,
+              "gender": 1,
+              "order": 1,
+              "character": "Kalpana 'Ammu'"
+            },
+            {
+              "name": "Shruti Haasan",
+              "id": 85883,
+              "gender": 1,
+              "order": 2,
+              "character": "Rohini Cariappa"
+            },
+            {
+              "name": "Ruhani Sharma",
+              "id": 1913620,
+              "gender": 1,
+              "order": 3,
+              "character": "Bijili"
+            },
+            {
+              "name": "Swasika",
+              "id": 1174161,
+              "gender": 1,
+              "order": 4,
+              "character": "Saraswati"
+            },
+            {
+              "name": "Murali Sharma",
+              "id": 85588,
+              "gender": 2,
+              "order": 5,
+              "character": "Shankar Narayan"
+            },
+            {
+              "name": "Gautham Vasudev Menon",
+              "id": 120953,
+              "gender": 2,
+              "order": 6,
+              "character": "Dean Viswanath"
+            },
+            {
+              "name": "Nassar",
+              "id": 130111,
+              "gender": 2,
+              "order": 7,
+              "character": "Space Expo Teacher"
+            },
+            {
+              "name": "Praveen",
+              "id": 1638475,
+              "gender": 2,
+              "order": 8,
+              "character": "Ramesh"
+            },
+            {
+              "name": "Rajkumar Kasireddy",
+              "id": 1196109,
+              "gender": 2,
+              "order": 9,
+              "character": "Vasu"
+            },
+            {
+              "name": "Kota Jayaram",
+              "id": 1984396,
+              "gender": 2,
+              "order": 10,
+              "character": "Kalpana’s father"
+            },
+            {
+              "name": "Manasi Sudhir",
+              "id": 3742676,
+              "gender": 0,
+              "order": 11,
+              "character": "Kalpana’s mother"
+            },
+            {
+              "name": "Chaitanya Jonnalagadda",
+              "id": 6396650,
+              "gender": 0,
+              "order": 12,
+              "character": "Madhavan"
+            },
+            {
+              "name": "Chinni Jayanth",
+              "id": 584123,
+              "gender": 2,
+              "order": 13,
+              "character": "Professor Prakash"
+            },
+            {
+              "name": "Inturi Vasu",
+              "id": 1522881,
+              "gender": 2,
+              "order": 14,
+              "character": "College Broker"
+            },
+            {
+              "name": "Rajshri Nair",
+              "id": 585388,
+              "gender": 1,
+              "order": 15,
+              "character": "Aggarwal Foods Owner"
+            },
+            {
+              "name": "Madhunandan",
+              "id": 1517687,
+              "gender": 2,
+              "order": 16,
+              "character": "School Teacher"
+            },
+            {
+              "name": "Mahesh Achanta",
+              "id": 2035060,
+              "gender": 2,
+              "order": 17,
+              "character": "Krishna’s co-driver"
+            },
+            {
+              "name": "Lavanya Reddy",
+              "id": 1067418,
+              "gender": 1,
+              "order": 18,
+              "character": "Vimala"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 9.3,
       "voteCount": 3,
       "tmdbId": 1322273,
@@ -84396,10 +84595,64 @@
               "character": "Rajeev"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 6.0,
+          "voteCount": 1,
+          "tmdbId": 1713050,
+          "collectionId": null,
+          "director": "Muralikanth Devasoth",
+          "directorId": 5886861,
+          "actors": [
+            {
+              "name": "Nithiin",
+              "id": 1001828,
+              "gender": 2,
+              "order": 0,
+              "character": "Krishna"
+            },
+            {
+              "name": "Aafiya Sayed",
+              "id": 6025447,
+              "gender": 1,
+              "order": 1,
+              "character": "Rukmini"
+            },
+            {
+              "name": "Sai Kumar",
+              "id": 146148,
+              "gender": 2,
+              "order": 2,
+              "character": "Arun Prasad"
+            },
+            {
+              "name": "Harsha Vardhan",
+              "id": 215912,
+              "gender": 2,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Raichal Rabecca Philip",
+              "id": 3458667,
+              "gender": 1,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Nithin Prasanna",
+              "id": 1053452,
+              "gender": 2,
+              "order": 5,
+              "character": "Rajeev"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 6.0,
       "voteCount": 1,
       "tmdbId": 1713050,
@@ -85288,10 +85541,155 @@
               "character": "Judge"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 10.0,
+          "voteCount": 5,
+          "tmdbId": 1680033,
+          "collectionId": null,
+          "director": "Mu. Maran",
+          "directorId": 1951140,
+          "actors": [
+            {
+              "name": "Vijay Antony",
+              "id": 237610,
+              "gender": 2,
+              "order": 0,
+              "character": "Surya"
+            },
+            {
+              "name": "Lithanya",
+              "id": 6735198,
+              "gender": 0,
+              "order": 1,
+              "character": "Diya"
+            },
+            {
+              "name": "Preethi Asrani",
+              "id": 2320762,
+              "gender": 1,
+              "order": 2,
+              "character": "Anitha"
+            },
+            {
+              "name": "Tha. Muruganantham",
+              "id": 1524296,
+              "gender": 2,
+              "order": 3,
+              "character": "Madhi"
+            },
+            {
+              "name": "Bagavathi Perumal",
+              "id": 1128068,
+              "gender": 2,
+              "order": 4,
+              "character": "Muralidharan"
+            },
+            {
+              "name": "Jenson Dhivakar",
+              "id": 2668204,
+              "gender": 2,
+              "order": 5,
+              "character": "DiCaprio"
+            },
+            {
+              "name": "Muthukumar",
+              "id": 1391946,
+              "gender": 2,
+              "order": 6,
+              "character": "Maari"
+            },
+            {
+              "name": "Chitra Lakshmanan",
+              "id": 144785,
+              "gender": 2,
+              "order": 7,
+              "character": "Doctor"
+            },
+            {
+              "name": "Praveena",
+              "id": 973674,
+              "gender": 1,
+              "order": 8,
+              "character": "Meghala's Mother"
+            },
+            {
+              "name": "Madhan Kumar Dhakshinamoorthy",
+              "id": 1779708,
+              "gender": 2,
+              "order": 9,
+              "character": "Suresh"
+            },
+            {
+              "name": "Haripriya Isai",
+              "id": 5295689,
+              "gender": 1,
+              "order": 10,
+              "character": "Meghala"
+            },
+            {
+              "name": "Lizzie Antony",
+              "id": 1995921,
+              "gender": 1,
+              "order": 11,
+              "character": "Advocate"
+            },
+            {
+              "name": "Haripriya",
+              "id": 6750039,
+              "gender": 0,
+              "order": 12,
+              "character": "Revathi"
+            },
+            {
+              "name": "Munnar Ramesh",
+              "id": 1327228,
+              "gender": 2,
+              "order": 13,
+              "character": "Advocate"
+            },
+            {
+              "name": "Swaminathan",
+              "id": 1306596,
+              "gender": 2,
+              "order": 14,
+              "character": "Doctor S. Saminath Sharma"
+            },
+            {
+              "name": "Haritha Mutharasan",
+              "id": 5715896,
+              "gender": 0,
+              "order": 15,
+              "character": "Suresh's Wife"
+            },
+            {
+              "name": "Sreeja Ravi",
+              "id": 1960294,
+              "gender": 1,
+              "order": 16,
+              "character": "Anitha's Mother"
+            },
+            {
+              "name": "I. M. Vijayan",
+              "id": 580846,
+              "gender": 2,
+              "order": 17,
+              "character": "Mani"
+            },
+            {
+              "name": "Kumar Natarajan",
+              "id": 2850585,
+              "gender": 2,
+              "order": 18,
+              "character": "Judge"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 10.0,
       "voteCount": 5,
       "tmdbId": 1680033,
@@ -85986,9 +86384,91 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1648189,
+          "collectionId": null,
+          "director": "Sathyasiva",
+          "directorId": 1065826,
+          "actors": [
+            {
+              "name": "Vijay Kumar",
+              "id": 1634787,
+              "gender": 2,
+              "order": 0,
+              "character": ""
+            },
+            {
+              "name": "Anandhi",
+              "id": 1361991,
+              "gender": 1,
+              "order": 1,
+              "character": ""
+            },
+            {
+              "name": "Singampuli",
+              "id": 585374,
+              "gender": 2,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Baby Joshika Maya",
+              "id": 4504267,
+              "gender": 0,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Subiksha Kumar",
+              "id": 6056571,
+              "gender": 1,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Deepa Shankar",
+              "id": 3008640,
+              "gender": 1,
+              "order": 5,
+              "character": ""
+            },
+            {
+              "name": "Theni Murugan",
+              "id": 1281599,
+              "gender": 2,
+              "order": 6,
+              "character": ""
+            },
+            {
+              "name": "Kulappulli Leela",
+              "id": 1439328,
+              "gender": 1,
+              "order": 7,
+              "character": ""
+            },
+            {
+              "name": "Ismath Banu",
+              "id": 3565507,
+              "gender": 1,
+              "order": 8,
+              "character": ""
+            },
+            {
+              "name": "I. M. Vijayan",
+              "id": 580846,
+              "gender": 2,
+              "order": 9,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -87269,12 +87749,234 @@
               "character": "Ava Starr / Ghost"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 6.6,
+          "voteCount": 1140,
+          "tmdbId": 1003596,
+          "collectionId": 86311,
+          "director": "Joe Russo",
+          "directorId": 19272,
+          "actors": [
+            {
+              "name": "Robert Downey Jr.",
+              "id": 3223,
+              "gender": 2,
+              "order": 0,
+              "character": "Victor von Doom"
+            },
+            {
+              "name": "Chris Evans",
+              "id": 16828,
+              "gender": 2,
+              "order": 1,
+              "character": "Steve Rogers"
+            },
+            {
+              "name": "Chris Hemsworth",
+              "id": 74568,
+              "gender": 2,
+              "order": 2,
+              "character": "Thor"
+            },
+            {
+              "name": "Pedro Pascal",
+              "id": 1253360,
+              "gender": 2,
+              "order": 3,
+              "character": "Reed Richards / Mr. Fantastic"
+            },
+            {
+              "name": "Paul Rudd",
+              "id": 22226,
+              "gender": 2,
+              "order": 4,
+              "character": "Scott Lang / Ant-Man"
+            },
+            {
+              "name": "Anthony Mackie",
+              "id": 53650,
+              "gender": 2,
+              "order": 5,
+              "character": "Sam Wilson / Captain America"
+            },
+            {
+              "name": "Florence Pugh",
+              "id": 1373737,
+              "gender": 1,
+              "order": 6,
+              "character": "Yelena Belova"
+            },
+            {
+              "name": "Vanessa Kirby",
+              "id": 556356,
+              "gender": 1,
+              "order": 7,
+              "character": "Sue Storm / Invisible Woman"
+            },
+            {
+              "name": "Ebon Moss-Bachrach",
+              "id": 21042,
+              "gender": 2,
+              "order": 8,
+              "character": "Ben Grimm / The Thing"
+            },
+            {
+              "name": "Wyatt Russell",
+              "id": 986808,
+              "gender": 2,
+              "order": 9,
+              "character": "John Walker"
+            },
+            {
+              "name": "Channing Tatum",
+              "id": 38673,
+              "gender": 2,
+              "order": 10,
+              "character": "Remy LaBeau / Gambit"
+            },
+            {
+              "name": "Simu Liu",
+              "id": 1489211,
+              "gender": 2,
+              "order": 11,
+              "character": "Shang-Chi"
+            },
+            {
+              "name": "James Marsden",
+              "id": 11006,
+              "gender": 2,
+              "order": 12,
+              "character": "Scott Summers / Cyclops"
+            },
+            {
+              "name": "Joseph Quinn",
+              "id": 1597365,
+              "gender": 2,
+              "order": 13,
+              "character": "Johnny Storm / Human Torch"
+            },
+            {
+              "name": "Sebastian Stan",
+              "id": 60898,
+              "gender": 2,
+              "order": 14,
+              "character": "Bucky Barnes / Winter Soldier"
+            },
+            {
+              "name": "David Harbour",
+              "id": 35029,
+              "gender": 2,
+              "order": 15,
+              "character": "Alexei Shostakov / Red Guardian"
+            },
+            {
+              "name": "Letitia Wright",
+              "id": 1083010,
+              "gender": 1,
+              "order": 16,
+              "character": "Shuri"
+            },
+            {
+              "name": "Danny Ramirez",
+              "id": 1773397,
+              "gender": 2,
+              "order": 17,
+              "character": "Joaquin Torres / Falcon"
+            },
+            {
+              "name": "Tenoch Huerta Mejía",
+              "id": 87265,
+              "gender": 2,
+              "order": 18,
+              "character": "Namor"
+            },
+            {
+              "name": "Ian McKellen",
+              "id": 1327,
+              "gender": 2,
+              "order": 19,
+              "character": "Erik Lehnsherr / Magneto"
+            },
+            {
+              "name": "Patrick Stewart",
+              "id": 2387,
+              "gender": 2,
+              "order": 20,
+              "character": "Professor Charles Xavier / Professor X"
+            },
+            {
+              "name": "Hayley Atwell",
+              "id": 39459,
+              "gender": 1,
+              "order": 21,
+              "character": "Peggy Carter"
+            },
+            {
+              "name": "Tom Hiddleston",
+              "id": 91606,
+              "gender": 2,
+              "order": 22,
+              "character": "Loki"
+            },
+            {
+              "name": "Lewis Pullman",
+              "id": 1700685,
+              "gender": 2,
+              "order": 23,
+              "character": "Bob / Sentry"
+            },
+            {
+              "name": "Kelsey Grammer",
+              "id": 7090,
+              "gender": 2,
+              "order": 24,
+              "character": "Hank McCoy / Beast"
+            },
+            {
+              "name": "Kathryn Newton",
+              "id": 221192,
+              "gender": 1,
+              "order": 25,
+              "character": "Cassie Lang"
+            },
+            {
+              "name": "Owen Wilson",
+              "id": 887,
+              "gender": 2,
+              "order": 26,
+              "character": "Mobius"
+            },
+            {
+              "name": "Winston Duke",
+              "id": 1447932,
+              "gender": 2,
+              "order": 27,
+              "character": "M'Baku"
+            },
+            {
+              "name": "Alan Cumming",
+              "id": 10697,
+              "gender": 2,
+              "order": 28,
+              "character": "Kurt Wagner / Nightcrawler"
+            },
+            {
+              "name": "Hannah John-Kamen",
+              "id": 1408809,
+              "gender": 1,
+              "order": 29,
+              "character": "Ava Starr / Ghost"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
-      "score": 6.619,
-      "voteCount": 1014,
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
+      "score": 6.6,
+      "voteCount": 1140,
       "tmdbId": 1003596,
       "collectionId": 86311,
       "director": "Joe Russo",
@@ -89515,10 +90217,190 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 7.0,
+          "voteCount": 1,
+          "tmdbId": 1533928,
+          "collectionId": 1707799,
+          "director": "Amal Neerad",
+          "directorId": 587720,
+          "actors": [
+            {
+              "name": "Naslen",
+              "id": 3037048,
+              "gender": 2,
+              "order": 0,
+              "character": "Sony"
+            },
+            {
+              "name": "Kunchacko Boban",
+              "id": 997494,
+              "gender": 2,
+              "order": 1,
+              "character": "Thankachan 'Dheeraj Prabhu'"
+            },
+            {
+              "name": "Soubin Shahir",
+              "id": 1470729,
+              "gender": 2,
+              "order": 2,
+              "character": "Dani"
+            },
+            {
+              "name": "Sreenath Bhasi",
+              "id": 1135717,
+              "gender": 2,
+              "order": 3,
+              "character": "Xavi"
+            },
+            {
+              "name": "Sharafudheen",
+              "id": 1473469,
+              "gender": 2,
+              "order": 4,
+              "character": "Pappan"
+            },
+            {
+              "name": "Chandu Salimkumar",
+              "id": 3891285,
+              "gender": 2,
+              "order": 5,
+              "character": "Mammu"
+            },
+            {
+              "name": "Shine Tom Chacko",
+              "id": 1296632,
+              "gender": 2,
+              "order": 6,
+              "character": "Guru"
+            },
+            {
+              "name": "Nadhiya",
+              "id": 237986,
+              "gender": 1,
+              "order": 7,
+              "character": "Anna Mathews"
+            },
+            {
+              "name": "Rajisha Vijayan",
+              "id": 1649677,
+              "gender": 1,
+              "order": 8,
+              "character": "Simple"
+            },
+            {
+              "name": "Jyothirmayi",
+              "id": 585387,
+              "gender": 1,
+              "order": 9,
+              "character": "Paulie"
+            },
+            {
+              "name": "Hansika Krishna",
+              "id": 6100301,
+              "gender": 1,
+              "order": 10,
+              "character": "Carol"
+            },
+            {
+              "name": "Paris Laxmi",
+              "id": 1590850,
+              "gender": 0,
+              "order": 11,
+              "character": "Nalini"
+            },
+            {
+              "name": "Lal",
+              "id": 182174,
+              "gender": 2,
+              "order": 12,
+              "character": "Avarachan"
+            },
+            {
+              "name": "Sajin Gopu",
+              "id": 3303015,
+              "gender": 2,
+              "order": 13,
+              "character": "Jimmy"
+            },
+            {
+              "name": "Arun Kurian",
+              "id": 1699989,
+              "gender": 0,
+              "order": 14,
+              "character": "Manu Mathews"
+            },
+            {
+              "name": "Tovino Thomas",
+              "id": 1263974,
+              "gender": 2,
+              "order": 15,
+              "character": "Musthafa"
+            },
+            {
+              "name": "Aravind S K",
+              "id": 5850335,
+              "gender": 0,
+              "order": 16,
+              "character": "Alex"
+            },
+            {
+              "name": "Shiva Hariharan",
+              "id": 3389564,
+              "gender": 2,
+              "order": 17,
+              "character": "Manu's Friend"
+            },
+            {
+              "name": "Dian Derin George",
+              "id": 6428208,
+              "gender": 0,
+              "order": 18,
+              "character": "Child Xavi"
+            },
+            {
+              "name": "Mamta Mohandas",
+              "id": 85521,
+              "gender": 1,
+              "order": 19,
+              "character": "Dancer in Hell"
+            },
+            {
+              "name": "Nebish Benson",
+              "id": 1625682,
+              "gender": 2,
+              "order": 20,
+              "character": "Child Mustafa"
+            },
+            {
+              "name": "Arun Ajikumar",
+              "id": 3046142,
+              "gender": 2,
+              "order": 21,
+              "character": "Ashraf"
+            },
+            {
+              "name": "Meenakshi Raveendran",
+              "id": 2238390,
+              "gender": 1,
+              "order": 22,
+              "character": "Anjali"
+            },
+            {
+              "name": "Ann Saleem",
+              "id": 2343400,
+              "gender": 1,
+              "order": 23,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 7.0,
       "voteCount": 1,
       "tmdbId": 1533928,
@@ -91741,9 +92623,84 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1450342,
+          "collectionId": null,
+          "director": "Sampath Nandi",
+          "directorId": 1139361,
+          "actors": [
+            {
+              "name": "Sharwanand",
+              "id": 588007,
+              "gender": 2,
+              "order": 0,
+              "character": "Ganga"
+            },
+            {
+              "name": "Anupama Parameswaran",
+              "id": 1470724,
+              "gender": 1,
+              "order": 1,
+              "character": "Sulochana"
+            },
+            {
+              "name": "Dimple Hayathi",
+              "id": 1906653,
+              "gender": 1,
+              "order": 2,
+              "character": "Mandaram"
+            },
+            {
+              "name": "Dayanand Reddy",
+              "id": 2989069,
+              "gender": 2,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Rohit Pathak",
+              "id": 2103238,
+              "gender": 0,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Aadukalam Naren",
+              "id": 503842,
+              "gender": 2,
+              "order": 5,
+              "character": ""
+            },
+            {
+              "name": "Sharath Lohitashwa",
+              "id": 1477614,
+              "gender": 2,
+              "order": 6,
+              "character": "Patel"
+            },
+            {
+              "name": "Lal",
+              "id": 182174,
+              "gender": 2,
+              "order": 7,
+              "character": ""
+            },
+            {
+              "name": "Avinash",
+              "id": 1179742,
+              "gender": 2,
+              "order": 8,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -94265,10 +95222,204 @@
               "character": "Fr. Clement"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 6.2,
+          "voteCount": 10,
+          "tmdbId": 1733518,
+          "collectionId": 1826640,
+          "director": "Rejin S Babu",
+          "directorId": 3684390,
+          "actors": [
+            {
+              "name": "Dileesh Pothan",
+              "id": 1574334,
+              "gender": 2,
+              "order": 0,
+              "character": "CI Esho Mathew"
+            },
+            {
+              "name": "Vineeth Radhakrishnan",
+              "id": 544988,
+              "gender": 2,
+              "order": 1,
+              "character": "Samuel"
+            },
+            {
+              "name": "Sagar Surya",
+              "id": 3037049,
+              "gender": 2,
+              "order": 2,
+              "character": "Jacob / Richu"
+            },
+            {
+              "name": "Revathy Sharma",
+              "id": 3564142,
+              "gender": 1,
+              "order": 3,
+              "character": "Sunset 'Celina'"
+            },
+            {
+              "name": "Aditi Balan",
+              "id": 1922502,
+              "gender": 1,
+              "order": 4,
+              "character": "DYSP Shamna Majeed"
+            },
+            {
+              "name": "Madhupal",
+              "id": 591115,
+              "gender": 2,
+              "order": 5,
+              "character": "Mathews"
+            },
+            {
+              "name": "Lenaa",
+              "id": 1061909,
+              "gender": 1,
+              "order": 6,
+              "character": "Jessy"
+            },
+            {
+              "name": "Mokksha",
+              "id": 3428938,
+              "gender": 1,
+              "order": 7,
+              "character": "Rose"
+            },
+            {
+              "name": "Merin Philip",
+              "id": 2664003,
+              "gender": 1,
+              "order": 8,
+              "character": "Bathsheba 'Sheba'"
+            },
+            {
+              "name": "Raghunath Paleri",
+              "id": 1158785,
+              "gender": 2,
+              "order": 9,
+              "character": "Dr. Raamankutty"
+            },
+            {
+              "name": "Jaffer Idukki",
+              "id": 584777,
+              "gender": 2,
+              "order": 10,
+              "character": "Master"
+            },
+            {
+              "name": "Vijay Babu",
+              "id": 580890,
+              "gender": 2,
+              "order": 11,
+              "character": "Khalid Ahamed"
+            },
+            {
+              "name": "Manikuttan",
+              "id": 584795,
+              "gender": 2,
+              "order": 12,
+              "character": "ASI Shahul Majeed"
+            },
+            {
+              "name": "Sajin Cherukayil",
+              "id": 2111511,
+              "gender": 2,
+              "order": 13,
+              "character": "CPO Satheesh"
+            },
+            {
+              "name": "Nilja K. Baby",
+              "id": 3161297,
+              "gender": 1,
+              "order": 14,
+              "character": "Aami"
+            },
+            {
+              "name": "Jain Andrews",
+              "id": 2396330,
+              "gender": 2,
+              "order": 15,
+              "character": "Dr. Sam Alex"
+            },
+            {
+              "name": "Binoj Villya",
+              "id": 3852018,
+              "gender": 0,
+              "order": 16,
+              "character": "Adv. Ravi Shankar"
+            },
+            {
+              "name": "Nazlin Jameela Saleem",
+              "id": 3589004,
+              "gender": 1,
+              "order": 17,
+              "character": "Anagha Raveendran"
+            },
+            {
+              "name": "Senthil Krishna Rajamani",
+              "id": 2138214,
+              "gender": 2,
+              "order": 18,
+              "character": "SI Vinod"
+            },
+            {
+              "name": "Bhagath Manuel",
+              "id": 1178049,
+              "gender": 2,
+              "order": 19,
+              "character": "CPO Aneesh"
+            },
+            {
+              "name": "Aparna Jones",
+              "id": 6355223,
+              "gender": 0,
+              "order": 20,
+              "character": "Shalin"
+            },
+            {
+              "name": "Bibin Perumbilli",
+              "id": 3586788,
+              "gender": 2,
+              "order": 21,
+              "character": "Aravind"
+            },
+            {
+              "name": "Kavya S Bhanu",
+              "id": 6359006,
+              "gender": 0,
+              "order": 22,
+              "character": "CPO Reshmi"
+            },
+            {
+              "name": "Bassam Kadhiyar",
+              "id": 6355224,
+              "gender": 0,
+              "order": 23,
+              "character": "Alan"
+            },
+            {
+              "name": "Praveena",
+              "id": 973674,
+              "gender": 1,
+              "order": 24,
+              "character": "Dr. Ramlath Ahammed"
+            },
+            {
+              "name": "Dileep Menon",
+              "id": 1949492,
+              "gender": 2,
+              "order": 25,
+              "character": "Fr. Clement"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 6.2,
       "voteCount": 10,
       "tmdbId": 1733518,
@@ -95446,10 +96597,85 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 10.0,
+          "voteCount": 1,
+          "tmdbId": 1735403,
+          "collectionId": null,
+          "director": "Srinivasa Raju",
+          "directorId": 1342974,
+          "actors": [
+            {
+              "name": "Ganesh",
+              "id": 141837,
+              "gender": 2,
+              "order": 0,
+              "character": "Madhava"
+            },
+            {
+              "name": "Devika Bhat",
+              "id": 6361910,
+              "gender": 1,
+              "order": 1,
+              "character": "Radha"
+            },
+            {
+              "name": "Malvika Sharma",
+              "id": 2052174,
+              "gender": 1,
+              "order": 2,
+              "character": "Meera"
+            },
+            {
+              "name": "Ramkumar",
+              "id": 3540909,
+              "gender": 2,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Rangayana Raghu",
+              "id": 1141473,
+              "gender": 2,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Lakshmi",
+              "id": 86015,
+              "gender": 1,
+              "order": 5,
+              "character": ""
+            },
+            {
+              "name": "Achyuth Kumar",
+              "id": 1333834,
+              "gender": 2,
+              "order": 6,
+              "character": ""
+            },
+            {
+              "name": "Sadhu Kokila",
+              "id": 1298330,
+              "gender": 2,
+              "order": 7,
+              "character": ""
+            },
+            {
+              "name": "Avinash",
+              "id": 1179742,
+              "gender": 2,
+              "order": 8,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 10.0,
       "voteCount": 1,
       "tmdbId": 1735403,
@@ -96944,10 +98170,162 @@
               "character": "Himself"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 6.9,
+          "voteCount": 5,
+          "tmdbId": 1179380,
+          "collectionId": null,
+          "director": "Abhijith Joseph",
+          "directorId": 3211806,
+          "actors": [
+            {
+              "name": "Sandeep Pradeep",
+              "id": 3510835,
+              "gender": 2,
+              "order": 0,
+              "character": "Samson Joseph"
+            },
+            {
+              "name": "Govind Krishna",
+              "id": 1385760,
+              "gender": 0,
+              "order": 1,
+              "character": "Savio"
+            },
+            {
+              "name": "Anuraj OB",
+              "id": 3426235,
+              "gender": 2,
+              "order": 2,
+              "character": "Jaimon"
+            },
+            {
+              "name": "Riyaa Jithu",
+              "id": 4741980,
+              "gender": 1,
+              "order": 3,
+              "character": "Ann"
+            },
+            {
+              "name": "Mukesh",
+              "id": 82733,
+              "gender": 2,
+              "order": 4,
+              "character": "Joseph"
+            },
+            {
+              "name": "Miya George",
+              "id": 1189245,
+              "gender": 1,
+              "order": 5,
+              "character": "Sherin Sebastian"
+            },
+            {
+              "name": "Midhun Venugopal",
+              "id": 3389496,
+              "gender": 0,
+              "order": 6,
+              "character": "Jinu"
+            },
+            {
+              "name": "Althaf Salim",
+              "id": 1855736,
+              "gender": 2,
+              "order": 7,
+              "character": "Shoe Shop Owner"
+            },
+            {
+              "name": "Alphonse Puthren",
+              "id": 1171340,
+              "gender": 2,
+              "order": 8,
+              "character": "Jerry Jacob"
+            },
+            {
+              "name": "Shiva Hariharan",
+              "id": 3389564,
+              "gender": 2,
+              "order": 9,
+              "character": "Friend of Samson"
+            },
+            {
+              "name": "Shabareesh Varma",
+              "id": 1470726,
+              "gender": 2,
+              "order": 10,
+              "character": "Sebastian"
+            },
+            {
+              "name": "Hipster",
+              "id": 4646934,
+              "gender": 2,
+              "order": 11,
+              "character": ""
+            },
+            {
+              "name": "Vedhika Sreekumar",
+              "id": 5788303,
+              "gender": 0,
+              "order": 12,
+              "character": "Mishelle Sebastian"
+            },
+            {
+              "name": "Advaith Ajay",
+              "id": 6094051,
+              "gender": 0,
+              "order": 13,
+              "character": "Friend of Samson"
+            },
+            {
+              "name": "Jis Joy",
+              "id": 1276217,
+              "gender": 2,
+              "order": 14,
+              "character": "Alex Mathew"
+            },
+            {
+              "name": "Jude Anthany Joseph",
+              "id": 1296662,
+              "gender": 2,
+              "order": 15,
+              "character": "Paul"
+            },
+            {
+              "name": "Dijo Jose Antony",
+              "id": 1846480,
+              "gender": 2,
+              "order": 16,
+              "character": "Himself"
+            },
+            {
+              "name": "Jeo Baby",
+              "id": 1697401,
+              "gender": 2,
+              "order": 17,
+              "character": "Jayadevan"
+            },
+            {
+              "name": "Abhijith Joseph",
+              "id": 3211806,
+              "gender": 0,
+              "order": 18,
+              "character": "Asistent Director"
+            },
+            {
+              "name": "Nahas Hidayath",
+              "id": 3146427,
+              "gender": 2,
+              "order": 19,
+              "character": "Himself"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 6.9,
       "voteCount": 5,
       "tmdbId": 1179380,
@@ -97767,9 +99145,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -99055,12 +100444,129 @@
               "character": "Nana"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 6.667,
+          "voteCount": 3,
+          "tmdbId": 1489396,
+          "collectionId": null,
+          "director": "Laxman Utekar",
+          "directorId": 1118108,
+          "actors": [
+            {
+              "name": "Shraddha Kapoor",
+              "id": 130991,
+              "gender": 1,
+              "order": 0,
+              "character": "Vithabai Bhau Mang Narayangaonkar"
+            },
+            {
+              "name": "Randeep Hooda",
+              "id": 6519,
+              "gender": 2,
+              "order": 1,
+              "character": "Maruti Pandurang Jadhav"
+            },
+            {
+              "name": "Mohammed Zeeshan Ayyub",
+              "id": 1307516,
+              "gender": 2,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Siddharth Jadhav",
+              "id": 1046748,
+              "gender": 2,
+              "order": 3,
+              "character": "Ungli"
+            },
+            {
+              "name": "Anant Joshi",
+              "id": 2039294,
+              "gender": 2,
+              "order": 4,
+              "character": "Krushna"
+            },
+            {
+              "name": "Ulka Gupta",
+              "id": 1841321,
+              "gender": 1,
+              "order": 5,
+              "character": "Gajra"
+            },
+            {
+              "name": "Devika Daftardar",
+              "id": 1661855,
+              "gender": 0,
+              "order": 6,
+              "character": "Durga"
+            },
+            {
+              "name": "Ishtiyak Khan",
+              "id": 86244,
+              "gender": 2,
+              "order": 7,
+              "character": "Jumman"
+            },
+            {
+              "name": "Nilesh Divekar",
+              "id": 3917410,
+              "gender": 2,
+              "order": 8,
+              "character": "Balwant Bahadur"
+            },
+            {
+              "name": "Akshara Singh",
+              "id": 4107238,
+              "gender": 1,
+              "order": 9,
+              "character": "Ratna"
+            },
+            {
+              "name": "Paritosh Sand",
+              "id": 2335893,
+              "gender": 2,
+              "order": 10,
+              "character": "Paande"
+            },
+            {
+              "name": "Neha Sargam",
+              "id": 4835689,
+              "gender": 0,
+              "order": 11,
+              "character": "Madam"
+            },
+            {
+              "name": "Ravi Mahashabde",
+              "id": 4066375,
+              "gender": 0,
+              "order": 12,
+              "character": ""
+            },
+            {
+              "name": "Aadhya Barot",
+              "id": 4900866,
+              "gender": 0,
+              "order": 13,
+              "character": "Gajra"
+            },
+            {
+              "name": "Lalit Parimoo",
+              "id": 1904881,
+              "gender": 2,
+              "order": 14,
+              "character": "Nana"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
-      "score": 6.0,
-      "voteCount": 1,
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
+      "score": 6.667,
+      "voteCount": 3,
       "tmdbId": 1489396,
       "collectionId": null,
       "director": "Laxman Utekar",
@@ -100651,10 +102157,176 @@
               "character": "Background Actor"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 7.0,
+          "voteCount": 3,
+          "tmdbId": 1505644,
+          "collectionId": 1804812,
+          "director": "Tharun Bhascker",
+          "directorId": 1673599,
+          "actors": [
+            {
+              "name": "Vishwak Sen",
+              "id": 1893251,
+              "gender": 2,
+              "order": 0,
+              "character": "Vivek"
+            },
+            {
+              "name": "Abhinav Gomatam",
+              "id": 1378575,
+              "gender": 2,
+              "order": 1,
+              "character": "Kaushik"
+            },
+            {
+              "name": "Venkatesh Kakumanu",
+              "id": 1611383,
+              "gender": 2,
+              "order": 2,
+              "character": "Uppender 'Uppu'"
+            },
+            {
+              "name": "Maganti Srinath",
+              "id": 2480544,
+              "gender": 2,
+              "order": 3,
+              "character": "Karthik"
+            },
+            {
+              "name": "Anisha Ambrose",
+              "id": 1223430,
+              "gender": 1,
+              "order": 4,
+              "character": "Shirley"
+            },
+            {
+              "name": "Shivathmika",
+              "id": 1657814,
+              "gender": 1,
+              "order": 5,
+              "character": "Keerthana"
+            },
+            {
+              "name": "Priyadarshini Ram",
+              "id": 6072527,
+              "gender": 2,
+              "order": 6,
+              "character": "Muralidhar"
+            },
+            {
+              "name": "Karuna Kumar",
+              "id": 2558326,
+              "gender": 2,
+              "order": 7,
+              "character": "Gopal"
+            },
+            {
+              "name": "Mahesh Chintala",
+              "id": 6566985,
+              "gender": 0,
+              "order": 8,
+              "character": "Robin"
+            },
+            {
+              "name": "Jeevan Kumar",
+              "id": 3392618,
+              "gender": 2,
+              "order": 9,
+              "character": "Vivek’s uncle"
+            },
+            {
+              "name": "Geeta Bhaskar",
+              "id": 2431278,
+              "gender": 1,
+              "order": 10,
+              "character": "Vivek's mother"
+            },
+            {
+              "name": "Sreerama chandra",
+              "id": 3226924,
+              "gender": 0,
+              "order": 11,
+              "character": "Ankith"
+            },
+            {
+              "name": "Rameshwari Talluri",
+              "id": 1256460,
+              "gender": 1,
+              "order": 12,
+              "character": "Uppi and Keerthana’s grandmother"
+            },
+            {
+              "name": "Madhurima Narla",
+              "id": 1490308,
+              "gender": 1,
+              "order": 13,
+              "character": "Keerthana’s mother and Uppi's aunt"
+            },
+            {
+              "name": "Sinjith Yerramilli",
+              "id": 4705993,
+              "gender": 0,
+              "order": 14,
+              "character": "Kaushik’s manager"
+            },
+            {
+              "name": "Sandeep Reddy Vanga",
+              "id": 1879517,
+              "gender": 2,
+              "order": 15,
+              "character": ""
+            },
+            {
+              "name": "Sujeeth",
+              "id": 1454674,
+              "gender": 2,
+              "order": 16,
+              "character": ""
+            },
+            {
+              "name": "Rajeev Kanakala",
+              "id": 559738,
+              "gender": 2,
+              "order": 17,
+              "character": ""
+            },
+            {
+              "name": "Anudeep",
+              "id": 1975896,
+              "gender": 2,
+              "order": 18,
+              "character": ""
+            },
+            {
+              "name": "Anil Ravipudi",
+              "id": 1473728,
+              "gender": 2,
+              "order": 19,
+              "character": ""
+            },
+            {
+              "name": "B. V. Nandini Reddy",
+              "id": 225389,
+              "gender": 1,
+              "order": 20,
+              "character": ""
+            },
+            {
+              "name": "Anirudh Sai",
+              "id": 5425695,
+              "gender": 3,
+              "order": 21,
+              "character": "Background Actor"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 7.0,
       "voteCount": 3,
       "tmdbId": 1505644,
@@ -101890,10 +103562,92 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 7.0,
+          "voteCount": 1,
+          "tmdbId": 1510775,
+          "collectionId": null,
+          "director": "Aditya Datt",
+          "directorId": 1424261,
+          "actors": [
+            {
+              "name": "Emraan Hashmi",
+              "id": 85969,
+              "gender": 2,
+              "order": 0,
+              "character": "Eshwar"
+            },
+            {
+              "name": "Genelia D'Souza",
+              "id": 87358,
+              "gender": 1,
+              "order": 1,
+              "character": "Aarti"
+            },
+            {
+              "name": "Aparshakti Khurana",
+              "id": 1756890,
+              "gender": 2,
+              "order": 2,
+              "character": "Desu"
+            },
+            {
+              "name": "Abhishek Singh",
+              "id": 1461359,
+              "gender": 0,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Snehill Dixit Mehra",
+              "id": 2979492,
+              "gender": 0,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Inayat Verma",
+              "id": 2821357,
+              "gender": 0,
+              "order": 5,
+              "character": ""
+            },
+            {
+              "name": "Avneet Kaur",
+              "id": 1261264,
+              "gender": 1,
+              "order": 6,
+              "character": ""
+            },
+            {
+              "name": "Resh Lamba",
+              "id": 3278538,
+              "gender": 2,
+              "order": 7,
+              "character": ""
+            },
+            {
+              "name": "Sagar Tugnait",
+              "id": 6201772,
+              "gender": 0,
+              "order": 8,
+              "character": ""
+            },
+            {
+              "name": "Treesha Thosar",
+              "id": 4355257,
+              "gender": 0,
+              "order": 9,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 7.0,
       "voteCount": 1,
       "tmdbId": 1510775,
@@ -103220,10 +104974,127 @@
               "character": "Georgy Paul"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 7.0,
+          "voteCount": 2,
+          "tmdbId": 1704200,
+          "collectionId": null,
+          "director": "Vishnu Revikumar",
+          "directorId": 6248135,
+          "actors": [
+            {
+              "name": "Kunchacko Boban",
+              "id": 997494,
+              "gender": 2,
+              "order": 0,
+              "character": "Madhuchandran 'Madhu'"
+            },
+            {
+              "name": "Suraj Venjaramoodu",
+              "id": 930731,
+              "gender": 2,
+              "order": 1,
+              "character": "Siby 'Sibychan'"
+            },
+            {
+              "name": "Jagadish",
+              "id": 111669,
+              "gender": 2,
+              "order": 2,
+              "character": "Nizaam Rawther"
+            },
+            {
+              "name": "Hakkim Shajahan",
+              "id": 2298643,
+              "gender": 2,
+              "order": 3,
+              "character": "Vishnu Pappan"
+            },
+            {
+              "name": "Suhasini Maniratnam",
+              "id": 584464,
+              "gender": 1,
+              "order": 4,
+              "character": "Dr. Uma Paul"
+            },
+            {
+              "name": "Vinay Forrt",
+              "id": 1160633,
+              "gender": 2,
+              "order": 5,
+              "character": "Balu"
+            },
+            {
+              "name": "Anu Sithara",
+              "id": 1679826,
+              "gender": 1,
+              "order": 6,
+              "character": "Annie"
+            },
+            {
+              "name": "Kavya Ramachandran",
+              "id": 4802438,
+              "gender": 1,
+              "order": 7,
+              "character": "Eleena"
+            },
+            {
+              "name": "Archana Padmini",
+              "id": 2921082,
+              "gender": 1,
+              "order": 8,
+              "character": "Kunjalu"
+            },
+            {
+              "name": "Srikant Murali",
+              "id": 1755587,
+              "gender": 2,
+              "order": 9,
+              "character": "Father"
+            },
+            {
+              "name": "Jassim Hashim",
+              "id": 5060700,
+              "gender": 0,
+              "order": 10,
+              "character": "Ben"
+            },
+            {
+              "name": "Nandutty",
+              "id": 5501942,
+              "gender": 0,
+              "order": 11,
+              "character": "Little Eleena"
+            },
+            {
+              "name": "Binoy Nambala",
+              "id": 1678399,
+              "gender": 0,
+              "order": 12,
+              "character": "Kannan"
+            },
+            {
+              "name": "Akshara Shynod",
+              "id": 6701336,
+              "gender": 0,
+              "order": 13,
+              "character": "Maria Tressa"
+            },
+            {
+              "name": "Shersha Sherief",
+              "id": 3389586,
+              "gender": 2,
+              "order": 14,
+              "character": "Georgy Paul"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 7.0,
       "voteCount": 2,
       "tmdbId": 1704200,
@@ -104372,9 +106243,98 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1622471,
+          "collectionId": null,
+          "director": "Samarth Kadkol",
+          "directorId": 5430650,
+          "actors": [
+            {
+              "name": "Pramod Shetty",
+              "id": 1752069,
+              "gender": 2,
+              "order": 0,
+              "character": ""
+            },
+            {
+              "name": "Chetan Marambeed",
+              "id": 5437159,
+              "gender": 0,
+              "order": 1,
+              "character": ""
+            },
+            {
+              "name": "Pavan Krishna Rao Kulkarni",
+              "id": 6707783,
+              "gender": 0,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Sumit Sankoji",
+              "id": 6707784,
+              "gender": 0,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Dhanyashree Sujeeth",
+              "id": 6707785,
+              "gender": 0,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Shivu NG",
+              "id": 6707786,
+              "gender": 0,
+              "order": 5,
+              "character": ""
+            },
+            {
+              "name": "Vanu Patil",
+              "id": 6707788,
+              "gender": 0,
+              "order": 6,
+              "character": ""
+            },
+            {
+              "name": "Pavan Anegeri",
+              "id": 6707790,
+              "gender": 0,
+              "order": 7,
+              "character": ""
+            },
+            {
+              "name": "Achyuth Kumar",
+              "id": 1333834,
+              "gender": 2,
+              "order": 8,
+              "character": ""
+            },
+            {
+              "name": "Krishna Hebbale",
+              "id": 2052940,
+              "gender": 0,
+              "order": 9,
+              "character": ""
+            },
+            {
+              "name": "Vinay dodmani",
+              "id": 6707791,
+              "gender": 0,
+              "order": 10,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -105126,12 +107086,94 @@
               "character": "Doctor"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 6.5,
+          "voteCount": 2,
+          "tmdbId": 1619638,
+          "collectionId": null,
+          "director": "Vamsi Reddy Dondapati",
+          "directorId": 6642484,
+          "actors": [
+            {
+              "name": "Priyadarshi Pullikonda",
+              "id": 1751708,
+              "gender": 2,
+              "order": 0,
+              "character": "Seenu"
+            },
+            {
+              "name": "Naga Durga",
+              "id": 5812400,
+              "gender": 1,
+              "order": 1,
+              "character": "Srilatha"
+            },
+            {
+              "name": "Abhinav Gomatam",
+              "id": 1378575,
+              "gender": 2,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Surabhi Prabhavathi",
+              "id": 3747367,
+              "gender": 1,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Mime Madhu",
+              "id": 3280453,
+              "gender": 2,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Bitthiri Satthi",
+              "id": 1906654,
+              "gender": 2,
+              "order": 5,
+              "character": ""
+            },
+            {
+              "name": "Abhay Bethiganti",
+              "id": 1751705,
+              "gender": 2,
+              "order": 6,
+              "character": ""
+            },
+            {
+              "name": "Mounika Reddy",
+              "id": 3081342,
+              "gender": 1,
+              "order": 7,
+              "character": ""
+            },
+            {
+              "name": "Jordaar Sujatha",
+              "id": 3226949,
+              "gender": 0,
+              "order": 8,
+              "character": ""
+            },
+            {
+              "name": "Nagarani Reddy",
+              "id": 5871634,
+              "gender": 1,
+              "order": 9,
+              "character": "Doctor"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
-      "score": 4.0,
-      "voteCount": 1,
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
+      "score": 6.5,
+      "voteCount": 2,
       "tmdbId": 1619638,
       "collectionId": null,
       "director": "Vamsi Reddy Dondapati",
@@ -107849,10 +109891,99 @@
               "character": "Constable Rani"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 7.357,
+          "voteCount": 7,
+          "tmdbId": 1655020,
+          "collectionId": null,
+          "director": "Madhumita",
+          "directorId": 1172251,
+          "actors": [
+            {
+              "name": "Arjun Das",
+              "id": 2483439,
+              "gender": 2,
+              "order": 0,
+              "character": "SI Chandru"
+            },
+            {
+              "name": "Sanchana Natarajan",
+              "id": 2126568,
+              "gender": 1,
+              "order": 1,
+              "character": "Inspector A. Rao"
+            },
+            {
+              "name": "Srishti",
+              "id": 6575756,
+              "gender": 1,
+              "order": 2,
+              "character": "Darshana"
+            },
+            {
+              "name": "Zaara Vineet",
+              "id": 3269293,
+              "gender": 1,
+              "order": 3,
+              "character": "Lakshmi 'Lucky'"
+            },
+            {
+              "name": "Anupama Kumar",
+              "id": 1026839,
+              "gender": 1,
+              "order": 4,
+              "character": "Latha Kurien"
+            },
+            {
+              "name": "Archana Chandhoke",
+              "id": 1222860,
+              "gender": 1,
+              "order": 5,
+              "character": "Chandru's Mom"
+            },
+            {
+              "name": "Badava Gopi",
+              "id": 1326604,
+              "gender": 2,
+              "order": 6,
+              "character": "Chandru's father"
+            },
+            {
+              "name": "Niirav Sudharson",
+              "id": 6405025,
+              "gender": 2,
+              "order": 7,
+              "character": "Hridhay"
+            },
+            {
+              "name": "Jayaprakash",
+              "id": 560038,
+              "gender": 2,
+              "order": 8,
+              "character": "Dr. Shaji Joseph Kurien"
+            },
+            {
+              "name": "Karthik Kumar",
+              "id": 582195,
+              "gender": 2,
+              "order": 9,
+              "character": "Dr. Niranjan"
+            },
+            {
+              "name": "Bhavana Vijayan",
+              "id": 6734146,
+              "gender": 0,
+              "order": 10,
+              "character": "Constable Rani"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 7.357,
       "voteCount": 7,
       "tmdbId": 1655020,
@@ -108581,9 +110712,56 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1698932,
+          "collectionId": null,
+          "director": "Haris Imtiyaz Khan",
+          "directorId": 6226708,
+          "actors": [
+            {
+              "name": "Jackie Shroff",
+              "id": 86014,
+              "gender": 2,
+              "order": 0,
+              "character": ""
+            },
+            {
+              "name": "Sharad Kelkar",
+              "id": 1139872,
+              "gender": 2,
+              "order": 1,
+              "character": ""
+            },
+            {
+              "name": "Neha Sargam",
+              "id": 4835689,
+              "gender": 0,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Veerendra Saxena",
+              "id": 86024,
+              "gender": 2,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Shaji Choudhary",
+              "id": 2176503,
+              "gender": 2,
+              "order": 4,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -109892,9 +112070,63 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1823596,
+          "collectionId": null,
+          "director": "Prashant Deshaval",
+          "directorId": 6640429,
+          "actors": [
+            {
+              "name": "Bhatt Bhushan",
+              "id": 6640415,
+              "gender": 0,
+              "order": 0,
+              "character": ""
+            },
+            {
+              "name": "Bhavin Mehta",
+              "id": 6640416,
+              "gender": 0,
+              "order": 1,
+              "character": ""
+            },
+            {
+              "name": "Sagar Panchal",
+              "id": 6640418,
+              "gender": 0,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Akash Pandya",
+              "id": 6640419,
+              "gender": 0,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Rj Saloni",
+              "id": 6640421,
+              "gender": 0,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Mayur Soneji",
+              "id": 6640423,
+              "gender": 0,
+              "order": 5,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -110937,10 +113169,71 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 10.0,
+          "voteCount": 1,
+          "tmdbId": 1837212,
+          "collectionId": null,
+          "director": "Vijay Swamy",
+          "directorId": 6689817,
+          "actors": [
+            {
+              "name": "Chikkanna",
+              "id": 1689602,
+              "gender": 2,
+              "order": 0,
+              "character": ""
+            },
+            {
+              "name": "Dharmanna Kadur",
+              "id": 2252711,
+              "gender": 0,
+              "order": 1,
+              "character": ""
+            },
+            {
+              "name": "Manu",
+              "id": 5591528,
+              "gender": 2,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Mithra",
+              "id": 2071782,
+              "gender": 0,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Kuri Prathap",
+              "id": 2009563,
+              "gender": 2,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Tara",
+              "id": 1115876,
+              "gender": 1,
+              "order": 5,
+              "character": "Lakshmi"
+            },
+            {
+              "name": "Vandhitha",
+              "id": 6689814,
+              "gender": 0,
+              "order": 6,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 10.0,
       "voteCount": 1,
       "tmdbId": 1837212,
@@ -111452,9 +113745,98 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1675315,
+          "collectionId": null,
+          "director": "Selvin Raj Xavier",
+          "directorId": 4360218,
+          "actors": [
+            {
+              "name": "Santhanam",
+              "id": 141076,
+              "gender": 2,
+              "order": 0,
+              "character": ""
+            },
+            {
+              "name": "Aparna Das",
+              "id": 2288336,
+              "gender": 1,
+              "order": 1,
+              "character": ""
+            },
+            {
+              "name": "Anandaraj",
+              "id": 581072,
+              "gender": 2,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Rajendran",
+              "id": 1064131,
+              "gender": 2,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "VTV Ganesh",
+              "id": 565865,
+              "gender": 2,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Redin Kingsley",
+              "id": 2860067,
+              "gender": 2,
+              "order": 5,
+              "character": ""
+            },
+            {
+              "name": "Adithya Kathir",
+              "id": 3386074,
+              "gender": 2,
+              "order": 6,
+              "character": ""
+            },
+            {
+              "name": "Bjorn Surrao",
+              "id": 3269294,
+              "gender": 2,
+              "order": 7,
+              "character": ""
+            },
+            {
+              "name": "Nirosha",
+              "id": 584261,
+              "gender": 1,
+              "order": 8,
+              "character": ""
+            },
+            {
+              "name": "Muthukumar",
+              "id": 1391946,
+              "gender": 2,
+              "order": 9,
+              "character": ""
+            },
+            {
+              "name": "Kalki Raja",
+              "id": 2530144,
+              "gender": 0,
+              "order": 10,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -111737,9 +114119,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -112961,10 +115354,120 @@
               "character": "Sathappan"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 7.4,
+          "voteCount": 4,
+          "tmdbId": 1503283,
+          "collectionId": null,
+          "director": "Santhosh Kumar",
+          "directorId": 5875894,
+          "actors": [
+            {
+              "name": "Manikandan",
+              "id": 1721513,
+              "gender": 2,
+              "order": 0,
+              "character": "S. Ambethkar"
+            },
+            {
+              "name": "Vagai Chandrasekar",
+              "id": 583943,
+              "gender": 2,
+              "order": 1,
+              "character": ""
+            },
+            {
+              "name": "Divya Sripada",
+              "id": 2827518,
+              "gender": 1,
+              "order": 2,
+              "character": "Malar"
+            },
+            {
+              "name": "Unnimaya Prasad",
+              "id": 2180490,
+              "gender": 1,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "A. Venkatesh",
+              "id": 584471,
+              "gender": 2,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "R. K. Vijaimurugan",
+              "id": 1328271,
+              "gender": 2,
+              "order": 5,
+              "character": ""
+            },
+            {
+              "name": "Shanmugam Muthusamy",
+              "id": 1811508,
+              "gender": 2,
+              "order": 6,
+              "character": ""
+            },
+            {
+              "name": "Sabumon Abdusamad",
+              "id": 1382642,
+              "gender": 2,
+              "order": 7,
+              "character": ""
+            },
+            {
+              "name": "Jenson Dhivakar",
+              "id": 2668204,
+              "gender": 2,
+              "order": 8,
+              "character": ""
+            },
+            {
+              "name": "Lallu Prasath",
+              "id": 1353425,
+              "gender": 2,
+              "order": 9,
+              "character": ""
+            },
+            {
+              "name": "Gemini Mani",
+              "id": 1877510,
+              "gender": 0,
+              "order": 10,
+              "character": ""
+            },
+            {
+              "name": "Ragu Esaki",
+              "id": 2998613,
+              "gender": 2,
+              "order": 11,
+              "character": "Ethirasu"
+            },
+            {
+              "name": "Sunil Karthik",
+              "id": 3608748,
+              "gender": 2,
+              "order": 12,
+              "character": "Shanmuga Pandi"
+            },
+            {
+              "name": "Kavitha Ravi",
+              "id": 3599392,
+              "gender": 0,
+              "order": 13,
+              "character": "Sathappan"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 7.4,
       "voteCount": 4,
       "tmdbId": 1503283,
@@ -113530,9 +116033,84 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1782793,
+          "collectionId": null,
+          "director": "Chayan Shetty",
+          "directorId": 6511504,
+          "actors": [
+            {
+              "name": "Vineeth Kumar",
+              "id": 1906566,
+              "gender": 2,
+              "order": 0,
+              "character": ""
+            },
+            {
+              "name": "Prakash Thuminad",
+              "id": 2116059,
+              "gender": 2,
+              "order": 1,
+              "character": ""
+            },
+            {
+              "name": "Naveen D. Padil",
+              "id": 3471891,
+              "gender": 2,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Deepak Rai Panaje",
+              "id": 3026625,
+              "gender": 0,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Ramdas Poojary",
+              "id": 6511566,
+              "gender": 0,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Raghu Pandeshwar",
+              "id": 1752068,
+              "gender": 0,
+              "order": 5,
+              "character": ""
+            },
+            {
+              "name": "Pushparaj Bollar",
+              "id": 5279383,
+              "gender": 0,
+              "order": 6,
+              "character": ""
+            },
+            {
+              "name": "Jyothish Shetty",
+              "id": 5929519,
+              "gender": 0,
+              "order": 7,
+              "character": ""
+            },
+            {
+              "name": "P. D. Sathish Chandra",
+              "id": 5437155,
+              "gender": 0,
+              "order": 8,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -113801,9 +116379,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -114507,9 +117096,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -115836,10 +118436,141 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 7.5,
+          "voteCount": 16,
+          "tmdbId": 1384528,
+          "collectionId": null,
+          "director": "Rajkumar Periasamy",
+          "directorId": 1670825,
+          "actors": [
+            {
+              "name": "Dhanush",
+              "id": 550165,
+              "gender": 2,
+              "order": 0,
+              "character": "S. Pazhanivel 'Pazhani' / Thirukumaran 'Thiru'"
+            },
+            {
+              "name": "Mammootty",
+              "id": 124111,
+              "gender": 2,
+              "order": 1,
+              "character": "Burma 'Siya' Karthikeyan"
+            },
+            {
+              "name": "Sai Pallavi",
+              "id": 1473119,
+              "gender": 1,
+              "order": 2,
+              "character": "ASP Nithya Reddy IPS"
+            },
+            {
+              "name": "Sreeleela",
+              "id": 2476557,
+              "gender": 1,
+              "order": 3,
+              "character": "Roja"
+            },
+            {
+              "name": "Indrans",
+              "id": 1061913,
+              "gender": 2,
+              "order": 4,
+              "character": "M. Shanmugam"
+            },
+            {
+              "name": "Naseeruddin Shah",
+              "id": 6497,
+              "gender": 2,
+              "order": 5,
+              "character": "Abdul Hameed"
+            },
+            {
+              "name": "Renu Desai",
+              "id": 1339560,
+              "gender": 1,
+              "order": 6,
+              "character": "Amala"
+            },
+            {
+              "name": "Sanjay Swaroop",
+              "id": 1338658,
+              "gender": 2,
+              "order": 7,
+              "character": "Krishnaiah"
+            },
+            {
+              "name": "Prasanna Ramkumar",
+              "id": 4068715,
+              "gender": 0,
+              "order": 8,
+              "character": "Ganesha"
+            },
+            {
+              "name": "Saravana Kumar",
+              "id": 5201983,
+              "gender": 0,
+              "order": 9,
+              "character": "Thandiyappan"
+            },
+            {
+              "name": "Lallu Prasath",
+              "id": 1353425,
+              "gender": 2,
+              "order": 10,
+              "character": "Karuppu"
+            },
+            {
+              "name": "KPY Dheena",
+              "id": 2268260,
+              "gender": 2,
+              "order": 11,
+              "character": "Sevala"
+            },
+            {
+              "name": "Chaitu Jonnalagadda",
+              "id": 4321173,
+              "gender": 2,
+              "order": 12,
+              "character": "Chaitanya Rao"
+            },
+            {
+              "name": "Kalairani",
+              "id": 545011,
+              "gender": 1,
+              "order": 13,
+              "character": "Advocate"
+            },
+            {
+              "name": "Sendrayan",
+              "id": 1288104,
+              "gender": 2,
+              "order": 14,
+              "character": "Kaasi"
+            },
+            {
+              "name": "Kiran Konda",
+              "id": 5894083,
+              "gender": 0,
+              "order": 15,
+              "character": "APCO Guy Prasanth"
+            },
+            {
+              "name": "Banupriya",
+              "id": 5690217,
+              "gender": 1,
+              "order": 16,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 7.5,
       "voteCount": 16,
       "tmdbId": 1384528,
@@ -116216,9 +118947,49 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1555766,
+          "collectionId": null,
+          "director": "Sandeep Sunkad",
+          "directorId": 4478967,
+          "actors": [
+            {
+              "name": "Dheeren Ramkumar",
+              "id": 5723920,
+              "gender": 0,
+              "order": 0,
+              "character": ""
+            },
+            {
+              "name": "Amrutha Prem",
+              "id": 4342075,
+              "gender": 0,
+              "order": 1,
+              "character": ""
+            },
+            {
+              "name": "Yatheesh Kollegala",
+              "id": 5940687,
+              "gender": 0,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Aryan Gowda",
+              "id": 5940689,
+              "gender": 0,
+              "order": 3,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -119166,9 +121937,231 @@
               "character": "Pradeepan Mash"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1555984,
+          "collectionId": null,
+          "director": "Aamir Pallikkal",
+          "directorId": 3229040,
+          "actors": [
+            {
+              "name": "Joemon Jyothir",
+              "id": 3721857,
+              "gender": 2,
+              "order": 0,
+              "character": "Shahabaz"
+            },
+            {
+              "name": "Saiju Kurup",
+              "id": 591117,
+              "gender": 2,
+              "order": 1,
+              "character": "Akash Vellathooval"
+            },
+            {
+              "name": "Rajesh Madhavan",
+              "id": 3041802,
+              "gender": 2,
+              "order": 2,
+              "character": "V K P"
+            },
+            {
+              "name": "Anusree Nair",
+              "id": 1115745,
+              "gender": 1,
+              "order": 3,
+              "character": "Nandini"
+            },
+            {
+              "name": "Safwan",
+              "id": 3882185,
+              "gender": 2,
+              "order": 4,
+              "character": "Tinu Thampi"
+            },
+            {
+              "name": "Junaiz",
+              "id": 4333836,
+              "gender": 2,
+              "order": 5,
+              "character": "Sainu"
+            },
+            {
+              "name": "Hanan Shaah",
+              "id": 5549653,
+              "gender": 2,
+              "order": 6,
+              "character": ""
+            },
+            {
+              "name": "Aswin Vijayan",
+              "id": 3905447,
+              "gender": 2,
+              "order": 7,
+              "character": "GV"
+            },
+            {
+              "name": "Tiss Thomas",
+              "id": 6208583,
+              "gender": 2,
+              "order": 8,
+              "character": "TT"
+            },
+            {
+              "name": "Innocent Sonnet",
+              "id": 6100286,
+              "gender": 0,
+              "order": 9,
+              "character": "Tony"
+            },
+            {
+              "name": "Siddique",
+              "id": 111668,
+              "gender": 2,
+              "order": 10,
+              "character": "Pattaalam Thomasettan"
+            },
+            {
+              "name": "Sanju Sivaram",
+              "id": 1608604,
+              "gender": 2,
+              "order": 11,
+              "character": "Akbar Sahib"
+            },
+            {
+              "name": "Irshad",
+              "id": 1310402,
+              "gender": 2,
+              "order": 12,
+              "character": "Princi"
+            },
+            {
+              "name": "Bibin Perumbilli",
+              "id": 3586788,
+              "gender": 2,
+              "order": 13,
+              "character": "Karatte Sunny"
+            },
+            {
+              "name": "Thezni Khan",
+              "id": 989973,
+              "gender": 1,
+              "order": 14,
+              "character": "Ummi"
+            },
+            {
+              "name": "Sujith Sankar",
+              "id": 1620960,
+              "gender": 2,
+              "order": 15,
+              "character": ""
+            },
+            {
+              "name": "Gibin Gopinath",
+              "id": 3557114,
+              "gender": 2,
+              "order": 16,
+              "character": ""
+            },
+            {
+              "name": "Sanesh Guinness",
+              "id": 5353084,
+              "gender": 2,
+              "order": 17,
+              "character": "Anandan Sir"
+            },
+            {
+              "name": "Shamla Hamza",
+              "id": 4220184,
+              "gender": 0,
+              "order": 18,
+              "character": "Olumma"
+            },
+            {
+              "name": "Nayana Elza",
+              "id": 2761477,
+              "gender": 1,
+              "order": 19,
+              "character": "Aishu"
+            },
+            {
+              "name": "Unni Raja",
+              "id": 3190090,
+              "gender": 2,
+              "order": 20,
+              "character": "Vellarimala Gopi"
+            },
+            {
+              "name": "P. P. Kunhikrishnan",
+              "id": 3862212,
+              "gender": 2,
+              "order": 21,
+              "character": "Soochi Mohanan"
+            },
+            {
+              "name": "Jayashankar",
+              "id": 6258669,
+              "gender": 2,
+              "order": 22,
+              "character": "Karatte Saji"
+            },
+            {
+              "name": "Mukesh OMR",
+              "id": 6602305,
+              "gender": 2,
+              "order": 23,
+              "character": "Ramji"
+            },
+            {
+              "name": "Abhishad Guruvayoor",
+              "id": 6602478,
+              "gender": 2,
+              "order": 24,
+              "character": "Upadesi"
+            },
+            {
+              "name": "Sarasa Balussery",
+              "id": 2016020,
+              "gender": 0,
+              "order": 25,
+              "character": "Sheeja"
+            },
+            {
+              "name": "Shinu Syamalan",
+              "id": 4039012,
+              "gender": 1,
+              "order": 26,
+              "character": "Kollimoola Raji"
+            },
+            {
+              "name": "Sudheesh",
+              "id": 1198738,
+              "gender": 2,
+              "order": 27,
+              "character": "Ustad"
+            },
+            {
+              "name": "Pradeep Balan",
+              "id": 4981070,
+              "gender": 0,
+              "order": 28,
+              "character": "Ward 1 Member"
+            },
+            {
+              "name": "Aneesh Gopal",
+              "id": 2180512,
+              "gender": 2,
+              "order": 29,
+              "character": "Pradeepan Mash"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -121091,10 +124084,64 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 10.0,
+          "voteCount": 1,
+          "tmdbId": 1441306,
+          "collectionId": null,
+          "director": "Sayantan Ghosal",
+          "directorId": 2284098,
+          "actors": [
+            {
+              "name": "Sabyasachi Chowdhury",
+              "id": 3685709,
+              "gender": 2,
+              "order": 0,
+              "character": "Bamakhyapa"
+            },
+            {
+              "name": "Payel De",
+              "id": 2982307,
+              "gender": 1,
+              "order": 1,
+              "character": "Maa Kali"
+            },
+            {
+              "name": "Saheb Chatterjee",
+              "id": 2398762,
+              "gender": 2,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Monalisa Chatterjee",
+              "id": 2732322,
+              "gender": 0,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Firdausi Basu",
+              "id": 6578673,
+              "gender": 0,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Lopamudra Sinha",
+              "id": 6695698,
+              "gender": 0,
+              "order": 5,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 10.0,
       "voteCount": 1,
       "tmdbId": 1441306,
@@ -122116,10 +125163,148 @@
               "character": "Pazhani"
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 8.0,
+          "voteCount": 1,
+          "tmdbId": 1540824,
+          "collectionId": null,
+          "director": "Praveen S Vijaay",
+          "directorId": 3542208,
+          "actors": [
+            {
+              "name": "Keerthy Suresh",
+              "id": 1295762,
+              "gender": 1,
+              "order": 0,
+              "character": "Savithiri"
+            },
+            {
+              "name": "Mysskin",
+              "id": 560039,
+              "gender": 2,
+              "order": 1,
+              "character": "Markandeyan"
+            },
+            {
+              "name": "Charukesh",
+              "id": 6378829,
+              "gender": 2,
+              "order": 2,
+              "character": "Deepak"
+            },
+            {
+              "name": "Balasaravanan",
+              "id": 1006024,
+              "gender": 2,
+              "order": 3,
+              "character": "Kamala Kannan 'KK'"
+            },
+            {
+              "name": "Shilpa Manjunath",
+              "id": 1744061,
+              "gender": 1,
+              "order": 4,
+              "character": "Veronica"
+            },
+            {
+              "name": "Sundarrajan",
+              "id": 581075,
+              "gender": 2,
+              "order": 5,
+              "character": "Savithiri's Grandfather"
+            },
+            {
+              "name": "Thangapandiyan",
+              "id": 2036689,
+              "gender": 2,
+              "order": 6,
+              "character": "Thangadurai"
+            },
+            {
+              "name": "Uma Ramachandran",
+              "id": 5671716,
+              "gender": 0,
+              "order": 7,
+              "character": "Doctor"
+            },
+            {
+              "name": "Sharath Ravi",
+              "id": 2817008,
+              "gender": 2,
+              "order": 8,
+              "character": "Mechanic Sandeep"
+            },
+            {
+              "name": "Madhusudhan Rao",
+              "id": 1328272,
+              "gender": 2,
+              "order": 9,
+              "character": "Savithiri's Father"
+            },
+            {
+              "name": "Maala Parvathi",
+              "id": 1696318,
+              "gender": 1,
+              "order": 10,
+              "character": "Deepak's Mother"
+            },
+            {
+              "name": "G. M. Kumar",
+              "id": 560026,
+              "gender": 2,
+              "order": 11,
+              "character": "Stage Actor \"Yama Dharman\""
+            },
+            {
+              "name": "Brigida Saga",
+              "id": 3342654,
+              "gender": 1,
+              "order": 12,
+              "character": "Stage Actor \"Savithiri\""
+            },
+            {
+              "name": "Amzath Khan",
+              "id": 1326649,
+              "gender": 2,
+              "order": 13,
+              "character": "Stage Actor \"Sathyavan\""
+            },
+            {
+              "name": "Kumar Natarajan",
+              "id": 2850585,
+              "gender": 2,
+              "order": 14,
+              "character": "Judge 1"
+            },
+            {
+              "name": "Y. G. Mahendran",
+              "id": 584369,
+              "gender": 2,
+              "order": 15,
+              "character": "Judge 2"
+            },
+            {
+              "name": "A. Venkatesh",
+              "id": 584471,
+              "gender": 2,
+              "order": 16,
+              "character": "Advocate Subramaniam"
+            },
+            {
+              "name": "Deepa Shankar",
+              "id": 3008640,
+              "gender": 1,
+              "order": 17,
+              "character": "Pazhani"
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 8.0,
       "voteCount": 1,
       "tmdbId": 1540824,
@@ -123918,9 +127103,70 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": 1733594,
+          "collectionId": null,
+          "director": "Sumanth Bhat",
+          "directorId": 4348229,
+          "actors": [
+            {
+              "name": "Shine Shetty",
+              "id": 3403403,
+              "gender": 2,
+              "order": 0,
+              "character": ""
+            },
+            {
+              "name": "Tanvi Ram",
+              "id": 2375328,
+              "gender": 1,
+              "order": 1,
+              "character": ""
+            },
+            {
+              "name": "Sampath Kumar",
+              "id": 2703564,
+              "gender": 0,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Deepak Rai Panaje",
+              "id": 3026625,
+              "gender": 0,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Mime  Ramdas",
+              "id": 3026618,
+              "gender": 0,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Umesh Shrikant Teli",
+              "id": 6596846,
+              "gender": 0,
+              "order": 5,
+              "character": ""
+            },
+            {
+              "name": "Nithesh Kulal",
+              "id": 6596847,
+              "gender": 0,
+              "order": 6,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -126614,10 +129860,197 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 8.0,
+          "voteCount": 1,
+          "tmdbId": 1213227,
+          "collectionId": null,
+          "director": "Mysskin",
+          "directorId": 560039,
+          "actors": [
+            {
+              "name": "Vijay Sethupathi",
+              "id": 1123766,
+              "gender": 2,
+              "order": 0,
+              "character": "Chandrababu"
+            },
+            {
+              "name": "Nassar",
+              "id": 130111,
+              "gender": 2,
+              "order": 1,
+              "character": "Rohit"
+            },
+            {
+              "name": "Shruti Haasan",
+              "id": 85883,
+              "gender": 1,
+              "order": 2,
+              "character": "Savitri"
+            },
+            {
+              "name": "Yugi Sethu",
+              "id": 584885,
+              "gender": 2,
+              "order": 3,
+              "character": ""
+            },
+            {
+              "name": "Narain",
+              "id": 587752,
+              "gender": 2,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "K. S. Ravikumar",
+              "id": 93194,
+              "gender": 2,
+              "order": 5,
+              "character": ""
+            },
+            {
+              "name": "Sampath Raj",
+              "id": 85595,
+              "gender": 2,
+              "order": 6,
+              "character": ""
+            },
+            {
+              "name": "Ira Dayanand",
+              "id": 4898996,
+              "gender": 1,
+              "order": 7,
+              "character": "Merlin"
+            },
+            {
+              "name": "Shaji Chen",
+              "id": 1314904,
+              "gender": 2,
+              "order": 8,
+              "character": "Mathew"
+            },
+            {
+              "name": "Ajay Rathnam",
+              "id": 583977,
+              "gender": 2,
+              "order": 9,
+              "character": ""
+            },
+            {
+              "name": "Vincent Asokan",
+              "id": 581667,
+              "gender": 2,
+              "order": 10,
+              "character": ""
+            },
+            {
+              "name": "Babloo Prithiveeraj",
+              "id": 584878,
+              "gender": 2,
+              "order": 11,
+              "character": ""
+            },
+            {
+              "name": "Thrigun",
+              "id": 1306317,
+              "gender": 2,
+              "order": 12,
+              "character": "Prince"
+            },
+            {
+              "name": "Ganesh Venkatraman",
+              "id": 237677,
+              "gender": 2,
+              "order": 13,
+              "character": "Gaurav"
+            },
+            {
+              "name": "Preethy Karan",
+              "id": 4547565,
+              "gender": 0,
+              "order": 14,
+              "character": "Diana"
+            },
+            {
+              "name": "Singampuli",
+              "id": 585374,
+              "gender": 2,
+              "order": 15,
+              "character": ""
+            },
+            {
+              "name": "Suresh Chandra Menon",
+              "id": 1336542,
+              "gender": 2,
+              "order": 16,
+              "character": ""
+            },
+            {
+              "name": "Selva",
+              "id": 1830469,
+              "gender": 2,
+              "order": 17,
+              "character": ""
+            },
+            {
+              "name": "G. R. Adithya",
+              "id": 1663232,
+              "gender": 2,
+              "order": 18,
+              "character": ""
+            },
+            {
+              "name": "Kaniha",
+              "id": 1071556,
+              "gender": 1,
+              "order": 19,
+              "character": ""
+            },
+            {
+              "name": "Janany Kunaseelan",
+              "id": 4008275,
+              "gender": 1,
+              "order": 20,
+              "character": ""
+            },
+            {
+              "name": "Supergood Subramani",
+              "id": 1336128,
+              "gender": 2,
+              "order": 21,
+              "character": ""
+            },
+            {
+              "name": "Diya Seetepalli",
+              "id": 4410953,
+              "gender": 0,
+              "order": 22,
+              "character": ""
+            },
+            {
+              "name": "Raichal Rabecca Philip",
+              "id": 3458667,
+              "gender": 1,
+              "order": 23,
+              "character": ""
+            },
+            {
+              "name": "Chinnaponnu",
+              "id": 2242819,
+              "gender": 2,
+              "order": 24,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 8.0,
       "voteCount": 1,
       "tmdbId": 1213227,
@@ -128316,9 +131749,20 @@
           "director": "",
           "directorId": null,
           "actors": []
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
       "collectedAt": null,
       "score": null,
       "voteCount": null,
@@ -129583,10 +133027,120 @@
               "character": ""
             }
           ]
+        },
+        {
+          "checkedAt": "2026-12-23T05:50:37Z",
+          "collectedAt": "2026-12-23T05:50:37Z",
+          "score": 6.2,
+          "voteCount": 4,
+          "tmdbId": 1209723,
+          "collectionId": null,
+          "director": "Sooraj Barjatya",
+          "directorId": 110227,
+          "actors": [
+            {
+              "name": "Ayushmann Khurrana",
+              "id": 1033157,
+              "gender": 2,
+              "order": 0,
+              "character": "Prem"
+            },
+            {
+              "name": "Sharvari",
+              "id": 2518564,
+              "gender": 1,
+              "order": 1,
+              "character": "Purva"
+            },
+            {
+              "name": "Anupam Kher",
+              "id": 6217,
+              "gender": 2,
+              "order": 2,
+              "character": ""
+            },
+            {
+              "name": "Geeta Agrawal Sharma",
+              "id": 1197127,
+              "gender": 1,
+              "order": 3,
+              "character": "Mrs. Mishra"
+            },
+            {
+              "name": "Supriya Pathak",
+              "id": 86892,
+              "gender": 1,
+              "order": 4,
+              "character": ""
+            },
+            {
+              "name": "Seema Pahwa",
+              "id": 1276863,
+              "gender": 1,
+              "order": 5,
+              "character": ""
+            },
+            {
+              "name": "Saumya Tandon",
+              "id": 150452,
+              "gender": 1,
+              "order": 6,
+              "character": "Jia"
+            },
+            {
+              "name": "Shaad Randhawa",
+              "id": 229276,
+              "gender": 2,
+              "order": 7,
+              "character": ""
+            },
+            {
+              "name": "Swanand Kirkire",
+              "id": 1363304,
+              "gender": 2,
+              "order": 8,
+              "character": "Ved Mishra"
+            },
+            {
+              "name": "Krrish Rao",
+              "id": 4209008,
+              "gender": 0,
+              "order": 9,
+              "character": ""
+            },
+            {
+              "name": "Shruti Seth",
+              "id": 55068,
+              "gender": 1,
+              "order": 10,
+              "character": ""
+            },
+            {
+              "name": "Rajesh Kumar",
+              "id": 1336965,
+              "gender": 2,
+              "order": 11,
+              "character": ""
+            },
+            {
+              "name": "Ashnoor Kaur Kuckreja",
+              "id": 6497198,
+              "gender": 0,
+              "order": 12,
+              "character": ""
+            },
+            {
+              "name": "Surbhi Tiwari",
+              "id": 4856391,
+              "gender": 0,
+              "order": 13,
+              "character": ""
+            }
+          ]
         }
       ],
-      "checkedAt": "2026-12-22T06:35:04Z",
-      "collectedAt": "2026-12-22T06:35:04Z",
+      "checkedAt": "2026-12-23T05:50:37Z",
+      "collectedAt": "2026-12-23T05:50:37Z",
       "score": 6.2,
       "voteCount": 4,
       "tmdbId": 1209723,
@@ -199626,6 +203180,1770 @@
           "language": "hi",
           "order": 10,
           "character": "Prabhleen's Mother"
+        }
+      ],
+      "gender": 0
+    },
+    {
+      "role": "actor",
+      "id": 237993,
+      "name": "Allari Naresh",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 63819,
+          "genreIds": [
+            18,
+            35,
+            10749
+          ],
+          "title": "Kurumbu",
+          "year": 2003,
+          "release": "2003-11-21",
+          "language": "ta",
+          "order": 0,
+          "character": "Ravi"
+        },
+        {
+          "tmdbId": 67902,
+          "genreIds": [
+            28,
+            35
+          ],
+          "title": "Aha Naa Pellanta",
+          "year": 2011,
+          "release": "2011-03-02",
+          "language": "te",
+          "order": 0,
+          "character": "Subrahmanyam"
+        },
+        {
+          "tmdbId": 69925,
+          "genreIds": [
+            35
+          ],
+          "title": "Seema Tapakai",
+          "year": 2011,
+          "release": "2011-05-13",
+          "language": "te",
+          "order": 0,
+          "character": "Sri Krishna"
+        },
+        {
+          "tmdbId": 80943,
+          "genreIds": [
+            35
+          ],
+          "title": "Blade Babji",
+          "year": 2008,
+          "release": "2008-12-10",
+          "language": "te",
+          "order": 0,
+          "character": "Blade Babji"
+        },
+        {
+          "tmdbId": 80994,
+          "genreIds": [
+            18
+          ],
+          "title": "Gamyam",
+          "year": 2008,
+          "release": "2008-02-29",
+          "language": "te",
+          "order": 1,
+          "character": "\"Gaali\" Seenu"
+        },
+        {
+          "tmdbId": 82312,
+          "genreIds": [
+            35,
+            28
+          ],
+          "title": "Seema Sastri",
+          "year": 2007,
+          "release": "2007-11-16",
+          "language": "te",
+          "order": 0,
+          "character": "sastry"
+        },
+        {
+          "tmdbId": 82570,
+          "genreIds": [
+            35
+          ],
+          "title": "Siddu from Srikakulam",
+          "year": 2008,
+          "release": "2008-08-14",
+          "language": "te",
+          "order": 0,
+          "character": "Siddhu"
+        },
+        {
+          "tmdbId": 82785,
+          "genreIds": [
+            10751,
+            18
+          ],
+          "title": "Subhapradam",
+          "year": 2010,
+          "release": "2010-07-16",
+          "language": "te",
+          "order": 0,
+          "character": "Chakri"
+        },
+        {
+          "tmdbId": 85952,
+          "genreIds": [
+            35,
+            10751
+          ],
+          "title": "Madatha Kaaja",
+          "year": 2011,
+          "release": "2011-09-30",
+          "language": "te",
+          "order": 0,
+          "character": "Kalyan"
+        },
+        {
+          "tmdbId": 77799,
+          "genreIds": [
+            10749,
+            35
+          ],
+          "title": "Betting Bangarraju",
+          "year": 2010,
+          "release": "2010-04-09",
+          "language": "te",
+          "order": 0,
+          "character": "Bangarraju"
+        },
+        {
+          "tmdbId": 77802,
+          "genreIds": [
+            35
+          ],
+          "title": "Kathi Kantha Rao",
+          "year": 2010,
+          "release": "2010-12-10",
+          "language": "te",
+          "order": 0,
+          "character": "Kathi Kanta Rao"
+        },
+        {
+          "tmdbId": 1142514,
+          "genreIds": [],
+          "title": "Pelli Kani Prasad",
+          "year": 2008,
+          "release": "2008-02-23",
+          "language": "te",
+          "order": 2,
+          "character": ""
+        },
+        {
+          "tmdbId": 79333,
+          "genreIds": [
+            18
+          ],
+          "title": "Poraali",
+          "year": 2011,
+          "release": "2011-12-01",
+          "language": "ta",
+          "order": 1,
+          "character": "Nallavan"
+        },
+        {
+          "tmdbId": 155738,
+          "genreIds": [
+            35
+          ],
+          "title": "Sudigaadu",
+          "year": 2012,
+          "release": "2012-08-24",
+          "language": "te",
+          "order": 0,
+          "character": "Shiva Manohar / Kamesh Suresh Naresh"
+        },
+        {
+          "tmdbId": 115056,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Allari",
+          "year": 2002,
+          "release": "2002-05-10",
+          "language": "te",
+          "order": 0,
+          "character": "Ravi"
+        },
+        {
+          "tmdbId": 115053,
+          "genreIds": [
+            35
+          ],
+          "title": "Allare Allari",
+          "year": 2007,
+          "release": "2007-08-10",
+          "language": "te",
+          "order": 0,
+          "character": "Veera Babu"
+        },
+        {
+          "tmdbId": 132445,
+          "genreIds": [
+            53
+          ],
+          "title": "Danger",
+          "year": 2005,
+          "release": "2005-10-29",
+          "language": "te",
+          "order": 1,
+          "character": "Satya"
+        },
+        {
+          "tmdbId": 117008,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Bendu Apparao R.M.P",
+          "year": 2009,
+          "release": "2009-10-16",
+          "language": "te",
+          "order": 0,
+          "character": "Bendu Apparao"
+        },
+        {
+          "tmdbId": 117847,
+          "genreIds": [
+            35,
+            18,
+            10749
+          ],
+          "title": "Maa Alludu Very Good",
+          "year": 2003,
+          "release": "2003-12-06",
+          "language": "te",
+          "order": 0,
+          "character": "Parasuram"
+        },
+        {
+          "tmdbId": 137462,
+          "genreIds": [
+            35
+          ],
+          "title": "Nuvva Nena",
+          "year": 2012,
+          "release": "2012-03-16",
+          "language": "te",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 200029,
+          "genreIds": [
+            35
+          ],
+          "title": "Athili Sathibabu LKG",
+          "year": 2007,
+          "release": "2007-06-04",
+          "language": "te",
+          "order": 0,
+          "character": "Athili Sathibabu"
+        },
+        {
+          "tmdbId": 200305,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Saradaga Kasepu",
+          "year": 2010,
+          "release": "2010-09-10",
+          "language": "te",
+          "order": 0,
+          "character": "Ranga Babu"
+        },
+        {
+          "tmdbId": 196801,
+          "genreIds": [
+            35
+          ],
+          "title": "Yamudiki Mogudu",
+          "year": 2012,
+          "release": "2012-12-27",
+          "language": "te",
+          "order": 0,
+          "character": "Naresh"
+        },
+        {
+          "tmdbId": 224219,
+          "genreIds": [
+            35
+          ],
+          "title": "Action 3D",
+          "year": 2013,
+          "release": "2013-06-21",
+          "language": "te",
+          "order": 0,
+          "character": "Bala Vardhan aka Bava"
+        },
+        {
+          "tmdbId": 225547,
+          "genreIds": [
+            35
+          ],
+          "title": "Kevvu Keka",
+          "year": 2013,
+          "release": "2013-07-19",
+          "language": "te",
+          "order": 0,
+          "character": "Buchi Raju"
+        },
+        {
+          "tmdbId": 228341,
+          "genreIds": [
+            35
+          ],
+          "title": "Thotti Gang",
+          "year": 2002,
+          "release": "2002-12-06",
+          "language": "te",
+          "order": 0,
+          "character": "Achi Babu"
+        },
+        {
+          "tmdbId": 264187,
+          "genreIds": [
+            35,
+            18,
+            10749
+          ],
+          "title": "Laddu Babu",
+          "year": 2014,
+          "release": "2014-04-18",
+          "language": "en",
+          "order": 0,
+          "character": "Laddu Babu"
+        },
+        {
+          "tmdbId": 281937,
+          "genreIds": [
+            18,
+            53
+          ],
+          "title": "Vishaka Express",
+          "year": 2008,
+          "release": "2008-02-08",
+          "language": "te",
+          "order": 1,
+          "character": "Ravi Varma"
+        },
+        {
+          "tmdbId": 1214822,
+          "genreIds": [
+            10749,
+            35
+          ],
+          "title": "Pellaindi Kaani",
+          "year": 2007,
+          "release": "2007-08-12",
+          "language": "te",
+          "order": 0,
+          "character": "Atchi Babu"
+        },
+        {
+          "tmdbId": 1171096,
+          "genreIds": [
+            28
+          ],
+          "title": "Naa Saami Ranga",
+          "year": 2024,
+          "release": "2024-01-15",
+          "language": "te",
+          "order": 1,
+          "character": "Anji"
+        },
+        {
+          "tmdbId": 311637,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Kithakithalu",
+          "year": 2006,
+          "release": "2006-05-05",
+          "language": "te",
+          "order": 0,
+          "character": "Relangi Rajababu"
+        },
+        {
+          "tmdbId": 1030078,
+          "genreIds": [
+            18,
+            28
+          ],
+          "title": "Itlu Maredumilli Prajaneekam",
+          "year": 2022,
+          "release": "2022-11-25",
+          "language": "te",
+          "order": 0,
+          "character": "Sripada Srinivas"
+        },
+        {
+          "tmdbId": 81975,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Fitting Master",
+          "year": 2009,
+          "release": "2009-01-14",
+          "language": "te",
+          "order": 0,
+          "character": "Sampath aka Fitting Master"
+        },
+        {
+          "tmdbId": 307938,
+          "genreIds": [
+            10749
+          ],
+          "title": "Praanam",
+          "year": 2003,
+          "release": "2003-07-25",
+          "language": "te",
+          "order": 0,
+          "character": "Sivudu / Kaasi"
+        },
+        {
+          "tmdbId": 82924,
+          "genreIds": [
+            18
+          ],
+          "title": "Sundarakanda",
+          "year": 2008,
+          "release": "2008-02-08",
+          "language": "te",
+          "order": 1,
+          "character": "Naresh"
+        },
+        {
+          "tmdbId": 642024,
+          "genreIds": [
+            80,
+            18,
+            53
+          ],
+          "title": "Kulu Manali",
+          "year": 2012,
+          "release": "2012-03-05",
+          "language": "te",
+          "order": 9,
+          "character": ""
+        },
+        {
+          "tmdbId": 347363,
+          "genreIds": [
+            35,
+            53
+          ],
+          "title": "Roommates",
+          "year": 2006,
+          "release": "2006-08-11",
+          "language": "te",
+          "order": 0,
+          "character": "Ramakrishna"
+        },
+        {
+          "tmdbId": 1069937,
+          "genreIds": [
+            28,
+            53
+          ],
+          "title": "Ugram",
+          "year": 2023,
+          "release": "2023-05-05",
+          "language": "te",
+          "order": 0,
+          "character": "K. Shiva Kumar"
+        },
+        {
+          "tmdbId": 360133,
+          "genreIds": [],
+          "title": "James Bond",
+          "year": 2015,
+          "release": "2015-07-24",
+          "language": "te",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 1282465,
+          "genreIds": [
+            35
+          ],
+          "title": "Aa Okkati Adakku",
+          "year": 2024,
+          "release": "2024-05-03",
+          "language": "te",
+          "order": 0,
+          "character": "Ganapathi \"Gana\""
+        },
+        {
+          "tmdbId": 308306,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Shambo Shiva Shambo",
+          "year": 2010,
+          "release": "2010-01-14",
+          "language": "te",
+          "order": 1,
+          "character": "Malli"
+        },
+        {
+          "tmdbId": 395065,
+          "genreIds": [
+            18
+          ],
+          "title": "Bommalata",
+          "year": 2006,
+          "release": "2006-06-01",
+          "language": "te",
+          "order": 3,
+          "character": ""
+        },
+        {
+          "tmdbId": 117010,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Bommana Brothers Chandana Sisters",
+          "year": 2008,
+          "release": "2008-04-18",
+          "language": "te",
+          "order": 0,
+          "character": "Rama \"Ramachandran\""
+        },
+        {
+          "tmdbId": 401901,
+          "genreIds": [
+            35,
+            28
+          ],
+          "title": "Mama Manchu Alludu Kanchu",
+          "year": 2015,
+          "release": "2015-12-25",
+          "language": "te",
+          "order": 0,
+          "character": "Balaraju / Gautham"
+        },
+        {
+          "tmdbId": 308014,
+          "genreIds": [],
+          "title": "Dhanalakshmi I Love You",
+          "year": 2002,
+          "release": "2002-10-18",
+          "language": "te",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 410268,
+          "genreIds": [
+            18,
+            35
+          ],
+          "title": "Party",
+          "year": 2006,
+          "release": "2006-06-24",
+          "language": "te",
+          "order": 0,
+          "character": "Nani"
+        },
+        {
+          "tmdbId": 307892,
+          "genreIds": [
+            12,
+            35
+          ],
+          "title": "Dongala Bandi",
+          "year": 2008,
+          "release": "2008-12-12",
+          "language": "te",
+          "order": 0,
+          "character": "Krish"
+        },
+        {
+          "tmdbId": 422578,
+          "genreIds": [
+            35
+          ],
+          "title": "Jump Jilani",
+          "year": 2014,
+          "release": "2014-06-12",
+          "language": "te",
+          "order": 0,
+          "character": "Sathibabu / Rambabu"
+        },
+        {
+          "tmdbId": 1009916,
+          "genreIds": [
+            35,
+            80
+          ],
+          "title": "Aakasa Ramanna",
+          "year": 2010,
+          "release": "2010-03-12",
+          "language": "te",
+          "order": 0,
+          "character": "Raana"
+        },
+        {
+          "tmdbId": 430121,
+          "genreIds": [
+            35
+          ],
+          "title": "Selfie Raja",
+          "year": 2016,
+          "release": "2016-07-15",
+          "language": "te",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 465571,
+          "genreIds": [
+            53,
+            35,
+            80
+          ],
+          "title": "Bandipotu",
+          "year": 2015,
+          "release": "2015-02-20",
+          "language": "te",
+          "order": 0,
+          "character": "Vishwa"
+        },
+        {
+          "tmdbId": 433673,
+          "genreIds": [
+            27,
+            35
+          ],
+          "title": "Intlo Deyyam Nakem Bhayam",
+          "year": 2016,
+          "release": "2016-11-11",
+          "language": "te",
+          "order": 0,
+          "character": "Naresh"
+        },
+        {
+          "tmdbId": 531025,
+          "genreIds": [
+            35
+          ],
+          "title": "Gopi – Goda Meeda Pilli",
+          "year": 2006,
+          "release": "2006-11-16",
+          "language": "te",
+          "order": 0,
+          "character": "Gopi"
+        },
+        {
+          "tmdbId": 548382,
+          "genreIds": [
+            35
+          ],
+          "title": "Silly Fellows",
+          "year": 2018,
+          "release": "2018-09-07",
+          "language": "te",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 564266,
+          "genreIds": [],
+          "title": "Nuvvante Nakishtam",
+          "year": 2005,
+          "release": "2005-08-12",
+          "language": "te",
+          "order": 1,
+          "character": "Devudu"
+        },
+        {
+          "tmdbId": 564258,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Juniors",
+          "year": 2003,
+          "release": "2003-01-24",
+          "language": "te",
+          "order": 0,
+          "character": "Mahesh"
+        },
+        {
+          "tmdbId": 474958,
+          "genreIds": [
+            35,
+            18,
+            10749
+          ],
+          "title": "Meda Meeda Abbayi",
+          "year": 2017,
+          "release": "2017-09-08",
+          "language": "te",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 541487,
+          "genreIds": [
+            18,
+            28
+          ],
+          "title": "Maharshi",
+          "year": 2019,
+          "release": "2019-05-09",
+          "language": "te",
+          "order": 2,
+          "character": "Ravi Shankar"
+        },
+        {
+          "tmdbId": 789229,
+          "genreIds": [
+            35
+          ],
+          "title": "Bangaru Bullodu",
+          "year": 2021,
+          "release": "2021-01-23",
+          "language": "te",
+          "order": 0,
+          "character": "Bhavani Prasad"
+        },
+        {
+          "tmdbId": 797967,
+          "genreIds": [
+            80,
+            18,
+            53
+          ],
+          "title": "Naandhi",
+          "year": 2021,
+          "release": "2021-02-19",
+          "language": "te",
+          "order": 0,
+          "character": "Surya Prakash"
+        },
+        {
+          "tmdbId": 307751,
+          "genreIds": [],
+          "title": "Brother of Bommali",
+          "year": 2014,
+          "release": "2014-10-08",
+          "language": "te",
+          "order": 0,
+          "character": "Ramakrishna"
+        },
+        {
+          "tmdbId": 869246,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Nenu",
+          "year": 2004,
+          "release": "2004-04-15",
+          "language": "te",
+          "order": 0,
+          "character": "Vinod"
+        },
+        {
+          "tmdbId": 1399790,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Bachhala Malli",
+          "year": 2024,
+          "release": "2024-12-20",
+          "language": "te",
+          "order": 0,
+          "character": "Bachhala Malli"
+        },
+        {
+          "tmdbId": 1450340,
+          "genreIds": [
+            27,
+            53
+          ],
+          "title": "12A Railway Colony",
+          "year": 2025,
+          "release": "2025-11-21",
+          "language": "te",
+          "order": 0,
+          "character": "Karthik"
+        },
+        {
+          "tmdbId": 1560208,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Ramba Oorvasi Menaka",
+          "year": 2026,
+          "release": "2026-09-04",
+          "language": "te",
+          "order": 0,
+          "character": "Suri Babu 'Suri'"
+        },
+        {
+          "tmdbId": 1754776,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Rambabu Gadi Pellam",
+          "year": 2010,
+          "release": "2010-02-26",
+          "language": "te",
+          "order": 0,
+          "character": "Rambabu"
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 4331856,
+      "name": "Alok Arora",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 814215,
+          "genreIds": [
+            18,
+            36,
+            10752
+          ],
+          "title": "Sam Bahadur",
+          "year": 2023,
+          "release": "2023-11-30",
+          "language": "hi",
+          "order": 29,
+          "character": "RN Kao"
+        },
+        {
+          "tmdbId": 491629,
+          "genreIds": [
+            53,
+            18,
+            36
+          ],
+          "title": "Raazi",
+          "year": 2018,
+          "release": "2018-05-10",
+          "language": "hi",
+          "order": 21,
+          "character": "RAW Agent"
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 3773439,
+      "name": "Alok Verma",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 1374689,
+          "genreIds": [
+            18
+          ],
+          "title": "Pyre",
+          "year": 2026,
+          "release": "2026-10-30",
+          "language": "hi",
+          "order": 6,
+          "character": "Father of Jeevan"
+        }
+      ],
+      "gender": 0
+    },
+    {
+      "role": "actor",
+      "id": 2554376,
+      "name": "Alpana Buch",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 1019231,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Hey Kem Chho London",
+          "year": 2022,
+          "release": "2022-09-02",
+          "language": "gu",
+          "order": 3,
+          "character": "Yashodaben"
+        },
+        {
+          "tmdbId": 1232514,
+          "genreIds": [
+            18,
+            35,
+            10751
+          ],
+          "title": "Ittaa Kittaa",
+          "year": 2024,
+          "release": "2024-01-20",
+          "language": "gu",
+          "order": 2,
+          "character": "Chandrikaben"
+        },
+        {
+          "tmdbId": 1201015,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Madgaon Express",
+          "year": 2024,
+          "release": "2024-03-22",
+          "language": "hi",
+          "order": 17,
+          "character": "Pinku's Mother"
+        },
+        {
+          "tmdbId": 679657,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Luv Ni Love Storys",
+          "year": 2020,
+          "release": "2020-01-31",
+          "language": "gu",
+          "order": 3,
+          "character": ""
+        },
+        {
+          "tmdbId": 1541319,
+          "genreIds": [
+            18
+          ],
+          "title": "Nankhatai",
+          "year": 2025,
+          "release": "2025-09-05",
+          "language": "gu",
+          "order": 7,
+          "character": "Raam's Mother"
+        }
+      ],
+      "gender": 1
+    },
+    {
+      "role": "actor",
+      "id": 1171340,
+      "name": "Alphonse Puthren",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 341895,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Premam",
+          "year": 2015,
+          "release": "2015-05-29",
+          "language": "ml",
+          "order": 24,
+          "character": "Roney Varghese"
+        },
+        {
+          "tmdbId": 863539,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Gold",
+          "year": 2022,
+          "release": "2022-12-01",
+          "language": "ml",
+          "order": 38,
+          "character": "Spider Suresh"
+        },
+        {
+          "tmdbId": 330424,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Chennai Ungalai Anbudan Varaverkiradhu",
+          "year": 2015,
+          "release": "2015-04-10",
+          "language": "ta",
+          "order": 4,
+          "character": "Dilli"
+        },
+        {
+          "tmdbId": 69401,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Dheena",
+          "year": 2001,
+          "release": "2001-01-14",
+          "language": "ta",
+          "order": 15,
+          "character": "Molester Friend in Plaza Corner scene"
+        },
+        {
+          "tmdbId": 1380900,
+          "genreIds": [
+            18
+          ],
+          "title": "United Kingdom of Kerala",
+          "year": 2025,
+          "release": "2025-06-20",
+          "language": "ml",
+          "order": 5,
+          "character": "Mathews"
+        },
+        {
+          "tmdbId": 1336770,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Vaazha II",
+          "year": 2026,
+          "release": "2026-04-02",
+          "language": "ml",
+          "order": 4,
+          "character": "DYSP Xavier Alexander"
+        },
+        {
+          "tmdbId": 1070157,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Balti",
+          "year": 2025,
+          "release": "2025-09-26",
+          "language": "ml",
+          "order": 4,
+          "character": "Soda Babu"
+        },
+        {
+          "tmdbId": 1179380,
+          "genreIds": [
+            878,
+            14,
+            35,
+            28
+          ],
+          "title": "Cosmic Samson",
+          "year": 2026,
+          "release": "2026-11-27",
+          "language": "ml",
+          "order": 8,
+          "character": "Jerry Jacob"
+        },
+        {
+          "tmdbId": 1473354,
+          "genreIds": [
+            35,
+            10751
+          ],
+          "title": "Sarvam Maya",
+          "year": 2025,
+          "release": "2025-12-25",
+          "language": "ml",
+          "order": 28,
+          "character": "Dr. Rafael"
+        },
+        {
+          "tmdbId": 1065834,
+          "genreIds": [
+            28,
+            53
+          ],
+          "title": "Kattalan",
+          "year": 2026,
+          "release": "2026-05-14",
+          "language": "ml",
+          "order": 27,
+          "character": "Mendis"
+        },
+        {
+          "tmdbId": 1036598,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Tiki Taka",
+          "year": 2027,
+          "release": "2027-03-10",
+          "language": "ml",
+          "order": 19,
+          "character": ""
+        },
+        {
+          "tmdbId": 1626806,
+          "genreIds": [
+            14,
+            18
+          ],
+          "title": "Seyon",
+          "year": 2027,
+          "release": "2027-04-07",
+          "language": "ta",
+          "order": 13,
+          "character": ""
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 1855736,
+      "name": "Althaf Salim",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 896828,
+          "genreIds": [
+            10749,
+            35,
+            18
+          ],
+          "title": "Padmini",
+          "year": 2023,
+          "release": "2023-07-07",
+          "language": "ml",
+          "order": 7,
+          "character": "Siju"
+        },
+        {
+          "tmdbId": 1049230,
+          "genreIds": [
+            35,
+            18,
+            14
+          ],
+          "title": "Kallanum Bhagavathiyum",
+          "year": 2023,
+          "release": "2023-03-31",
+          "language": "ml",
+          "order": 13,
+          "character": ""
+        },
+        {
+          "tmdbId": 816590,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Pachuvum Athbutha Vilakkum",
+          "year": 2023,
+          "release": "2023-04-28",
+          "language": "ml",
+          "order": 11,
+          "character": "Sujith"
+        },
+        {
+          "tmdbId": 865428,
+          "genreIds": [
+            18,
+            10751
+          ],
+          "title": "Makal",
+          "year": 2022,
+          "release": "2022-04-29",
+          "language": "ml",
+          "order": 7,
+          "character": "Solomon"
+        },
+        {
+          "tmdbId": 863539,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Gold",
+          "year": 2022,
+          "release": "2022-12-01",
+          "language": "ml",
+          "order": 19,
+          "character": "Velukkuttan (Jomon's Assistant )"
+        },
+        {
+          "tmdbId": 893591,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Nadikar",
+          "year": 2024,
+          "release": "2024-05-03",
+          "language": "ml",
+          "order": 11,
+          "character": "Himself"
+        },
+        {
+          "tmdbId": 980282,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Jaladhara Pumpset Since 1962",
+          "year": 2023,
+          "release": "2023-08-11",
+          "language": "ml",
+          "order": 8,
+          "character": "Arun"
+        },
+        {
+          "tmdbId": 1189529,
+          "genreIds": [
+            18
+          ],
+          "title": "Rahel Makan Kora",
+          "year": 2023,
+          "release": "2023-10-13",
+          "language": "ml",
+          "order": 3,
+          "character": "Sakhav Bheeman"
+        },
+        {
+          "tmdbId": 990804,
+          "genreIds": [
+            10751,
+            18
+          ],
+          "title": "Pyali",
+          "year": 2022,
+          "release": "2022-07-08",
+          "language": "ml",
+          "order": 7,
+          "character": "Inby"
+        },
+        {
+          "tmdbId": 1200214,
+          "genreIds": [
+            14,
+            35,
+            53
+          ],
+          "title": "Ennu Swantham Punyalan",
+          "year": 2025,
+          "release": "2025-01-10",
+          "language": "ml",
+          "order": 3,
+          "character": ""
+        },
+        {
+          "tmdbId": 1014014,
+          "genreIds": [
+            18,
+            35
+          ],
+          "title": "Tholvi F.C.",
+          "year": 2023,
+          "release": "2023-11-03",
+          "language": "ml",
+          "order": 5,
+          "character": "Althaf"
+        },
+        {
+          "tmdbId": 1022971,
+          "genreIds": [
+            18,
+            35,
+            10751
+          ],
+          "title": "Madhura Manohara Moham",
+          "year": 2023,
+          "release": "2023-06-16",
+          "language": "ml",
+          "order": 10,
+          "character": "Ambadi"
+        },
+        {
+          "tmdbId": 1149791,
+          "genreIds": [
+            10749,
+            35
+          ],
+          "title": "Premalu",
+          "year": 2024,
+          "release": "2024-02-09",
+          "language": "ml",
+          "order": 7,
+          "character": "Shobi Sir"
+        },
+        {
+          "tmdbId": 1231420,
+          "genreIds": [
+            35,
+            10751,
+            18
+          ],
+          "title": "Vishesham",
+          "year": 2024,
+          "release": "2024-07-19",
+          "language": "ml",
+          "order": 5,
+          "character": "Saji"
+        },
+        {
+          "tmdbId": 880018,
+          "genreIds": [
+            80,
+            35
+          ],
+          "title": "Mukundan Unni Associates™",
+          "year": 2022,
+          "release": "2022-11-11",
+          "language": "ml",
+          "order": 10,
+          "character": "Suresh"
+        },
+        {
+          "tmdbId": 1082411,
+          "genreIds": [
+            18
+          ],
+          "title": "Adios Amigo",
+          "year": 2024,
+          "release": "2024-08-09",
+          "language": "ml",
+          "order": 4,
+          "character": "Rony"
+        },
+        {
+          "tmdbId": 938552,
+          "genreIds": [
+            18
+          ],
+          "title": "Bullet Diaries",
+          "year": 2023,
+          "release": "2023-12-01",
+          "language": "ml",
+          "order": 6,
+          "character": "Kriyesh"
+        },
+        {
+          "tmdbId": 1050905,
+          "genreIds": [
+            18
+          ],
+          "title": "Communist Pacha Adhava Appa",
+          "year": 2025,
+          "release": "2025-01-03",
+          "language": "ml",
+          "order": 6,
+          "character": "Shahul"
+        },
+        {
+          "tmdbId": 1259108,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Mandakini",
+          "year": 2024,
+          "release": "2024-05-24",
+          "language": "ml",
+          "order": 0,
+          "character": "Aromal"
+        },
+        {
+          "tmdbId": 1145807,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Thundu",
+          "year": 2024,
+          "release": "2024-02-16",
+          "language": "ml",
+          "order": 15,
+          "character": ""
+        },
+        {
+          "tmdbId": 1180620,
+          "genreIds": [
+            80,
+            35
+          ],
+          "title": "Nunakkuzhi",
+          "year": 2024,
+          "release": "2024-08-15",
+          "language": "ml",
+          "order": 6,
+          "character": "Naveen"
+        },
+        {
+          "tmdbId": 450045,
+          "genreIds": [
+            18
+          ],
+          "title": "Sakhavu",
+          "year": 2017,
+          "release": "2017-04-14",
+          "language": "ml",
+          "order": 6,
+          "character": "Mahesh"
+        },
+        {
+          "tmdbId": 341895,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Premam",
+          "year": 2015,
+          "release": "2015-05-29",
+          "language": "ml",
+          "order": 16,
+          "character": "Jahangir"
+        },
+        {
+          "tmdbId": 505432,
+          "genreIds": [
+            10749,
+            35
+          ],
+          "title": "Oru Adaar Love",
+          "year": 2019,
+          "release": "2019-02-14",
+          "language": "ml",
+          "order": 16,
+          "character": "Chemistry Sir"
+        },
+        {
+          "tmdbId": 579681,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Allu Ramendran",
+          "year": 2019,
+          "release": "2019-02-01",
+          "language": "ml",
+          "order": 11,
+          "character": "Sudhi"
+        },
+        {
+          "tmdbId": 654541,
+          "genreIds": [
+            35
+          ],
+          "title": "Mariyam Vannu Vilakkoothi",
+          "year": 2020,
+          "release": "2020-01-31",
+          "language": "ml",
+          "order": 2,
+          "character": "Unnikrishnan Nambuthiri"
+        },
+        {
+          "tmdbId": 792750,
+          "genreIds": [
+            53,
+            80
+          ],
+          "title": "Operation Java",
+          "year": 2021,
+          "release": "2021-02-12",
+          "language": "ml",
+          "order": 13,
+          "character": "Shanu"
+        },
+        {
+          "tmdbId": 836066,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Sara'S",
+          "year": 2021,
+          "release": "2021-07-05",
+          "language": "ml",
+          "order": 10,
+          "character": "Jithin"
+        },
+        {
+          "tmdbId": 278201,
+          "genreIds": [
+            18,
+            10751
+          ],
+          "title": "Anpodu Kanmani",
+          "year": 2025,
+          "release": "2025-01-24",
+          "language": "ml",
+          "order": 3,
+          "character": "Rafeeq"
+        },
+        {
+          "tmdbId": 1369596,
+          "genreIds": [
+            35
+          ],
+          "title": "Prathibha Tutorials",
+          "year": 2024,
+          "release": "2024-09-13",
+          "language": "ml",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 1372858,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Oshana",
+          "year": 2024,
+          "release": "2024-11-01",
+          "language": "ml",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 1182487,
+          "genreIds": [
+            28,
+            35
+          ],
+          "title": "Sahasam",
+          "year": 2025,
+          "release": "2025-08-08",
+          "language": "ml",
+          "order": 21,
+          "character": "KKC"
+        },
+        {
+          "tmdbId": 1444088,
+          "genreIds": [
+            878,
+            35
+          ],
+          "title": "Pluto",
+          "year": 2026,
+          "release": "2026-07-30",
+          "language": "ml",
+          "order": 1,
+          "character": "Pluto"
+        },
+        {
+          "tmdbId": 1292330,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Kattis Gang",
+          "year": 2024,
+          "release": "2024-05-17",
+          "language": "ml",
+          "order": 3,
+          "character": "Balu Mahesh"
+        },
+        {
+          "tmdbId": 1181110,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Innocent",
+          "year": 2025,
+          "release": "2025-11-07",
+          "language": "ml",
+          "order": 0,
+          "character": "Vinod Prashanthan"
+        },
+        {
+          "tmdbId": 1473354,
+          "genreIds": [
+            35,
+            10751
+          ],
+          "title": "Sarvam Maya",
+          "year": 2025,
+          "release": "2025-12-25",
+          "language": "ml",
+          "order": 25,
+          "character": "Delivery boy"
+        },
+        {
+          "tmdbId": 1517846,
+          "genreIds": [
+            18
+          ],
+          "title": "Oru Ronaldo Chithram",
+          "year": 2025,
+          "release": "2025-07-25",
+          "language": "ml",
+          "order": 4,
+          "character": "Manish"
+        },
+        {
+          "tmdbId": 1248251,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Mollywood Times",
+          "year": 2026,
+          "release": "2026-06-05",
+          "language": "ml",
+          "order": 2,
+          "character": "Sunil Ettan"
+        },
+        {
+          "tmdbId": 1314784,
+          "genreIds": [
+            10749,
+            35,
+            18,
+            10751
+          ],
+          "title": "Hridayapoorvam",
+          "year": 2025,
+          "release": "2025-08-28",
+          "language": "ml",
+          "order": 34,
+          "character": "Althaf Salim"
+        },
+        {
+          "tmdbId": 945836,
+          "genreIds": [
+            18,
+            10749,
+            35
+          ],
+          "title": "Odum Kuthira Chadum Kuthira",
+          "year": 2025,
+          "release": "2025-08-28",
+          "language": "ml",
+          "order": 22,
+          "character": "Sachin"
+        },
+        {
+          "tmdbId": 1270908,
+          "genreIds": [
+            28,
+            35
+          ],
+          "title": "The Pet Detective",
+          "year": 2025,
+          "release": "2025-10-16",
+          "language": "ml",
+          "order": 20,
+          "character": "Rage Room Owner"
+        },
+        {
+          "tmdbId": 1566136,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Magic Mushrooms",
+          "year": 2026,
+          "release": "2026-01-23",
+          "language": "ml",
+          "order": 8,
+          "character": "Akash Joseph"
+        },
+        {
+          "tmdbId": 1179380,
+          "genreIds": [
+            878,
+            14,
+            35,
+            28
+          ],
+          "title": "Cosmic Samson",
+          "year": 2026,
+          "release": "2026-11-27",
+          "language": "ml",
+          "order": 7,
+          "character": "Shoe Shop Owner"
+        },
+        {
+          "tmdbId": 1434462,
+          "genreIds": [
+            35,
+            53
+          ],
+          "title": "Melcow Pondicherry",
+          "year": 2026,
+          "release": "2026-11-13",
+          "language": "ml",
+          "order": 2,
+          "character": ""
+        },
+        {
+          "tmdbId": 1677340,
+          "genreIds": [
+            27,
+            35
+          ],
+          "title": "Secret of Kalinga",
+          "year": 2026,
+          "release": "2026-06-18",
+          "language": "ml",
+          "order": 2,
+          "character": "Krishnan"
+        },
+        {
+          "tmdbId": 1740967,
+          "genreIds": [
+            878,
+            53
+          ],
+          "title": "Orijinal",
+          "year": 2026,
+          "release": "2026-10-23",
+          "language": "ml",
+          "order": 20,
+          "character": "Cameraman"
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 4640638,
+      "name": "Aluva Sheeba Sebastian",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 1166133,
+          "genreIds": [
+            18,
+            27,
+            53
+          ],
+          "title": "Bramayugam",
+          "year": 2024,
+          "release": "2024-02-15",
+          "language": "ml",
+          "order": 5,
+          "character": "Thevan's Mother"
         }
       ],
       "gender": 0
