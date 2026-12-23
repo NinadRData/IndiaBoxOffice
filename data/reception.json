@@ -1,7 +1,7 @@
 {
   "source": "TMDB",
   "scale": "0-10",
-  "updatedAt": "2026-12-23T05:50:37Z",
+  "updatedAt": "2026-12-23T13:36:20Z",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/PK_2014",
@@ -204944,6 +204944,334 @@
           "language": "ml",
           "order": 5,
           "character": "Thevan's Mother"
+        }
+      ],
+      "gender": 0
+    },
+    {
+      "role": "actor",
+      "id": 2310981,
+      "name": "Amaan Iqbal",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 900783,
+          "genreIds": [
+            36,
+            18
+          ],
+          "title": "The Kashmir Files",
+          "year": 2022,
+          "release": "2022-03-11",
+          "language": "hi",
+          "order": 9,
+          "character": "Karan Pandit"
+        }
+      ],
+      "gender": 0
+    },
+    {
+      "role": "actor",
+      "id": 6537581,
+      "name": "Amal Raj",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 1314784,
+          "genreIds": [
+            10749,
+            35,
+            18,
+            10751
+          ],
+          "title": "Hridayapoorvam",
+          "year": 2025,
+          "release": "2025-08-28",
+          "language": "ml",
+          "order": 19,
+          "character": "Surgeon Doctor"
+        }
+      ],
+      "gender": 0
+    },
+    {
+      "role": "actor",
+      "id": 2297838,
+      "name": "Amal Thaha",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 1149783,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Oru Jaathi Jaathakam",
+          "year": 2025,
+          "release": "2025-01-31",
+          "language": "ml",
+          "order": 8,
+          "character": "Aneesh"
+        },
+        {
+          "tmdbId": 1314784,
+          "genreIds": [
+            10749,
+            35,
+            18,
+            10751
+          ],
+          "title": "Hridayapoorvam",
+          "year": 2025,
+          "release": "2025-08-28",
+          "language": "ml",
+          "order": 17,
+          "character": "Filmmaker Boy 2"
+        }
+      ],
+      "gender": 0
+    },
+    {
+      "role": "actor",
+      "id": 1629009,
+      "name": "Amalda Liz",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 818228,
+          "genreIds": [
+            53,
+            18
+          ],
+          "title": "Ottu",
+          "year": 2022,
+          "release": "2022-09-08",
+          "language": "ml",
+          "order": 5,
+          "character": ""
+        },
+        {
+          "tmdbId": 564181,
+          "genreIds": [
+            878,
+            53,
+            9648,
+            27
+          ],
+          "title": "9",
+          "year": 2019,
+          "release": "2019-02-07",
+          "language": "ml",
+          "order": 5,
+          "character": "Divya"
+        },
+        {
+          "tmdbId": 1166133,
+          "genreIds": [
+            18,
+            27,
+            53
+          ],
+          "title": "Bramayugam",
+          "year": 2024,
+          "release": "2024-02-15",
+          "language": "ml",
+          "order": 4,
+          "character": "Yakshi"
+        },
+        {
+          "tmdbId": 1015676,
+          "genreIds": [
+            18,
+            10749,
+            35
+          ],
+          "title": "Sulaikha Manzil",
+          "year": 2023,
+          "release": "2023-04-21",
+          "language": "ml",
+          "order": 4,
+          "character": "Bathool"
+        },
+        {
+          "tmdbId": 398786,
+          "genreIds": [
+            18,
+            28
+          ],
+          "title": "Kammatti Paadam",
+          "year": 2016,
+          "release": "2016-05-20",
+          "language": "ml",
+          "order": 7,
+          "character": "Rosamma"
+        },
+        {
+          "tmdbId": 735120,
+          "genreIds": [
+            53,
+            9648,
+            18
+          ],
+          "title": "C U Soon",
+          "year": 2020,
+          "release": "2020-09-01",
+          "language": "ml",
+          "order": 14,
+          "character": "Sanjana"
+        },
+        {
+          "tmdbId": 590077,
+          "genreIds": [
+            53,
+            18
+          ],
+          "title": "Trance",
+          "year": 2020,
+          "release": "2020-02-20",
+          "language": "ml",
+          "order": 21,
+          "character": "Sheeba"
+        },
+        {
+          "tmdbId": 1310134,
+          "genreIds": [
+            28,
+            10749
+          ],
+          "title": "Nesippaya",
+          "year": 2025,
+          "release": "2025-01-14",
+          "language": "ta",
+          "order": 6,
+          "character": "Jenni"
+        },
+        {
+          "tmdbId": 619600,
+          "genreIds": [
+            80
+          ],
+          "title": "Under World",
+          "year": 2019,
+          "release": "2019-11-01",
+          "language": "ml",
+          "order": 19,
+          "character": "Annie"
+        }
+      ],
+      "gender": 1
+    },
+    {
+      "role": "actor",
+      "id": 3573714,
+      "name": "Aman Ball",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 976088,
+          "genreIds": [
+            18
+          ],
+          "title": "Chaar Cup Chai",
+          "year": 2022,
+          "release": "2022-06-21",
+          "language": "hi",
+          "order": 1,
+          "character": "Mother"
+        },
+        {
+          "tmdbId": 1160018,
+          "genreIds": [
+            28,
+            80,
+            53
+          ],
+          "title": "KILL",
+          "year": 2024,
+          "release": "2024-07-03",
+          "language": "hi",
+          "order": 11,
+          "character": "Jass's Mother"
+        }
+      ],
+      "gender": 1
+    },
+    {
+      "role": "actor",
+      "id": 1382191,
+      "name": "Aman Kanojia",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 301227,
+          "genreIds": [
+            18
+          ],
+          "title": "Kamera",
+          "year": 2011,
+          "release": "2011-03-03",
+          "language": "hi",
+          "order": 2,
+          "character": ""
+        },
+        {
+          "tmdbId": 1093971,
+          "genreIds": [
+            18
+          ],
+          "title": "Srikanth",
+          "year": 2024,
+          "release": "2024-05-10",
+          "language": "hi",
+          "order": 13,
+          "character": "Classmate"
+        },
+        {
+          "tmdbId": 1196940,
+          "genreIds": [
+            28
+          ],
+          "title": "Ruslaan",
+          "year": 2024,
+          "release": "2024-04-26",
+          "language": "hi",
+          "order": 14,
+          "character": "Cab Driver"
+        },
+        {
+          "tmdbId": 967344,
+          "genreIds": [
+            18
+          ],
+          "title": "Sarfira",
+          "year": 2024,
+          "release": "2024-07-12",
+          "language": "hi",
+          "order": 18,
+          "character": "vir mathre supporter"
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 4511988,
+      "name": "Aman Karkera",
+      "checked": "2026-12-23",
+      "films": [
+        {
+          "tmdbId": 1168102,
+          "genreIds": [
+            10749,
+            18,
+            53
+          ],
+          "title": "Sapta Sagaradaache Ello - Side B",
+          "year": 2023,
+          "release": "2023-11-17",
+          "language": "kn",
+          "order": 10,
+          "character": ""
         }
       ],
       "gender": 0
