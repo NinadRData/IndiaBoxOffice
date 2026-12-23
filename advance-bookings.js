@@ -89,15 +89,52 @@
       return;
     }
 
-    table(group, label, ['#', 'Film', 'Advance gross', released ? 'Booking window' : 'Release', 'Basis'],
-      films.slice().sort(function (a, b) { return b.grossCr - a.grossCr; }).map(function (film, i) {
-        return [
-          String(i + 1), bookingLink(film), money(film.grossCr),
-          released ? 'Next ' + film.windowDays + (film.windowDays === 1 ? ' day' : ' days') : dateLabel(film.releaseDate),
-          released && !film.withoutBlocks ? 'Reported gross' : 'Excludes blocked seats'
-        ];
-      })
-    );
+   table(group, label, [
+  '#',
+  'Film',
+  'Without blocks',
+  'With blocks',
+  released ? 'Booking window' : 'Release'
+],
+  films.slice().sort(function(a, b) {
+    return b.grossCr - a.grossCr;
+  }).map(function(film, i) {
+
+    var withoutBlocks =
+      Number.isFinite(film.withoutBlocksCr)
+        ? film.withoutBlocksCr
+        : (
+            film.withoutBlocks === true ||
+            film.metric ===
+              'india_total_advance_gross_without_blocks'
+          )
+          ? film.grossCr
+          : null;
+
+    var withBlocks =
+      Number.isFinite(film.withBlocksCr)
+        ? film.withBlocksCr
+        : null;
+
+    return [
+      String(i + 1),
+      bookingLink(film),
+
+      withoutBlocks !== null
+        ? money(withoutBlocks)
+        : '—',
+
+      withBlocks !== null
+        ? money(withBlocks)
+        : '—',
+
+      released
+        ? 'Next ' + film.windowDays +
+          (film.windowDays === 1 ? ' day' : ' days')
+        : dateLabel(film.releaseDate)
+    ];
+  })
+);
   }
 
   var feedRequest = fetch('data/advance_bookings.json', { cache: 'no-cache' })
