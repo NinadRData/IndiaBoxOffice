@@ -81,6 +81,97 @@
   <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+  .ibo-opening-forecast {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 1.8rem 1.2rem;
+  color: var(--text);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.ibo-opening-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .7rem;
+  margin-bottom: 1.5rem;
+}
+
+.ibo-opening-heading h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.ibo-opening-muted {
+  color: var(--text-dim);
+  font-size: .85rem;
+}
+
+.ibo-opening-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.ibo-opening-metric {
+  border-left: 1px solid var(--border);
+  padding-left: 1.3rem;
+}
+
+.ibo-opening-metric:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.ibo-opening-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-top: .4rem;
+}
+
+.ibo-opening-history {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.ibo-opening-history table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.ibo-opening-history th,
+.ibo-opening-history td {
+  padding: .9rem .3rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.ibo-opening-history th {
+  color: var(--text-dim);
+  font-size: .8rem;
+}
+
+.ibo-opening-history th:last-child,
+.ibo-opening-history td:last-child {
+  text-align: right;
+}
+
+@media(max-width: 600px) {
+  .ibo-opening-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ibo-opening-metric {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
   .compare-category-heading {
   color: var(--text);
   font-size: .8rem;
@@ -9242,6 +9333,10 @@ function isFilmArtworkUrl(url) {
   // Verified TMDB movie IDs for titles that need an exact match.
 // Keys use release year plus the normalized film title.
 var iboPosterIds = {
+  '2024:stree2': 1112426,
+  '2024:stree2sarkatekaaatank': 1112426,
+  '2024:stree2sarkatekaatank': 1112426,
+  '2024:stree2sarkateinkaatank': 1112426,
   '2016:thithi': 355786,
   '2018:eemayau': 490078,
   '2024:aattam': 957926,
@@ -15171,7 +15266,7 @@ overseas: [
   'bhooth-bhangla': {
     key: 'bhooth-bhangla',
     title: 'Bhooth Bhangla',
-    year: 2025,
+    year: 2026,
     lang: 'Hindi',
     director: 'Priyadarshan',
     studio: 'Tips Films / Roja Films',
@@ -23362,6 +23457,175 @@ function upcomingFullPageStart(release) {
   return new Date(Date.UTC(year, month - 1, Math.min(day, previousMonthLast)))
     .toISOString().slice(0, 10);
 }
+  function renderUpcomingOpeningForecast(page, film) {
+  if (!page || !film) return;
+
+  var old = page.querySelector('.ibo-opening-forecast');
+  if (old) old.remove();
+
+  var target = Object.assign({}, film, {
+    n: film.title || film.n,
+    l: film.language || film.l || film.lang || '',
+    date: film.date || ''
+  });
+
+  var prediction = getUpcomingAutoPrediction(target);
+  var opening = getOpeningDisplay(target, prediction);
+  var escape = similarMovieEscape;
+
+  var estimate = opening.estimate ||
+    (prediction && prediction.ow);
+
+  var section = document.createElement('section');
+  section.className = 'ibo-opening-forecast';
+
+  var historyRows = [];
+  var historyKey = 'ibo-opening-history-v1:' +
+    upcomingFilmKey(film);
+
+  // Record observed forecast changes in this browser.
+  if (
+    estimate &&
+    Number.isFinite(estimate.low) &&
+    Number.isFinite(estimate.high) &&
+    estimate.low <= estimate.high
+  ) {
+    try {
+      historyRows = JSON.parse(
+        localStorage.getItem(historyKey) || '[]'
+      );
+
+      if (!Array.isArray(historyRows)) {
+        historyRows = [];
+      }
+
+      var today = getHomeBiggiesToday();
+
+      var current = {
+        date: today,
+        low: estimate.low,
+        high: estimate.high,
+        mid: Number.isFinite(estimate.mid)
+          ? estimate.mid
+          : (estimate.low + estimate.high) / 2
+      };
+
+      var previous = historyRows[0];
+
+      if (
+        !previous ||
+        previous.low !== current.low ||
+        previous.high !== current.high ||
+        previous.mid !== current.mid
+      ) {
+        if (previous && previous.date === today) {
+          historyRows[0] = current;
+        } else {
+          historyRows.unshift(current);
+        }
+      }
+
+      historyRows = historyRows.slice(0, 60);
+
+      localStorage.setItem(
+        historyKey,
+        JSON.stringify(historyRows)
+      );
+    } catch (error) {
+      historyRows = [];
+    }
+  }
+
+  var rows = historyRows.map(function(row, index) {
+    var previous = historyRows[index + 1];
+
+    var change = previous
+      ? Math.round((row.mid - previous.mid) * 100) / 100
+      : null;
+
+    var changeText = change === null
+      ? 'Initial forecast'
+      : change === 0
+        ? 'Unchanged'
+        : (change > 0 ? '+' : '−') +
+          '₹' + Math.abs(change) + ' Cr';
+
+    var color = change > 0
+      ? 'var(--green)'
+      : change < 0
+        ? '#ef4444'
+        : 'var(--text-dim)';
+
+    return '<tr>' +
+      '<td>' + escape(row.date) + '</td>' +
+      '<td>₹' + row.low + '–' + row.high + ' Cr</td>' +
+      '<td style="color:' + color + '">' +
+        escape(changeText) +
+      '</td>' +
+    '</tr>';
+  }).join('');
+
+  section.innerHTML =
+    '<div class="ibo-opening-heading">' +
+      '<h2>Opening forecast</h2>' +
+      '<span class="ibo-opening-muted">' +
+        escape(target.date || 'Release date TBA') +
+      '</span>' +
+    '</div>' +
+
+    '<div class="ibo-opening-grid">' +
+      '<div class="ibo-opening-metric">' +
+        '<div class="ibo-opening-muted">' +
+          escape(opening.label || 'Opening weekend · India net') +
+        '</div>' +
+        '<div class="ibo-opening-number">' +
+          escape(opening.range || opening.value || 'Pending') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="ibo-opening-metric">' +
+        '<div class="ibo-opening-muted">Central estimate</div>' +
+        '<div class="ibo-opening-number">' +
+          escape(opening.central || '—') +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="ibo-opening-history">' +
+      '<div class="ibo-opening-heading">' +
+        '<h2>How the forecast has moved</h2>' +
+        '<span class="ibo-opening-muted">' +
+          'Opening weekend · India net' +
+        '</span>' +
+      '</div>' +
+
+      (rows
+        ? '<table><thead><tr>' +
+            '<th>Date</th>' +
+            '<th>Forecast</th>' +
+            '<th>Change</th>' +
+          '</tr></thead><tbody>' +
+            rows +
+          '</tbody></table>'
+        : '<p class="ibo-opening-muted">' +
+            'Forecast history is not yet available.' +
+          '</p>') +
+
+      '<p class="ibo-opening-muted" style="margin-top:1rem">' +
+        'Forecast history recorded on this device.' +
+      '</p>' +
+    '</div>';
+
+  var anchor = page.querySelector('.film-stat-strip') ||
+    page.querySelector('.schedule-feature') ||
+    page.firstElementChild;
+
+  if (anchor) {
+    anchor.after(section);
+  } else {
+    page.appendChild(section);
+  }
+}
 
 function showUpcomingFilmPage(key) {
   var film = UPCOMING.find(function (entry) {
@@ -23466,8 +23730,11 @@ function showUpcomingFilmPage(key) {
       india: null, ww: null, ow: null, ff: null, budget: null,
       daily: [], timeline: [], overseas: [], comparable: []
     });
-    var fullPage = document.getElementById('page-film-' + key);
-    var stats = fullPage && fullPage.querySelector('.film-stat-strip');
+  var fullPage = document.getElementById('page-film-' + key);
+
+renderUpcomingOpeningForecast(fullPage, film);
+
+var stats = fullPage && fullPage.querySelector('.film-stat-strip');
     if (stats) {
       var notice = document.createElement('p');
       notice.className = 'upcoming-full-page-note';
@@ -23503,10 +23770,11 @@ function showUpcomingFilmPage(key) {
       (cast.length ? '<p><strong>Cast</strong> · ' + escape(cast.join(', ')) + '</p>' : '') +
       (film.note && !film.tmdbAuto ? '<p>' + escape(film.note) + '</p>' : '') +
     '</div>';
+document.body.appendChild(page);
 
-  document.body.appendChild(page);
-  window.scrollTo(0, 0);
+renderUpcomingOpeningForecast(page, film);
 
+window.scrollTo(0, 0);
   scheduleFeatureImage({n: title, y: year || undefined}).then(function (image) {
     if (!page.isConnected || !image) return;
     page.firstElementChild.style.backgroundImage =
@@ -25634,8 +25902,13 @@ var FRANCHISES = [
   {name:'Dhurandhar', films:[{n:'Dhurandhar',y:2025},{n:'Dhurandhar 2',y:2026}]},
   {name:'KGF', films:[{n:'KGF: Chapter 1',y:2018},{n:'KGF 2',y:2022}]},
   {name:'Baahubali', films:[{n:'Baahubali',y:2015},{n:'Baahubali 2',y:2017}]},
-  {name:'Housefull', films:[{n:'Housefull 2',y:2012},{n:'Housefull 3',y:2016},{n:'Housefull 4',y:2019},{n:'Housefull 5',y:2025}]},  
-  {name:'Dabangg', films:[{n:'Dabangg',y:2010},{n:'Dabangg 2',y:2012},{n:'Dabangg 3',y:2019}]},
+{name:'Housefull', lang:'Hindi', films:[
+  {n:'Housefull',y:2010},
+  {n:'Housefull 2',y:2012},
+  {n:'Housefull 3',y:2016},
+  {n:'Housefull 4',y:2019},
+  {n:'Housefull 5',y:2025}
+]},  {name:'Dabangg', films:[{n:'Dabangg',y:2010},{n:'Dabangg 2',y:2012},{n:'Dabangg 3',y:2019}]},
   {name:'Kantara', films:[{n:'Kantara',y:2022},{n:'Kantara: Chapter 1',y:2025}]},
   {name:'Bhool Bhulaiyaa', films:[{n:'Bhool Bhulaiyaa 2',y:2022},{n:'Bhool Bhulaiyaa 3',y:2024}]},
   {name:'Stree', films:[{n:'Stree',y:2018},{n:'Stree 2',y:2024}]},
@@ -25645,21 +25918,92 @@ var FRANCHISES = [
   {name:'Singham', films:[{n:'Singham',y:2011},{n:'Singham Returns',y:2014},{n:'Singham Again',y:2024}]},
   {name:'Golmaal', films:[{n:'Golmaal: Fun Unlimited',y:2006},{n:'Golmaal Returns',y:2008},{n:'Golmaal 3',y:2010},{n:'Golmaal Again',y:2017}]},
   {name:'Jolly LLB', films:[{n:'Jolly LLB',y:2013},{n:'Jolly LLB 2',y:2017},{n:'Jolly LLB 3',y:2025}]},
-  {name:'Drishyam', films:[{n:'Drishyam',y:2015},{n:'Drishyam 2',y:2022}]},  
+{name:'Drishyam', lang:'Hindi', films:[
+  {n:'Drishyam',y:2015},
+  {n:'Drishyam 2',y:2022},
+  {n:'Drishyam: The Conclusion',y:2026}
+]},
 ];
 
-function getFranchiseTotals(){
-  return FRANCHISES.map(function(fr){
-    var matched = fr.films.map(function(ref){
-      return FILMS.find(function(f){ return f.n.toLowerCase().trim()===ref.n.toLowerCase().trim() && f.y===ref.y; });
-       }).filter(function (film) {
-      return film && !isEnglishRecordFilm(film.n, film.y, film.l);
+function getFranchiseTotals() {
+  function normalize(value) {
+    return String(value || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
+  }
+
+  return FRANCHISES.map(function(fr) {
+    var matched = new Map();
+
+    function addFilm(film) {
+      if (!film || isEnglishRecordFilm(
+        film.n, film.y, film.l
+      )) return;
+
+      if (fr.lang && film.l !== fr.lang) return;
+
+      var key = normalize(film.n) + ':' + film.y;
+      var previous = matched.get(key);
+
+      if (!previous ||
+          (!previous.ww && film.ww)) {
+        matched.set(key, film);
+      }
+    }
+
+    // Include explicitly confirmed franchise films.
+    fr.films.forEach(function(ref) {
+      FILMS.forEach(function(film) {
+        if (
+          normalize(film.n) === normalize(ref.n) &&
+          Number(film.y) === Number(ref.y)
+        ) {
+          addFilm(film);
+        }
+      });
     });
-    var totalWW = matched.reduce(function(s,f){ return s+(f.ww||0); },0);
-    totalWW = Math.round(totalWW*100)/100;
-    return {name:fr.name, count:matched.length, total:totalWW, films:matched};
-  }).filter(function(fr){ return fr.total>0; })
-    .sort(function(a,b){ return b.total-a.total; });
+
+    // Automatically discover numbered sequels
+    // for franchises with a confirmed language.
+    if (fr.lang) {
+      var base = normalize(fr.name);
+
+      FILMS.forEach(function(film) {
+        if (film.l !== fr.lang) return;
+        if (!(Number(film.ww) > 0)) return;
+
+        var title = normalize(film.n);
+
+        if (!title.startsWith(base)) return;
+
+        var suffix = title.slice(base.length);
+
+        if (/^[0-9]+$/.test(suffix)) {
+          addFilm(film);
+        }
+      });
+    }
+
+    var films = Array.from(matched.values())
+      .sort(function(a, b) {
+        return a.y - b.y;
+      });
+
+    var totalWW = films.reduce(function(sum, film) {
+      return sum + (Number(film.ww) || 0);
+    }, 0);
+
+    return {
+      name: fr.name,
+      count: films.length,
+      total: Math.round(totalWW * 100) / 100,
+      films: films
+    };
+  }).filter(function(fr) {
+    return fr.total > 0;
+  }).sort(function(a, b) {
+    return b.total - a.total;
+  });
 }
 var profLangFilter = 'all';
   var profSort = 'most';
