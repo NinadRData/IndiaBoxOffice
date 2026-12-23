@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-23T13:36:21.955051+00:00",
+  "updatedAt": "2026-12-23T20:36:56.696531+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -2161,6 +2161,18 @@
         "comedy"
       ],
       "fetchedAt": "2026-12-23T13:36:21.955051+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Kill_2024",
+      "year": 2024,
+      "title": "Kill",
+      "tmdbId": 1160018,
+      "genres": [
+        "action",
+        "crime",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-23T20:36:56.696531+00:00"
     }
   ]
 }
