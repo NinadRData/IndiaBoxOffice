@@ -14,9 +14,9 @@
     "historyStartYear": 2021,
     "actorMatching": "first billed only",
     "genreBlendExperiment": {
-      "matchedFilms": 81,
-      "baselineMae": 27.41,
-      "blendMae": 28.67,
+      "matchedFilms": 82,
+      "baselineMae": 27.25,
+      "blendMae": 28.78,
       "note": "Retrospective test; metadata may postdate release. This is not a live forecast."
     },
     "holidayExperiment": {
@@ -25,9 +25,9 @@
       "holidayMae": null
     },
     "genreExperiment": {
-      "matchedFilms": 92,
-      "baselineMae": 30.59,
-      "genreMae": 34.12,
+      "matchedFilms": 93,
+      "baselineMae": 30.41,
+      "genreMae": 35.22,
       "note": "Retrospective only; genre metadata may have been collected after release."
     }
   },
@@ -73,7 +73,7 @@
       "genreBlendExperiment": {
         "matchedFilms": 36,
         "baselineMae": 33.33,
-        "blendMae": 35.76,
+        "blendMae": 35.72,
         "note": "Retrospective test; metadata may postdate release. This is not a live forecast."
       },
       "holidayExperiment": {
@@ -84,7 +84,7 @@
       "genreExperiment": {
         "matchedFilms": 47,
         "baselineMae": 35.52,
-        "genreMae": 36.3,
+        "genreMae": 36.18,
         "note": "Retrospective only; genre metadata may have been collected after release."
       }
     },
@@ -99,9 +99,9 @@
       "historyStartYear": 2021,
       "actorMatching": "first billed only",
       "genreBlendExperiment": {
-        "matchedFilms": 81,
-        "baselineMae": 27.41,
-        "blendMae": 28.67,
+        "matchedFilms": 82,
+        "baselineMae": 27.25,
+        "blendMae": 28.78,
         "note": "Retrospective test; metadata may postdate release. This is not a live forecast."
       },
       "holidayExperiment": {
@@ -110,9 +110,9 @@
         "holidayMae": null
       },
       "genreExperiment": {
-        "matchedFilms": 92,
-        "baselineMae": 30.59,
-        "genreMae": 34.12,
+        "matchedFilms": 93,
+        "baselineMae": 30.41,
+        "genreMae": 35.22,
         "note": "Retrospective only; genre metadata may have been collected after release."
       }
     }
