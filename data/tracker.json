@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-25T06:52:29.523837+00:00",
-  "snapshotUpdatedAt": "2026-12-25T06:52:28.178277+00:00",
+  "updatedAt": "2026-12-25T15:05:41.637800+00:00",
+  "snapshotUpdatedAt": "2026-12-25T15:05:40.364792+00:00",
   "films": [
     {
       "title": "Ramayana",
       "url": "https://www.sacnilk.com/movie/ramayana_part_1_2026",
       "year": 2026,
       "indiaNet": 1101.14,
-      "worldwideGross": 1955.3,
+      "worldwideGross": 1955.54,
       "days": [
         {
           "date": "2026-11-05",
@@ -602,8 +602,9 @@
           "indiaNet": 0.12,
           "indiaNetByLanguage": {
             "Hindi": 0.06,
-            "Malayalam": 0.03,
-            "Tamil": 0.03
+            "Kannada": 0.02,
+            "Malayalam": 0.02,
+            "Tamil": 0.02
           }
         }
       ]
