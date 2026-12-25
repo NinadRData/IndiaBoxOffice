@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-25T01:15:24.821933+00:00",
+  "updatedAt": "2026-12-25T10:16:57.330288+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -2232,6 +2232,17 @@
         "science fiction"
       ],
       "fetchedAt": "2026-12-25T01:15:24.821933+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Blast_2026",
+      "year": 2026,
+      "title": "Blast",
+      "tmdbId": 1515729,
+      "genres": [
+        "action",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-25T10:16:57.330288+00:00"
     }
   ]
 }
