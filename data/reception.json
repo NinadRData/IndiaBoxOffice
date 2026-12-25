@@ -1,7 +1,7 @@
 {
   "source": "TMDB",
   "scale": "0-10",
-  "updatedAt": "2026-12-25T10:16:55Z",
+  "updatedAt": "2026-12-25T18:39:57Z",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/PK_2014",
@@ -226779,6 +226779,2168 @@
         }
       ],
       "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 1341485,
+      "name": "Ananth Babu",
+      "checked": "2026-12-25",
+      "films": [
+        {
+          "tmdbId": 893487,
+          "genreIds": [
+            35,
+            28
+          ],
+          "title": "Guduputani",
+          "year": 2021,
+          "release": "2021-09-17",
+          "language": "te",
+          "order": 3,
+          "character": ""
+        },
+        {
+          "tmdbId": 1092386,
+          "genreIds": [
+            35,
+            80
+          ],
+          "title": "Bhuvanavijayam",
+          "year": 2023,
+          "release": "2023-05-12",
+          "language": "te",
+          "order": 11,
+          "character": ""
+        },
+        {
+          "tmdbId": 897842,
+          "genreIds": [
+            10749,
+            10751
+          ],
+          "title": "Chalo Premiddam",
+          "year": 2021,
+          "release": "2021-11-19",
+          "language": "te",
+          "order": 13,
+          "character": ""
+        },
+        {
+          "tmdbId": 898920,
+          "genreIds": [
+            35,
+            10751
+          ],
+          "title": "Savitri W/O Satyamurthy",
+          "year": 2021,
+          "release": "2021-11-19",
+          "language": "te",
+          "order": 3,
+          "character": ""
+        },
+        {
+          "tmdbId": 1118264,
+          "genreIds": [
+            10749,
+            35
+          ],
+          "title": "Raa",
+          "year": 2001,
+          "release": "2001-11-01",
+          "language": "te",
+          "order": 4,
+          "character": ""
+        },
+        {
+          "tmdbId": 611054,
+          "genreIds": [
+            28,
+            53
+          ],
+          "title": "Gaddalakonda Ganesh",
+          "year": 2019,
+          "release": "2019-09-19",
+          "language": "te",
+          "order": 17,
+          "character": ""
+        },
+        {
+          "tmdbId": 135870,
+          "genreIds": [
+            28,
+            35
+          ],
+          "title": "Rebel",
+          "year": 2012,
+          "release": "2012-09-28",
+          "language": "te",
+          "order": 20,
+          "character": ""
+        },
+        {
+          "tmdbId": 628241,
+          "genreIds": [
+            28,
+            10751,
+            35,
+            18
+          ],
+          "title": "Ala Vaikunthapurramuloo",
+          "year": 2020,
+          "release": "2020-01-12",
+          "language": "te",
+          "order": 25,
+          "character": ""
+        },
+        {
+          "tmdbId": 654381,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Bhagya Nagara Veedhullo Gammathu",
+          "year": 2019,
+          "release": "2019-12-06",
+          "language": "te",
+          "order": 19,
+          "character": ""
+        },
+        {
+          "tmdbId": 297674,
+          "genreIds": [
+            10749,
+            35
+          ],
+          "title": "Lovers",
+          "year": 2014,
+          "release": "2014-08-15",
+          "language": "te",
+          "order": 10,
+          "character": ""
+        },
+        {
+          "tmdbId": 1166562,
+          "genreIds": [],
+          "title": "Kathanayakudu",
+          "year": 2008,
+          "release": "2008-08-01",
+          "language": "te",
+          "order": 25,
+          "character": ""
+        },
+        {
+          "tmdbId": 81053,
+          "genreIds": [
+            18
+          ],
+          "title": "Dharma Chakram",
+          "year": 1996,
+          "release": "1996-01-13",
+          "language": "te",
+          "order": 12,
+          "character": "Singaram's Assistant"
+        },
+        {
+          "tmdbId": 307825,
+          "genreIds": [
+            35
+          ],
+          "title": "Donga Dongadi",
+          "year": 2004,
+          "release": "2004-08-06",
+          "language": "te",
+          "order": 16,
+          "character": ""
+        },
+        {
+          "tmdbId": 56986,
+          "genreIds": [
+            28,
+            14,
+            35
+          ],
+          "title": "Khaleja",
+          "year": 2010,
+          "release": "2010-10-07",
+          "language": "te",
+          "order": 19,
+          "character": "Ananth"
+        },
+        {
+          "tmdbId": 82725,
+          "genreIds": [
+            10749,
+            35
+          ],
+          "title": "Ullasanga Utsahanga",
+          "year": 2008,
+          "release": "2008-07-18",
+          "language": "te",
+          "order": 20,
+          "character": "Babu"
+        },
+        {
+          "tmdbId": 994562,
+          "genreIds": [
+            18
+          ],
+          "title": "Akka Pettanam Chelleli Kapuram",
+          "year": 1993,
+          "release": "1993-10-22",
+          "language": "te",
+          "order": 6,
+          "character": ""
+        },
+        {
+          "tmdbId": 744824,
+          "genreIds": [
+            18
+          ],
+          "title": "Bangaru Kutumbam",
+          "year": 1994,
+          "release": "1994-02-18",
+          "language": "te",
+          "order": 10,
+          "character": ""
+        },
+        {
+          "tmdbId": 281938,
+          "genreIds": [
+            18
+          ],
+          "title": "Vishnu",
+          "year": 2003,
+          "release": "2003-10-03",
+          "language": "te",
+          "order": 4,
+          "character": ""
+        },
+        {
+          "tmdbId": 72440,
+          "genreIds": [
+            12,
+            14,
+            28,
+            10751
+          ],
+          "title": "Once Upon a Warrior",
+          "year": 2011,
+          "release": "2011-01-14",
+          "language": "te",
+          "order": 12,
+          "character": "Kulfi"
+        },
+        {
+          "tmdbId": 279483,
+          "genreIds": [
+            18
+          ],
+          "title": "Pokiri Raja",
+          "year": 1995,
+          "release": "1995-01-12",
+          "language": "te",
+          "order": 14,
+          "character": "Thief"
+        },
+        {
+          "tmdbId": 534530,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Aravinda Sametha... Veera Raghava",
+          "year": 2018,
+          "release": "2018-10-11",
+          "language": "te",
+          "order": 27,
+          "character": "Mechanic"
+        },
+        {
+          "tmdbId": 1034215,
+          "genreIds": [
+            18,
+            28
+          ],
+          "title": "Anukoni Prayanam",
+          "year": 2022,
+          "release": "2022-10-28",
+          "language": "te",
+          "order": 14,
+          "character": ""
+        },
+        {
+          "tmdbId": 279478,
+          "genreIds": [
+            35,
+            10751
+          ],
+          "title": "Intlo Illalu Vantintlo Priyuralu",
+          "year": 1996,
+          "release": "1996-05-22",
+          "language": "te",
+          "order": 8,
+          "character": "Amaram's compounder"
+        },
+        {
+          "tmdbId": 243564,
+          "genreIds": [],
+          "title": "Puttintiki Raa Chelli",
+          "year": 2004,
+          "release": "2004-04-01",
+          "language": "te",
+          "order": 4,
+          "character": ""
+        },
+        {
+          "tmdbId": 1038479,
+          "genreIds": [
+            18,
+            36
+          ],
+          "title": "Kavisamrat",
+          "year": 2022,
+          "release": "2022-01-14",
+          "language": "te",
+          "order": 1,
+          "character": ""
+        },
+        {
+          "tmdbId": 1040258,
+          "genreIds": [
+            18,
+            10751,
+            35
+          ],
+          "title": "Andaru Bagundali Andulo Nenundali",
+          "year": 2022,
+          "release": "2022-10-28",
+          "language": "te",
+          "order": 19,
+          "character": ""
+        },
+        {
+          "tmdbId": 900471,
+          "genreIds": [
+            10749,
+            10751
+          ],
+          "title": "Swathi Muthyam",
+          "year": 2022,
+          "release": "2022-10-05",
+          "language": "te",
+          "order": 15,
+          "character": "Marriage Broker"
+        },
+        {
+          "tmdbId": 307920,
+          "genreIds": [
+            10749
+          ],
+          "title": "Ninne Premistha",
+          "year": 2000,
+          "release": "2000-09-14",
+          "language": "te",
+          "order": 13,
+          "character": ""
+        },
+        {
+          "tmdbId": 462166,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Ami Thumi",
+          "year": 2017,
+          "release": "2017-06-09",
+          "language": "te",
+          "order": 7,
+          "character": "Sarva Mangala Sastry"
+        },
+        {
+          "tmdbId": 117008,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Bendu Apparao R.M.P",
+          "year": 2009,
+          "release": "2009-10-16",
+          "language": "te",
+          "order": 18,
+          "character": ""
+        },
+        {
+          "tmdbId": 37172,
+          "genreIds": [
+            28,
+            53,
+            80
+          ],
+          "title": "Athadu",
+          "year": 2005,
+          "release": "2005-08-10",
+          "language": "te",
+          "order": 25,
+          "character": ""
+        },
+        {
+          "tmdbId": 308233,
+          "genreIds": [
+            18
+          ],
+          "title": "Onamalu",
+          "year": 2012,
+          "release": "2012-06-27",
+          "language": "en",
+          "order": 9,
+          "character": "Mangapati Master"
+        },
+        {
+          "tmdbId": 80826,
+          "genreIds": [
+            10749,
+            10751,
+            35,
+            18
+          ],
+          "title": "Aadavari Matalaku Ardhalu Verule",
+          "year": 2007,
+          "release": "2007-04-27",
+          "language": "te",
+          "order": 16,
+          "character": "Vasu's Relative"
+        },
+        {
+          "tmdbId": 279484,
+          "genreIds": [
+            10749
+          ],
+          "title": "Super Police",
+          "year": 1994,
+          "release": "1994-06-23",
+          "language": "te",
+          "order": 18,
+          "character": "Priest"
+        },
+        {
+          "tmdbId": 307848,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Itlu Sravani Subramanyam",
+          "year": 2001,
+          "release": "2001-09-14",
+          "language": "te",
+          "order": 3,
+          "character": ""
+        },
+        {
+          "tmdbId": 82312,
+          "genreIds": [
+            35,
+            28
+          ],
+          "title": "Seema Sastri",
+          "year": 2007,
+          "release": "2007-11-16",
+          "language": "te",
+          "order": 3,
+          "character": ""
+        },
+        {
+          "tmdbId": 636225,
+          "genreIds": [
+            18
+          ],
+          "title": "Broker",
+          "year": 2010,
+          "release": "2010-12-31",
+          "language": "te",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 535172,
+          "genreIds": [
+            28,
+            878,
+            53
+          ],
+          "title": "Disco Raja",
+          "year": 2020,
+          "release": "2020-01-24",
+          "language": "te",
+          "order": 16,
+          "character": ""
+        },
+        {
+          "tmdbId": 137466,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Nuvvu Vasthavani",
+          "year": 2000,
+          "release": "2000-04-05",
+          "language": "te",
+          "order": 9,
+          "character": ""
+        },
+        {
+          "tmdbId": 1501237,
+          "genreIds": [
+            10751,
+            28,
+            12,
+            14
+          ],
+          "title": "Oka Brundavanam",
+          "year": 2025,
+          "release": "2025-05-23",
+          "language": "te",
+          "order": 4,
+          "character": ""
+        },
+        {
+          "tmdbId": 333876,
+          "genreIds": [
+            35,
+            10751,
+            28
+          ],
+          "title": "Son of Satyamurthy",
+          "year": 2015,
+          "release": "2015-04-09",
+          "language": "te",
+          "order": 24,
+          "character": "Yogeshwar's uncle"
+        },
+        {
+          "tmdbId": 993849,
+          "genreIds": [
+            10749
+          ],
+          "title": "Naalo Unna Prema",
+          "year": 2001,
+          "release": "2001-09-01",
+          "language": "te",
+          "order": 10,
+          "character": ""
+        },
+        {
+          "tmdbId": 185435,
+          "genreIds": [
+            10749
+          ],
+          "title": "Janaki Weds Sriram",
+          "year": 2003,
+          "release": "2003-09-12",
+          "language": "te",
+          "order": 13,
+          "character": ""
+        },
+        {
+          "tmdbId": 1026159,
+          "genreIds": [
+            10749,
+            35
+          ],
+          "title": "Nenu Pelliki Ready",
+          "year": 2003,
+          "release": "2003-11-14",
+          "language": "te",
+          "order": 13,
+          "character": ""
+        },
+        {
+          "tmdbId": 305822,
+          "genreIds": [
+            28,
+            10749
+          ],
+          "title": "Suryam",
+          "year": 2004,
+          "release": "2004-12-02",
+          "language": "te",
+          "order": 19,
+          "character": ""
+        },
+        {
+          "tmdbId": 552721,
+          "genreIds": [
+            35
+          ],
+          "title": "Family Circus",
+          "year": 2001,
+          "release": "2001-06-01",
+          "language": "te",
+          "order": 16,
+          "character": ""
+        },
+        {
+          "tmdbId": 115265,
+          "genreIds": [
+            28,
+            80,
+            18
+          ],
+          "title": "Azad",
+          "year": 2000,
+          "release": "2000-09-29",
+          "language": "te",
+          "order": 14,
+          "character": ""
+        },
+        {
+          "tmdbId": 281423,
+          "genreIds": [
+            18,
+            10749,
+            35
+          ],
+          "title": "Rajakumarudu",
+          "year": 1999,
+          "release": "1999-06-28",
+          "language": "te",
+          "order": 15,
+          "character": ""
+        },
+        {
+          "tmdbId": 82255,
+          "genreIds": [
+            18,
+            35,
+            10749,
+            10751
+          ],
+          "title": "Nuvvu Naaku Nachav",
+          "year": 2001,
+          "release": "2001-09-06",
+          "language": "te",
+          "order": 20,
+          "character": "Asha's uncle"
+        },
+        {
+          "tmdbId": 279110,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Master",
+          "year": 1997,
+          "release": "1997-10-03",
+          "language": "te",
+          "order": 17,
+          "character": ""
+        },
+        {
+          "tmdbId": 473894,
+          "genreIds": [
+            18
+          ],
+          "title": "Dongaata",
+          "year": 1997,
+          "release": "1997-06-11",
+          "language": "te",
+          "order": 13,
+          "character": "Hotel Owner"
+        },
+        {
+          "tmdbId": 1407432,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Anaganaga Oka Raju",
+          "year": 2026,
+          "release": "2026-01-14",
+          "language": "te",
+          "order": 5,
+          "character": "Priest"
+        },
+        {
+          "tmdbId": 308019,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Eduruleni Manishi",
+          "year": 2001,
+          "release": "2001-03-30",
+          "language": "te",
+          "order": 15,
+          "character": ""
+        },
+        {
+          "tmdbId": 280323,
+          "genreIds": [
+            18,
+            36
+          ],
+          "title": "Pandurangadu",
+          "year": 2008,
+          "release": "2008-05-30",
+          "language": "te",
+          "order": 19,
+          "character": ""
+        },
+        {
+          "tmdbId": 138078,
+          "genreIds": [
+            18
+          ],
+          "title": "Shirdi Sai",
+          "year": 2012,
+          "release": "2012-09-06",
+          "language": "te",
+          "order": 15,
+          "character": "Dappoo"
+        },
+        {
+          "tmdbId": 1545676,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Allarodu",
+          "year": 1994,
+          "release": "1994-09-16",
+          "language": "te",
+          "order": 7,
+          "character": ""
+        },
+        {
+          "tmdbId": 307863,
+          "genreIds": [
+            10749,
+            35
+          ],
+          "title": "Kalusukovalani",
+          "year": 2002,
+          "release": "2002-02-08",
+          "language": "te",
+          "order": 10,
+          "character": "Bar waiter"
+        },
+        {
+          "tmdbId": 278035,
+          "genreIds": [
+            18,
+            10402
+          ],
+          "title": "Swathi Kiranam",
+          "year": 1992,
+          "release": "1992-10-05",
+          "language": "te",
+          "order": 8,
+          "character": ""
+        },
+        {
+          "tmdbId": 553150,
+          "genreIds": [
+            35
+          ],
+          "title": "Rajendrudu Gajendrudu",
+          "year": 1993,
+          "release": "1993-02-04",
+          "language": "te",
+          "order": 13,
+          "character": ""
+        },
+        {
+          "tmdbId": 496698,
+          "genreIds": [
+            28,
+            35
+          ],
+          "title": "Hello Brother",
+          "year": 1994,
+          "release": "1994-04-20",
+          "language": "te",
+          "order": 23,
+          "character": ""
+        },
+        {
+          "tmdbId": 80798,
+          "genreIds": [
+            18,
+            36,
+            10402
+          ],
+          "title": "Annamayya",
+          "year": 1997,
+          "release": "1997-05-22",
+          "language": "te",
+          "order": 18,
+          "character": ""
+        },
+        {
+          "tmdbId": 267115,
+          "genreIds": [
+            28,
+            18,
+            53
+          ],
+          "title": "Choodalani Vundi",
+          "year": 1998,
+          "release": "1998-08-27",
+          "language": "te",
+          "order": 17,
+          "character": ""
+        },
+        {
+          "tmdbId": 1691895,
+          "genreIds": [
+            18,
+            10751,
+            10749
+          ],
+          "title": "Maa Aavida Collector",
+          "year": 1996,
+          "release": "1996-04-12",
+          "language": "en",
+          "order": 8,
+          "character": ""
+        },
+        {
+          "tmdbId": 1693238,
+          "genreIds": [
+            18,
+            10751
+          ],
+          "title": "Pellam Pichodu",
+          "year": 2005,
+          "release": "2005-10-14",
+          "language": "en",
+          "order": 12,
+          "character": ""
+        },
+        {
+          "tmdbId": 436834,
+          "genreIds": [
+            80,
+            14
+          ],
+          "title": "Ghatotkachudu",
+          "year": 1995,
+          "release": "1995-04-27",
+          "language": "te",
+          "order": 16,
+          "character": "Wizard's Assistant"
+        },
+        {
+          "tmdbId": 1131355,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Thiru Ranga",
+          "year": 2007,
+          "release": "2007-05-11",
+          "language": "ta",
+          "order": 25,
+          "character": ""
+        },
+        {
+          "tmdbId": 1738627,
+          "genreIds": [
+            18
+          ],
+          "title": "Srikaram",
+          "year": 1996,
+          "release": "1996-04-19",
+          "language": "te",
+          "order": 8,
+          "character": ""
+        },
+        {
+          "tmdbId": 115053,
+          "genreIds": [
+            35
+          ],
+          "title": "Allare Allari",
+          "year": 2007,
+          "release": "2007-08-10",
+          "language": "te",
+          "order": 20,
+          "character": ""
+        },
+        {
+          "tmdbId": 66517,
+          "genreIds": [
+            14,
+            28
+          ],
+          "title": "Sri Anjaneyam",
+          "year": 2004,
+          "release": "2004-07-24",
+          "language": "te",
+          "order": 13,
+          "character": "Lawyer"
+        },
+        {
+          "tmdbId": 38677,
+          "genreIds": [
+            28,
+            35,
+            18
+          ],
+          "title": "Adhurs",
+          "year": 2010,
+          "release": "2010-01-13",
+          "language": "te",
+          "order": 26,
+          "character": ""
+        },
+        {
+          "tmdbId": 1496785,
+          "genreIds": [
+            10751,
+            35,
+            28
+          ],
+          "title": "Aadarsha Kutumbam House No 47",
+          "year": 2026,
+          "release": "2026-10-30",
+          "language": "te",
+          "order": 20,
+          "character": "Colony Secretary"
+        },
+        {
+          "tmdbId": 789229,
+          "genreIds": [
+            35
+          ],
+          "title": "Bangaru Bullodu",
+          "year": 2021,
+          "release": "2021-01-23",
+          "language": "te",
+          "order": 13,
+          "character": ""
+        },
+        {
+          "tmdbId": 284837,
+          "genreIds": [
+            18,
+            80,
+            10749
+          ],
+          "title": "Run Raja Run",
+          "year": 2014,
+          "release": "2014-08-01",
+          "language": "te",
+          "order": 16,
+          "character": "Store Worker"
+        },
+        {
+          "tmdbId": 82572,
+          "genreIds": [
+            28,
+            18,
+            80,
+            10749
+          ],
+          "title": "Student No 1",
+          "year": 2001,
+          "release": "2001-09-27",
+          "language": "te",
+          "order": 19,
+          "character": "Samba Sivam's assistant"
+        },
+        {
+          "tmdbId": 81064,
+          "genreIds": [
+            10751,
+            18
+          ],
+          "title": "Kalisundam Raa",
+          "year": 2000,
+          "release": "2000-01-14",
+          "language": "te",
+          "order": 21,
+          "character": ""
+        },
+        {
+          "tmdbId": 63434,
+          "genreIds": [
+            18,
+            36,
+            10402
+          ],
+          "title": "Sri Ramadasu",
+          "year": 2006,
+          "release": "2006-03-31",
+          "language": "te",
+          "order": 24,
+          "character": ""
+        },
+        {
+          "tmdbId": 80804,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Boss",
+          "year": 2006,
+          "release": "2006-09-27",
+          "language": "te",
+          "order": 22,
+          "character": ""
+        },
+        {
+          "tmdbId": 264023,
+          "genreIds": [
+            28,
+            35,
+            18
+          ],
+          "title": "Masala",
+          "year": 2013,
+          "release": "2013-10-23",
+          "language": "te",
+          "order": 17,
+          "character": ""
+        },
+        {
+          "tmdbId": 279471,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Seenu",
+          "year": 1999,
+          "release": "1999-08-27",
+          "language": "te",
+          "order": 14,
+          "character": ""
+        },
+        {
+          "tmdbId": 265973,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Nenunnanu",
+          "year": 2004,
+          "release": "2004-04-07",
+          "language": "te",
+          "order": 22,
+          "character": ""
+        },
+        {
+          "tmdbId": 279463,
+          "genreIds": [
+            10751,
+            18,
+            10749
+          ],
+          "title": "Vasantham",
+          "year": 2003,
+          "release": "2003-07-11",
+          "language": "te",
+          "order": 19,
+          "character": ""
+        },
+        {
+          "tmdbId": 80996,
+          "genreIds": [
+            18,
+            28,
+            10749
+          ],
+          "title": "Dil",
+          "year": 2003,
+          "release": "2003-04-03",
+          "language": "te",
+          "order": 13,
+          "character": ""
+        },
+        {
+          "tmdbId": 82168,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Naa Alludu",
+          "year": 2005,
+          "release": "2005-01-14",
+          "language": "te",
+          "order": 16,
+          "character": ""
+        },
+        {
+          "tmdbId": 37815,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Sasirekha Parinayam",
+          "year": 2009,
+          "release": "2009-01-01",
+          "language": "te",
+          "order": 16,
+          "character": ""
+        },
+        {
+          "tmdbId": 113775,
+          "genreIds": [
+            28,
+            35,
+            10749
+          ],
+          "title": "Bhale Dongalu",
+          "year": 2008,
+          "release": "2008-04-11",
+          "language": "te",
+          "order": 20,
+          "character": ""
+        },
+        {
+          "tmdbId": 117847,
+          "genreIds": [
+            35,
+            18,
+            10749
+          ],
+          "title": "Maa Alludu Very Good",
+          "year": 2003,
+          "release": "2003-12-06",
+          "language": "te",
+          "order": 21,
+          "character": ""
+        },
+        {
+          "tmdbId": 279109,
+          "genreIds": [
+            18
+          ],
+          "title": "Hitler",
+          "year": 1997,
+          "release": "1997-01-04",
+          "language": "te",
+          "order": 18,
+          "character": ""
+        },
+        {
+          "tmdbId": 117844,
+          "genreIds": [
+            35,
+            18,
+            14
+          ],
+          "title": "Krishnarjuna",
+          "year": 2008,
+          "release": "2008-02-01",
+          "language": "te",
+          "order": 26,
+          "character": ""
+        },
+        {
+          "tmdbId": 81083,
+          "genreIds": [
+            35,
+            18,
+            10749
+          ],
+          "title": "Manmadhudu",
+          "year": 2002,
+          "release": "2002-12-20",
+          "language": "te",
+          "order": 17,
+          "character": "Subba Rao"
+        },
+        {
+          "tmdbId": 531004,
+          "genreIds": [
+            35
+          ],
+          "title": "Masth",
+          "year": 2009,
+          "release": "2009-01-23",
+          "language": "te",
+          "order": 15,
+          "character": ""
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 1315576,
+      "name": "Ananth Nag",
+      "checked": "2026-12-25",
+      "films": [
+        {
+          "tmdbId": 984992,
+          "genreIds": [
+            53,
+            80
+          ],
+          "title": "Regina",
+          "year": 2023,
+          "release": "2023-06-23",
+          "language": "ta",
+          "order": 1,
+          "character": "Joe"
+        },
+        {
+          "tmdbId": 981768,
+          "genreIds": [
+            28,
+            53
+          ],
+          "title": "Thudikkum Karangal",
+          "year": 2023,
+          "release": "2023-09-08",
+          "language": "ta",
+          "order": 6,
+          "character": "Sameer"
+        },
+        {
+          "tmdbId": 1237664,
+          "genreIds": [
+            53,
+            35
+          ],
+          "title": "Thalaikkavasamum 4 Nanbargalum",
+          "year": 2023,
+          "release": "2023-04-07",
+          "language": "ta",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 1254149,
+          "genreIds": [
+            53,
+            18
+          ],
+          "title": "Athomugam",
+          "year": 2024,
+          "release": "2024-03-01",
+          "language": "ta",
+          "order": 3,
+          "character": "Paul"
+        },
+        {
+          "tmdbId": 1048819,
+          "genreIds": [],
+          "title": "College Road",
+          "year": 2022,
+          "release": "2022-12-30",
+          "language": "ta",
+          "order": 1,
+          "character": "Arul"
+        },
+        {
+          "tmdbId": 1273336,
+          "genreIds": [
+            80,
+            53
+          ],
+          "title": "Siragan",
+          "year": 2024,
+          "release": "2024-04-20",
+          "language": "ta",
+          "order": 3,
+          "character": "Mr . X"
+        },
+        {
+          "tmdbId": 273880,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Amara Kaaviyam",
+          "year": 2014,
+          "release": "2014-09-05",
+          "language": "ta",
+          "order": 8,
+          "character": "Balaji"
+        },
+        {
+          "tmdbId": 391059,
+          "genreIds": [
+            28,
+            35,
+            10751
+          ],
+          "title": "Vetrivel",
+          "year": 2016,
+          "release": "2016-04-22",
+          "language": "ta",
+          "order": 8,
+          "character": "Saravana"
+        },
+        {
+          "tmdbId": 1195394,
+          "genreIds": [
+            28,
+            35,
+            18
+          ],
+          "title": "Turbo",
+          "year": 2024,
+          "release": "2024-05-23",
+          "language": "ml",
+          "order": 18,
+          "character": ""
+        },
+        {
+          "tmdbId": 341895,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Premam",
+          "year": 2015,
+          "release": "2015-05-29",
+          "language": "ml",
+          "order": 8,
+          "character": "Arivazhagan"
+        },
+        {
+          "tmdbId": 1326926,
+          "genreIds": [
+            80,
+            53
+          ],
+          "title": "Light House",
+          "year": 2024,
+          "release": "2024-08-09",
+          "language": "ta",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 190742,
+          "genreIds": [
+            35,
+            53,
+            18,
+            28
+          ],
+          "title": "Neram",
+          "year": 2013,
+          "release": "2013-05-10",
+          "language": "ml",
+          "order": 18,
+          "character": "Manickam"
+        },
+        {
+          "tmdbId": 496343,
+          "genreIds": [],
+          "title": "Premisum",
+          "year": 2010,
+          "release": "2010-04-01",
+          "language": "en",
+          "order": 2,
+          "character": ""
+        },
+        {
+          "tmdbId": 588280,
+          "genreIds": [
+            10749
+          ],
+          "title": "July Kaatril",
+          "year": 2019,
+          "release": "2019-03-15",
+          "language": "ta",
+          "order": 0,
+          "character": "Rajeev"
+        },
+        {
+          "tmdbId": 420490,
+          "genreIds": [
+            10749,
+            35,
+            18
+          ],
+          "title": "1st Rank Raju",
+          "year": 2015,
+          "release": "2015-11-27",
+          "language": "kn",
+          "order": 3,
+          "character": "Company MD Satyamurthy"
+        },
+        {
+          "tmdbId": 666349,
+          "genreIds": [
+            18,
+            35,
+            10749
+          ],
+          "title": "India vs England",
+          "year": 2019,
+          "release": "2019-12-14",
+          "language": "kn",
+          "order": 2,
+          "character": ""
+        },
+        {
+          "tmdbId": 751858,
+          "genreIds": [
+            18
+          ],
+          "title": "Maara",
+          "year": 2021,
+          "release": "2021-01-08",
+          "language": "ta",
+          "order": 16,
+          "character": "Bala"
+        },
+        {
+          "tmdbId": 839835,
+          "genreIds": [
+            18,
+            99
+          ],
+          "title": "Thiruvalar Panchankam",
+          "year": 2020,
+          "release": "2020-12-11",
+          "language": "en",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 1093966,
+          "genreIds": [
+            28,
+            80,
+            18
+          ],
+          "title": "Vettaiyan",
+          "year": 2024,
+          "release": "2024-10-10",
+          "language": "ta",
+          "order": 9,
+          "character": "ASP Ram"
+        },
+        {
+          "tmdbId": 1398980,
+          "genreIds": [
+            28,
+            80,
+            18
+          ],
+          "title": "Xtreme",
+          "year": 2025,
+          "release": "2025-01-03",
+          "language": "ta",
+          "order": 3,
+          "character": "Jai"
+        },
+        {
+          "tmdbId": 1415804,
+          "genreIds": [
+            80,
+            18
+          ],
+          "title": "Trauma",
+          "year": 2025,
+          "release": "2025-03-21",
+          "language": "ta",
+          "order": 2,
+          "character": "Raghu"
+        },
+        {
+          "tmdbId": 1445033,
+          "genreIds": [
+            53,
+            18,
+            28
+          ],
+          "title": "Kaalidas 2",
+          "year": 2026,
+          "release": "2026-04-03",
+          "language": "ta",
+          "order": 7,
+          "character": "Gokul"
+        },
+        {
+          "tmdbId": 1541503,
+          "genreIds": [
+            80,
+            35,
+            53
+          ],
+          "title": "Dawood",
+          "year": 2025,
+          "release": "2025-11-14",
+          "language": "ta",
+          "order": 8,
+          "character": ""
+        },
+        {
+          "tmdbId": 1595203,
+          "genreIds": [
+            53,
+            80
+          ],
+          "title": "Arivaan",
+          "year": 2026,
+          "release": "2026-02-20",
+          "language": "ta",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 1623927,
+          "genreIds": [
+            27
+          ],
+          "title": "Granny",
+          "year": 2026,
+          "release": "2026-01-30",
+          "language": "ta",
+          "order": 3,
+          "character": ""
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 1652253,
+      "name": "Anantha Sriram",
+      "checked": "2026-12-25",
+      "films": [
+        {
+          "tmdbId": 1137914,
+          "genreIds": [
+            10749,
+            35,
+            28
+          ],
+          "title": "Rangabali",
+          "year": 2023,
+          "release": "2023-07-07",
+          "language": "te",
+          "order": 15,
+          "character": "Parasuram's Secretary"
+        },
+        {
+          "tmdbId": 80949,
+          "genreIds": [
+            53,
+            27
+          ],
+          "title": "A Film by Aravind",
+          "year": 2005,
+          "release": "2005-07-09",
+          "language": "te",
+          "order": 4,
+          "character": "Writer"
+        },
+        {
+          "tmdbId": 930433,
+          "genreIds": [
+            18,
+            10751
+          ],
+          "title": "Welcome obama",
+          "year": 2013,
+          "release": "2013-09-20",
+          "language": "te",
+          "order": 2,
+          "character": "Dr. Nagesh"
+        },
+        {
+          "tmdbId": 1380920,
+          "genreIds": [
+            28,
+            35
+          ],
+          "title": "Sankranthiki Vasthunam",
+          "year": 2025,
+          "release": "2025-01-14",
+          "language": "te",
+          "order": 19,
+          "character": "Prem Pandey"
+        },
+        {
+          "tmdbId": 1407437,
+          "genreIds": [
+            28,
+            18,
+            10749,
+            10751
+          ],
+          "title": "Andhra King Taluka",
+          "year": 2025,
+          "release": "2025-11-26",
+          "language": "te",
+          "order": 11,
+          "character": "Pickpocketer"
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 3721856,
+      "name": "Anantharaman Ajay",
+      "checked": "2026-12-25",
+      "films": [
+        {
+          "tmdbId": 976121,
+          "genreIds": [
+            27,
+            35
+          ],
+          "title": "Romancham",
+          "year": 2023,
+          "release": "2023-02-03",
+          "language": "ml",
+          "order": 8,
+          "character": "Rivin"
+        },
+        {
+          "tmdbId": 874763,
+          "genreIds": [
+            878,
+            35,
+            14
+          ],
+          "title": "Gaganachari",
+          "year": 2024,
+          "release": "2024-06-21",
+          "language": "ml",
+          "order": 5,
+          "character": "Documentary Host"
+        },
+        {
+          "tmdbId": 1470767,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Not A Biopic",
+          "year": 2025,
+          "release": "2025-04-27",
+          "language": "ml",
+          "order": 20,
+          "character": "Anantharaman"
+        },
+        {
+          "tmdbId": 1628756,
+          "genreIds": [
+            27
+          ],
+          "title": "Granny",
+          "year": 2026,
+          "release": "2026-07-03",
+          "language": "ml",
+          "order": 2,
+          "character": "Paulettan"
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 3628181,
+      "name": "Ananthika Sanilkumar",
+      "checked": "2026-12-25",
+      "films": [
+        {
+          "tmdbId": 1187075,
+          "genreIds": [
+            35,
+            10749,
+            18
+          ],
+          "title": "MAD",
+          "year": 2023,
+          "release": "2023-10-06",
+          "language": "te",
+          "order": 5,
+          "character": "Jennie Sharma"
+        },
+        {
+          "tmdbId": 933699,
+          "genreIds": [
+            28,
+            53
+          ],
+          "title": "Raid",
+          "year": 2023,
+          "release": "2023-11-10",
+          "language": "ta",
+          "order": 4,
+          "character": "Venmathi"
+        },
+        {
+          "tmdbId": 1044552,
+          "genreIds": [
+            18,
+            28
+          ],
+          "title": "Lal Salaam",
+          "year": 2024,
+          "release": "2024-02-09",
+          "language": "ta",
+          "order": 11,
+          "character": "Nandhini"
+        },
+        {
+          "tmdbId": 1370032,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "8 Vasantalu",
+          "year": 2025,
+          "release": "2025-06-20",
+          "language": "te",
+          "order": 0,
+          "character": "Shuddhi Ayodhya"
+        },
+        {
+          "tmdbId": 1602337,
+          "genreIds": [
+            80,
+            35,
+            9648,
+            53
+          ],
+          "title": "Parimala and Co",
+          "year": 2026,
+          "release": "2026-06-05",
+          "language": "ta",
+          "order": 3,
+          "character": "Madhumitha"
+        },
+        {
+          "tmdbId": 1669281,
+          "genreIds": [
+            10749,
+            35,
+            18
+          ],
+          "title": "Romanchakam",
+          "year": 2026,
+          "release": "2026-09-02",
+          "language": "te",
+          "order": 1,
+          "character": "Mythili"
+        },
+        {
+          "tmdbId": 1442699,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Yellamma",
+          "year": 2027,
+          "release": "2027-03-05",
+          "language": "te",
+          "order": 1,
+          "character": ""
+        }
+      ],
+      "gender": 1
+    },
+    {
+      "role": "actor",
+      "id": 2343379,
+      "name": "Ananya Nagalla",
+      "checked": "2026-12-25",
+      "films": [
+        {
+          "tmdbId": 1033866,
+          "genreIds": [
+            10749,
+            35
+          ],
+          "title": "Urvasivo Rakshasivo",
+          "year": 2022,
+          "release": "2022-11-04",
+          "language": "te",
+          "order": 8,
+          "character": "Divya"
+        },
+        {
+          "tmdbId": 811938,
+          "genreIds": [
+            80,
+            9648,
+            53
+          ],
+          "title": "Maestro",
+          "year": 2021,
+          "release": "2021-09-17",
+          "language": "te",
+          "order": 6,
+          "character": "Pavitra"
+        },
+        {
+          "tmdbId": 1104031,
+          "genreIds": [
+            10751,
+            18,
+            35
+          ],
+          "title": "Malli Pelli",
+          "year": 2023,
+          "release": "2023-05-26",
+          "language": "te",
+          "order": 5,
+          "character": "Young Parvathi"
+        },
+        {
+          "tmdbId": 913046,
+          "genreIds": [
+            10749,
+            36,
+            14
+          ],
+          "title": "Shaakuntalam",
+          "year": 2023,
+          "release": "2023-04-14",
+          "language": "te",
+          "order": 3,
+          "character": "Anasuya"
+        },
+        {
+          "tmdbId": 1238031,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Bootcut Balaraju",
+          "year": 2024,
+          "release": "2024-02-02",
+          "language": "te",
+          "order": 2,
+          "character": ""
+        },
+        {
+          "tmdbId": 1260435,
+          "genreIds": [],
+          "title": "Tantra",
+          "year": 2024,
+          "release": "2024-03-15",
+          "language": "te",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 1315143,
+          "genreIds": [
+            10749,
+            35
+          ],
+          "title": "Darling",
+          "year": 2024,
+          "release": "2024-07-19",
+          "language": "te",
+          "order": 3,
+          "character": "Dr Nandini"
+        },
+        {
+          "tmdbId": 610505,
+          "genreIds": [
+            18
+          ],
+          "title": "Mallesham",
+          "year": 2019,
+          "release": "2019-06-21",
+          "language": "te",
+          "order": 2,
+          "character": "Padma"
+        },
+        {
+          "tmdbId": 673732,
+          "genreIds": [
+            28,
+            53,
+            80,
+            18
+          ],
+          "title": "Vakeel Saab",
+          "year": 2021,
+          "release": "2021-04-09",
+          "language": "te",
+          "order": 5,
+          "character": "Divya Nayak"
+        },
+        {
+          "tmdbId": 803309,
+          "genreIds": [
+            53,
+            878
+          ],
+          "title": "Play Back",
+          "year": 2021,
+          "release": "2021-03-05",
+          "language": "te",
+          "order": 1,
+          "character": "Sujatha"
+        },
+        {
+          "tmdbId": 1375013,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Pottel",
+          "year": 2024,
+          "release": "2024-10-25",
+          "language": "te",
+          "order": 1,
+          "character": "Bujjamma"
+        },
+        {
+          "tmdbId": 1406816,
+          "genreIds": [
+            53
+          ],
+          "title": "Srikakulam SherlockHolmes",
+          "year": 2024,
+          "release": "2024-12-25",
+          "language": "te",
+          "order": 1,
+          "character": "Bhrama"
+        },
+        {
+          "tmdbId": 1424955,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Sambarala Yetti Gattu",
+          "year": 2027,
+          "release": "2027-01-12",
+          "language": "te",
+          "order": 5,
+          "character": ""
+        },
+        {
+          "tmdbId": 1678386,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Lechindi Mahila Lokam",
+          "year": 2026,
+          "release": "2026-03-26",
+          "language": "te",
+          "order": 0,
+          "character": "Nirma"
+        },
+        {
+          "tmdbId": 1848093,
+          "genreIds": [
+            53
+          ],
+          "title": "The Breaking News",
+          "year": 2026,
+          "release": "2026-12-11",
+          "language": "te",
+          "order": 1,
+          "character": "Aruna"
+        }
+      ],
+      "gender": 1
+    },
+    {
+      "role": "actor",
+      "id": 1973077,
+      "name": "Ananya Panday",
+      "checked": "2026-12-25",
+      "films": [
+        {
+          "tmdbId": 875188,
+          "genreIds": [
+            18,
+            35
+          ],
+          "title": "Kho Gaye Hum Kahan",
+          "year": 2023,
+          "release": "2023-12-26",
+          "language": "hi",
+          "order": 1,
+          "character": "Ahana Singh"
+        },
+        {
+          "tmdbId": 911645,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Gehraiyaan",
+          "year": 2022,
+          "release": "2022-02-11",
+          "language": "hi",
+          "order": 2,
+          "character": "Tia \"Ti\" Khanna"
+        },
+        {
+          "tmdbId": 1137339,
+          "genreIds": [
+            18,
+            36
+          ],
+          "title": "Kesari Chapter 2: The Untold Story of Jallianwala Bagh",
+          "year": 2025,
+          "release": "2025-04-17",
+          "language": "hi",
+          "order": 2,
+          "character": "Dilreet Gill"
+        },
+        {
+          "tmdbId": 1146577,
+          "genreIds": [
+            53,
+            18
+          ],
+          "title": "CTRL",
+          "year": 2024,
+          "release": "2024-10-04",
+          "language": "hi",
+          "order": 0,
+          "character": "Nalini \"Nella\" Awasthi"
+        },
+        {
+          "tmdbId": 1025067,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Dream Girl 2",
+          "year": 2023,
+          "release": "2023-08-25",
+          "language": "hi",
+          "order": 1,
+          "character": "Pari"
+        },
+        {
+          "tmdbId": 984101,
+          "genreIds": [
+            35,
+            10749,
+            18
+          ],
+          "title": "Bad Newz",
+          "year": 2024,
+          "release": "2024-07-19",
+          "language": "hi",
+          "order": 6,
+          "character": "Ananya Panday"
+        },
+        {
+          "tmdbId": 1241592,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Khel Khel Mein",
+          "year": 2024,
+          "release": "2024-08-15",
+          "language": "hi",
+          "order": 19,
+          "character": "Voice"
+        },
+        {
+          "tmdbId": 503129,
+          "genreIds": [
+            10749,
+            35,
+            18
+          ],
+          "title": "Student of the Year 2",
+          "year": 2019,
+          "release": "2019-05-10",
+          "language": "hi",
+          "order": 1,
+          "character": "Shreya Randhawa"
+        },
+        {
+          "tmdbId": 590350,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Pati Patni Aur Woh",
+          "year": 2019,
+          "release": "2019-12-06",
+          "language": "hi",
+          "order": 1,
+          "character": "Tapasya Singh"
+        },
+        {
+          "tmdbId": 693836,
+          "genreIds": [
+            10749,
+            28,
+            35,
+            53
+          ],
+          "title": "Khaali Peeli",
+          "year": 2020,
+          "release": "2020-10-01",
+          "language": "hi",
+          "order": 1,
+          "character": "Pooja"
+        },
+        {
+          "tmdbId": 787163,
+          "genreIds": [
+            28,
+            10749
+          ],
+          "title": "Liger",
+          "year": 2022,
+          "release": "2022-08-25",
+          "language": "te",
+          "order": 1,
+          "character": "Tanya Panday"
+        },
+        {
+          "tmdbId": 848116,
+          "genreIds": [
+            35,
+            18,
+            10751,
+            10749
+          ],
+          "title": "Rocky Aur Rani Kii Prem Kahaani",
+          "year": 2023,
+          "release": "2023-07-08",
+          "language": "hi",
+          "order": 37,
+          "character": "Unnamed Cameo"
+        },
+        {
+          "tmdbId": 1371023,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Chand Mera Dil",
+          "year": 2026,
+          "release": "2026-05-22",
+          "language": "hi",
+          "order": 0,
+          "character": "Chandni Prasad"
+        },
+        {
+          "tmdbId": 1407523,
+          "genreIds": [
+            10749,
+            35
+          ],
+          "title": "Tu Meri Main Tera Main Tera Tu Meri",
+          "year": 2025,
+          "release": "2025-12-24",
+          "language": "hi",
+          "order": 1,
+          "character": "Rumi Vardhan"
+        }
+      ],
+      "gender": 1
     }
   ]
 }

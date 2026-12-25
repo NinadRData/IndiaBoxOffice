@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-25T10:16:57.330288+00:00",
+  "updatedAt": "2026-12-25T18:39:59.135195+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -2243,6 +2243,18 @@
         "thriller"
       ],
       "fetchedAt": "2026-12-25T10:16:57.330288+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Kuberaa_2025",
+      "year": 2025,
+      "title": "Kuberaa",
+      "tmdbId": 1171101,
+      "genres": [
+        "crime",
+        "drama",
+        "thriller"
+      ],
+      "fetchedAt": "2026-12-25T18:39:59.135195+00:00"
     }
   ]
 }
