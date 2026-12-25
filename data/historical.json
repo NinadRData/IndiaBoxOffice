@@ -1,6 +1,6 @@
 {
   "kind": "historical",
-  "updatedAt": "2026-12-21T22:32:02.491638+00:00",
+  "updatedAt": "2026-12-25T01:15:15.379167+00:00",
   "films": [
     {
       "title": "Lokah: Chapter 1 – Chandra",
@@ -53107,6 +53107,72 @@
       "worldwideGrossSource": "https://www.sacnilk.com/movie/Pradhama_Drishtiya_Kuttakkar_2026",
       "worldwideChecked": true,
       "fetchedAt": "2026-12-21T22:31:55.422343+00:00"
+    },
+    {
+      "title": "Athimanoharam",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Athimanoharam_2026",
+      "release": "2026-12-24",
+      "language": "Malayalam",
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-24",
+          "indiaNet": 9.25
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-25T01:15:12.335593+00:00"
+    },
+    {
+      "title": "Dada",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Dada_2026",
+      "release": "2026-12-24",
+      "language": "Telugu",
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-24",
+          "indiaNet": 12.5
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-25T01:15:13.173243+00:00"
+    },
+    {
+      "title": "King",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/King_2026",
+      "release": "2026-12-24",
+      "language": "Hindi",
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-24",
+          "indiaNet": 49.25
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-25T01:15:14.034277+00:00"
     }
   ]
 }
