@@ -1,7 +1,7 @@
 {
   "source": "TMDB",
   "scale": "0-10",
-  "updatedAt": "2026-12-26T09:45:09Z",
+  "updatedAt": "2026-12-26T17:37:59Z",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/PK_2014",
@@ -134427,6 +134427,37 @@
       "castVersion": 3
     },
     {
+      "url": "https://www.sacnilk.com/movie/Rendu_Aakashalu_2026",
+      "year": 2026,
+      "title": "Rendu Aakashalu",
+      "release": "2026-12-25",
+      "source": "TMDB",
+      "observations": [
+        {
+          "checkedAt": "2026-12-26T17:37:59Z",
+          "collectedAt": null,
+          "score": null,
+          "voteCount": null,
+          "tmdbId": null,
+          "collectionId": null,
+          "director": "",
+          "directorId": null,
+          "actors": []
+        }
+      ],
+      "checkedAt": "2026-12-26T17:37:59Z",
+      "collectedAt": null,
+      "score": null,
+      "voteCount": null,
+      "tmdbId": null,
+      "collectionId": null,
+      "director": "",
+      "directorId": null,
+      "actors": [],
+      "runtime": null,
+      "castVersion": null
+    },
+    {
       "url": "https://www.sacnilk.com/movie/Sadhak_Bamakhyapa_2026",
       "year": 2026,
       "title": "Sadhak Bamakhyapa",
@@ -236724,6 +236755,2725 @@
           "language": "ml",
           "order": 9,
           "character": ""
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 4571587,
+      "name": "Aneet Padda",
+      "checked": "2026-12-26",
+      "films": [
+        {
+          "tmdbId": 1241634,
+          "genreIds": [
+            10749,
+            18,
+            10402
+          ],
+          "title": "Saiyaara",
+          "year": 2025,
+          "release": "2025-07-18",
+          "language": "hi",
+          "order": 1,
+          "character": "Vaani Batra"
+        },
+        {
+          "tmdbId": 881983,
+          "genreIds": [
+            18
+          ],
+          "title": "Salaam Venky",
+          "year": 2022,
+          "release": "2022-12-09",
+          "language": "hi",
+          "order": 14,
+          "character": "Nandni"
+        },
+        {
+          "tmdbId": 1411089,
+          "genreIds": [
+            27,
+            35
+          ],
+          "title": "Shakti Shalini",
+          "year": 2027,
+          "release": "2027-03-05",
+          "language": "hi",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 1638373,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Satranga",
+          "year": 2027,
+          "release": "2027-12-24",
+          "language": "hi",
+          "order": 1,
+          "character": ""
+        },
+        {
+          "tmdbId": 1872570,
+          "genreIds": [
+            18,
+            10749,
+            35
+          ],
+          "title": "Untitled Karan Johar - Vicky Kaushal Film",
+          "year": 2028,
+          "release": "2028-02-14",
+          "language": "hi",
+          "order": 1,
+          "character": ""
+        }
+      ],
+      "gender": 1
+    },
+    {
+      "role": "actor",
+      "id": 232535,
+      "name": "Angad Bedi",
+      "checked": "2026-12-26",
+      "films": [
+        {
+          "tmdbId": 61182,
+          "genreIds": [
+            35
+          ],
+          "title": "F.A.L.T.U.",
+          "year": 2011,
+          "release": "2011-04-01",
+          "language": "hi",
+          "order": 5,
+          "character": "Niranjan \"Nanj\" Nair"
+        },
+        {
+          "tmdbId": 1136736,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Lust Stories 2",
+          "year": 2023,
+          "release": "2023-06-29",
+          "language": "hi",
+          "order": 4,
+          "character": "Arjun"
+        },
+        {
+          "tmdbId": 1158378,
+          "genreIds": [
+            18
+          ],
+          "title": "Ghoomer",
+          "year": 2023,
+          "release": "2023-08-17",
+          "language": "hi",
+          "order": 4,
+          "character": "Jeet"
+        },
+        {
+          "tmdbId": 1068452,
+          "genreIds": [
+            18,
+            10751,
+            10749
+          ],
+          "title": "Hi Nanna",
+          "year": 2023,
+          "release": "2023-12-07",
+          "language": "te",
+          "order": 6,
+          "character": "Aravind"
+        },
+        {
+          "tmdbId": 1028084,
+          "genreIds": [],
+          "title": "The List",
+          "year": 2022,
+          "release": "2022-09-22",
+          "language": "hi",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 413543,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Dear Zindagi",
+          "year": 2016,
+          "release": "2016-11-23",
+          "language": "hi",
+          "order": 5,
+          "character": "Sid"
+        },
+        {
+          "tmdbId": 415358,
+          "genreIds": [
+            18,
+            53
+          ],
+          "title": "Pink",
+          "year": 2016,
+          "release": "2016-09-16",
+          "language": "hi",
+          "order": 4,
+          "character": "Rajveer Singh"
+        },
+        {
+          "tmdbId": 303904,
+          "genreIds": [
+            53,
+            35,
+            18
+          ],
+          "title": "Ungli",
+          "year": 2014,
+          "release": "2014-11-28",
+          "language": "hi",
+          "order": 5,
+          "character": "Kaleem"
+        },
+        {
+          "tmdbId": 441909,
+          "genreIds": [
+            28,
+            12,
+            53
+          ],
+          "title": "Tiger Zinda Hai",
+          "year": 2017,
+          "release": "2017-12-18",
+          "language": "hi",
+          "order": 4,
+          "character": "Namit"
+        },
+        {
+          "tmdbId": 489852,
+          "genreIds": [
+            18
+          ],
+          "title": "Soorma",
+          "year": 2018,
+          "release": "2018-07-13",
+          "language": "hi",
+          "order": 3,
+          "character": "Bikramjeet Singh"
+        },
+        {
+          "tmdbId": 604195,
+          "genreIds": [
+            10749
+          ],
+          "title": "The Zoya Factor",
+          "year": 2019,
+          "release": "2019-09-19",
+          "language": "hi",
+          "order": 3,
+          "character": "Robin Rawal"
+        },
+        {
+          "tmdbId": 645489,
+          "genreIds": [
+            18
+          ],
+          "title": "Gunjan Saxena: The Kargil Girl",
+          "year": 2020,
+          "release": "2020-07-23",
+          "language": "hi",
+          "order": 2,
+          "character": "Anshuman Saxena"
+        },
+        {
+          "tmdbId": 799324,
+          "genreIds": [
+            36,
+            18
+          ],
+          "title": "Chrysalis",
+          "year": 2004,
+          "release": "2004-12-04",
+          "language": "hi",
+          "order": 1,
+          "character": "Preet"
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 1517095,
+      "name": "Aniket Chouhan",
+      "checked": "2026-12-26",
+      "films": [
+        {
+          "tmdbId": 362150,
+          "genreIds": [
+            28
+          ],
+          "title": "Vedalam",
+          "year": 2015,
+          "release": "2015-11-10",
+          "language": "ta",
+          "order": 7,
+          "character": "Aniket"
+        },
+        {
+          "tmdbId": 622792,
+          "genreIds": [
+            28,
+            53,
+            14
+          ],
+          "title": "Kanguva",
+          "year": 2024,
+          "release": "2024-11-14",
+          "language": "ta",
+          "order": 20,
+          "character": "Angasan"
+        },
+        {
+          "tmdbId": 752961,
+          "genreIds": [
+            28,
+            10751,
+            18
+          ],
+          "title": "Annaatthe",
+          "year": 2021,
+          "release": "2021-11-04",
+          "language": "ta",
+          "order": 30,
+          "character": ""
+        }
+      ],
+      "gender": 0
+    },
+    {
+      "role": "actor",
+      "id": 930043,
+      "name": "Anil Charanjeett",
+      "checked": "2026-12-26",
+      "films": [
+        {
+          "tmdbId": 883173,
+          "genreIds": [
+            35,
+            18,
+            53
+          ],
+          "title": "Aafat-e-Ishq",
+          "year": 2021,
+          "release": "2021-10-29",
+          "language": "hi",
+          "order": 8,
+          "character": ""
+        },
+        {
+          "tmdbId": 83736,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Love Express",
+          "year": 2011,
+          "release": "2011-06-10",
+          "language": "hi",
+          "order": 4,
+          "character": "Sujaan"
+        },
+        {
+          "tmdbId": 755045,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Cirkus",
+          "year": 2022,
+          "release": "2022-12-23",
+          "language": "hi",
+          "order": 14,
+          "character": "Prem"
+        },
+        {
+          "tmdbId": 977673,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Thai Massage",
+          "year": 2022,
+          "release": "2022-11-11",
+          "language": "hi",
+          "order": 3,
+          "character": "Jhandu Singh"
+        },
+        {
+          "tmdbId": 266310,
+          "genreIds": [
+            18,
+            10402,
+            10749
+          ],
+          "title": "Kaanchi",
+          "year": 2014,
+          "release": "2014-04-25",
+          "language": "hi",
+          "order": 6,
+          "character": ""
+        },
+        {
+          "tmdbId": 592508,
+          "genreIds": [
+            28,
+            80,
+            53
+          ],
+          "title": "Sooryavanshi",
+          "year": 2021,
+          "release": "2021-11-05",
+          "language": "hi",
+          "order": 20,
+          "character": "Aatmaram"
+        },
+        {
+          "tmdbId": 967344,
+          "genreIds": [
+            18
+          ],
+          "title": "Sarfira",
+          "year": 2024,
+          "release": "2024-07-12",
+          "language": "hi",
+          "order": 7,
+          "character": "Mandar"
+        },
+        {
+          "tmdbId": 463063,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Mubarakan",
+          "year": 2017,
+          "release": "2017-07-28",
+          "language": "hi",
+          "order": 8,
+          "character": ""
+        },
+        {
+          "tmdbId": 499966,
+          "genreIds": [
+            35
+          ],
+          "title": "Ballavpur Ki Roopkatha",
+          "year": 2017,
+          "release": "2017-05-02",
+          "language": "hi",
+          "order": 0,
+          "character": "Sanjeev"
+        },
+        {
+          "tmdbId": 283827,
+          "genreIds": [
+            28,
+            35
+          ],
+          "title": "Singh Is Bliing",
+          "year": 2015,
+          "release": "2015-10-02",
+          "language": "hi",
+          "order": 8,
+          "character": "Pompy"
+        },
+        {
+          "tmdbId": 251626,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Hasee Toh Phasee",
+          "year": 2014,
+          "release": "2014-02-07",
+          "language": "hi",
+          "order": 6,
+          "character": "Abhinandan"
+        },
+        {
+          "tmdbId": 543692,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Namaste England",
+          "year": 2018,
+          "release": "2018-10-19",
+          "language": "hi",
+          "order": 13,
+          "character": "Iqbal"
+        },
+        {
+          "tmdbId": 363343,
+          "genreIds": [
+            53,
+            28,
+            80
+          ],
+          "title": "Raees",
+          "year": 2017,
+          "release": "2017-01-25",
+          "language": "hi",
+          "order": 7,
+          "character": "Qasim"
+        },
+        {
+          "tmdbId": 496524,
+          "genreIds": [
+            28,
+            35
+          ],
+          "title": "Simmba",
+          "year": 2018,
+          "release": "2018-12-27",
+          "language": "hi",
+          "order": 9,
+          "character": "Purab"
+        },
+        {
+          "tmdbId": 297222,
+          "genreIds": [
+            35,
+            18,
+            878
+          ],
+          "title": "PK",
+          "year": 2014,
+          "release": "2014-12-18",
+          "language": "hi",
+          "order": 14,
+          "character": "Actor Dressed as Shiva"
+        },
+        {
+          "tmdbId": 599796,
+          "genreIds": [
+            80,
+            53
+          ],
+          "title": "Setters",
+          "year": 2019,
+          "release": "2019-05-03",
+          "language": "hi",
+          "order": 12,
+          "character": "Dibankar"
+        },
+        {
+          "tmdbId": 358996,
+          "genreIds": [
+            10749,
+            28,
+            18
+          ],
+          "title": "Hero",
+          "year": 2015,
+          "release": "2015-09-11",
+          "language": "hi",
+          "order": 8,
+          "character": "Salim"
+        },
+        {
+          "tmdbId": 651878,
+          "genreIds": [
+            35,
+            80,
+            18,
+            10751,
+            53,
+            10749,
+            9648
+          ],
+          "title": "Shuruaat Ka Interval",
+          "year": 2014,
+          "release": "2014-08-15",
+          "language": "en",
+          "order": 4,
+          "character": "Anand (as Anil Mange)"
+        },
+        {
+          "tmdbId": 824299,
+          "genreIds": [],
+          "title": "Ek Lift Story",
+          "year": 2018,
+          "release": "2018-07-27",
+          "language": "en",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 321267,
+          "genreIds": [],
+          "title": "Myoho",
+          "year": 2012,
+          "release": "2012-12-14",
+          "language": "en",
+          "order": 14,
+          "character": "Zafar / Lallu"
+        },
+        {
+          "tmdbId": 599925,
+          "genreIds": [
+            28,
+            18,
+            53,
+            10752
+          ],
+          "title": "Shershaah",
+          "year": 2021,
+          "release": "2021-08-12",
+          "language": "hi",
+          "order": 7,
+          "character": "Naib Subedar Bansi Lal Sharma"
+        },
+        {
+          "tmdbId": 1339952,
+          "genreIds": [
+            35,
+            10749,
+            18
+          ],
+          "title": "Kis Kisko Pyaar Karoon 2",
+          "year": 2025,
+          "release": "2025-12-12",
+          "language": "hi",
+          "order": 17,
+          "character": "Mehmood"
+        },
+        {
+          "tmdbId": 1214368,
+          "genreIds": [
+            28,
+            35,
+            27
+          ],
+          "title": "Golmaal 5",
+          "year": 2027,
+          "release": "2027-01-08",
+          "language": "hi",
+          "order": 17,
+          "character": ""
+        },
+        {
+          "tmdbId": 1155818,
+          "genreIds": [
+            80,
+            18,
+            36
+          ],
+          "title": "Satluj",
+          "year": 2026,
+          "release": "2026-07-03",
+          "language": "hi",
+          "order": 30,
+          "character": "Sanjiv Singh"
+        },
+        {
+          "tmdbId": 1783280,
+          "genreIds": [
+            35
+          ],
+          "title": "Party Animals",
+          "year": 2026,
+          "release": "2026-11-20",
+          "language": "hi",
+          "order": 6,
+          "character": ""
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 1083280,
+      "name": "Anil George",
+      "checked": "2026-12-26",
+      "films": [
+        {
+          "tmdbId": 886440,
+          "genreIds": [
+            27,
+            53,
+            18
+          ],
+          "title": "Dybbuk",
+          "year": 2021,
+          "release": "2021-10-29",
+          "language": "hi",
+          "order": 4,
+          "character": ""
+        },
+        {
+          "tmdbId": 126318,
+          "genreIds": [
+            18,
+            80
+          ],
+          "title": "Miss Lovely",
+          "year": 2014,
+          "release": "2014-01-17",
+          "language": "hi",
+          "order": 2,
+          "character": "Vicky Duggal"
+        },
+        {
+          "tmdbId": 801688,
+          "genreIds": [
+            18,
+            28,
+            14,
+            878
+          ],
+          "title": "Kalki 2898-AD",
+          "year": 2024,
+          "release": "2024-06-26",
+          "language": "te",
+          "order": 14,
+          "character": "Bani"
+        },
+        {
+          "tmdbId": 370994,
+          "genreIds": [
+            35,
+            80,
+            18
+          ],
+          "title": "Udanchhoo",
+          "year": 2018,
+          "release": "2018-01-05",
+          "language": "hi",
+          "order": 6,
+          "character": "Dhanraj Singhania"
+        },
+        {
+          "tmdbId": 488782,
+          "genreIds": [
+            10749,
+            28,
+            18
+          ],
+          "title": "Muzaffarnagar 2013",
+          "year": 2017,
+          "release": "2017-05-26",
+          "language": "hi",
+          "order": 2,
+          "character": "Jodha Singh"
+        },
+        {
+          "tmdbId": 585862,
+          "genreIds": [
+            28,
+            53
+          ],
+          "title": "Romeo Akbar Walter",
+          "year": 2019,
+          "release": "2019-03-15",
+          "language": "hi",
+          "order": 6,
+          "character": "Isaq Afridi"
+        },
+        {
+          "tmdbId": 391766,
+          "genreIds": [
+            18,
+            10749,
+            28
+          ],
+          "title": "Do Lafzon Ki Kahani",
+          "year": 2016,
+          "release": "2016-06-10",
+          "language": "hi",
+          "order": 2,
+          "character": "Srikant"
+        },
+        {
+          "tmdbId": 287767,
+          "genreIds": [
+            28,
+            80,
+            18,
+            53
+          ],
+          "title": "Mardaani",
+          "year": 2014,
+          "release": "2014-08-22",
+          "language": "hi",
+          "order": 6,
+          "character": "Vakeel"
+        },
+        {
+          "tmdbId": 556270,
+          "genreIds": [
+            10749,
+            18,
+            28
+          ],
+          "title": "Sadak 2",
+          "year": 2020,
+          "release": "2020-10-16",
+          "language": "hi",
+          "order": 10,
+          "character": "Om"
+        },
+        {
+          "tmdbId": 1322271,
+          "genreIds": [
+            18
+          ],
+          "title": "The UP Files",
+          "year": 2024,
+          "release": "2024-07-26",
+          "language": "hi",
+          "order": 1,
+          "character": "Abdullah"
+        },
+        {
+          "tmdbId": 1043887,
+          "genreIds": [
+            28,
+            10402,
+            35
+          ],
+          "title": "Badass Ravi Kumar",
+          "year": 2025,
+          "release": "2025-02-07",
+          "language": "hi",
+          "order": 10,
+          "character": "Bhujang"
+        },
+        {
+          "tmdbId": 1196943,
+          "genreIds": [
+            36,
+            28,
+            18
+          ],
+          "title": "Chhaava",
+          "year": 2025,
+          "release": "2025-02-14",
+          "language": "hi",
+          "order": 16,
+          "character": "Mukkarab Khan"
+        },
+        {
+          "tmdbId": 1531858,
+          "genreIds": [
+            18
+          ],
+          "title": "The Taj Story",
+          "year": 2025,
+          "release": "2025-10-31",
+          "language": "hi",
+          "order": 5,
+          "character": "Nawaz Khan"
+        },
+        {
+          "tmdbId": 554600,
+          "genreIds": [
+            28,
+            18,
+            10752
+          ],
+          "title": "Uri: The Surgical Strike",
+          "year": 2019,
+          "release": "2019-01-11",
+          "language": "hi",
+          "order": 19,
+          "character": "Zameer Ul Hasan"
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 2258829,
+      "name": "Anil Grover",
+      "checked": "2026-12-26",
+      "films": [
+        {
+          "tmdbId": 618911,
+          "genreIds": [
+            10749,
+            35,
+            18
+          ],
+          "title": "Atrangi Re",
+          "year": 2021,
+          "release": "2021-12-24",
+          "language": "hi",
+          "order": 9,
+          "character": "Dablu"
+        },
+        {
+          "tmdbId": 960876,
+          "genreIds": [
+            12,
+            35,
+            18
+          ],
+          "title": "Dunki",
+          "year": 2023,
+          "release": "2023-12-21",
+          "language": "hi",
+          "order": 3,
+          "character": "Balli Kakkad"
+        }
+      ],
+      "gender": 0
+    },
+    {
+      "role": "actor",
+      "id": 72118,
+      "name": "Anil Kapoor",
+      "checked": "2026-12-26",
+      "films": [
+        {
+          "tmdbId": 20296,
+          "genreIds": [
+            53,
+            80,
+            18,
+            9648
+          ],
+          "title": "Chocolate: Deep Dark Secrets",
+          "year": 2005,
+          "release": "2005-09-16",
+          "language": "hi",
+          "order": 0,
+          "character": "Krishan Pundit"
+        },
+        {
+          "tmdbId": 20293,
+          "genreIds": [
+            35
+          ],
+          "title": "Shortkut - The Con Is On",
+          "year": 2009,
+          "release": "2009-07-10",
+          "language": "hi",
+          "order": 5,
+          "character": "Guest Appearance (uncredited)"
+        },
+        {
+          "tmdbId": 20294,
+          "genreIds": [
+            35,
+            80,
+            10751
+          ],
+          "title": "Welcome",
+          "year": 2007,
+          "release": "2007-12-21",
+          "language": "hi",
+          "order": 3,
+          "character": "Majnu Bhai"
+        },
+        {
+          "tmdbId": 20358,
+          "genreIds": [
+            10402,
+            10749,
+            10751,
+            18
+          ],
+          "title": "Yuvvraaj",
+          "year": 2008,
+          "release": "2008-11-21",
+          "language": "hi",
+          "order": 1,
+          "character": "Gyanesh Yuvvraaj"
+        },
+        {
+          "tmdbId": 20390,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "No Entry",
+          "year": 2005,
+          "release": "2005-08-26",
+          "language": "hi",
+          "order": 0,
+          "character": "Kishen"
+        },
+        {
+          "tmdbId": 20929,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Taal",
+          "year": 1999,
+          "release": "1999-08-13",
+          "language": "hi",
+          "order": 1,
+          "character": "Vikrant Kapoor"
+        },
+        {
+          "tmdbId": 31983,
+          "genreIds": [
+            53,
+            27
+          ],
+          "title": "Darna Zaroori Hai",
+          "year": 2006,
+          "release": "2006-04-28",
+          "language": "hi",
+          "order": 10,
+          "character": "Karan Chopra"
+        },
+        {
+          "tmdbId": 819828,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Pratikar",
+          "year": 1991,
+          "release": "1991-08-16",
+          "language": "hi",
+          "order": 1,
+          "character": "Krishna Shrivastav"
+        },
+        {
+          "tmdbId": 33124,
+          "genreIds": [
+            28,
+            18,
+            10749
+          ],
+          "title": "1942: A Love Story",
+          "year": 1994,
+          "release": "1994-04-15",
+          "language": "hi",
+          "order": 0,
+          "character": "Naren Singh"
+        },
+        {
+          "tmdbId": 33146,
+          "genreIds": [
+            18
+          ],
+          "title": "Om Jai Jagadish",
+          "year": 2002,
+          "release": "2002-07-08",
+          "language": "hi",
+          "order": 1,
+          "character": "Om Batra"
+        },
+        {
+          "tmdbId": 25869,
+          "genreIds": [
+            35,
+            18,
+            10749
+          ],
+          "title": "Salaam-e-Ishq",
+          "year": 2007,
+          "release": "2007-01-26",
+          "language": "hi",
+          "order": 4,
+          "character": "Vinay Malhotra"
+        },
+        {
+          "tmdbId": 33457,
+          "genreIds": [
+            18,
+            53,
+            28
+          ],
+          "title": "Nayak: The Real Hero",
+          "year": 2001,
+          "release": "2001-09-07",
+          "language": "hi",
+          "order": 0,
+          "character": "Shivaji Rao"
+        },
+        {
+          "tmdbId": 14193,
+          "genreIds": [
+            28,
+            10749
+          ],
+          "title": "Tashan",
+          "year": 2008,
+          "release": "2008-04-25",
+          "language": "hi",
+          "order": 3,
+          "character": "Bhaiyyaji"
+        },
+        {
+          "tmdbId": 41381,
+          "genreIds": [
+            28,
+            18,
+            53,
+            10749
+          ],
+          "title": "Pukar",
+          "year": 2000,
+          "release": "2000-02-04",
+          "language": "hi",
+          "order": 0,
+          "character": "Major Jaidev Rajvansh"
+        },
+        {
+          "tmdbId": 41903,
+          "genreIds": [
+            28,
+            878,
+            18
+          ],
+          "title": "Mr. India",
+          "year": 1987,
+          "release": "1987-05-25",
+          "language": "hi",
+          "order": 0,
+          "character": "Arun Verma / Mr. India"
+        },
+        {
+          "tmdbId": 61271,
+          "genreIds": [
+            18
+          ],
+          "title": "Tezaab",
+          "year": 1988,
+          "release": "1988-11-11",
+          "language": "hi",
+          "order": 0,
+          "character": "Mahesh Deshmukh \"Munna\""
+        },
+        {
+          "tmdbId": 911853,
+          "genreIds": [
+            28,
+            35,
+            18
+          ],
+          "title": "Abhimanyu",
+          "year": 1989,
+          "release": "1989-06-08",
+          "language": "hi",
+          "order": 0,
+          "character": "Manu / Abhimanyu America Puri / Abdul Jabbar"
+        },
+        {
+          "tmdbId": 44749,
+          "genreIds": [
+            28,
+            53
+          ],
+          "title": "Race 2",
+          "year": 2013,
+          "release": "2013-01-25",
+          "language": "hi",
+          "order": 4,
+          "character": "Inspector Robert D'Costa"
+        },
+        {
+          "tmdbId": 64879,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Lamhe",
+          "year": 1991,
+          "release": "1991-11-04",
+          "language": "hi",
+          "order": 0,
+          "character": "Virendra Pratap Singh"
+        },
+        {
+          "tmdbId": 16928,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Black & White",
+          "year": 2008,
+          "release": "2008-02-01",
+          "language": "hi",
+          "order": 0,
+          "character": "Rajan Mathur"
+        },
+        {
+          "tmdbId": 784651,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Fighter",
+          "year": 2024,
+          "release": "2024-01-24",
+          "language": "hi",
+          "order": 2,
+          "character": "Rakesh Jaisingh (Rocky)"
+        },
+        {
+          "tmdbId": 48569,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Humko Deewana Kar Gaye",
+          "year": 2006,
+          "release": "2006-04-14",
+          "language": "hi",
+          "order": 2,
+          "character": "Karan Oberoi"
+        },
+        {
+          "tmdbId": 19658,
+          "genreIds": [
+            18,
+            28,
+            53,
+            80
+          ],
+          "title": "Race",
+          "year": 2008,
+          "release": "2008-03-20",
+          "language": "hi",
+          "order": 4,
+          "character": "Robert D'Costa aka R.D."
+        },
+        {
+          "tmdbId": 82193,
+          "genreIds": [
+            18
+          ],
+          "title": "Saaheb",
+          "year": 1985,
+          "release": "1985-01-31",
+          "language": "hi",
+          "order": 0,
+          "character": "Sunil Sharma / Saaheb"
+        },
+        {
+          "tmdbId": 52860,
+          "genreIds": [
+            10751,
+            18,
+            10749
+          ],
+          "title": "Hum Aapke Dil Mein Rehte Hain",
+          "year": 1999,
+          "release": "1999-01-22",
+          "language": "hi",
+          "order": 0,
+          "character": "Vijay"
+        },
+        {
+          "tmdbId": 72127,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Ram Lakhan",
+          "year": 1989,
+          "release": "1989-01-27",
+          "language": "hi",
+          "order": 2,
+          "character": "Inspector Lakhan Pratap Singh"
+        },
+        {
+          "tmdbId": 73259,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Armaan",
+          "year": 2003,
+          "release": "2003-05-16",
+          "language": "hi",
+          "order": 1,
+          "character": "Dr. Akash Sinha"
+        },
+        {
+          "tmdbId": 53804,
+          "genreIds": [
+            35
+          ],
+          "title": "No Problem",
+          "year": 2010,
+          "release": "2010-12-10",
+          "language": "hi",
+          "order": 3,
+          "character": "Arjun Singh"
+        },
+        {
+          "tmdbId": 75217,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Hamara Dil Aapke Paas Hai",
+          "year": 2000,
+          "release": "2000-08-24",
+          "language": "hi",
+          "order": 0,
+          "character": "Avinash"
+        },
+        {
+          "tmdbId": 56292,
+          "genreIds": [
+            28,
+            53,
+            12
+          ],
+          "title": "Mission: Impossible - Ghost Protocol",
+          "year": 2011,
+          "release": "2011-12-07",
+          "language": "en",
+          "order": 8,
+          "character": "Brij Nath"
+        },
+        {
+          "tmdbId": 56317,
+          "genreIds": [
+            18,
+            80
+          ],
+          "title": "Lajja",
+          "year": 2001,
+          "release": "2001-08-31",
+          "language": "hi",
+          "order": 4,
+          "character": "Raju"
+        },
+        {
+          "tmdbId": 85992,
+          "genreIds": [
+            18,
+            28,
+            53
+          ],
+          "title": "Tezz",
+          "year": 2012,
+          "release": "2012-04-27",
+          "language": "hi",
+          "order": 2,
+          "character": "Arjun Khanna"
+        },
+        {
+          "tmdbId": 96159,
+          "genreIds": [
+            35,
+            18,
+            10749
+          ],
+          "title": "Chameli Ki Shaadi",
+          "year": 1986,
+          "release": "1986-02-21",
+          "language": "hi",
+          "order": 0,
+          "character": "Charandas"
+        },
+        {
+          "tmdbId": 941596,
+          "genreIds": [
+            37,
+            28,
+            53,
+            18,
+            80
+          ],
+          "title": "Thar",
+          "year": 2022,
+          "release": "2022-05-06",
+          "language": "hi",
+          "order": 0,
+          "character": "Inspector Surekha Singh"
+        },
+        {
+          "tmdbId": 101728,
+          "genreIds": [
+            18,
+            28,
+            10749
+          ],
+          "title": "Vijay",
+          "year": 1988,
+          "release": "1988-08-12",
+          "language": "hi",
+          "order": 1,
+          "character": "Arjun I. Gujral / Arjun S. Bhalla"
+        },
+        {
+          "tmdbId": 102358,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Trimurti",
+          "year": 1995,
+          "release": "1995-12-22",
+          "language": "hi",
+          "order": 1,
+          "character": "Anand Singh / Sikander"
+        },
+        {
+          "tmdbId": 125223,
+          "genreIds": [
+            18,
+            12
+          ],
+          "title": "Ram-Avtar",
+          "year": 1988,
+          "release": "1988-05-20",
+          "language": "hi",
+          "order": 0,
+          "character": "Avtar"
+        },
+        {
+          "tmdbId": 125297,
+          "genreIds": [
+            18,
+            10751
+          ],
+          "title": "Kishen Kanhaiya",
+          "year": 1990,
+          "release": "1990-03-09",
+          "language": "hi",
+          "order": 0,
+          "character": "Kishen / Kanhaiya"
+        },
+        {
+          "tmdbId": 108368,
+          "genreIds": [
+            18,
+            10749,
+            10751
+          ],
+          "title": "Judaai",
+          "year": 1997,
+          "release": "1997-02-28",
+          "language": "hi",
+          "order": 0,
+          "character": "Raj Verma"
+        },
+        {
+          "tmdbId": 107747,
+          "genreIds": [
+            18,
+            10751
+          ],
+          "title": "Beta",
+          "year": 1992,
+          "release": "1992-04-03",
+          "language": "hi",
+          "order": 0,
+          "character": "Raju"
+        },
+        {
+          "tmdbId": 142136,
+          "genreIds": [],
+          "title": "Mr. Bechara",
+          "year": 1996,
+          "release": "1996-08-29",
+          "language": "hi",
+          "order": 0,
+          "character": "Anand Verma"
+        },
+        {
+          "tmdbId": 109393,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Kala Bazaar",
+          "year": 1989,
+          "release": "1989-09-27",
+          "language": "hi",
+          "order": 0,
+          "character": "Vijay Girdharilal"
+        },
+        {
+          "tmdbId": 142673,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Deewana Mastana",
+          "year": 1997,
+          "release": "1997-10-24",
+          "language": "hi",
+          "order": 0,
+          "character": "Raj Kumar Sharma (Raja)"
+        },
+        {
+          "tmdbId": 133307,
+          "genreIds": [
+            80
+          ],
+          "title": "Kabhi Na Kabhi",
+          "year": 1998,
+          "release": "1998-04-17",
+          "language": "hi",
+          "order": 0,
+          "character": "Rajeshwar 'Raja'"
+        },
+        {
+          "tmdbId": 117356,
+          "genreIds": [
+            18,
+            28,
+            53,
+            80
+          ],
+          "title": "Musafir",
+          "year": 2004,
+          "release": "2004-12-09",
+          "language": "hi",
+          "order": 0,
+          "character": "Lucky"
+        },
+        {
+          "tmdbId": 159664,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Mann",
+          "year": 1999,
+          "release": "1999-07-09",
+          "language": "hi",
+          "order": 3,
+          "character": "Raj"
+        },
+        {
+          "tmdbId": 137164,
+          "genreIds": [
+            18
+          ],
+          "title": "Bulandi",
+          "year": 2000,
+          "release": "2000-01-07",
+          "language": "hi",
+          "order": 0,
+          "character": "Dharamraj \"Dada\" Thakur / Arjun Thakur"
+        },
+        {
+          "tmdbId": 161226,
+          "genreIds": [
+            35,
+            18,
+            10749
+          ],
+          "title": "Biwi No.1",
+          "year": 1999,
+          "release": "1999-05-28",
+          "language": "hi",
+          "order": 1,
+          "character": "Lakhan"
+        },
+        {
+          "tmdbId": 166259,
+          "genreIds": [
+            18,
+            10751
+          ],
+          "title": "Virasat",
+          "year": 1997,
+          "release": "1997-05-30",
+          "language": "hi",
+          "order": 0,
+          "character": "Shakti Thakur"
+        },
+        {
+          "tmdbId": 192750,
+          "genreIds": [
+            10749
+          ],
+          "title": "Laila",
+          "year": 1984,
+          "release": "1984-09-06",
+          "language": "hi",
+          "order": 1,
+          "character": "Kumar Deshraj Singh"
+        },
+        {
+          "tmdbId": 206376,
+          "genreIds": [
+            53,
+            9648
+          ],
+          "title": "My Wife's Murder",
+          "year": 2005,
+          "release": "2005-08-19",
+          "language": "hi",
+          "order": 0,
+          "character": "Ravi Patwardhan"
+        },
+        {
+          "tmdbId": 188640,
+          "genreIds": [
+            28,
+            80,
+            18,
+            36
+          ],
+          "title": "Shootout at Wadala",
+          "year": 2013,
+          "release": "2013-05-03",
+          "language": "hi",
+          "order": 1,
+          "character": "Afaaque Baaghran"
+        },
+        {
+          "tmdbId": 197483,
+          "genreIds": [
+            18,
+            10749,
+            10751
+          ],
+          "title": "Laadla",
+          "year": 1994,
+          "release": "1994-03-17",
+          "language": "hi",
+          "order": 0,
+          "character": "Raj 'Raju' Verma"
+        },
+        {
+          "tmdbId": 957999,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Thank You For Coming",
+          "year": 2023,
+          "release": "2023-10-06",
+          "language": "hi",
+          "order": 12,
+          "character": "Professor Shekhar Sinha"
+        },
+        {
+          "tmdbId": 215322,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Rishtey",
+          "year": 2002,
+          "release": "2002-08-18",
+          "language": "hi",
+          "order": 0,
+          "character": "Suraj Singh"
+        },
+        {
+          "tmdbId": 232783,
+          "genreIds": [],
+          "title": "Yudh",
+          "year": 1985,
+          "release": "1985-05-03",
+          "language": "hi",
+          "order": 0,
+          "character": "Avinash Rathod"
+        },
+        {
+          "tmdbId": 218263,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Gharwali Baharwali",
+          "year": 1998,
+          "release": "1998-09-01",
+          "language": "hi",
+          "order": 0,
+          "character": "Arun H. Verma"
+        },
+        {
+          "tmdbId": 227957,
+          "genreIds": [
+            35
+          ],
+          "title": "Khel",
+          "year": 1992,
+          "release": "1992-10-14",
+          "language": "hi",
+          "order": 0,
+          "character": "Arun"
+        },
+        {
+          "tmdbId": 896590,
+          "genreIds": [
+            10751,
+            80,
+            18
+          ],
+          "title": "Amba",
+          "year": 1990,
+          "release": "1990-08-10",
+          "language": "hi",
+          "order": 1,
+          "character": "Suraj 'Sarju' B. Singh"
+        },
+        {
+          "tmdbId": 1200566,
+          "genreIds": [
+            18
+          ],
+          "title": "Kahan Kahan Se Guzar Gaya",
+          "year": 1986,
+          "release": "1986-03-02",
+          "language": "hi",
+          "order": 0,
+          "character": "Ravi"
+        },
+        {
+          "tmdbId": 268305,
+          "genreIds": [],
+          "title": "Zindagi Ek Juaa",
+          "year": 1992,
+          "release": "1992-05-15",
+          "language": "hi",
+          "order": 0,
+          "character": "Hari 'Harry' Krishan"
+        },
+        {
+          "tmdbId": 308616,
+          "genreIds": [],
+          "title": "Pyar Kiya Hai Pyar Karenge",
+          "year": 1986,
+          "release": "1986-07-03",
+          "language": "hi",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 280255,
+          "genreIds": [
+            10749
+          ],
+          "title": "Chandralekha",
+          "year": 1997,
+          "release": "1997-09-04",
+          "language": "ml",
+          "order": 10,
+          "character": "Mental health patient (Cameo)"
+        },
+        {
+          "tmdbId": 295508,
+          "genreIds": [
+            53,
+            9648,
+            28
+          ],
+          "title": "Calcutta Mail",
+          "year": 2003,
+          "release": "2003-06-30",
+          "language": "en",
+          "order": 0,
+          "character": "Avinash"
+        },
+        {
+          "tmdbId": 311862,
+          "genreIds": [
+            18,
+            28
+          ],
+          "title": "Jigarwala",
+          "year": 1991,
+          "release": "1991-01-04",
+          "language": "hi",
+          "order": 0,
+          "character": "Amar Singh"
+        },
+        {
+          "tmdbId": 46414,
+          "genreIds": [
+            18,
+            35
+          ],
+          "title": "My Name Is Anthony Gonsalves",
+          "year": 2008,
+          "release": "2008-01-11",
+          "language": "hi",
+          "order": 5,
+          "character": "Himself (guest appearance)"
+        },
+        {
+          "tmdbId": 308023,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Ek Baar Kaho",
+          "year": 1980,
+          "release": "1980-09-03",
+          "language": "hi",
+          "order": 7,
+          "character": ""
+        },
+        {
+          "tmdbId": 1026911,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Vamsa Vruksham",
+          "year": 1980,
+          "release": "1980-11-20",
+          "language": "te",
+          "order": 0,
+          "character": "Anil"
+        },
+        {
+          "tmdbId": 1031566,
+          "genreIds": [
+            35
+          ],
+          "title": "AK vs AK: The Final Battle",
+          "year": 2020,
+          "release": "2020-12-29",
+          "language": "en",
+          "order": 0,
+          "character": "Self"
+        },
+        {
+          "tmdbId": 325555,
+          "genreIds": [
+            10749,
+            28,
+            35
+          ],
+          "title": "Loafer",
+          "year": 1996,
+          "release": "1996-06-09",
+          "language": "hi",
+          "order": 0,
+          "character": "Ravi Kumar"
+        },
+        {
+          "tmdbId": 205212,
+          "genreIds": [
+            18
+          ],
+          "title": "Bewafaa",
+          "year": 2005,
+          "release": "2005-02-25",
+          "language": "hi",
+          "order": 1,
+          "character": "Aditya Sahai"
+        },
+        {
+          "tmdbId": 331362,
+          "genreIds": [
+            18
+          ],
+          "title": "Ghar Ho To Aisa",
+          "year": 1990,
+          "release": "1990-04-27",
+          "language": "hi",
+          "order": 0,
+          "character": "Amar"
+        },
+        {
+          "tmdbId": 331390,
+          "genreIds": [],
+          "title": "Mr Azaad",
+          "year": 1994,
+          "release": "1994-12-23",
+          "language": "hi",
+          "order": 0,
+          "character": "Azaad"
+        },
+        {
+          "tmdbId": 213855,
+          "genreIds": [
+            18,
+            35
+          ],
+          "title": "Jamai Raja",
+          "year": 1990,
+          "release": "1990-10-19",
+          "language": "hi",
+          "order": 0,
+          "character": "Raja"
+        },
+        {
+          "tmdbId": 338065,
+          "genreIds": [
+            18,
+            10751,
+            10749
+          ],
+          "title": "Dil Dhadakne Do",
+          "year": 2015,
+          "release": "2015-06-04",
+          "language": "hi",
+          "order": 1,
+          "character": "Kamal Mehra"
+        },
+        {
+          "tmdbId": 767374,
+          "genreIds": [
+            10749,
+            35
+          ],
+          "title": "It's My Life",
+          "year": 2020,
+          "release": "2020-11-29",
+          "language": "hi",
+          "order": 15,
+          "character": "Narrator"
+        },
+        {
+          "tmdbId": 166234,
+          "genreIds": [],
+          "title": "Jhooth Bole Kauwa Kaate",
+          "year": 1998,
+          "release": "1998-11-23",
+          "language": "hi",
+          "order": 0,
+          "character": "Shanker Sharma / Ramanuj / Nilofar"
+        },
+        {
+          "tmdbId": 46040,
+          "genreIds": [
+            35,
+            80
+          ],
+          "title": "Tees Maar Khan",
+          "year": 2010,
+          "release": "2010-12-24",
+          "language": "hi",
+          "order": 22,
+          "character": "Self"
+        },
+        {
+          "tmdbId": 1262547,
+          "genreIds": [
+            28,
+            80,
+            18
+          ],
+          "title": "Subedaar",
+          "year": 2026,
+          "release": "2026-03-05",
+          "language": "hi",
+          "order": 0,
+          "character": "Subedaar Arjun Maurya"
+        },
+        {
+          "tmdbId": 1264800,
+          "genreIds": [
+            28,
+            53
+          ],
+          "title": "Savi",
+          "year": 2024,
+          "release": "2024-05-31",
+          "language": "hi",
+          "order": 1,
+          "character": "J Paul"
+        },
+        {
+          "tmdbId": 170845,
+          "genreIds": [
+            28,
+            12,
+            18,
+            53
+          ],
+          "title": "Karma",
+          "year": 1986,
+          "release": "1986-08-08",
+          "language": "hi",
+          "order": 3,
+          "character": "Johnny / Gyaneshwar"
+        },
+        {
+          "tmdbId": 357563,
+          "genreIds": [
+            28,
+            35
+          ],
+          "title": "Welcome Back",
+          "year": 2015,
+          "release": "2015-09-04",
+          "language": "hi",
+          "order": 2,
+          "character": "Sagar 'Majnu' Pandey"
+        },
+        {
+          "tmdbId": 363022,
+          "genreIds": [
+            18,
+            10751
+          ],
+          "title": "Eeshwar",
+          "year": 1989,
+          "release": "1989-02-24",
+          "language": "hi",
+          "order": 0,
+          "character": "Ishwarchand Vishnuchand Brahmanand Verma 'Ishwar'"
+        },
+        {
+          "tmdbId": 345141,
+          "genreIds": [
+            18
+          ],
+          "title": "Awaargi",
+          "year": 1990,
+          "release": "1990-01-26",
+          "language": "hi",
+          "order": 0,
+          "character": "Azaad"
+        },
+        {
+          "tmdbId": 234179,
+          "genreIds": [
+            35,
+            10402,
+            18
+          ],
+          "title": "Badhaai Ho Badhaai",
+          "year": 2002,
+          "release": "2002-11-08",
+          "language": "hi",
+          "order": 0,
+          "character": "Raja"
+        },
+        {
+          "tmdbId": 304337,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Pallavi Anu Pallavi",
+          "year": 1983,
+          "release": "1983-01-14",
+          "language": "kn",
+          "order": 0,
+          "character": "Vijay"
+        },
+        {
+          "tmdbId": 1290766,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Love Marriage",
+          "year": 1984,
+          "release": "1984-12-14",
+          "language": "hi",
+          "order": 0,
+          "character": "Rajesh Mehra"
+        },
+        {
+          "tmdbId": 190940,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Bombay Talkies",
+          "year": 2013,
+          "release": "2013-05-03",
+          "language": "hi",
+          "order": 25,
+          "character": "Self, special appearance in \"Apna Bombay Talkies\" (uncredited)"
+        },
+        {
+          "tmdbId": 302876,
+          "genreIds": [
+            28,
+            35,
+            10402,
+            10749
+          ],
+          "title": "Andaz",
+          "year": 1994,
+          "release": "1994-04-08",
+          "language": "hi",
+          "order": 0,
+          "character": "Ajay Kumar Saxena"
+        },
+        {
+          "tmdbId": 1122030,
+          "genreIds": [
+            28,
+            53
+          ],
+          "title": "Alpha",
+          "year": 2026,
+          "release": "2026-07-02",
+          "language": "hi",
+          "order": 3,
+          "character": "Vikrant Kaul"
+        },
+        {
+          "tmdbId": 1248965,
+          "genreIds": [
+            35,
+            53
+          ],
+          "title": "Blackout",
+          "year": 2024,
+          "release": "2024-06-07",
+          "language": "hi",
+          "order": 12,
+          "character": "Narrator"
+        },
+        {
+          "tmdbId": 58045,
+          "genreIds": [
+            28,
+            80,
+            18
+          ],
+          "title": "Parinda",
+          "year": 1989,
+          "release": "1989-11-03",
+          "language": "hi",
+          "order": 1,
+          "character": "Karan Choudhary"
+        },
+        {
+          "tmdbId": 23848,
+          "genreIds": [
+            18
+          ],
+          "title": "Halla Bol",
+          "year": 2008,
+          "release": "2008-01-11",
+          "language": "hi",
+          "order": 24,
+          "character": "Himself (uncredited)"
+        },
+        {
+          "tmdbId": 307986,
+          "genreIds": [],
+          "title": "Humlaa",
+          "year": 1992,
+          "release": "1992-05-29",
+          "language": "hi",
+          "order": 2,
+          "character": "Shiva"
+        },
+        {
+          "tmdbId": 301094,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Akarshan",
+          "year": 1988,
+          "release": "1988-02-21",
+          "language": "hi",
+          "order": 16,
+          "character": "Self"
+        },
+        {
+          "tmdbId": 304088,
+          "genreIds": [
+            28
+          ],
+          "title": "Benaam Badsha",
+          "year": 1991,
+          "release": "1991-04-05",
+          "language": "hi",
+          "order": 0,
+          "character": "Deepak"
+        },
+        {
+          "tmdbId": 342162,
+          "genreIds": [
+            28,
+            18,
+            10749
+          ],
+          "title": "Gurudev",
+          "year": 1993,
+          "release": "1993-09-03",
+          "language": "hi",
+          "order": 2,
+          "character": "Guru (Gaurav)"
+        },
+        {
+          "tmdbId": 345980,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Roop Ki Rani Choron Ka Raja",
+          "year": 1993,
+          "release": "1993-04-16",
+          "language": "hi",
+          "order": 0,
+          "character": "Ramesh Verma/Romeo"
+        },
+        {
+          "tmdbId": 462655,
+          "genreIds": [
+            10749
+          ],
+          "title": "Sone Pe Suhaaga",
+          "year": 1988,
+          "release": "1988-08-26",
+          "language": "hi",
+          "order": 3,
+          "character": "Ravi"
+        },
+        {
+          "tmdbId": 463063,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Mubarakan",
+          "year": 2017,
+          "release": "2017-07-28",
+          "language": "hi",
+          "order": 1,
+          "character": "Kartar Singh"
+        },
+        {
+          "tmdbId": 465651,
+          "genreIds": [
+            35,
+            18,
+            10402
+          ],
+          "title": "Fanney Khan",
+          "year": 2018,
+          "release": "2018-06-15",
+          "language": "hi",
+          "order": 0,
+          "character": "Prashant Kumar Sharma \"Fanney Khan\""
+        },
+        {
+          "tmdbId": 27640,
+          "genreIds": [
+            28,
+            10749,
+            80
+          ],
+          "title": "Janbaaz",
+          "year": 1986,
+          "release": "1986-06-20",
+          "language": "hi",
+          "order": 1,
+          "character": "Amar Singh"
+        },
+        {
+          "tmdbId": 375845,
+          "genreIds": [],
+          "title": "Rajkumar",
+          "year": 1996,
+          "release": "1996-03-22",
+          "language": "hi",
+          "order": 0,
+          "character": "Rajkumar"
+        },
+        {
+          "tmdbId": 54654,
+          "genreIds": [
+            18
+          ],
+          "title": "Meri Jung",
+          "year": 1985,
+          "release": "1985-08-11",
+          "language": "hi",
+          "order": 0,
+          "character": "Arun Verma"
+        },
+        {
+          "tmdbId": 331309,
+          "genreIds": [
+            28,
+            53
+          ],
+          "title": "Andar Baahar",
+          "year": 1984,
+          "release": "1984-09-07",
+          "language": "hi",
+          "order": 0,
+          "character": "Raja"
+        },
+        {
+          "tmdbId": 496320,
+          "genreIds": [
+            53,
+            28,
+            80,
+            12
+          ],
+          "title": "Race 3",
+          "year": 2018,
+          "release": "2018-06-15",
+          "language": "hi",
+          "order": 1,
+          "character": "Shamsher Singh"
+        },
+        {
+          "tmdbId": 503928,
+          "genreIds": [
+            12,
+            16,
+            28,
+            36,
+            10751
+          ],
+          "title": "Mahabharat",
+          "year": 2013,
+          "release": "2013-12-27",
+          "language": "hi",
+          "order": 6,
+          "character": "Karna (voice)"
+        },
+        {
+          "tmdbId": 305251,
+          "genreIds": [
+            10749
+          ],
+          "title": "Jeevan Ek Sanghursh",
+          "year": 1990,
+          "release": "1990-08-03",
+          "language": "hi",
+          "order": 1,
+          "character": "Karan Kumar"
+        },
+        {
+          "tmdbId": 507399,
+          "genreIds": [
+            18
+          ],
+          "title": "Thikana",
+          "year": 1987,
+          "release": "1987-10-18",
+          "language": "hi",
+          "order": 1,
+          "character": "Ravi Goel"
+        },
+        {
+          "tmdbId": 371091,
+          "genreIds": [
+            28,
+            10749
+          ],
+          "title": "Hifazat",
+          "year": 1987,
+          "release": "1987-09-18",
+          "language": "hi",
+          "order": 1,
+          "character": "Ram Kumar / Raj Kumar"
+        },
+        {
+          "tmdbId": 346068,
+          "genreIds": [],
+          "title": "Rakhwala",
+          "year": 1989,
+          "release": "1989-05-06",
+          "language": "hi",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 528297,
+          "genreIds": [
+            18
+          ],
+          "title": "Intaqaam",
+          "year": 1988,
+          "release": "1988-11-11",
+          "language": "hi",
+          "order": 1,
+          "character": ""
+        },
+        {
+          "tmdbId": 87167,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Woh 7 Din",
+          "year": 1983,
+          "release": "1983-02-23",
+          "language": "hi",
+          "order": 0,
+          "character": "Prem Pratap"
+        },
+        {
+          "tmdbId": 533148,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Ek Ladki Ko Dekha Toh Aisa Laga",
+          "year": 2019,
+          "release": "2019-02-01",
+          "language": "hi",
+          "order": 1,
+          "character": "Balbir Chaudhary"
+        },
+        {
+          "tmdbId": 576121,
+          "genreIds": [
+            35,
+            12
+          ],
+          "title": "Total Dhamaal",
+          "year": 2019,
+          "release": "2019-02-22",
+          "language": "hi",
+          "order": 5,
+          "character": "Avinash Patel"
+        },
+        {
+          "tmdbId": 597190,
+          "genreIds": [
+            28,
+            18,
+            37
+          ],
+          "title": "Joshilaay",
+          "year": 1989,
+          "release": "1989-01-10",
+          "language": "hi",
+          "order": 1,
+          "character": "Karan"
+        },
+        {
+          "tmdbId": 161410,
+          "genreIds": [
+            28,
+            80,
+            35
+          ],
+          "title": "Dil Tera Aashiq",
+          "year": 1993,
+          "release": "1993-10-22",
+          "language": "hi",
+          "order": 4,
+          "character": "Himself"
+        },
+        {
+          "tmdbId": 22717,
+          "genreIds": [
+            28,
+            35,
+            80,
+            53
+          ],
+          "title": "Wanted",
+          "year": 2009,
+          "release": "2009-09-18",
+          "language": "hi",
+          "order": 18,
+          "character": "Special Appearance in \"Jalwa\" Song"
+        },
+        {
+          "tmdbId": 612806,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Heer Ranjha",
+          "year": 1992,
+          "release": "1992-08-07",
+          "language": "hi",
+          "order": 0,
+          "character": "Dido 'Ranjha'"
+        },
+        {
+          "tmdbId": 649487,
+          "genreIds": [
+            35,
+            28
+          ],
+          "title": "Pagalpanti",
+          "year": 2019,
+          "release": "2019-11-22",
+          "language": "hi",
+          "order": 6,
+          "character": "Wifi Bhai"
+        },
+        {
+          "tmdbId": 12405,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Slumdog Millionaire",
+          "year": 2008,
+          "release": "2008-11-12",
+          "language": "en",
+          "order": 3,
+          "character": "Prem"
+        },
+        {
+          "tmdbId": 661043,
+          "genreIds": [
+            10749,
+            28,
+            12,
+            80,
+            53
+          ],
+          "title": "Malang",
+          "year": 2020,
+          "release": "2020-02-06",
+          "language": "hi",
+          "order": 2,
+          "character": "Anjaney Agashe"
+        },
+        {
+          "tmdbId": 543932,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Kasam",
+          "year": 1988,
+          "release": "1988-04-15",
+          "language": "hi",
+          "order": 0,
+          "character": "Inspector Kishan Kumar / Krishna"
+        },
+        {
+          "tmdbId": 604195,
+          "genreIds": [
+            10749
+          ],
+          "title": "The Zoya Factor",
+          "year": 2019,
+          "release": "2019-09-19",
+          "language": "hi",
+          "order": 7,
+          "character": "Himself (Guest Appearance)"
+        },
+        {
+          "tmdbId": 680430,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Insaaf Ki Awaaz",
+          "year": 1986,
+          "release": "1986-11-14",
+          "language": "hi",
+          "order": 1,
+          "character": ""
+        },
+        {
+          "tmdbId": 579396,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Karobaar",
+          "year": 2000,
+          "release": "2000-09-15",
+          "language": "hi",
+          "order": 1,
+          "character": "Rajiv Sinha"
+        },
+        {
+          "tmdbId": 198324,
+          "genreIds": [
+            18,
+            80
+          ],
+          "title": "Dharavi",
+          "year": 1991,
+          "release": "1991-09-30",
+          "language": "hi",
+          "order": 3,
+          "character": "Anil Kapoor"
+        },
+        {
+          "tmdbId": 735919,
+          "genreIds": [
+            35,
+            28,
+            18,
+            80
+          ],
+          "title": "AK vs AK",
+          "year": 2020,
+          "release": "2020-12-24",
+          "language": "hi",
+          "order": 0,
+          "character": "Self"
+        },
+        {
+          "tmdbId": 765019,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "JugJugg Jeeyo",
+          "year": 2022,
+          "release": "2022-06-24",
+          "language": "hi",
+          "order": 2,
+          "character": "Bheem Saini"
+        },
+        {
+          "tmdbId": 781732,
+          "genreIds": [
+            28,
+            80,
+            18
+          ],
+          "title": "Animal",
+          "year": 2023,
+          "release": "2023-12-01",
+          "language": "hi",
+          "order": 2,
+          "character": "Balbir Singh"
+        },
+        {
+          "tmdbId": 305325,
+          "genreIds": [],
+          "title": "Mohabbat",
+          "year": 1985,
+          "release": "1985-06-14",
+          "language": "hi",
+          "order": 0,
+          "character": "Shekhar"
+        },
+        {
+          "tmdbId": 206202,
+          "genreIds": [
+            28
+          ],
+          "title": "Mashaal",
+          "year": 1984,
+          "release": "1984-01-12",
+          "language": "hi",
+          "order": 0,
+          "character": "Raja"
+        },
+        {
+          "tmdbId": 619078,
+          "genreIds": [
+            28,
+            80,
+            18
+          ],
+          "title": "Apradhi",
+          "year": 1992,
+          "release": "1992-10-28",
+          "language": "hi",
+          "order": 0,
+          "character": "Shiva"
+        },
+        {
+          "tmdbId": 649176,
+          "genreIds": [],
+          "title": "Aag Se Khelenge",
+          "year": 1989,
+          "release": "1989-09-15",
+          "language": "hi",
+          "order": 1,
+          "character": "Raja Saxena / Johny"
+        },
+        {
+          "tmdbId": 543935,
+          "genreIds": [],
+          "title": "Aap Ke Saath",
+          "year": 1986,
+          "release": "1986-01-01",
+          "language": "hi",
+          "order": 0,
+          "character": "Vimal"
+        },
+        {
+          "tmdbId": 159487,
+          "genreIds": [
+            28,
+            80
+          ],
+          "title": "Shakti",
+          "year": 1982,
+          "release": "1982-09-22",
+          "language": "hi",
+          "order": 9,
+          "character": "Ravi Kumar"
+        },
+        {
+          "tmdbId": 786561,
+          "genreIds": [
+            12,
+            35,
+            10749
+          ],
+          "title": "Aasmaan Se Gira",
+          "year": 1992,
+          "release": "1992-09-04",
+          "language": "hi",
+          "order": 7,
+          "character": "Himself"
+        },
+        {
+          "tmdbId": 1145110,
+          "genreIds": [
+            28,
+            53
+          ],
+          "title": "King",
+          "year": 2026,
+          "release": "2026-12-23",
+          "language": "hi",
+          "order": 3,
+          "character": "Vikram Raizada"
+        },
+        {
+          "tmdbId": 1109086,
+          "genreIds": [
+            28,
+            53,
+            12
+          ],
+          "title": "War 2",
+          "year": 2025,
+          "release": "2025-08-13",
+          "language": "hi",
+          "order": 4,
+          "character": "Vikrant Kaul"
+        },
+        {
+          "tmdbId": 645708,
+          "genreIds": [
+            28,
+            80,
+            18
+          ],
+          "title": "Dragon",
+          "year": 2027,
+          "release": "2027-06-10",
+          "language": "te",
+          "order": 1,
+          "character": "Raghuveer Rathod"
+        },
+        {
+          "tmdbId": 1713200,
+          "genreIds": [
+            99
+          ],
+          "title": "Living Legend - Raj Kapoor",
+          "year": 1986,
+          "release": "1986-12-14",
+          "language": "en",
+          "order": 10,
+          "character": "Self"
         }
       ],
       "gender": 2
