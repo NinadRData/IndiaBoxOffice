@@ -1,6 +1,6 @@
 {
   "kind": "historical",
-  "updatedAt": "2026-12-25T01:15:15.379167+00:00",
+  "updatedAt": "2026-12-26T01:04:59.292363+00:00",
   "films": [
     {
       "title": "Lokah: Chapter 1 – Chandra",
@@ -53173,6 +53173,104 @@
       "worldwideGrossSource": null,
       "worldwideChecked": true,
       "fetchedAt": "2026-12-25T01:15:14.034277+00:00"
+    },
+    {
+      "title": "Reality",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Reality_2026",
+      "release": "2026-12-25",
+      "language": "Telugu",
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-25",
+          "indiaNet": 5.9
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-26T01:04:55.334132+00:00"
+    },
+    {
+      "title": "Thagappan",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Thagappan_2026",
+      "release": "2026-12-24",
+      "language": "Tamil",
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-24",
+          "indiaNet": 0.9
+        },
+        {
+          "day": 2,
+          "date": "2026-12-25",
+          "indiaNet": 1.2
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-26T01:04:56.194095+00:00"
+    },
+    {
+      "title": "Anna From Mexico",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Anna_From_Mexico_2026",
+      "release": "2026-12-24",
+      "language": "Kannada",
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-24",
+          "indiaNet": 0.69
+        },
+        {
+          "day": 2,
+          "date": "2026-12-25",
+          "indiaNet": 1.11
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-26T01:04:57.937079+00:00"
+    },
+    {
+      "title": "Irandu Vaanam",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Irandu_Vaanam_2026",
+      "release": "2026-12-25",
+      "language": "Tamil",
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-25",
+          "indiaNet": 2.75
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-26T01:04:58.792227+00:00"
     }
   ]
 }
