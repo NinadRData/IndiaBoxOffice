@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T14:50:42.470642+00:00",
+  "generatedAt": "2026-12-26T14:14:52.287626+00:00",
   "method": "ridge-opening-research-v1",
   "metric": "Friday–Sunday India net, crore",
   "status": "Research only; not used for live forecasts",
@@ -14,8 +14,8 @@
     "trainFilms": 110,
     "testFilms": 85,
     "baselineMaeCr": 29.37,
-    "modelMaeCr": 23.35,
-    "weightedModelMaeCr": 31.99,
+    "modelMaeCr": 23.48,
+    "weightedModelMaeCr": 31.89,
     "scaleGroups": {
       "under20Cr": {
         "films": 44,
@@ -26,8 +26,8 @@
       "20to75Cr": {
         "films": 27,
         "baselineMaeCr": 20.17,
-        "modelMaeCr": 22.93,
-        "weightedModelMaeCr": 38.07
+        "modelMaeCr": 23.35,
+        "weightedModelMaeCr": 37.75
       },
       "75CrPlus": {
         "films": 14,
@@ -142,8 +142,8 @@
         "language": "telugu",
         "actual": 48.6,
         "baseline": 29.51,
-        "model": 58.64,
-        "weightedModel": 81.18
+        "model": 27.27,
+        "weightedModel": 24.81
       },
       {
         "title": "Saiyaara",
