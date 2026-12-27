@@ -1,6 +1,6 @@
 {
   "kind": "historical",
-  "updatedAt": "2026-12-26T01:04:59.292363+00:00",
+  "updatedAt": "2026-12-27T05:31:01.121966+00:00",
   "films": [
     {
       "title": "Lokah: Chapter 1 – Chandra",
@@ -53271,6 +53271,38 @@
       "worldwideGrossSource": null,
       "worldwideChecked": true,
       "fetchedAt": "2026-12-26T01:04:58.792227+00:00"
+    },
+    {
+      "title": "Moonwalk",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Moonwalk_2026",
+      "release": "2026-12-24",
+      "language": "Tamil",
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-24",
+          "indiaNet": 0.46
+        },
+        {
+          "day": 2,
+          "date": "2026-12-25",
+          "indiaNet": 0.53
+        },
+        {
+          "day": 3,
+          "date": "2026-12-26",
+          "indiaNet": 0.42
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2026-12-27T05:30:58.983705+00:00"
     }
   ]
 }
