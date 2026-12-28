@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-28T12:18:34.513086+00:00",
-  "snapshotUpdatedAt": "2026-12-28T12:18:31.937585+00:00",
+  "updatedAt": "2026-12-28T22:54:36.922782+00:00",
+  "snapshotUpdatedAt": "2026-12-28T22:54:34.462849+00:00",
   "films": [
     {
       "title": "Ramayana",
       "url": "https://www.sacnilk.com/movie/ramayana_part_1_2026",
       "year": 2026,
-      "indiaNet": 1101.74,
+      "indiaNet": 1101.85,
       "worldwideGross": 1956.81,
       "days": [
         {
@@ -639,6 +639,17 @@
             "Malayalam": 0.02,
             "Tamil": 0.04
           }
+        },
+        {
+          "date": "2026-12-28",
+          "day": 54,
+          "indiaNet": 0.11,
+          "indiaNetByLanguage": {
+            "Hindi": 0.05,
+            "Kannada": 0.02,
+            "Malayalam": 0.01,
+            "Tamil": 0.03
+          }
         }
       ]
     },
@@ -646,8 +657,8 @@
       "title": "King",
       "url": "https://www.sacnilk.com/movie/King_2026",
       "year": 2026,
-      "indiaNet": 169.55,
-      "worldwideGross": 328.32,
+      "indiaNet": 184.15,
+      "worldwideGross": 352.73,
       "days": [
         {
           "date": "2026-12-24",
@@ -687,6 +698,16 @@
             "Hindi": 37.5,
             "Telugu": 0.35,
             "Tamil": 0.15
+          }
+        },
+        {
+          "date": "2026-12-28",
+          "day": 5,
+          "indiaNet": 14.6,
+          "indiaNetByLanguage": {
+            "Hindi": 14.25,
+            "Telugu": 0.27,
+            "Tamil": 0.08
           }
         }
       ]
