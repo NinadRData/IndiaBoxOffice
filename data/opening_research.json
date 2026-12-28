@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T14:38:30.064089+00:00",
+  "generatedAt": "2026-12-28T17:54:22.266790+00:00",
   "method": "ridge-opening-research-v1",
   "metric": "Friday–Sunday India net, crore",
   "status": "Research only; not used for live forecasts",
@@ -12,28 +12,28 @@
   "result": {
     "available": true,
     "trainFilms": 110,
-    "testFilms": 85,
-    "baselineMaeCr": 29.37,
-    "modelMaeCr": 23.48,
-    "weightedModelMaeCr": 31.89,
+    "testFilms": 94,
+    "baselineMaeCr": 28.16,
+    "modelMaeCr": 22.05,
+    "weightedModelMaeCr": 30.14,
     "scaleGroups": {
       "under20Cr": {
-        "films": 44,
-        "baselineMaeCr": 23.51,
-        "modelMaeCr": 11.42,
-        "weightedModelMaeCr": 18.95
+        "films": 48,
+        "baselineMaeCr": 22.1,
+        "modelMaeCr": 11.69,
+        "weightedModelMaeCr": 19.6
       },
       "20to75Cr": {
-        "films": 27,
-        "baselineMaeCr": 20.17,
-        "modelMaeCr": 23.35,
-        "weightedModelMaeCr": 37.75
+        "films": 31,
+        "baselineMaeCr": 20.51,
+        "modelMaeCr": 20.83,
+        "weightedModelMaeCr": 33.15
       },
       "75CrPlus": {
-        "films": 14,
-        "baselineMaeCr": 65.51,
-        "modelMaeCr": 61.62,
-        "weightedModelMaeCr": 61.26
+        "films": 15,
+        "baselineMaeCr": 63.34,
+        "modelMaeCr": 57.73,
+        "weightedModelMaeCr": 57.66
       }
     },
     "cases": [
@@ -555,9 +555,9 @@
         "release": "2026-11-20",
         "language": "tamil",
         "actual": 49.75,
-        "baseline": 45.62,
-        "model": 90.3,
-        "weightedModel": 77.69
+        "baseline": 9.6,
+        "model": 67.01,
+        "weightedModel": 64.4
       },
       {
         "title": "Aakasamlo Oka Tara",
@@ -801,6 +801,87 @@
         "baseline": 5.55,
         "model": 8.82,
         "weightedModel": 23.24
+      },
+      {
+        "title": "King",
+        "release": "2026-12-24",
+        "language": "hindi",
+        "actual": 120.3,
+        "baseline": 153.25,
+        "model": 117.07,
+        "weightedModel": 112.95
+      },
+      {
+        "title": "Dada",
+        "release": "2026-12-24",
+        "language": "telugu",
+        "actual": 10.9,
+        "baseline": 32.12,
+        "model": 60.42,
+        "weightedModel": 89.3
+      },
+      {
+        "title": "Athimanoharam",
+        "release": "2026-12-24",
+        "language": "malayalam",
+        "actual": 25.3,
+        "baseline": 16.77,
+        "model": 16.69,
+        "weightedModel": 12.82
+      },
+      {
+        "title": "Thagappan",
+        "release": "2026-12-24",
+        "language": "tamil",
+        "actual": 4.27,
+        "baseline": 3.15,
+        "model": 9.13,
+        "weightedModel": 23.43
+      },
+      {
+        "title": "Anna From Mexico",
+        "release": "2026-12-24",
+        "language": "kannada",
+        "actual": 3.35,
+        "baseline": 1.18,
+        "model": 3.73,
+        "weightedModel": 5.42
+      },
+      {
+        "title": "Moonwalk",
+        "release": "2026-12-24",
+        "language": "tamil",
+        "actual": 1.34,
+        "baseline": 3.15,
+        "model": 4.98,
+        "weightedModel": 8.55
+      },
+      {
+        "title": "Reality",
+        "release": "2026-12-25",
+        "language": "telugu",
+        "actual": 21.1,
+        "baseline": 8.9,
+        "model": 15.26,
+        "weightedModel": 20.65
+      },
+      {
+        "title": "Irandu Vaanam",
+        "release": "2026-12-25",
+        "language": "tamil",
+        "actual": 20.35,
+        "baseline": 3.15,
+        "model": 6.41,
+        "weightedModel": 16.83
+      },
+      {
+        "title": "Rendu Aakashalu",
+        "release": "2026-12-25",
+        "language": "tamil",
+        "actual": 20.35,
+        "baseline": 3.15,
+        "model": 10.25,
+        "weightedModel": 25.86
       }
     ]
   }

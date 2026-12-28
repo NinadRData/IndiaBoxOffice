@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-27T14:38:22.014Z",
+  "generatedAt": "2026-12-28T17:54:10.545Z",
   "method": "site-js-historical-approximation-v1",
   "metric": "first Friday–Sunday India net, ₹ crore",
-  "attemptedFilms": 186,
-  "predictedFilms": 19,
-  "meanAbsoluteErrorCr": 36.3,
-  "medianAbsolutePercentageError": 45.3,
+  "attemptedFilms": 194,
+  "predictedFilms": 22,
+  "meanAbsoluteErrorCr": 35.79,
+  "medianAbsolutePercentageError": 49.65,
   "caveats": [
     "Retrospective approximation: current TMDB credits and languages may not have been known at the forecast date.",
     "Only earlier Friday–Sunday daily totals are used. Historical India and worldwide lifetime totals are omitted to prevent future-result leakage, so sequel weighting and lifetime estimates differ from the live predictor.",
@@ -266,14 +266,14 @@
       "release": "2026-11-20",
       "language": "tamil",
       "actual": 49.75,
-      "estimate": 49,
-      "absoluteError": 0.75,
-      "percentageError": 1.5,
+      "estimate": 9.3,
+      "absoluteError": 40.45,
+      "percentageError": 81.3,
       "comparisons": [
-        "Tere Ishk Mein (2025)",
-        "Kuberaa (2025)",
-        "Raayan (2024)",
-        "Captain Miller (2024)",
+        "Bazooka (2025)",
+        "Turbo (2024)",
+        "Kannur Squad (2023)",
+        "Rorschach (2022)",
         "Amaran (2024)"
       ]
     },
@@ -290,17 +290,62 @@
         "Chhaava (2025)",
         "Zara Hatke Zara Bachke (2023)"
       ]
+    },
+    {
+      "title": "King",
+      "release": "2026-12-24",
+      "language": "hindi",
+      "actual": 120.3,
+      "estimate": 151.7,
+      "absoluteError": 31.4,
+      "percentageError": 26.1,
+      "comparisons": [
+        "Dunki (2023)",
+        "Jawan (2023)",
+        "Pathaan (2023)",
+        "Fighter (2024)"
+      ]
+    },
+    {
+      "title": "Dada",
+      "release": "2026-12-24",
+      "language": "telugu",
+      "actual": 10.9,
+      "estimate": 36.4,
+      "absoluteError": 25.5,
+      "percentageError": 233.9,
+      "comparisons": [
+        "Akhanda 2: Thaandavam (2025)",
+        "Bhagavanth Kesari (2023)",
+        "Veera Simha Reddy (2023)",
+        "Akhanda (2021)"
+      ]
+    },
+    {
+      "title": "Athimanoharam",
+      "release": "2026-12-24",
+      "language": "malayalam",
+      "actual": 25.3,
+      "estimate": 24.2,
+      "absoluteError": 1.1,
+      "percentageError": 4.3,
+      "comparisons": [
+        "Hridayapoorvam (2025)",
+        "Thudarum (2025)",
+        "L2: Empuraan (2025)",
+        "Malaikottai Vaaliban (2024)"
+      ]
     }
   ],
   "fallbackExperiment": {
     "description": "Same-language films supplement one or two direct actor/director matches; test only.",
-    "additionalFilms": 66,
-    "matchedReferenceFilms": 66,
+    "additionalFilms": 67,
+    "matchedReferenceFilms": 67,
     "referenceMethod": "Median of up to eight most recent same-language openings, minimum three.",
-    "referenceMaeCr": 32.6,
-    "fallbackMaeOnSameFilmsCr": 33.99,
-    "meanAbsoluteErrorCr": 33.99,
-    "medianAbsolutePercentageError": 54.1,
+    "referenceMaeCr": 32.29,
+    "fallbackMaeOnSameFilmsCr": 33.64,
+    "meanAbsoluteErrorCr": 33.64,
+    "medianAbsolutePercentageError": 54,
     "cases": [
       {
         "referenceEstimate": 73.25,
@@ -1356,6 +1401,22 @@
           "Balagam (2023)",
           "Mr. Bachchan - The Only Hope (2024)",
           "Aay (2024)"
+        ]
+      },
+      {
+        "referenceEstimate": 8.9,
+        "referenceAbsoluteError": 12.200000000000001,
+        "title": "Reality",
+        "release": "2026-12-25",
+        "language": "telugu",
+        "actual": 21.1,
+        "estimate": 10.4,
+        "absoluteError": 10.7,
+        "percentageError": 50.7,
+        "comparisons": [
+          "KA (2024)",
+          "Idupu Kayitham (2026)",
+          "ENE Repeat (2026)"
         ]
       }
     ]
