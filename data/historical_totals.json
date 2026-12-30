@@ -286,7 +286,7 @@
       "title": "Ramayana",
       "year": 2026,
       "url": "https://www.sacnilk.com/movie/ramayana_part_1_2026",
-      "indiaNet": 1102.0
+      "indiaNet": 1102.16
     },
     {
       "title": "Drishyam 3: The Conclusion",
@@ -352,19 +352,19 @@
       "title": "Eetha",
       "year": 2026,
       "url": "https://www.sacnilk.com/movie/Eetha_2026",
-      "indiaNet": 142.9
+      "indiaNet": 144.35
     },
     {
       "title": "Avengers: Doomsday",
       "year": 2026,
       "url": "https://www.sacnilk.com/movie/Avengers_Doomsday_2026",
-      "indiaNet": 488.3
+      "indiaNet": 493.9
     },
     {
       "title": "King",
       "year": 2026,
       "url": "https://www.sacnilk.com/movie/King_2026",
-      "indiaNet": 198.7
+      "indiaNet": 209.95
     }
   ],
   "industryFilms": [
@@ -569,6 +569,11 @@
       "industry": "Hindi"
     },
     {
+      "url": "https://www.sacnilk.com/movie/King_2026",
+      "year": 2026,
+      "industry": "Hindi"
+    },
+    {
       "url": "https://www.sacnilk.com/movie/Bhool_Bhulaiyaa_3_2024",
       "year": 2024,
       "industry": "Hindi"
@@ -576,11 +581,6 @@
     {
       "url": "https://www.sacnilk.com/movie/Adipurush_2022",
       "year": 2023,
-      "industry": "Hindi"
-    },
-    {
-      "url": "https://www.sacnilk.com/movie/King_2026",
-      "year": 2026,
       "industry": "Hindi"
     },
     {
@@ -970,7 +970,7 @@
     }
   ],
   "source": "https://www.sacnilk.com/box-office-records/indian-100cr-club-india-net",
-  "updatedAt": "2026-12-30T14:06:59.690075+00:00",
+  "updatedAt": "2026-12-30T21:15:47.930089+00:00",
   "metric": "India net",
   "unit": "INR crore",
   "films": [
