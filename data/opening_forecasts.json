@@ -205,7 +205,10 @@
       },
       "1": {
         "metadata": {
-          "n": 0,
+          "n": 1,
+          "baselineMae": 31.4,
+          "referenceMae": 31.4,
+          "modelMae": 24.54,
           "approved": false
         },
         "bookings": {
