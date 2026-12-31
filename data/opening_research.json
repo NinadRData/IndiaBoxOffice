@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T15:16:04.490553+00:00",
+  "generatedAt": "2026-12-31T15:21:55.993469+00:00",
   "method": "ridge-opening-research-v1",
   "metric": "Friday–Sunday India net, crore",
   "status": "Research only; not used for live forecasts",
@@ -13,21 +13,21 @@
     "available": true,
     "trainFilms": 110,
     "testFilms": 94,
-    "baselineMaeCr": 28.16,
-    "modelMaeCr": 22.05,
-    "weightedModelMaeCr": 30.14,
+    "baselineMaeCr": 28.15,
+    "modelMaeCr": 21.92,
+    "weightedModelMaeCr": 29.83,
     "scaleGroups": {
       "under20Cr": {
         "films": 48,
-        "baselineMaeCr": 22.1,
+        "baselineMaeCr": 22.09,
         "modelMaeCr": 11.69,
         "weightedModelMaeCr": 19.6
       },
       "20to75Cr": {
         "films": 31,
         "baselineMaeCr": 20.51,
-        "modelMaeCr": 20.83,
-        "weightedModelMaeCr": 33.15
+        "modelMaeCr": 20.43,
+        "weightedModelMaeCr": 32.2
       },
       "75CrPlus": {
         "films": 15,
@@ -484,8 +484,8 @@
         "language": "telugu",
         "actual": 31.4,
         "baseline": 46.6,
-        "model": 51.17,
-        "weightedModel": 97.7
+        "model": 42.51,
+        "weightedModel": 70.55
       },
       {
         "title": "Ramayana",
@@ -833,7 +833,7 @@
         "title": "Thagappan",
         "release": "2026-12-24",
         "language": "tamil",
-        "actual": 4.27,
+        "actual": 3.92,
         "baseline": 3.15,
         "model": 9.13,
         "weightedModel": 23.43
@@ -871,8 +871,8 @@
         "language": "tamil",
         "actual": 20.35,
         "baseline": 3.15,
-        "model": 6.41,
-        "weightedModel": 16.83
+        "model": 10.03,
+        "weightedModel": 21.35
       },
       {
         "title": "Rendu Aakashalu",

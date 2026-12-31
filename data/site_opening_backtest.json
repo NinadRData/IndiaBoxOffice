@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T15:15:52.320Z",
+  "generatedAt": "2026-12-31T15:21:47.208Z",
   "method": "site-js-historical-approximation-v1",
   "metric": "first Friday–Sunday India net, ₹ crore",
   "attemptedFilms": 194,
@@ -339,13 +339,13 @@
   ],
   "fallbackExperiment": {
     "description": "Same-language films supplement one or two direct actor/director matches; test only.",
-    "additionalFilms": 67,
-    "matchedReferenceFilms": 67,
+    "additionalFilms": 68,
+    "matchedReferenceFilms": 68,
     "referenceMethod": "Median of up to eight most recent same-language openings, minimum three.",
-    "referenceMaeCr": 32.29,
-    "fallbackMaeOnSameFilmsCr": 33.64,
-    "meanAbsoluteErrorCr": 33.64,
-    "medianAbsolutePercentageError": 54,
+    "referenceMaeCr": 32.07,
+    "fallbackMaeOnSameFilmsCr": 33.37,
+    "meanAbsoluteErrorCr": 33.37,
+    "medianAbsolutePercentageError": 54.1,
     "cases": [
       {
         "referenceEstimate": 73.25,
@@ -1417,6 +1417,22 @@
           "KA (2024)",
           "Idupu Kayitham (2026)",
           "ENE Repeat (2026)"
+        ]
+      },
+      {
+        "referenceEstimate": 3.15,
+        "referenceAbsoluteError": 17.200000000000003,
+        "title": "Irandu Vaanam",
+        "release": "2026-12-25",
+        "language": "tamil",
+        "actual": 20.35,
+        "estimate": 5.5,
+        "absoluteError": 14.85,
+        "percentageError": 73,
+        "comparisons": [
+          "Premalu (2024)",
+          "Por Thozhil (2023)",
+          "Train (2026)"
         ]
       }
     ]
