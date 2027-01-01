@@ -1,6 +1,6 @@
 {
   "kind": "historical",
-  "updatedAt": "2027-01-01T06:37:47.128055+00:00",
+  "updatedAt": "2027-01-01T23:29:37.061571+00:00",
   "films": [
     {
       "title": "Lokah: Chapter 1 – Chandra",
@@ -53422,6 +53422,50 @@
       "worldwideGrossSource": null,
       "worldwideChecked": true,
       "fetchedAt": "2027-01-01T06:37:44.961500+00:00"
+    },
+    {
+      "title": "Jhimma 3",
+      "year": 2027,
+      "url": "https://www.sacnilk.com/movie/Jhimma_3_2027",
+      "release": "2027-01-01",
+      "language": "Marathi",
+      "days": [
+        {
+          "day": 1,
+          "date": "2027-01-01",
+          "indiaNet": 2.3
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2027-01-01T23:29:33.933693+00:00"
+    },
+    {
+      "title": "Mysaa",
+      "year": 2027,
+      "url": "https://www.sacnilk.com/movie/Mysaa_2027",
+      "release": "2027-01-01",
+      "language": "Telugu",
+      "days": [
+        {
+          "day": 1,
+          "date": "2027-01-01",
+          "indiaNet": 3.9
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2027-01-01T23:29:34.532635+00:00"
     }
   ]
 }
