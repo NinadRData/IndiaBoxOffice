@@ -199,5 +199,35 @@
     "booking": null,
     "evidence": [],
     "sameLanguageClashes": []
+  },
+  {
+    "method": "opening-v3",
+    "commit": "be59aa24328dafe95233e5eb4ccefb7a69ca5e13",
+    "filmKey": "golmaal5|hindi|2027-01-08",
+    "title": "Golmaal 5",
+    "releaseDate": "2027-01-08",
+    "daysToRelease": 7,
+    "recordedAt": "2027-01-01T21:22:07+05:30",
+    "baseline": 78.9,
+    "metadata": null,
+    "bookings": null,
+    "booking": null,
+    "evidence": [],
+    "sameLanguageClashes": []
+  },
+  {
+    "method": "opening-v3",
+    "commit": "be59aa24328dafe95233e5eb4ccefb7a69ca5e13",
+    "filmKey": "padayaatra|malayalam|2027-01-08",
+    "title": "Padayaatra",
+    "releaseDate": "2027-01-08",
+    "daysToRelease": 7,
+    "recordedAt": "2027-01-01T21:22:07+05:30",
+    "baseline": 17.8,
+    "metadata": null,
+    "bookings": null,
+    "booking": null,
+    "evidence": [],
+    "sameLanguageClashes": []
   }
 ]
