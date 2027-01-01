@@ -1,7 +1,7 @@
 {
   "source": "TMDB",
   "scale": "0-10",
-  "updatedAt": "2027-01-01T06:37:47Z",
+  "updatedAt": "2027-01-01T17:18:01Z",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/PK_2014",
@@ -302231,6 +302231,922 @@
           "language": "ta",
           "order": 10,
           "character": "Scientist Stanford"
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 1228593,
+      "name": "Arun Govil",
+      "checked": "2027-01-01",
+      "films": [
+        {
+          "tmdbId": 309147,
+          "genreIds": [
+            18,
+            10751
+          ],
+          "title": "Jiyo To Aise Jiyo",
+          "year": 1981,
+          "release": "1981-01-01",
+          "language": "hi",
+          "order": 1,
+          "character": "Kundan Sharma"
+        },
+        {
+          "tmdbId": 523793,
+          "genreIds": [
+            18,
+            28,
+            35
+          ],
+          "title": "Justice Chaudhury",
+          "year": 1983,
+          "release": "1983-07-15",
+          "language": "hi",
+          "order": 8,
+          "character": "Inspector Ramesh"
+        },
+        {
+          "tmdbId": 318560,
+          "genreIds": [
+            18
+          ],
+          "title": "Do Ankhen Barah Hath",
+          "year": 1997,
+          "release": "1997-07-11",
+          "language": "hi",
+          "order": 4,
+          "character": "Police Inspector"
+        },
+        {
+          "tmdbId": 274515,
+          "genreIds": [
+            28,
+            10749
+          ],
+          "title": "Muqabla",
+          "year": 1993,
+          "release": "1993-05-14",
+          "language": "hi",
+          "order": 6,
+          "character": "Police Inspector Constable Satyaprakash"
+        },
+        {
+          "tmdbId": 303335,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Kanoon",
+          "year": 1994,
+          "release": "1994-04-01",
+          "language": "hi",
+          "order": 9,
+          "character": ""
+        },
+        {
+          "tmdbId": 911903,
+          "genreIds": [
+            18
+          ],
+          "title": "Gumsum",
+          "year": 1982,
+          "release": "1982-01-01",
+          "language": "hi",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 1145809,
+          "genreIds": [
+            18,
+            53
+          ],
+          "title": "Sergeant",
+          "year": 2023,
+          "release": "2023-06-30",
+          "language": "hi",
+          "order": 1,
+          "character": "Ravi Sharma"
+        },
+        {
+          "tmdbId": 286110,
+          "genreIds": [
+            53,
+            10749
+          ],
+          "title": "Upendra",
+          "year": 1999,
+          "release": "1999-10-22",
+          "language": "kn",
+          "order": 4,
+          "character": "Vikramaditya"
+        },
+        {
+          "tmdbId": 888710,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "OMG 2",
+          "year": 2023,
+          "release": "2023-08-11",
+          "language": "hi",
+          "order": 4,
+          "character": "Principal Atal Nath Maheshwari"
+        },
+        {
+          "tmdbId": 992900,
+          "genreIds": [
+            10749
+          ],
+          "title": "Do Dilon Ki Dastaan",
+          "year": 1985,
+          "release": "1985-02-15",
+          "language": "hi",
+          "order": 4,
+          "character": "Kamal"
+        },
+        {
+          "tmdbId": 505785,
+          "genreIds": [
+            10751,
+            18
+          ],
+          "title": "Baadal",
+          "year": 1985,
+          "release": "1985-08-07",
+          "language": "hi",
+          "order": 4,
+          "character": "Thakur Kiran Singh"
+        },
+        {
+          "tmdbId": 302471,
+          "genreIds": [
+            28,
+            18
+          ],
+          "title": "Dhaal",
+          "year": 1997,
+          "release": "1997-11-28",
+          "language": "hi",
+          "order": 8,
+          "character": "Inspector Deodhar"
+        },
+        {
+          "tmdbId": 1233531,
+          "genreIds": [
+            28,
+            53,
+            18
+          ],
+          "title": "Article 370",
+          "year": 2024,
+          "release": "2024-02-23",
+          "language": "hi",
+          "order": 6,
+          "character": "Prime Minister"
+        },
+        {
+          "tmdbId": 1041967,
+          "genreIds": [],
+          "title": "Bidhir Bidhan",
+          "year": 1991,
+          "release": "1991-10-05",
+          "language": "bn",
+          "order": 4,
+          "character": ""
+        },
+        {
+          "tmdbId": 656908,
+          "genreIds": [
+            28,
+            12,
+            14
+          ],
+          "title": "Ramayana: Rise of a Legend",
+          "year": 2026,
+          "release": "2026-11-05",
+          "language": "hi",
+          "order": 4,
+          "character": "King Dashrath"
+        },
+        {
+          "tmdbId": 304526,
+          "genreIds": [
+            18
+          ],
+          "title": "Saanch Ko Aanch Nahin",
+          "year": 1979,
+          "release": "1979-01-01",
+          "language": "hi",
+          "order": 0,
+          "character": ""
+        },
+        {
+          "tmdbId": 413909,
+          "genreIds": [],
+          "title": "Itni Si Baat",
+          "year": 1981,
+          "release": "1981-05-28",
+          "language": "hi",
+          "order": 2,
+          "character": ""
+        },
+        {
+          "tmdbId": 432693,
+          "genreIds": [
+            10751,
+            18,
+            10749
+          ],
+          "title": "Sawan Ko Aane Do",
+          "year": 1979,
+          "release": "1979-09-07",
+          "language": "hi",
+          "order": 1,
+          "character": "Birju"
+        },
+        {
+          "tmdbId": 478474,
+          "genreIds": [],
+          "title": "Jai Maa Vaishno Devi",
+          "year": 1994,
+          "release": "1994-09-20",
+          "language": "hi",
+          "order": 2,
+          "character": "Shri Ram/Bhagwan Vishnu"
+        },
+        {
+          "tmdbId": 499249,
+          "genreIds": [
+            10749
+          ],
+          "title": "Dilwaala",
+          "year": 1986,
+          "release": "1986-02-07",
+          "language": "hi",
+          "order": 8,
+          "character": "Mohan Kumar"
+        },
+        {
+          "tmdbId": 462350,
+          "genreIds": [
+            28,
+            18,
+            80
+          ],
+          "title": "Govindha Govindha",
+          "year": 1993,
+          "release": "1993-05-10",
+          "language": "te",
+          "order": 7,
+          "character": "Lord Vishnu"
+        },
+        {
+          "tmdbId": 231785,
+          "genreIds": [
+            28,
+            35,
+            18
+          ],
+          "title": "Himmatwala",
+          "year": 1983,
+          "release": "1983-02-25",
+          "language": "hi",
+          "order": 7,
+          "character": "Govind"
+        },
+        {
+          "tmdbId": 277032,
+          "genreIds": [
+            18,
+            10749
+          ],
+          "title": "Judaai",
+          "year": 1980,
+          "release": "1980-09-26",
+          "language": "hi",
+          "order": 4,
+          "character": "Umakant S. Verma"
+        },
+        {
+          "tmdbId": 734378,
+          "genreIds": [
+            10749
+          ],
+          "title": "Ayaash",
+          "year": 1982,
+          "release": "1982-10-15",
+          "language": "hi",
+          "order": 2,
+          "character": "Amal"
+        },
+        {
+          "tmdbId": 303103,
+          "genreIds": [
+            18,
+            9648
+          ],
+          "title": "Aasmaan",
+          "year": 1984,
+          "release": "1984-04-13",
+          "language": "hi",
+          "order": 4,
+          "character": ""
+        },
+        {
+          "tmdbId": 850781,
+          "genreIds": [
+            18
+          ],
+          "title": "Raadha Aur Seeta",
+          "year": 1979,
+          "release": "1979-08-10",
+          "language": "hi",
+          "order": 4,
+          "character": ""
+        },
+        {
+          "tmdbId": 232704,
+          "genreIds": [
+            28,
+            35
+          ],
+          "title": "Haathkadi",
+          "year": 1995,
+          "release": "1995-03-31",
+          "language": "hi",
+          "order": 4,
+          "character": ""
+        },
+        {
+          "tmdbId": 54657,
+          "genreIds": [
+            16
+          ],
+          "title": "Lava Kusa: The Warrior Twins",
+          "year": 2010,
+          "release": "2010-10-08",
+          "language": "en",
+          "order": 0,
+          "character": "Ram"
+        },
+        {
+          "tmdbId": 1400592,
+          "genreIds": [],
+          "title": "Kasam Bhavani Ki",
+          "year": 1981,
+          "release": "1981-01-01",
+          "language": "hi",
+          "order": 11,
+          "character": ""
+        },
+        {
+          "tmdbId": 1510316,
+          "genreIds": [
+            18
+          ],
+          "title": "Sant Tukaram",
+          "year": 2025,
+          "release": "2025-07-18",
+          "language": "hi",
+          "order": 2,
+          "character": "Lord Vitthal"
+        },
+        {
+          "tmdbId": 1310154,
+          "genreIds": [
+            18
+          ],
+          "title": "Lav Kush",
+          "year": 1997,
+          "release": "1997-07-25",
+          "language": "hi",
+          "order": 2,
+          "character": "Lakshmana"
+        },
+        {
+          "tmdbId": 1690372,
+          "genreIds": [
+            18
+          ],
+          "title": "Krishna Aur Chitthi",
+          "year": 2026,
+          "release": "2026-05-29",
+          "language": "hi",
+          "order": 1,
+          "character": "Panditji"
+        },
+        {
+          "tmdbId": 1735451,
+          "genreIds": [
+            18
+          ],
+          "title": "Sri Yedukondala Swamy",
+          "year": 1991,
+          "release": "1991-11-09",
+          "language": "te",
+          "order": 0,
+          "character": ""
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 1699989,
+      "name": "Arun Kurian",
+      "checked": "2027-01-01",
+      "films": [
+        {
+          "tmdbId": 617405,
+          "genreIds": [
+            36,
+            10752,
+            28
+          ],
+          "title": "Marakkar: Lion of the Arabian Sea",
+          "year": 2021,
+          "release": "2021-12-01",
+          "language": "ml",
+          "order": 38,
+          "character": "Young Anandhan"
+        },
+        {
+          "tmdbId": 927325,
+          "genreIds": [
+            35,
+            18,
+            80
+          ],
+          "title": "1744 White Alto",
+          "year": 2022,
+          "release": "2022-11-18",
+          "language": "ml",
+          "order": 9,
+          "character": ""
+        },
+        {
+          "tmdbId": 988546,
+          "genreIds": [
+            18,
+            10751,
+            35
+          ],
+          "title": "Pookkaalam",
+          "year": 2023,
+          "release": "2023-04-08",
+          "language": "ml",
+          "order": 12,
+          "character": "Susheel"
+        },
+        {
+          "tmdbId": 1229444,
+          "genreIds": [
+            18
+          ],
+          "title": "Marakkuma Nenjam",
+          "year": 2024,
+          "release": "2024-02-02",
+          "language": "ta",
+          "order": 6,
+          "character": "Arjun"
+        },
+        {
+          "tmdbId": 1069945,
+          "genreIds": [
+            12,
+            53,
+            18
+          ],
+          "title": "Manjummel Boys",
+          "year": 2024,
+          "release": "2024-02-22",
+          "language": "ml",
+          "order": 7,
+          "character": "Sujith"
+        },
+        {
+          "tmdbId": 880018,
+          "genreIds": [
+            80,
+            35
+          ],
+          "title": "Mukundan Unni Associates™",
+          "year": 2022,
+          "release": "2022-11-11",
+          "language": "ml",
+          "order": 26,
+          "character": "Radhakrishnan IAS"
+        },
+        {
+          "tmdbId": 422603,
+          "genreIds": [
+            12,
+            35,
+            10749
+          ],
+          "title": "Aanandam",
+          "year": 2016,
+          "release": "2016-10-21",
+          "language": "ml",
+          "order": 3,
+          "character": "Varunn"
+        },
+        {
+          "tmdbId": 459725,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Velipadinte Pusthakam",
+          "year": 2017,
+          "release": "2017-08-31",
+          "language": "ml",
+          "order": 3,
+          "character": "Sameer"
+        },
+        {
+          "tmdbId": 600428,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Thamasha",
+          "year": 2019,
+          "release": "2019-06-05",
+          "language": "ml",
+          "order": 3,
+          "character": "Kamal, Srinivasan's Brother"
+        },
+        {
+          "tmdbId": 595929,
+          "genreIds": [
+            35,
+            10749
+          ],
+          "title": "Oru Yamandan Premakadha",
+          "year": 2019,
+          "release": "2019-04-25",
+          "language": "ml",
+          "order": 15,
+          "character": "Paappi"
+        },
+        {
+          "tmdbId": 675791,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Paapam Cheyyathavar Kalleriyatte",
+          "year": 2020,
+          "release": "2020-02-21",
+          "language": "ml",
+          "order": 1,
+          "character": "Rohan"
+        },
+        {
+          "tmdbId": 653221,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Hridayam",
+          "year": 2022,
+          "release": "2022-01-21",
+          "language": "ml",
+          "order": 5,
+          "character": "Varun Subrahmanyam"
+        },
+        {
+          "tmdbId": 1290190,
+          "genreIds": [
+            28,
+            12,
+            14
+          ],
+          "title": "Lokah Chapter 1: Chandra",
+          "year": 2025,
+          "release": "2025-08-28",
+          "language": "ml",
+          "order": 4,
+          "character": "Naijil"
+        },
+        {
+          "tmdbId": 1329271,
+          "genreIds": [
+            10749
+          ],
+          "title": "Oho Enthan Baby",
+          "year": 2025,
+          "release": "2025-07-11",
+          "language": "ta",
+          "order": 13,
+          "character": "Gopal"
+        },
+        {
+          "tmdbId": 1248251,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Mollywood Times",
+          "year": 2026,
+          "release": "2026-06-05",
+          "language": "ml",
+          "order": 24,
+          "character": "Camera man"
+        },
+        {
+          "tmdbId": 1533928,
+          "genreIds": [
+            28,
+            35,
+            80
+          ],
+          "title": "Bachelor Party D'eux",
+          "year": 2026,
+          "release": "2026-11-19",
+          "language": "ml",
+          "order": 14,
+          "character": "Manu Mathews"
+        }
+      ],
+      "gender": 0
+    },
+    {
+      "role": "actor",
+      "id": 2711388,
+      "name": "Arun Kushwah",
+      "checked": "2027-01-01",
+      "films": [
+        {
+          "tmdbId": 799713,
+          "genreIds": [
+            18,
+            35
+          ],
+          "title": "Dasvi",
+          "year": 2022,
+          "release": "2022-04-07",
+          "language": "hi",
+          "order": 7,
+          "character": "Ghanti aka Balram"
+        },
+        {
+          "tmdbId": 980599,
+          "genreIds": [
+            27,
+            35
+          ],
+          "title": "Bhool Bhulaiyaa 3",
+          "year": 2024,
+          "release": "2024-11-01",
+          "language": "hi",
+          "order": 10,
+          "character": "Tillu"
+        },
+        {
+          "tmdbId": 1512084,
+          "genreIds": [
+            9648,
+            53,
+            80,
+            28
+          ],
+          "title": "Baby Do Die Do",
+          "year": 2026,
+          "release": "2026-07-03",
+          "language": "hi",
+          "order": 8,
+          "character": "Lucky"
+        }
+      ],
+      "gender": 0
+    },
+    {
+      "role": "actor",
+      "id": 4484488,
+      "name": "Arun Pradeep",
+      "checked": "2027-01-01",
+      "films": [
+        {
+          "tmdbId": 1251970,
+          "genreIds": [
+            35,
+            14
+          ],
+          "title": "Padakkalam",
+          "year": 2025,
+          "release": "2025-05-08",
+          "language": "ml",
+          "order": 3,
+          "character": "Ramsad"
+        },
+        {
+          "tmdbId": 962194,
+          "genreIds": [
+            35,
+            18
+          ],
+          "title": "Saturday Night",
+          "year": 2022,
+          "release": "2022-11-04",
+          "language": "ml",
+          "order": 15,
+          "character": "Jaison"
+        },
+        {
+          "tmdbId": 1134456,
+          "genreIds": [
+            14,
+            35
+          ],
+          "title": "Lovely",
+          "year": 2025,
+          "release": "2025-05-16",
+          "language": "ml",
+          "order": 15,
+          "character": "Godson Biju"
+        },
+        {
+          "tmdbId": 1501772,
+          "genreIds": [
+            53,
+            9648,
+            18
+          ],
+          "title": "Ziel",
+          "year": 2021,
+          "release": "2021-06-12",
+          "language": "ml",
+          "order": 0,
+          "character": "Sham"
+        },
+        {
+          "tmdbId": 1314784,
+          "genreIds": [
+            10749,
+            35,
+            18,
+            10751
+          ],
+          "title": "Hridayapoorvam",
+          "year": 2025,
+          "release": "2025-08-28",
+          "language": "ml",
+          "order": 16,
+          "character": "Filmmaker Boy 1"
+        },
+        {
+          "tmdbId": 1740967,
+          "genreIds": [
+            878,
+            53
+          ],
+          "title": "Orijinal",
+          "year": 2026,
+          "release": "2026-10-23",
+          "language": "ml",
+          "order": 9,
+          "character": "Linto"
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 4521168,
+      "name": "Arun Thakur",
+      "checked": "2027-01-01",
+      "films": [
+        {
+          "tmdbId": 1241219,
+          "genreIds": [
+            80,
+            18,
+            53
+          ],
+          "title": "Aakhir Palaayan Kab Tak..?",
+          "year": 2024,
+          "release": "2024-02-16",
+          "language": "hi",
+          "order": 13,
+          "character": "Pandit"
+        },
+        {
+          "tmdbId": 1160018,
+          "genreIds": [
+            28,
+            80,
+            53
+          ],
+          "title": "KILL",
+          "year": 2024,
+          "release": "2024-07-03",
+          "language": "hi",
+          "order": 9,
+          "character": "Jass Pratap Singh (Groom)"
+        }
+      ],
+      "gender": 2
+    },
+    {
+      "role": "actor",
+      "id": 4511999,
+      "name": "Aruna Geetha",
+      "checked": "2027-01-01",
+      "films": [
+        {
+          "tmdbId": 1168102,
+          "genreIds": [
+            10749,
+            18,
+            53
+          ],
+          "title": "Sapta Sagaradaache Ello - Side B",
+          "year": 2023,
+          "release": "2023-11-17",
+          "language": "kn",
+          "order": 21,
+          "character": ""
+        }
+      ],
+      "gender": 0
+    },
+    {
+      "role": "actor",
+      "id": 4506818,
+      "name": "Arunachaleshwaran",
+      "checked": "2027-01-01",
+      "films": [
+        {
+          "tmdbId": 1219158,
+          "genreIds": [
+            10749,
+            18
+          ],
+          "title": "Lover",
+          "year": 2024,
+          "release": "2024-02-07",
+          "language": "ta",
+          "order": 8,
+          "character": "Vishwa"
+        },
+        {
+          "tmdbId": 1393676,
+          "genreIds": [
+            27,
+            12
+          ],
+          "title": "Kingston",
+          "year": 2025,
+          "release": "2025-03-07",
+          "language": "ta",
+          "order": 8,
+          "character": "Philips"
+        },
+        {
+          "tmdbId": 1291321,
+          "genreIds": [
+            10749,
+            35,
+            18
+          ],
+          "title": "Sweetheart!",
+          "year": 2025,
+          "release": "2025-03-14",
+          "language": "ta",
+          "order": 3,
+          "character": "Senthil"
+        },
+        {
+          "tmdbId": 1357366,
+          "genreIds": [
+            10749
+          ],
+          "title": "Mental Manadhil",
+          "year": 2027,
+          "release": "2027-06-04",
+          "language": "ta",
+          "order": 4,
+          "character": ""
+        },
+        {
+          "tmdbId": 1509355,
+          "genreIds": [
+            28,
+            53
+          ],
+          "title": "Jackie",
+          "year": 2027,
+          "release": "2027-05-06",
+          "language": "ta",
+          "order": 4,
+          "character": "Random Star Rahul"
         }
       ],
       "gender": 2
