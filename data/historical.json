@@ -1,6 +1,6 @@
 {
   "kind": "historical",
-  "updatedAt": "2026-12-27T13:01:49.110266+00:00",
+  "updatedAt": "2027-01-01T06:37:47.128055+00:00",
   "films": [
     {
       "title": "Lokah: Chapter 1 – Chandra",
@@ -53400,6 +53400,28 @@
       "worldwideGrossSource": null,
       "worldwideChecked": true,
       "fetchedAt": "2026-12-27T13:01:46.609068+00:00"
+    },
+    {
+      "title": "Jumanji: Open World",
+      "year": 2026,
+      "url": "https://www.sacnilk.com/movie/Jumanji_Open_World_2026",
+      "release": "2026-12-31",
+      "language": "English",
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-31",
+          "indiaNet": 7.15
+        }
+      ],
+      "completedIndiaNet": null,
+      "budget": null,
+      "budgetSource": null,
+      "worldwideGross": null,
+      "worldwideGrossDay": null,
+      "worldwideGrossSource": null,
+      "worldwideChecked": true,
+      "fetchedAt": "2027-01-01T06:37:44.961500+00:00"
     }
   ]
 }
