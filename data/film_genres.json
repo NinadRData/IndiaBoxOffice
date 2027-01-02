@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "updatedAt": "2026-12-31T06:03:35.996107+00:00",
+  "updatedAt": "2027-01-02T05:55:09.949850+00:00",
   "films": [
     {
       "url": "https://www.sacnilk.com/movie/777_Charlie_2021",
@@ -23,7 +23,7 @@
         "action",
         "comedy"
       ],
-      "fetchedAt": "2026-12-03T04:23:17.793383+00:00"
+      "fetchedAt": "2027-01-02T05:55:09.949850+00:00"
     },
     {
       "url": "https://www.sacnilk.com/movie/Animal_2022",
@@ -35,7 +35,7 @@
         "crime",
         "drama"
       ],
-      "fetchedAt": "2026-12-03T04:23:17.793383+00:00"
+      "fetchedAt": "2027-01-02T05:55:09.949850+00:00"
     },
     {
       "url": "https://www.sacnilk.com/movie/Bhool_Bhulaiyaa_3_2024",
@@ -2348,6 +2348,18 @@
         "family"
       ],
       "fetchedAt": "2026-12-31T06:03:35.996107+00:00"
+    },
+    {
+      "url": "https://www.sacnilk.com/movie/Mysaa_2027",
+      "year": 2027,
+      "title": "Mysaa",
+      "tmdbId": 1504630,
+      "genres": [
+        "action",
+        "drama",
+        "thriller"
+      ],
+      "fetchedAt": "2027-01-02T05:55:09.949850+00:00"
     }
   ]
 }
