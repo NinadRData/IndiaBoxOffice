@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-01T21:28:19+00:00",
+  "checkedAt": "2027-01-02T09:37:04+00:00",
   "feeds": [
     {
       "file": "sacnilk.json",
@@ -7,7 +7,9 @@
       "rows": 26,
       "maxAgeHours": 30,
       "updatedAt": "2026-12-31T15:39:35.689161+00:00",
-      "warnings": []
+      "warnings": [
+        "Last publication is outside the expected interval"
+      ]
     },
     {
       "file": "tracker.json",
@@ -15,30 +17,32 @@
       "rows": 2,
       "maxAgeHours": 30,
       "updatedAt": "2026-12-31T15:39:38.655718+00:00",
-      "warnings": []
+      "warnings": [
+        "Last publication is outside the expected interval"
+      ]
     },
     {
       "file": "discovered.json",
       "label": "Film discovery",
       "rows": 57,
       "maxAgeHours": 40,
-      "updatedAt": "2027-01-01T20:22:40.624890+00:00",
+      "updatedAt": "2027-01-02T08:24:28.488659+00:00",
       "warnings": []
     },
     {
       "file": "worldwide.json",
       "label": "Worldwide tracking",
-      "rows": 256,
+      "rows": 258,
       "maxAgeHours": 40,
-      "updatedAt": "2027-01-01T17:19:50.003463+00:00",
+      "updatedAt": "2027-01-02T05:56:56.896119+00:00",
       "warnings": []
     },
     {
       "file": "historical.json",
       "label": "Historical archive",
-      "rows": 255,
+      "rows": 257,
       "maxAgeHours": 168,
-      "updatedAt": "2027-01-01T06:37:47.128055+00:00",
+      "updatedAt": "2027-01-01T23:29:37.061571+00:00",
       "warnings": []
     },
     {
@@ -46,7 +50,7 @@
       "label": "Advance bookings",
       "rows": 0,
       "maxAgeHours": 24,
-      "updatedAt": "2027-01-02T00:04:00+05:30",
+      "updatedAt": "2027-01-02T12:42:53+05:30",
       "warnings": []
     }
   ]
